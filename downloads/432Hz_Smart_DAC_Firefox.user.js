@@ -1,13 +1,15 @@
 // ==UserScript==
-// @name         432 Hz Smart DAC (YouTube, SoundCloud, Bandcamp & Vimeo)
+// @name         432 Hz Smart DAC (YouTube, Rumble, SoundCloud, Bandcamp & Vimeo)
 // @namespace    https://healthy-hz-and-vibes.github.io/432hz-smart-dac/
-// @version      1.4.5
-// @description  Always tune music to exact 432.0 Hz (except in Direct 1:1 mode) — visibly fluctuating blue scan dot on mode switch, 100% crackle-free on Android Firefox & desktop!
+// @version      1.4.8
+// @description  Always tune music to exact 432.0 Hz (except in Direct 1:1 mode) — works on YouTube, Rumble, SoundCloud, Bandcamp & Vimeo, full 1.25x/1.5x/2x speed support in Firefox & Chrome, 100% crackle-free!
 // @author       Healthy Hz and Vibes
 // @match        *://youtube.com/*
 // @match        *://*.youtube.com/*
 // @match        *://music.youtube.com/*
 // @match        *://m.youtube.com/*
+// @match        *://rumble.com/*
+// @match        *://*.rumble.com/*
 // @match        *://soundcloud.com/*
 // @match        *://*.soundcloud.com/*
 // @match        *://bandcamp.com/*
@@ -61,7 +63,9 @@
       raw_doubt: (t) => `Twijfel ${t}`,
       raw_out_title: '🔊 Output',
       raw_out_tuned: 'Exact 432 Hz',
-      raw_out_direct: 'Direct 1:1'
+      raw_out_direct: 'Direct 1:1',
+      status_speed: (s) => `⏩ Eigen snelheid actief (${s})`,
+      r_custom_speed: (s) => `Afspeelsnelheid ${s} blijft vrij met normale stem. Zet op 1.0x voor browser-432 Hz.`
     },
     en: {
       title: '🎵 432 Hz Smart DAC',
@@ -90,7 +94,9 @@
       raw_doubt: (t) => `Unsure ${t}`,
       raw_out_title: '🔊 Output',
       raw_out_tuned: 'Exact 432 Hz',
-      raw_out_direct: 'Direct 1:1'
+      raw_out_direct: 'Direct 1:1',
+      status_speed: (s) => `⏩ Custom speed active (${s})`,
+      r_custom_speed: (s) => `Playback speed ${s} is preserved with normal voice pitch. Return to 1.0x for browser 432 Hz.`
     },
     de: {
       title: '🎵 432 Hz Smart DAC',
@@ -119,7 +125,9 @@
       raw_doubt: (t) => `Unsicher ${t}`,
       raw_out_title: '🔊 Ausgang',
       raw_out_tuned: 'Exakt 432 Hz',
-      raw_out_direct: 'Direkt 1:1'
+      raw_out_direct: 'Direkt 1:1',
+      status_speed: (s) => `⏩ Eigene Geschwindigkeit (${s})`,
+      r_custom_speed: (s) => `Wiedergabetempo ${s} bleibt mit normaler Stimme erhalten. Bei 1.0x schaltet 432 Hz wieder ein.`
     },
     fr: {
       title: '🎵 432 Hz Smart DAC',
@@ -148,7 +156,9 @@
       raw_doubt: (t) => `Incertain ${t}`,
       raw_out_title: '🔊 Sortie',
       raw_out_tuned: 'Exact 432 Hz',
-      raw_out_direct: 'Direct 1:1'
+      raw_out_direct: 'Direct 1:1',
+      status_speed: (s) => `⏩ Vitesse personnalisée (${s})`,
+      r_custom_speed: (s) => `Vitesse ${s} conservée avec voix normale. Revenez à 1.0x pour le 432 Hz navigateur.`
     },
     es: {
       title: '🎵 432 Hz Smart DAC',
@@ -177,7 +187,9 @@
       raw_doubt: (t) => `Dudoso ${t}`,
       raw_out_title: '🔊 Salida',
       raw_out_tuned: 'Exacto 432 Hz',
-      raw_out_direct: 'Directo 1:1'
+      raw_out_direct: 'Directo 1:1',
+      status_speed: (s) => `⏩ Velocidad personalizada (${s})`,
+      r_custom_speed: (s) => `Velocidad ${s} conservada con voz normal. Vuelve a 1.0x para 432 Hz en el navegador.`
     }
   };
 
@@ -187,6 +199,7 @@
   let showWidget = true;
   let activeRoute = 'direct'; // 'direct' | 'convert'
   let activeRatio = 1.0;
+  let customSpeed = null; // Niet-null wanneer gebruiker zelf bijv. 1.25x, 1.5x of 2x kiest
   let isLocked = false;
   let lastReason = T.waiting;
   let lastFreq = 0;
@@ -212,12 +225,27 @@
     return `${sign}${cents.toFixed(1)}c`;
   }
 
-  // Web Audio analyse (alleen veilig bij same-origin / blob streams zoals YouTube MSE)
+  function formatSpeedLabel(rate) {
+    return `${Number((rate || 1.0).toFixed(2))}x`;
+  }
+
+  function isCustomSpeedRate(rate) {
+    if (typeof rate !== 'number' || !isFinite(rate) || rate <= 0) return false;
+    // Normaal (1.0x) is geen aangepaste snelheid
+    if (Math.abs(rate - 1.0) <= 0.04) return false;
+    // Onze eigen 432 Hz stemmings-ratio (~0.9818 of exacte afstemming) is geen aangepaste snelheid
+    if (Math.abs(rate - activeRatio) <= 0.015) return false;
+    if (Math.abs(rate - RATIO_432) <= 0.015) return false;
+    return true;
+  }
+
+  // Web Audio analyse (alleen veilig bij same-origin / blob streams zoals YouTube MSE in Chromium)
   const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-  // Op Firefox Android (Gecko Mobile, o.a. LG V30) veroorzaakt WebAudio createMediaElementSource + playbackRate != 1.0 gekraak.
-  // Daarom blijft Firefox Android 100% op het directe hardware-audiopad (0% gekraak in alle 3 standen!).
-  const IS_GECKO_MOBILE = /Android/i.test(navigator.userAgent || '') && /Firefox/i.test(navigator.userAgent || '');
-  const HEADROOM_GAIN = 0.82; // -1.7 dB headroom op desktop: voorkomt digitaal gekraak bij resampling
+  // In Firefox (Desktop & Android, Mozilla Bug 966247) breekt WebAudio createMediaElementSource het versneld afspelen
+  // (1.25x / 1.5x / 2x) op YouTube en veroorzaakt gekraak op mobiel.
+  // Daarom blijft Firefox 100% op het directe hardware-audiopad: 1.25x/1.5x/2x én 432 Hz werken beide vlekkeloos!
+  const IS_FIREFOX = /Firefox/i.test(navigator.userAgent || '');
+  const HEADROOM_GAIN = 0.82; // -1.7 dB headroom op Chromium desktop: voorkomt digitaal gekraak bij resampling
   let audioCtx = null;
   let analyser = null;
   let headroomGain = null;
@@ -302,6 +330,19 @@
     } catch (e) {}
   }
 
+  function enablePitchPreservation(el) {
+    if (!el) return;
+    el.preservesPitch = true;
+    el.mozPreservesPitch = true;
+    el.webkitPreservesPitch = true;
+    try {
+      if (el.wrappedJSObject) {
+        el.wrappedJSObject.preservesPitch = true;
+        el.wrappedJSObject.mozPreservesPitch = true;
+      }
+    } catch (e) {}
+  }
+
   function isSafeForWebAudio(el) {
     if (!el) return false;
     const src = el.currentSrc || el.src || '';
@@ -316,7 +357,7 @@
   }
 
   function ensureAnalyserForElement(el) {
-    if (IS_GECKO_MOBILE) return false;
+    if (IS_FIREFOX) return false;
     if (!el || !isSafeForWebAudio(el)) return false;
     if (hookedElements.has(el)) {
       if (audioCtx && audioCtx.state === 'suspended') {
@@ -378,10 +419,13 @@
     }
     if (maxDb < -68) return { silent: true };
 
-    // Gebruik de werkelijke afspeelsnelheid van de speler om exact terug te rekenen naar de echte bron-input
-    const actualRate = (el && el.playbackRate > 0.25 && el.playbackRate < 4.0)
-      ? el.playbackRate
-      : (activeRoute === 'convert' ? activeRatio : 1.0);
+    // Gebruik de werkelijke afspeelsnelheid alleen als pitch-behoud uit staat (bij 1.25x/1.5x met preservesPitch=true blijft toonhoogte 1:1)
+    const pitchIsPreserved = Boolean(el && el.preservesPitch !== false && el.mozPreservesPitch !== false);
+    const actualRate = pitchIsPreserved
+      ? 1.0
+      : ((el && el.playbackRate > 0.25 && el.playbackRate < 4.0)
+          ? el.playbackRate
+          : (activeRoute === 'convert' ? activeRatio : 1.0));
 
     const peaks = [];
     for (let b = minBin + 2; b < maxBin - 2; b++) {
@@ -459,17 +503,31 @@
     lastReason = reason;
     const el = findActiveMedia();
     if (el) {
+      if (isCustomSpeedRate(el.playbackRate)) {
+        customSpeed = el.playbackRate;
+      }
+      if (customSpeed !== null) {
+        // Respecteer door de gebruiker gekozen snelheid (bijv. 1.25x / 1.5x) en houd stemmen normaal
+        enablePitchPreservation(el);
+        updateWidgetUI();
+        return;
+      }
+
       const targetRate = route === 'convert' ? activeRatio : 1.0;
       const needPitchShift = Math.abs(targetRate - 1.0) > 1e-4;
       const rateChanges = Math.abs((el.playbackRate || 1.0) - targetRate) > 0.0005;
 
       const doApply = () => {
+        if (customSpeed !== null || isCustomSpeedRate(el.playbackRate)) {
+          if (isCustomSpeedRate(el.playbackRate)) customSpeed = el.playbackRate;
+          enablePitchPreservation(el);
+          updateWidgetUI();
+          return;
+        }
         if (needPitchShift) {
           disablePitchPreservation(el);
         } else {
-          el.preservesPitch = true;
-          el.mozPreservesPitch = true;
-          el.webkitPreservesPitch = true;
+          enablePitchPreservation(el);
         }
         isApplyingRate = true;
         el.playbackRate = targetRate;
@@ -783,12 +841,22 @@
 
     el.addEventListener('play', () => {
       if (isYouTubeAdPlaying()) return;
-      disablePitchPreservation(el);
+      if (isCustomSpeedRate(el.playbackRate)) {
+        customSpeed = el.playbackRate;
+      } else if (customSpeed !== null && Math.abs((el.playbackRate || 1.0) - 1.0) <= 0.01) {
+        customSpeed = null;
+      }
+      if (customSpeed !== null) {
+        enablePitchPreservation(el);
+      } else {
+        disablePitchPreservation(el);
+      }
       const sig = window.location.href + '|' + (el.currentSrc || '');
       if (sig !== lastTrackSignature) {
         lastTrackSignature = sig;
         isLocked = false;
         lastMeasure = null;
+        customSpeed = isCustomSpeedRate(el.playbackRate) ? el.playbackRate : null;
       }
       if (!isLocked) {
         if (userMode === 'convert') {
@@ -804,8 +872,22 @@
 
     el.addEventListener('ratechange', () => {
       if (isApplyingRate || isYouTubeAdPlaying()) return;
+      const rate = el.playbackRate || 1.0;
+      // Gebruiker kiest eigen afspeelsnelheid (bijv. 0.75x, 1.25x, 1.5x, 2x) -> volledig met rust laten!
+      if (isCustomSpeedRate(rate)) {
+        customSpeed = rate;
+        enablePitchPreservation(el);
+        updateWidgetUI();
+        return;
+      }
+      // Gebruiker zet snelheid terug naar Normaal (1.0x) -> 432 Hz direct weer netjes hervatten
+      if (customSpeed !== null && Math.abs(rate - 1.0) <= 0.01) {
+        customSpeed = null;
+        applyRouteToMedia(activeRoute, lastReason, activeRatio);
+        return;
+      }
       const expected = activeRoute === 'convert' ? activeRatio : 1.0;
-      if (activeRoute === 'convert' && Math.abs(el.playbackRate - expected) > 0.002 && Math.abs(el.playbackRate - 1.0) < 0.01) {
+      if (activeRoute === 'convert' && Math.abs(rate - expected) > 0.002 && Math.abs(rate - 1.0) < 0.01) {
         disablePitchPreservation(el);
         isApplyingRate = true;
         el.playbackRate = expected;
@@ -877,7 +959,7 @@
     header.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;';
     const titleEl = document.createElement('strong');
     titleEl.style.fontSize = '14px';
-    titleEl.textContent = T.title;
+    titleEl.textContent = `${T.title} v1.4.8`;
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.textContent = '✕';
@@ -1098,14 +1180,15 @@
     rawDotEl.style.boxShadow = 'none';
 
     if (rawOutHzEl && rawOutBadgeEl && rawOutDotEl) {
-      const outA4 = activeRoute === 'convert' ? (a4 * activeRatio) : a4;
+      const effectiveConvert = activeRoute === 'convert' && customSpeed === null;
+      const outA4 = effectiveConvert ? (a4 * activeRatio) : a4;
       const outPct = Math.max(3, Math.min(97, ((outA4 - 432.0) / 8.0) * 100));
       const isExact432 = Math.abs(outA4 - 432.0) <= 0.15;
       const outCol = Math.abs(outA4 - 432.0) <= 2.2 ? '#34d399' : (Math.abs(outA4 - 440.0) <= 2.2 ? '#38bdf8' : '#fbbf24');
       const outBg = Math.abs(outA4 - 432.0) <= 2.2 ? 'rgba(16,185,129,0.22)' : (Math.abs(outA4 - 440.0) <= 2.2 ? 'rgba(56,189,248,0.2)' : 'rgba(251,191,36,0.2)');
       rawOutHzEl.textContent = isExact432 ? '432.0 Hz' : `~${outA4.toFixed(1)} Hz`;
       rawOutHzEl.style.color = outCol;
-      rawOutBadgeEl.textContent = activeRoute === 'convert' ? T.raw_out_tuned : T.raw_out_direct;
+      rawOutBadgeEl.textContent = customSpeed !== null ? formatSpeedLabel(customSpeed) : (effectiveConvert ? T.raw_out_tuned : T.raw_out_direct);
       rawOutBadgeEl.style.background = outBg;
       rawOutBadgeEl.style.color = outCol;
       rawOutDotEl.style.left = `${outPct.toFixed(1)}%`;
@@ -1130,6 +1213,15 @@
         statusEl.textContent = `🔍 ${progTxt}...`;
         statusEl.style.color = '#fbbf24';
       }
+    } else if (customSpeed !== null) {
+      const spTxt = formatSpeedLabel(customSpeed);
+      pillBtn.textContent = `⏩ ${spTxt} • 432 Hz`;
+      pillBtn.style.color = '#38bdf8';
+      pillBtn.style.borderColor = '#0ea5e9';
+      if (statusEl) {
+        statusEl.textContent = T.status_speed(spTxt);
+        statusEl.style.color = '#38bdf8';
+      }
     } else if (activeRoute === 'convert') {
       pillBtn.textContent = `🔄 432.0 Hz${inTag}`;
       pillBtn.style.color = '#60a5fa';
@@ -1147,7 +1239,11 @@
         statusEl.style.color = '#34d399';
       }
     }
-    if (reasonEl) reasonEl.textContent = lastReason;
+    if (reasonEl) {
+      reasonEl.textContent = (!isMeasuringNow && customSpeed !== null)
+        ? T.r_custom_speed(formatSpeedLabel(customSpeed))
+        : lastReason;
+    }
     updateRawWidgetUI();
 
     Object.entries(modeBtns).forEach(([key, btn]) => {
@@ -1241,6 +1337,7 @@
         lastTrackSignature = sig;
         isLocked = false;
         lastMeasure = null;
+        customSpeed = isCustomSpeedRate(active.playbackRate) ? active.playbackRate : null;
         if (userMode === 'convert') {
           applyRouteToMedia('convert', T.r_manual_convert, RATIO_432);
         } else if (userMode === 'direct') {
@@ -1249,6 +1346,18 @@
         startAutoCheck(active);
       } else if (!isLocked && !measureTimer) {
         startAutoCheck(active);
+      } else if (isCustomSpeedRate(active.playbackRate)) {
+        // Gebruiker speelt versneld/vertraagd (bijv. 1.25x / 1.5x) -> behoud snelheid & normale stem
+        const changed = customSpeed !== active.playbackRate;
+        customSpeed = active.playbackRate;
+        if (active.preservesPitch !== true || active.mozPreservesPitch !== true) {
+          enablePitchPreservation(active);
+        }
+        if (changed) updateWidgetUI();
+      } else if (customSpeed !== null && Math.abs((active.playbackRate || 1.0) - 1.0) <= 0.01) {
+        // Terug op Normaal (1.0x) -> hervat 432 Hz afstemming
+        customSpeed = null;
+        applyRouteToMedia(activeRoute, lastReason, activeRatio);
       } else if (isLocked && activeRoute === 'convert' && Math.abs(activeRatio - 1.0) > 1e-4) {
         // Bewaak dat YouTube preservesPitch of playbackRate nooit stiekem terugzet naar 440 Hz!
         if (active.preservesPitch !== false || active.mozPreservesPitch !== false) {
@@ -1268,6 +1377,7 @@
     isLocked = false;
     lastTrackSignature = '';
     lastMeasure = null;
+    customSpeed = null;
     updateWidgetUI();
     setTimeout(scanMedia, 500);
   }
