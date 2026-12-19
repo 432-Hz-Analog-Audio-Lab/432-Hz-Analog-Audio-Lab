@@ -1157,7 +1157,7 @@
         giscusMounted = true;
         slot.innerHTML =
           '<div style="padding:12px 14px;border-radius:10px;background:rgba(15,23,42,0.75);border:1px dashed #334155;color:#94a3b8;font-size:0.86rem;">' +
-          '💬 Het live Giscus-reactieveld (<strong>Healthy-Hz-and-Vibes/432hz-smart-dac</strong>) wordt automatisch geladen zodra de pagina online staat op GitHub Pages of Netlify.' +
+          '💬 Het live Giscus-reactieveld (<strong>432-Hz-Analog-Sound-Studio/432-Hz-Analog-Sound-Studio-App</strong>) wordt automatisch geladen zodra de pagina online staat op GitHub Pages of Netlify.' +
           '</div>';
       }
       return;
@@ -1167,7 +1167,7 @@
       giscusMounted = true;
       const script = document.createElement('script');
       script.src = 'https://giscus.app/client.js';
-      script.setAttribute('data-repo', 'Healthy-Hz-and-Vibes/432hz-smart-dac');
+      script.setAttribute('data-repo', '432-Hz-Analog-Sound-Studio/432-Hz-Analog-Sound-Studio-App');
       script.setAttribute('data-repo-id', 'R_kgDOWDaxsw');
       script.setAttribute('data-category', 'General');
       script.setAttribute('data-category-id', 'DIC_kwDOWDaxs84DMcAt');
