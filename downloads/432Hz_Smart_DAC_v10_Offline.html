@@ -9191,8 +9191,10 @@ function ensureEqReady() {
       eqShaper.connect(window.msNodes.split);
       window.msNodes.merge.connect(eqMaster);
       eqMaster.connect(eqAudioCtx.destination);
-      eqMaster.connect(window.eqCymAnalyser);
-      eqMaster.connect(window.eqStereoSplitter);
+      // Sluit alle live studio-meters aan VÓÓR eqMaster (pre-fader), zodat een lager speler-volume
+      // nooit de LUFS-, RTA-, Dynamiek-, Cymatics- of andere schermen platdrukt!
+      window.msNodes.merge.connect(window.eqCymAnalyser);
+      window.msNodes.merge.connect(window.eqStereoSplitter);
       window.eqStereoSplitter.connect(window.eqStereoL, 0);
       window.eqStereoSplitter.connect(window.eqStereoR, 1);
       eqConnectedToCurrentPlayer = true;
@@ -12493,14 +12495,20 @@ function updateDigAnFastFrame(tsMs) {
       const len = Math.min(1024, window.eqCymAnalyser.fftSize);
       if (digAnTmpAna.length !== len) digAnTmpAna = new Float32Array(len);
       window.eqCymAnalyser.getFloatTimeDomainData(digAnTmpAna);
-      let rawRef = digAnTmpAna;
+      // Meet eventuele ruwe input-clipping apart, maar gebruik exact dezelfde tijd-synchrone golf
+      // voor boven (digitale trapjes) en onder (analoge reconstructie) zodat de Limiter-lookahead (~6 ms)
+      // ze nooit uit fase trekt!
+      let rawClipPeak = 0;
       if (window.eqRawAnalyser) {
         const rLen = Math.min(1024, window.eqRawAnalyser.fftSize);
         if (digAnTmpRaw.length !== rLen) digAnTmpRaw = new Float32Array(rLen);
         window.eqRawAnalyser.getFloatTimeDomainData(digAnTmpRaw);
-        rawRef = digAnTmpRaw;
+        for (let i = 0; i < rLen; i++) {
+          const av = Math.abs(digAnTmpRaw[i]);
+          if (av > rawClipPeak) rawClipPeak = av;
+        }
       }
-      drawDigAnFrame(rawRef, digAnTmpAna, false, srcName);
+      drawDigAnFrame(digAnTmpAna, digAnTmpAna, false, srcName, rawClipPeak >= 0.96);
     } else if (tr && tr._livePcm && tr._livePcm.L) {
       const curT = (isFinite(player.currentTime) ? player.currentTime : 0) * (usingPatchedWavSrc ? usingPatchedWavRatio : 1.0);
       if (readLivePcmSamplesAt(tr, curT)) {
@@ -12533,7 +12541,7 @@ function updateDigAnFastFrame(tsMs) {
   if (daMainPill) { daMainPill.textContent = txt; daMainPill.classList.toggle('mic-live', Boolean(srcName)); }
 }
 
-function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName) {
+function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName, forceClipWarn) {
   if (digAnPaused) return;
   const cv = document.getElementById('digAnCanvas');
   if (!cv) return;
@@ -12632,7 +12640,7 @@ function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName) {
   digAnSmoothGainAna = isIdle ? targetGainAna : (digAnSmoothGainAna * 0.86 + targetGainAna * 0.14);
   const gainRaw = digAnSmoothGainRaw;
   const gainAna = digAnSmoothGainAna;
-  const hasClip = !isIdle && peakRaw >= 0.94;
+  const hasClip = !isIdle && (Boolean(forceClipWarn) || peakRaw >= 0.94);
 
   // 1. Achtergronden (koel digitaal boven, warm analoog onder)
   const gTop = ctx.createLinearGradient(0, topY0, 0, topY0 + topH);
@@ -12650,13 +12658,14 @@ function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName) {
   ctx.fillStyle = gBot;
   ctx.fillRect(0, botY0, W, botH);
 
-  // 2. Raster boven (digitaal)
+  // 2. Raster boven (digitaal) — exact uitgelijnd op de sample-punten k / (stepCount - 1)
   ctx.save();
   ctx.strokeStyle = 'rgba(56, 189, 248, 0.11)';
   ctx.lineWidth = 1;
-  const stepW = plotW / stepCount;
-  for (let k = 0; k <= stepCount; k++) {
-    const x = padL + k * stepW;
+  const stepSpan = plotW / Math.max(1, stepCount - 1);
+  const halfStep = stepSpan * 0.5;
+  for (let k = 0; k < stepCount; k++) {
+    const x = padL + k * stepSpan;
     ctx.beginPath();
     ctx.moveTo(x, topY0 + 26);
     ctx.lineTo(x, topY0 + topH - 6);
@@ -12674,33 +12683,36 @@ function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName) {
   ctx.setLineDash([]);
   ctx.restore();
 
-  // 3. BOVENIN: Digitale weergave (trapjes / zero-order-hold blokjes + sample-stippen)
+  // 3. BOVENIN: Digitale weergave (trapjes gecentreerd op exact dezelfde x-positie als de analoge curve!)
   const digVals = new Float32Array(stepCount);
   for (let k = 0; k < stepCount; k++) {
-    const idx = Math.min(winN - 1, Math.round((k / stepCount) * (winN - 1)));
-    let v = (digAnSmoothRaw[idx] || 0) * gainRaw;
+    const pos = (k / Math.max(1, stepCount - 1)) * (winN - 1);
+    let v = sampleLinear(digAnSmoothRaw, pos) * gainRaw;
     if (v > 1.0) v = 1.0;
     if (v < -1.0) v = -1.0;
     digVals[k] = v;
   }
 
-  // Blok-vulling naar de 0-lijn
+  // Blok-vulling naar de 0-lijn (exact gecentreerd op elke sample-positie)
   ctx.save();
   for (let k = 0; k < stepCount; k++) {
-    const x0 = padL + k * stepW;
+    const xc = padL + k * stepSpan;
+    const x0 = Math.max(padL, xc - halfStep);
+    const x1 = Math.min(padL + plotW, xc + halfStep);
     const yk = topMid - digVals[k] * ampH;
     const isClipStep = hasClip && Math.abs(digVals[k]) >= 0.94;
     ctx.fillStyle = isClipStep ? 'rgba(251, 113, 133, 0.26)' : 'rgba(56, 189, 248, 0.15)';
     const topBar = Math.min(yk, topMid);
     const barH = Math.abs(yk - topMid);
-    ctx.fillRect(x0, topBar, Math.max(1, stepW - 0.5), barH);
+    ctx.fillRect(x0, topBar, Math.max(1, x1 - x0 - 0.5), barH);
   }
 
-  // Scherpe getrapte lijn (horizontaal -> loodrecht verticaal -> horizontaal)
+  // Scherpe getrapte lijn (horizontaal over elk sample-vak -> loodrecht verticaal -> horizontaal)
   ctx.beginPath();
   for (let k = 0; k < stepCount; k++) {
-    const x0 = padL + k * stepW;
-    const x1 = padL + (k + 1) * stepW;
+    const xc = padL + k * stepSpan;
+    const x0 = Math.max(padL, xc - halfStep);
+    const x1 = Math.min(padL + plotW, xc + halfStep);
     const yk = topMid - digVals[k] * ampH;
     if (k === 0) ctx.moveTo(x0, yk);
     else ctx.lineTo(x0, yk);
@@ -12711,14 +12723,14 @@ function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName) {
   ctx.lineJoin = 'miter';
   ctx.stroke();
 
-  // Sample-stippen op elke digitale stap (en rood accent bij clipping)
+  // Sample-stippen op exact xc = kaarsrecht boven hetzelfde punt op de analoge curve eronder!
   for (let k = 0; k < stepCount; k++) {
-    const x0 = padL + k * stepW;
+    const xc = padL + k * stepSpan;
     const yk = topMid - digVals[k] * ampH;
     const isClipStep = hasClip && Math.abs(digVals[k]) >= 0.94;
     ctx.fillStyle = isClipStep ? '#fb7185' : '#e0f2fe';
     ctx.beginPath();
-    ctx.arc(x0 + 1.5, yk, digAnZoom === 'wide' ? 2.1 : 2.8, 0, Math.PI * 2);
+    ctx.arc(xc, yk, digAnZoom === 'wide' ? 2.1 : 2.8, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.restore();
