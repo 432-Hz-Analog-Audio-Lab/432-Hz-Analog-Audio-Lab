@@ -12252,7 +12252,8 @@ function catmullRomAt(arr, pos) {
   );
 }
 
-let digAnSmoothGain = 1.0;
+let digAnSmoothGainRaw = 1.0;
+let digAnSmoothGainAna = 1.0;
 let digAnSmoothRaw = null;
 let digAnSmoothAna = null;
 let digAnTmpRaw = new Float32Array(256);
@@ -12615,7 +12616,8 @@ function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName) {
     }
   }
 
-  // Vloeiende auto-gain + clipping-detectie
+  // Aparte, gevoelige vloeiende auto-gain voor Digitaal (boven) en Analoog (onder)
+  // zodat ook bij laag speler-volume of zachte passages alle analoge fluctuaties helder zichtbaar blijven!
   let peakRaw = 0;
   let peakAna = 0;
   for (let i = 0; i < winN; i++) {
@@ -12624,10 +12626,12 @@ function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName) {
     if (ar > peakRaw) peakRaw = ar;
     if (aa > peakAna) peakAna = aa;
   }
-  const refPeak = Math.max(peakRaw, peakAna);
-  const targetGain = refPeak > 0.02 ? Math.min(2.6, 0.86 / refPeak) : 1.0;
-  digAnSmoothGain = isIdle ? targetGain : (digAnSmoothGain * 0.88 + targetGain * 0.12);
-  const gain = digAnSmoothGain;
+  const targetGainRaw = peakRaw > 0.0015 ? Math.min(18.0, 0.84 / peakRaw) : 1.0;
+  const targetGainAna = peakAna > 0.0015 ? Math.min(28.0, 0.86 / peakAna) : 1.0;
+  digAnSmoothGainRaw = isIdle ? targetGainRaw : (digAnSmoothGainRaw * 0.86 + targetGainRaw * 0.14);
+  digAnSmoothGainAna = isIdle ? targetGainAna : (digAnSmoothGainAna * 0.86 + targetGainAna * 0.14);
+  const gainRaw = digAnSmoothGainRaw;
+  const gainAna = digAnSmoothGainAna;
   const hasClip = !isIdle && peakRaw >= 0.94;
 
   // 1. Achtergronden (koel digitaal boven, warm analoog onder)
@@ -12674,7 +12678,7 @@ function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName) {
   const digVals = new Float32Array(stepCount);
   for (let k = 0; k < stepCount; k++) {
     const idx = Math.min(winN - 1, Math.round((k / stepCount) * (winN - 1)));
-    let v = (digAnSmoothRaw[idx] || 0) * gain;
+    let v = (digAnSmoothRaw[idx] || 0) * gainRaw;
     if (v > 1.0) v = 1.0;
     if (v < -1.0) v = -1.0;
     digVals[k] = v;
@@ -12763,7 +12767,7 @@ function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName) {
   // Neem het tijdsvenster uit de analoge uitgang + zachte analoge reconstructiefilter
   const anaWin = new Float32Array(winN);
   for (let i = 0; i < winN; i++) {
-    const rawA = (digAnSmoothAna[i] || 0) * gain;
+    const rawA = (digAnSmoothAna[i] || 0) * gainAna;
     anaWin[i] = softAnalogShape(rawA);
   }
   // Lichte 3-punts gladdingsfilter om eventuele micro-ruis weg te nemen zoals een analoog LPF
