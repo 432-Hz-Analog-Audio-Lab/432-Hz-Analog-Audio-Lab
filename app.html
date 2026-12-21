@@ -8024,31 +8024,38 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
   }
 
   const isLive = Boolean(res.isLiveMonitor);
+  const isLivePc = isLive && res.liveKind === 'pc';
   const a4 = typeof res.estA4 === 'number' ? res.estA4 : (res.tuning === '440' ? 440.0 : 432.0);
   const pct = Math.max(2, Math.min(98, ((a4 - 432.0) / 8.0) * 100));
   const isUncertain = res.confidence === 'low';
   const cls = isUncertain ? 'is-uncertain' : (res.tuning === '440' ? 'is-440' : 'is-432');
 
-  hzEl.textContent = (isLive && Math.abs(a4 - 432.0) <= 0.35) ? '432.0 Hz' : `~${a4.toFixed(1)} Hz`;
-  hzEl.classList.add(cls);
-  dotEl.style.left = `${pct.toFixed(1)}%`;
-  if (!isLive) {
-    void dotEl.offsetWidth;
-    dotEl.classList.add('active', cls, 'just-locked');
+  if (isLivePc) {
+    hzEl.textContent = 'via systeem-DAC';
+    dotEl.style.left = '50%';
+    badgeEl.textContent = '🖥️ PC-bron';
   } else {
-    dotEl.classList.add('active', cls);
-  }
+    hzEl.textContent = (isLive && Math.abs(a4 - 432.0) <= 0.35) ? '432.0 Hz' : `~${a4.toFixed(1)} Hz`;
+    hzEl.classList.add(cls);
+    dotEl.style.left = `${pct.toFixed(1)}%`;
+    if (!isLive) {
+      void dotEl.offsetWidth;
+      dotEl.classList.add('active', cls, 'just-locked');
+    } else {
+      dotEl.classList.add('active', cls);
+    }
 
-  if (isLive) {
-    badgeEl.textContent = res.liveKind === 'pc' ? '🖥️ Live PC-signaal' : '🎤 Live microfoon';
-  } else if (isUncertain) {
-    badgeEl.textContent = T('raw_doubt', { t: res.tuning });
-  } else if (res.confidence === 'high') {
-    badgeEl.textContent = T('raw_sure', { t: res.tuning });
-  } else {
-    badgeEl.textContent = T('raw_likely', { t: res.tuning });
+    if (isLive) {
+      badgeEl.textContent = '🎤 Live microfoon';
+    } else if (isUncertain) {
+      badgeEl.textContent = T('raw_doubt', { t: res.tuning });
+    } else if (res.confidence === 'high') {
+      badgeEl.textContent = T('raw_sure', { t: res.tuning });
+    } else {
+      badgeEl.textContent = T('raw_likely', { t: res.tuning });
+    }
+    badgeEl.classList.add(cls);
   }
-  badgeEl.classList.add(cls);
 
   // Output balkje: bij Live PC-Geluid/Microfoon tonen we rechtstreeks de live gemeten uitgangs-Hz;
   // bij lokale tracks berekenen we de uitgangs-Hz op basis van activeRatio (en evt. halve tonen)
