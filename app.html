@@ -3044,6 +3044,10 @@
         </div>
         <input type="file" id="audioFileInput" accept="audio/*" multiple style="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0.001;overflow:hidden;" />
         <input type="file" id="addFileInput" accept="audio/*" multiple style="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0.001;overflow:hidden;" />
+        <div class="live-pc-row" id="livePcRow" style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="livePcBtn" class="mini-btn" style="flex:1;min-width:190px;padding:8px 12px;font-size:0.82rem;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-weight:700;" onclick="toggleLivePcAudio()">🖥️ Live PC-Geluid (YouTube / Spotify / PC)</button>
+        </div>
+        <div id="livePcStatus" style="display:none;margin-top:6px;padding:7px 10px;border-radius:8px;font-size:0.76rem;line-height:1.35;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;"></div>
         <div class="subtitle" style="margin-top:8px; margin-bottom:4px;" data-t-html="pick_tip"></div>
 
         <div class="now-playing">
@@ -8871,6 +8875,7 @@ async function loadTrack(index, autoPlay) {
   }
   if (typeof resetLufsMeter === 'function') resetLufsMeter(true);
   if (autoPlay && currentTrackIndex === index) {
+    if (micStream && liveInputKind === 'pc') stopLiveMic();
     ensureEqReady(true);
     player.play().catch(() => {});
   }
@@ -8888,6 +8893,7 @@ async function togglePlayPause() {
     return;
   }
   if (player.paused) {
+    if (micStream && liveInputKind === 'pc') stopLiveMic();
     stopTestTone();
     if (typeof stopHarmonicSynth === 'function') stopHarmonicSynth();
     ensureEqReady(true);
@@ -9579,6 +9585,8 @@ let micWorkletUrl = null;
 let micRafId = null;
 let micActualChannels = 1;
 let micActualSampleRate = 48000;
+let liveInputKind = 'mic'; // 'mic' | 'pc'
+let liveInputLabel = '';
 
 let isPureRecording = false;
 let recChunks = []; // array of [ch0Float32, ch1Float32?, ...]
@@ -9628,9 +9636,53 @@ function updateHarmStatusUI() {
       pill.textContent = T('harm_pill_rec', { t: formatTime(sec), mb: estMb });
     } else if (micStream) {
       pill.classList.add('mic-live');
-      pill.textContent = T('harm_pill_mic');
+      pill.textContent = liveInputKind === 'pc' ? '🖥️ Live PC-Geluid' : T('harm_pill_mic');
     } else {
       pill.textContent = T('harm_pill_track');
+    }
+  }
+  updateLivePcUI();
+}
+
+function updateLivePcUI(customMsg, isWarn = false) {
+  const btn = document.getElementById('livePcBtn');
+  const st = document.getElementById('livePcStatus');
+  const activePc = Boolean(micStream && liveInputKind === 'pc');
+  if (btn) {
+    if (activePc) {
+      btn.textContent = '🟢 Live PC-Geluid actief — Klik om te stoppen';
+      btn.style.background = '#059669';
+      btn.style.borderColor = '#10b981';
+      btn.style.color = '#ffffff';
+    } else {
+      btn.textContent = '🖥️ Live PC-Geluid (YouTube / Spotify / PC)';
+      btn.style.background = '#1e293b';
+      btn.style.borderColor = '#334155';
+      btn.style.color = '#e2e8f0';
+    }
+  }
+  if (st) {
+    if (customMsg) {
+      st.style.display = 'block';
+      st.style.background = isWarn ? 'rgba(245,158,11,0.14)' : 'rgba(16,185,129,0.12)';
+      st.style.borderColor = isWarn ? 'rgba(245,158,11,0.45)' : 'rgba(16,185,129,0.4)';
+      st.style.color = isWarn ? '#fde68a' : '#a7f3d0';
+      st.textContent = customMsg;
+    } else if (activePc) {
+      const srTxt = (micActualSampleRate / 1000).toFixed(1).replace('.0', '');
+      const chTxt = micActualChannels >= 2 ? 'stereo' : 'mono';
+      const lbl = liveInputLabel || 'PC-geluidsingang';
+      const looksLikePc = /432\s*hz\s*studio|live\s*pc|studio_432hz_pc|monitor/i.test(lbl);
+      st.style.display = 'block';
+      st.style.background = looksLikePc ? 'rgba(16,185,129,0.12)' : 'rgba(245,158,11,0.14)';
+      st.style.borderColor = looksLikePc ? 'rgba(16,185,129,0.4)' : 'rgba(245,158,11,0.45)';
+      st.style.color = looksLikePc ? '#a7f3d0' : '#fde68a';
+      st.textContent = looksLikePc
+        ? `🖥️ Live verbonden met "${lbl}" (${srTxt} kHz ${chTxt}) — Alle 16 schermen bewegen nu live mee met YouTube, Spotify & al je PC-geluid (0% echo).`
+        : `⚠️ Verbonden met "${lbl}" (${srTxt} kHz ${chTxt}). Kies in het browser-icoontje linksboven de ingang "432 Hz Studio — Live PC-Geluid" om al je PC-geluid live te zien!`;
+    } else {
+      st.style.display = 'none';
+      st.textContent = '';
     }
   }
 }
@@ -9973,10 +10025,27 @@ function renderHarmonicsSpectrum(dataArr, sampleRate, isDbArray, route) {
   }
 }
 
-async function startLiveMic() {
+async function findPcMonitorAudioInputDevice() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return null;
+  try {
+    const devs = await navigator.mediaDevices.enumerateDevices();
+    const inputs = devs.filter((d) => d.kind === 'audioinput');
+    const exact = inputs.find((d) => /432\s*hz\s*studio|live\s*pc-geluid|studio_432hz_pc/i.test(d.label || ''));
+    if (exact) return exact;
+    const mon = inputs.find((d) => /monitor/i.test(d.label || ''));
+    return mon || null;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function startLiveMic(opts = {}) {
+  const isPcMode = Boolean(opts && opts.mode === 'pc');
+  const wantedDeviceId = (opts && opts.deviceId) ? opts.deviceId : null;
   showRecError('');
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    showRecError(T('rec_err_https'));
+    if (isPcMode) updateLivePcUI('⚠️ Live PC-geluid werkt alleen via https:// of localhost (niet via een los file:// bestand).', true);
+    else showRecError(T('rec_err_https'));
     harmMode = 'track';
     updateHarmStatusUI();
     return false;
@@ -9984,31 +10053,33 @@ async function startLiveMic() {
   try {
     // Vraag ruwe audio aan met ALLE spraakfilters expliciet UIT
     let stream = null;
+    const baseAudio = {
+      echoCancellation: false,
+      noiseSuppression: false,
+      autoGainControl: false,
+      channelCount: { ideal: 2 },
+      sampleRate: { ideal: isPcMode ? 48000 : 96000 },
+      sampleSize: { ideal: 24 }
+    };
+    if (wantedDeviceId) baseAudio.deviceId = { exact: wantedDeviceId };
     try {
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: false,
-          noiseSuppression: false,
-          autoGainControl: false,
-          channelCount: { ideal: 2 },
-          sampleRate: { ideal: 96000 },
-          sampleSize: { ideal: 24 }
-        }
-      });
+      stream = await navigator.mediaDevices.getUserMedia({ audio: baseAudio });
     } catch (e1) {
       try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
-        });
+        const fallbackAudio = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
+        if (wantedDeviceId) fallbackAudio.deviceId = { ideal: wantedDeviceId };
+        stream = await navigator.mediaDevices.getUserMedia({ audio: fallbackAudio });
       } catch (e2) {
         stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       }
     }
 
     micStream = stream;
+    const track0 = stream.getAudioTracks()[0];
+    liveInputKind = isPcMode ? 'pc' : 'mic';
+    liveInputLabel = (track0 && track0.label) ? track0.label : '';
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    const trackSettings = (stream.getAudioTracks()[0] && stream.getAudioTracks()[0].getSettings)
-      ? stream.getAudioTracks()[0].getSettings() : {};
+    const trackSettings = (track0 && track0.getSettings) ? track0.getSettings() : {};
     const wantedSr = trackSettings.sampleRate || undefined;
     try {
       micAudioCtx = wantedSr
@@ -10154,6 +10225,8 @@ function stopLiveMic() {
     micWorkletUrl = null;
   }
   micCaptureNode = micAnalyser = micSourceNode = micSilentGain = null;
+  liveInputKind = 'mic';
+  liveInputLabel = '';
   updateRecMeterVisual(0, true);
   harmMode = 'track';
   updateHarmStatusUI();
@@ -10163,8 +10236,37 @@ function stopLiveMic() {
 }
 
 function toggleLiveMic() {
+  if (micStream && liveInputKind === 'mic') stopLiveMic();
+  else {
+    if (micStream) stopLiveMic();
+    startLiveMic({ mode: 'mic' });
+  }
+}
+
+async function toggleLivePcAudio() {
+  if (micStream && liveInputKind === 'pc') {
+    stopLiveMic();
+    return;
+  }
   if (micStream) stopLiveMic();
-  else startLiveMic();
+  if (player && !player.paused) player.pause();
+  stopTestTone();
+  if (typeof stopHarmonicSynth === 'function') stopHarmonicSynth();
+
+  const pcDev = await findPcMonitorAudioInputDevice();
+  const ok = await startLiveMic({ mode: 'pc', deviceId: pcDev ? pcDev.deviceId : null });
+  if (!ok) return;
+
+  // Als dit de allereerste keer toestemming was (labels waren vooraf nog leeg) en de browser
+  // een andere ingang pakte terwijl "432 Hz Studio — Live PC-Geluid" wel bestaat: probeer direct over te schakelen!
+  if (!pcDev && !/432\s*hz\s*studio|live\s*pc|studio_432hz_pc/i.test(liveInputLabel || '')) {
+    const foundAfter = await findPcMonitorAudioInputDevice();
+    if (foundAfter && foundAfter.deviceId) {
+      stopLiveMic();
+      await startLiveMic({ mode: 'pc', deviceId: foundAfter.deviceId });
+    }
+  }
+  if (typeof ensureCymaticsLoopRunning === 'function') ensureCymaticsLoopRunning();
 }
 
 function startMicHarmonicsLoop() {
@@ -12589,7 +12691,7 @@ function updateDigAnFastFrame(tsMs) {
   let srcName = '';
 
   if (micAnalyser && micStream) {
-    srcName = T('src_mic');
+    srcName = liveInputKind === 'pc' ? '🖥️ Live PC-Geluid' : T('src_mic');
     const len = Math.min(1024, micAnalyser.fftSize);
     if (digAnTmpRaw.length !== len) digAnTmpRaw = new Float32Array(len);
     micAnalyser.getFloatTimeDomainData(digAnTmpRaw);
@@ -13007,7 +13109,7 @@ function updateAllExtraVisualizers(tickNum) {
 
   // 1. Live Microfoon
   if (micAnalyser && micStream) {
-    srcName = T('src_mic');
+    srcName = liveInputKind === 'pc' ? '🖥️ Live PC-Geluid' : T('src_mic');
     const res = buildSpecAndVocalFromAnalyser(micAnalyser, micActualSampleRate);
     if (isPanelVisible('studioPanelSpec') || tickNum % 2 === 0) drawSpectrogramColumn(res.spec64);
     if (isPanelVisible('studioPanelFormant') || tickNum % 6 === 1) drawFormantsFrame(res.smoothVocal, 120, 4000, res.hasSig);
