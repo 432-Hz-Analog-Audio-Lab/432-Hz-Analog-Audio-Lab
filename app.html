@@ -2745,7 +2745,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.65</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.66</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -4772,6 +4772,15 @@ const I18N = {
     live_pc_https_err: '⚠️ Live PC-geluid werkt alleen via https:// of localhost (niet via een los file:// bestand).',
     live_mic_badge: '🎤 Live microfoon',
     live_mic_det: '🎤 Live microfoon gemeten op ~{hz} Hz',
+    live_tab_short: '🖥️ Live Tab / PC-Geluid',
+    live_tab_connected_eq: '🖥️ Live verbonden met "{lbl}" ({sr} kHz {ch}) — Alle 16 schermen, 10-bands EQ & Zang-Focus werken nu live (0% echo)!',
+    live_tab_connected_mon: '🖥️ Live verbonden met "{lbl}" ({sr} kHz {ch}) — Alle 16 schermen bewegen nu live mee (0% echo; deel een browsertabblad in Chrome/Edge voor live EQ).',
+    live_tab_no_audio: '⚠️ Geen geluid gedeeld! Vink in het deelvenster onderaan "Tabbladaudio delen" of "Systeemgeluid delen" aan en probeer opnieuw.',
+    live_tab_firefox_tip: '⚠️ Deze browser ondersteunt geen Tabblad/PC-geluid delen. Gebruik Chrome, Edge, Brave of Vivaldi op Windows/Mac voor Live Tab/PC-geluid, of speel eigen muziekbestanden af.',
+    live_tab_badge: '🖥️ LIVE TAB / PC-GELUID',
+    live_tab_badge_hz: '🖥️ LIVE TAB / PC • ~{hz} Hz',
+    live_tab_st_title: '🖥️ Live Tab / PC-Geluid actief',
+    live_tab_det_live: '🖥️ Live gedeeld geluid gemeten op ~{hz} Hz',
     ex9_st_pink: '🌸 Roze ruis actief (gelijke energie per octaaf — ideaal voor speaker- & ruimtecheck)',
     ex9_st_brown: '🟤 Bruine ruis actief (diep en rustgevend, warm laag)',
     ex9_st_sweep: '📈 Langzame sweep 20 Hz → 20 kHz actief (versleep de schuif om een frequentie vast te houden)',
@@ -5270,6 +5279,15 @@ const I18N = {
     live_pc_https_err: '⚠️ Live PC audio only works over https:// or localhost (not from a local file:// file).',
     live_mic_badge: '🎤 Live microphone',
     live_mic_det: '🎤 Live microphone measured at ~{hz} Hz',
+    live_tab_short: '🖥️ Live Tab / PC Audio',
+    live_tab_connected_eq: '🖥️ Live connected to "{lbl}" ({sr} kHz {ch}) — All 16 screens, 10-band EQ & Vocal Focus are now live (0% echo)!',
+    live_tab_connected_mon: '🖥️ Live connected to "{lbl}" ({sr} kHz {ch}) — All 16 screens move live (0% echo; share a browser tab in Chrome/Edge for live EQ).',
+    live_tab_no_audio: '⚠️ No audio was shared! Check "Share tab audio" or "Share system audio" in the browser picker and try again.',
+    live_tab_firefox_tip: '⚠️ This browser does not support Tab/PC audio sharing. Use Chrome, Edge, Brave or Vivaldi on Windows/Mac for Live Tab/PC audio, or play local music files.',
+    live_tab_badge: '🖥️ LIVE TAB / PC AUDIO',
+    live_tab_badge_hz: '🖥️ LIVE TAB / PC • ~{hz} Hz',
+    live_tab_st_title: '🖥️ Live Tab / PC Audio active',
+    live_tab_det_live: '🖥️ Live shared audio measured at ~{hz} Hz',
     ex9_st_pink: '🌸 Pink noise active (equal energy per octave — ideal for speaker & room checks)',
     ex9_st_brown: '🟤 Brown noise active (deep, warm & soothing low end)',
     ex9_st_sweep: '📈 Slow 20 Hz → 20 kHz sweep active (drag slider to hold any frequency)',
@@ -5762,6 +5780,15 @@ const I18N = {
     live_pc_https_err: '⚠️ Live-PC-Audio funktioniert nur über https:// oder localhost (nicht über eine lokale file://-Datei).',
     live_mic_badge: '🎤 Live-Mikrofon',
     live_mic_det: '🎤 Live-Mikrofon gemessen bei ~{hz} Hz',
+    live_tab_short: '🖥️ Live-Tab / PC-Audio',
+    live_tab_connected_eq: '🖥️ Live verbunden mit "{lbl}" ({sr} kHz {ch}) — Alle 16 Anzeigen, 10-Band-EQ & Gesangs-Fokus sind live aktiv (0% Echo)!',
+    live_tab_connected_mon: '🖥️ Live verbunden mit "{lbl}" ({sr} kHz {ch}) — Alle 16 Anzeigen reagieren live (0% Echo; teile einen Tab in Chrome/Edge für Live-EQ).',
+    live_tab_no_audio: '⚠️ Kein Ton geteilt! Aktiviere im Auswahlfenster "Tab-Audio teilen" oder "Systemaudio teilen" und versuche es erneut.',
+    live_tab_firefox_tip: '⚠️ Dieser Browser unterstützt kein Tab-/PC-Audio-Teilen. Nutze Chrome, Edge, Brave oder Vivaldi unter Windows/Mac oder spiele lokale Musikdateien ab.',
+    live_tab_badge: '🖥️ LIVE-TAB / PC-AUDIO',
+    live_tab_badge_hz: '🖥️ LIVE-TAB / PC • ~{hz} Hz',
+    live_tab_st_title: '🖥️ Live-Tab / PC-Audio aktiv',
+    live_tab_det_live: '🖥️ Geteiltes Live-Audio gemessen bei ~{hz} Hz',
     ex9_st_pink: '🌸 Rosa Rauschen aktiv (ideal für Lautsprecher- & Raumtest)',
     ex9_st_brown: '🟤 Braunes Rauschen aktiv (tief und beruhigend)',
     ex9_st_sweep: '📈 Langsamer Sweep 20 Hz → 20 kHz aktiv',
@@ -6254,6 +6281,15 @@ const I18N = {
     live_pc_https_err: '⚠️ L’audio PC en direct fonctionne uniquement via https:// ou localhost (pas depuis un fichier file://).',
     live_mic_badge: '🎤 Micro en direct',
     live_mic_det: '🎤 Micro en direct mesuré à ~{hz} Hz',
+    live_tab_short: '🖥️ Audio Onglet / PC en direct',
+    live_tab_connected_eq: '🖥️ Connecté en direct à "{lbl}" ({sr} kHz {ch}) — Les 16 écrans, l’EQ 10 bandes et le Focus Voix sont actifs en direct (0% écho) !',
+    live_tab_connected_mon: '🖥️ Connecté en direct à "{lbl}" ({sr} kHz {ch}) — Les 16 écrans réagissent en direct (0% écho ; partagez un onglet dans Chrome/Edge pour l’EQ live).',
+    live_tab_no_audio: '⚠️ Aucun audio partagé ! Cochez « Partager l’audio de l’onglet » ou « Audio système » dans la fenêtre de partage puis réessayez.',
+    live_tab_firefox_tip: '⚠️ Ce navigateur ne prend pas en charge le partage audio d’onglet/PC. Utilisez Chrome, Edge, Brave ou Vivaldi sur Windows/Mac, ou lisez des fichiers locaux.',
+    live_tab_badge: '🖥️ AUDIO ONGLET / PC',
+    live_tab_badge_hz: '🖥️ ONGLET / PC • ~{hz} Hz',
+    live_tab_st_title: '🖥️ Audio Onglet / PC en direct actif',
+    live_tab_det_live: '🖥️ Audio partagé en direct mesuré à ~{hz} Hz',
     ex9_st_pink: '🌸 Bruit rose actif (idéal pour tester enceintes et pièce)',
     ex9_st_brown: '🟤 Bruit brun actif (profond et apaisant)',
     ex9_st_sweep: '📈 Balayage 20 Hz → 20 kHz actif',
@@ -6746,6 +6782,15 @@ const I18N = {
     live_pc_https_err: '⚠️ El audio PC en vivo solo funciona por https:// o localhost (no desde un archivo file://).',
     live_mic_badge: '🎤 Micrófono en vivo',
     live_mic_det: '🎤 Micrófono en vivo medido a ~{hz} Hz',
+    live_tab_short: '🖥️ Audio Pestaña / PC en vivo',
+    live_tab_connected_eq: '🖥️ Conectado en vivo a "{lbl}" ({sr} kHz {ch}) — ¡Las 16 pantallas, el EQ de 10 bandas y el Enfoque Vocal están activos en vivo (0% eco)!',
+    live_tab_connected_mon: '🖥️ Conectado en vivo a "{lbl}" ({sr} kHz {ch}) — Las 16 pantallas se mueven en vivo (0% eco; comparte una pestaña en Chrome/Edge para EQ en vivo).',
+    live_tab_no_audio: '⚠️ ¡No se compartió audio! Marca "Compartir audio de la pestaña" o "Audio del sistema" en la ventana y vuelve a intentarlo.',
+    live_tab_firefox_tip: '⚠️ Este navegador no admite compartir audio de pestaña/PC. Usa Chrome, Edge, Brave o Vivaldi en Windows/Mac, o reproduce archivos locales.',
+    live_tab_badge: '🖥️ AUDIO PESTAÑA / PC',
+    live_tab_badge_hz: '🖥️ PESTAÑA / PC • ~{hz} Hz',
+    live_tab_st_title: '🖥️ Audio Pestaña / PC en vivo activo',
+    live_tab_det_live: '🖥️ Audio compartido en vivo medido a ~{hz} Hz',
     ex9_st_pink: '🌸 Ruido rosa activo (ideal para probar altavoces y sala)',
     ex9_st_brown: '🟤 Ruido marrón activo (profundo y relajante)',
     ex9_st_sweep: '📈 Barrido 20 Hz → 20 kHz activo',
@@ -7036,6 +7081,9 @@ function applyEffectiveVolume() {
     eqMaster.gain.setTargetAtTime(lin, eqAudioCtx.currentTime, 0.02);
   } else {
     try { player.volume = Math.max(0, Math.min(1, HARDWARE_HEADROOM_GAIN * lin)); } catch (e) {}
+  }
+  if (typeof tabEqNodes !== 'undefined' && tabEqNodes && tabEqNodes.master && micAudioCtx) {
+    try { tabEqNodes.master.gain.setTargetAtTime(lin, micAudioCtx.currentTime, 0.02); } catch (e) {}
   }
 }
 
@@ -8214,7 +8262,7 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
     }
 
     if (isLive) {
-      badgeEl.textContent = T('live_mic_badge');
+      badgeEl.textContent = res.liveKind === 'tab' ? T('live_tab_short') : T('live_mic_badge');
     } else if (isUncertain) {
       badgeEl.textContent = T('raw_doubt', { t: res.tuning });
     } else if (res.confidence === 'high') {
@@ -8245,7 +8293,9 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
     if (isLive) {
       const liveLbl = res.liveKind === 'pc'
         ? (userMode !== 'direct' ? T('live_pc_out_432') : T('live_pc_out_dir', { hz: outA4.toFixed(1) }))
-        : (Math.abs(outA4 - 432.0) <= 2.2 ? '🎤 Live 432 Hz' : `🎤 Live ~${outA4.toFixed(1)} Hz`);
+        : (res.liveKind === 'tab'
+            ? (Math.abs(outA4 - 432.0) <= 2.2 ? '🖥️ Live 432 Hz' : `🖥️ Live ~${outA4.toFixed(1)} Hz`)
+            : (Math.abs(outA4 - 432.0) <= 2.2 ? '🎤 Live 432 Hz' : `🎤 Live ~${outA4.toFixed(1)} Hz`));
       outBadgeEl.textContent = liveLbl;
     } else {
       const semiTag = (typeof practiceSemitones === 'number' && practiceSemitones !== 0)
@@ -9068,7 +9118,7 @@ async function loadTrack(index, autoPlay) {
   }
   if (typeof resetLufsMeter === 'function') resetLufsMeter(true);
   if (autoPlay && currentTrackIndex === index) {
-    if (micStream && liveInputKind === 'pc') stopLiveMic();
+    if (micStream && (liveInputKind === 'pc' || liveInputKind === 'tab')) stopLiveMic();
     ensureEqReady(true);
     player.play().catch(() => {});
   }
@@ -9086,7 +9136,7 @@ async function togglePlayPause() {
     return;
   }
   if (player.paused) {
-    if (micStream && liveInputKind === 'pc') stopLiveMic();
+    if (micStream && (liveInputKind === 'pc' || liveInputKind === 'tab')) stopLiveMic();
     stopTestTone();
     if (typeof stopHarmonicSynth === 'function') stopHarmonicSynth();
     ensureEqReady(true);
@@ -9287,6 +9337,7 @@ function setEqScaleMode(mode, skipSave) {
   });
   if (eqEnabled) applyEqFilterValues();
   if (typeof syncPcBridgeEqIfLive === 'function') syncPcBridgeEqIfLive(true);
+  if (typeof applyTabEqNow === 'function') applyTabEqNow();
   if (!skipSave) saveEqSettings();
   updateEqUI();
 }
@@ -9583,19 +9634,21 @@ function disconnectEqForHardwareBypass() {
 
 function setEqEnabled(enabled) {
   const nextState = Boolean(enabled);
-  const isLivePc = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
+  const isLiveExt = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && (liveInputKind === 'pc' || liveInputKind === 'tab'));
   if (nextState === eqEnabled) {
-    if (eqEnabled && !isLivePc) ensureEqReady();
+    if (eqEnabled && !isLiveExt) ensureEqReady();
     if (typeof syncPcBridgeEqIfLive === 'function') syncPcBridgeEqIfLive(true);
+    if (typeof applyTabEqNow === 'function') applyTabEqNow();
     updateEqUI();
     return;
   }
   eqEnabled = nextState;
-  if (!isLivePc) {
+  if (!isLiveExt) {
     if (eqEnabled) ensureEqReady();
     else disconnectEqForHardwareBypass();
   }
   if (typeof syncPcBridgeEqIfLive === 'function') syncPcBridgeEqIfLive(true);
+  if (typeof applyTabEqNow === 'function') applyTabEqNow();
   saveEqSettings();
   updateEqUI();
 }
@@ -9603,36 +9656,39 @@ function setEqEnabled(enabled) {
 function applyEqPreset(presetKey) {
   const preset = EQ_PRESETS[presetKey];
   if (!preset) return;
-  const isLivePc = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
+  const isLiveExt = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && (liveInputKind === 'pc' || liveInputKind === 'tab'));
   eqPreset = presetKey;
   eqGains = preset.gains.slice();
   if (presetKey !== 'flat' && !eqEnabled) eqEnabled = true;
-  if (eqEnabled && !isLivePc) { ensureEqReady(); applyEqFilterValues(); }
+  if (eqEnabled && !isLiveExt) { ensureEqReady(); applyEqFilterValues(); }
   if (typeof syncPcBridgeEqIfLive === 'function') syncPcBridgeEqIfLive(true);
+  if (typeof applyTabEqNow === 'function') applyTabEqNow();
   saveEqSettings();
   updateEqUI();
 }
 
 function onEqSliderInput(bandIndex, rawValue) {
-  const isLivePc = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
+  const isLiveExt = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && (liveInputKind === 'pc' || liveInputKind === 'tab'));
   eqGains[bandIndex] = Math.max(-12, Math.min(12, Number(rawValue) || 0));
   eqPreset = 'custom';
   if (!eqEnabled) eqEnabled = true;
-  if (!isLivePc) {
+  if (!isLiveExt) {
     ensureEqReady();
     applyEqFilterValues();
   }
   if (typeof syncPcBridgeEqIfLive === 'function') syncPcBridgeEqIfLive(false);
+  if (typeof applyTabEqNow === 'function') applyTabEqNow();
   saveEqSettings();
   updateEqUI();
 }
 
 function resetEqFlat() {
-  const isLivePc = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
+  const isLiveExt = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && (liveInputKind === 'pc' || liveInputKind === 'tab'));
   eqPreset = 'flat';
   eqGains = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-  if (eqEnabled && !isLivePc) applyEqFilterValues();
+  if (eqEnabled && !isLiveExt) applyEqFilterValues();
   if (typeof syncPcBridgeEqIfLive === 'function') syncPcBridgeEqIfLive(true);
+  if (typeof applyTabEqNow === 'function') applyTabEqNow();
   saveEqSettings();
   updateEqUI();
 }
@@ -9796,8 +9852,10 @@ let micWorkletUrl = null;
 let micRafId = null;
 let micActualChannels = 1;
 let micActualSampleRate = 48000;
-let liveInputKind = 'mic'; // 'mic' | 'pc'
+let liveInputKind = 'mic'; // 'mic' | 'pc' | 'tab'
 let liveInputLabel = '';
+let tabEqNodes = null;
+let tabAudioPassThrough = false;
 
 let isPureRecording = false;
 let recChunks = []; // array of [ch0Float32, ch1Float32?, ...]
@@ -9847,7 +9905,9 @@ function updateHarmStatusUI() {
       pill.textContent = T('harm_pill_rec', { t: formatTime(sec), mb: estMb });
     } else if (micStream) {
       pill.classList.add('mic-live');
-      pill.textContent = liveInputKind === 'pc' ? T('live_pc_short') : T('harm_pill_mic');
+      pill.textContent = liveInputKind === 'pc'
+        ? T('live_pc_short')
+        : (liveInputKind === 'tab' ? T('live_tab_short') : T('harm_pill_mic'));
     } else {
       pill.textContent = T('harm_pill_track');
     }
@@ -9858,9 +9918,9 @@ function updateHarmStatusUI() {
 function updateLivePcUI(customMsg, isWarn = false) {
   const btn = document.getElementById('livePcBtn');
   const st = document.getElementById('livePcStatus');
-  const activePc = Boolean(micStream && liveInputKind === 'pc');
+  const activePcOrTab = Boolean(micStream && (liveInputKind === 'pc' || liveInputKind === 'tab'));
   if (btn) {
-    if (activePc) {
+    if (activePcOrTab) {
       btn.textContent = T('live_pc_btn_stop');
       btn.style.background = '#059669';
       btn.style.borderColor = '#10b981';
@@ -9879,7 +9939,18 @@ function updateLivePcUI(customMsg, isWarn = false) {
       st.style.borderColor = isWarn ? 'rgba(245,158,11,0.45)' : 'rgba(16,185,129,0.4)';
       st.style.color = isWarn ? '#fde68a' : '#a7f3d0';
       st.textContent = customMsg;
-    } else if (activePc) {
+    } else if (activePcOrTab && liveInputKind === 'tab') {
+      const srTxt = (micActualSampleRate / 1000).toFixed(1).replace('.0', '');
+      const chTxt = micActualChannels >= 2 ? 'stereo' : 'mono';
+      const lbl = liveInputLabel || 'Tab / PC Audio';
+      st.style.display = 'block';
+      st.style.background = 'rgba(16,185,129,0.12)';
+      st.style.borderColor = 'rgba(16,185,129,0.4)';
+      st.style.color = '#a7f3d0';
+      st.textContent = tabAudioPassThrough
+        ? T('live_tab_connected_eq', { lbl, sr: srTxt, ch: chTxt })
+        : T('live_tab_connected_mon', { lbl, sr: srTxt, ch: chTxt });
+    } else if (activePcOrTab && liveInputKind === 'pc') {
       const srTxt = (micActualSampleRate / 1000).toFixed(1).replace('.0', '');
       const chTxt = micActualChannels >= 2 ? 'stereo' : 'mono';
       const lbl = liveInputLabel || 'PC Audio';
@@ -10425,6 +10496,11 @@ function stopLiveMic() {
   try { if (window.micStereoL) window.micStereoL.disconnect(); } catch (e) {}
   try { if (window.micStereoR) window.micStereoR.disconnect(); } catch (e) {}
   window.micStereoSplitter = window.micStereoL = window.micStereoR = null;
+  if (tabEqNodes && tabEqNodes.all) {
+    tabEqNodes.all.forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} });
+  }
+  tabEqNodes = null;
+  tabAudioPassThrough = false;
   try { if (micSourceNode) micSourceNode.disconnect(); } catch (e) {}
   try { if (micSilentGain) micSilentGain.disconnect(); } catch (e) {}
   if (micStream) {
@@ -10442,6 +10518,7 @@ function stopLiveMic() {
   }
   micCaptureNode = micAnalyser = micSourceNode = micSilentGain = null;
   const wasPc = liveInputKind === 'pc';
+  const wasTab = liveInputKind === 'tab';
   liveInputKind = 'mic';
   liveInputLabel = '';
   if (wasPc && typeof sendPcBridgeEq === 'function') {
@@ -10453,7 +10530,7 @@ function stopLiveMic() {
   updateRecMeterVisual(0, true);
   harmMode = 'track';
   updateHarmStatusUI();
-  if (wasPc || (lastRawMeterRes && lastRawMeterRes.isLiveMonitor)) {
+  if (wasPc || wasTab || (lastRawMeterRes && lastRawMeterRes.isLiveMonitor)) {
     const tr = currentTrackIndex >= 0 ? playlist[currentTrackIndex] : null;
     if (tr && tr.measuredResult) {
       updateRawInputMeter(tr.measuredResult, 'done', true);
@@ -10475,8 +10552,224 @@ function toggleLiveMic() {
   }
 }
 
+function applyTabEqNow() {
+  if (!tabEqNodes || !micAudioCtx) return;
+  const now = micAudioCtx.currentTime;
+  const clamped = [];
+  for (let i = 0; i < tabEqNodes.filters.length; i++) {
+    const cfg = EQ_BAND_CONFIG[i];
+    const f = tabEqNodes.filters[i];
+    if (cfg) f.frequency.setTargetAtTime(cfg.freq, now, 0.025);
+    const g = eqEnabled ? Math.max(-12, Math.min(12, Number(eqGains[i]) || 0)) : 0;
+    clamped.push(g);
+    f.gain.setTargetAtTime(g, now, 0.025);
+  }
+  if (tabEqNodes.preamp) {
+    const maxCombinedDb = eqEnabled ? computeCombinedEqMaxBoostDb(clamped, micAudioCtx.sampleRate) : 0;
+    const preampDb = -Math.min(14.0, Math.max(0, maxCombinedDb));
+    tabEqNodes.preamp.gain.setTargetAtTime(Math.pow(10, preampDb / 20), now, 0.025);
+  }
+}
+
+async function startLiveTabAudio() {
+  showRecError('');
+  if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== 'function') {
+    updateLivePcUI(T('live_tab_firefox_tip'), true);
+    return false;
+  }
+  let displayStream = null;
+  try {
+    try {
+      displayStream = await navigator.mediaDevices.getDisplayMedia({
+        video: { width: { ideal: 1 }, height: { ideal: 1 }, frameRate: { ideal: 1 } },
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+          suppressLocalAudioPlayback: true
+        },
+        selfBrowserSurface: 'exclude',
+        systemAudio: 'include',
+        preferCurrentTab: false
+      });
+    } catch (e1) {
+      if (e1 && (e1.name === 'NotAllowedError' || e1.name === 'AbortError')) return false;
+      displayStream = await navigator.mediaDevices.getDisplayMedia({
+        video: true,
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+      });
+    }
+  } catch (err) {
+    const name = (err && err.name) || '';
+    if (name === 'NotAllowedError' || name === 'AbortError') return false;
+    updateLivePcUI(T('live_tab_firefox_tip'), true);
+    return false;
+  }
+
+  // Stop de videotrack meteen (we hebben alleen het zuivere stereo geluid nodig — 0% video-belasting!)
+  try { displayStream.getVideoTracks().forEach((vt) => vt.stop()); } catch (e) {}
+  const audioTracks = displayStream.getAudioTracks();
+  if (!audioTracks || audioTracks.length === 0) {
+    try { displayStream.getTracks().forEach((t) => t.stop()); } catch (e) {}
+    updateLivePcUI(T('live_tab_no_audio'), true);
+    return false;
+  }
+
+  try {
+    const audioTrack = audioTracks[0];
+    const audioOnlyStream = new MediaStream([audioTrack]);
+    micStream = audioOnlyStream;
+    liveInputKind = 'tab';
+    liveInputLabel = audioTrack.label || 'Tab / PC Audio';
+
+    const settings = (audioTrack.getSettings && audioTrack.getSettings()) || {};
+    // Alleen doorsturen naar speakers (met 10-bands EQ + Zang-Focus) als de browser zelf het originele tabblad dempt (0% echo!)
+    tabAudioPassThrough = settings.suppressLocalAudioPlayback === true;
+
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    const wantedSr = settings.sampleRate || undefined;
+    try {
+      micAudioCtx = wantedSr
+        ? new AudioContextClass({ sampleRate: wantedSr, latencyHint: 'playback' })
+        : new AudioContextClass({ latencyHint: 'playback' });
+    } catch (e) {
+      micAudioCtx = new AudioContextClass();
+    }
+    if (micAudioCtx.state === 'suspended') await micAudioCtx.resume().catch(() => {});
+
+    micActualSampleRate = micAudioCtx.sampleRate || 48000;
+    micSourceNode = micAudioCtx.createMediaStreamSource(audioOnlyStream);
+    micActualChannels = Math.min(2, Math.max(1, settings.channelCount || micSourceNode.channelCount || 2));
+
+    micAnalyser = micAudioCtx.createAnalyser();
+    micAnalyser.fftSize = 8192;
+    micAnalyser.smoothingTimeConstant = 0.72;
+
+    window.micStereoSplitter = micAudioCtx.createChannelSplitter(2);
+    window.micStereoL = micAudioCtx.createAnalyser();
+    window.micStereoR = micAudioCtx.createAnalyser();
+    window.micStereoL.fftSize = 1024;
+    window.micStereoR.fftSize = 1024;
+
+    if (tabAudioPassThrough) {
+      // Volledige 10-bands EQ + Mid/Side Zang-Focus keten op het gedeelde YouTube/Spotify-tabblad (0% echo!)
+      const headroom = micAudioCtx.createGain();
+      headroom.gain.value = WEBAUDIO_HEADROOM_GAIN;
+      const preamp = micAudioCtx.createGain();
+      preamp.gain.value = 1.0;
+      const filters = EQ_BAND_CONFIG.map((cfg) => {
+        const flt = micAudioCtx.createBiquadFilter();
+        flt.type = cfg.type;
+        flt.frequency.value = cfg.freq;
+        flt.Q.value = cfg.q;
+        flt.gain.value = 0;
+        return flt;
+      });
+      const limiter = micAudioCtx.createDynamicsCompressor();
+      limiter.threshold.value = -2.0;
+      limiter.knee.value = 8;
+      limiter.ratio.value = 8;
+      limiter.attack.value = 0.002;
+      limiter.release.value = 0.16;
+      const shaper = micAudioCtx.createWaveShaper();
+      shaper.curve = buildSoftClipCurve(0.89125, 0.985, 4097);
+      shaper.oversample = 'none';
+
+      // Mid/Side Zang-Focus / Karaoke matrix
+      const split = micAudioCtx.createChannelSplitter(2);
+      const merge = micAudioCtx.createChannelMerger(2);
+      const lToMid = micAudioCtx.createGain(); lToMid.gain.value = 0.5;
+      const rToMid = micAudioCtx.createGain(); rToMid.gain.value = 0.5;
+      const lToSide = micAudioCtx.createGain(); lToSide.gain.value = 0.5;
+      const rToSide = micAudioCtx.createGain(); rToSide.gain.value = -0.5;
+      const midBus = micAudioCtx.createGain();
+      const sideBus = micAudioCtx.createGain();
+      const midGain = micAudioCtx.createGain();
+      const sideGain = micAudioCtx.createGain();
+      const bassLP = micAudioCtx.createBiquadFilter();
+      bassLP.type = 'lowpass'; bassLP.frequency.value = 180; bassLP.Q.value = 0.707;
+      const bassGain = micAudioCtx.createGain(); bassGain.gain.value = 0.0;
+      const sideInv = micAudioCtx.createGain(); sideInv.gain.value = -1.0;
+      const outL = micAudioCtx.createGain();
+      const outR = micAudioCtx.createGain();
+
+      split.connect(lToMid, 0); split.connect(rToMid, 1);
+      split.connect(lToSide, 0); split.connect(rToSide, 1);
+      lToMid.connect(midBus); rToMid.connect(midBus);
+      lToSide.connect(sideBus); rToSide.connect(sideBus);
+      midBus.connect(midGain);
+      sideBus.connect(sideGain);
+      midBus.connect(bassLP);
+      bassLP.connect(bassGain);
+      midGain.connect(outL); midGain.connect(outR);
+      sideGain.connect(outL);
+      sideGain.connect(sideInv); sideInv.connect(outR);
+      bassGain.connect(outL); bassGain.connect(outR);
+      outL.connect(merge, 0, 0);
+      outR.connect(merge, 0, 1);
+
+      const master = micAudioCtx.createGain();
+      master.gain.value = appVolumePct / 100.0;
+
+      micSourceNode.connect(headroom);
+      headroom.connect(preamp);
+      let node = preamp;
+      for (const flt of filters) { node.connect(flt); node = flt; }
+      node.connect(limiter);
+      limiter.connect(shaper);
+      shaper.connect(split);
+      // Pre-fader naar alle 16 live schermen (los van volumeknop) en naar speakers via master!
+      merge.connect(micAnalyser);
+      merge.connect(window.micStereoSplitter);
+      window.micStereoSplitter.connect(window.micStereoL, 0);
+      window.micStereoSplitter.connect(window.micStereoR, 1);
+      merge.connect(master);
+      master.connect(micAudioCtx.destination);
+
+      tabEqNodes = {
+        headroom, preamp, filters, limiter, shaper, master,
+        ms: { midGain, sideGain, bassGain },
+        all: [headroom, preamp, ...filters, limiter, shaper, split, merge, lToMid, rToMid, lToSide, rToSide, midBus, sideBus, midGain, sideGain, bassLP, bassGain, sideInv, outL, outR, master]
+      };
+      applyTabEqNow();
+      if (typeof applyVocalMidSideNow === 'function') applyVocalMidSideNow();
+    } else {
+      // Monitor-only (0% echo bij systeemgeluid delen waar Windows/Mac het origineel al afspeelt)
+      micSourceNode.connect(micAnalyser);
+      micSourceNode.connect(window.micStereoSplitter);
+      window.micStereoSplitter.connect(window.micStereoL, 0);
+      window.micStereoSplitter.connect(window.micStereoR, micActualChannels >= 2 ? 1 : 0);
+      micSilentGain = micAudioCtx.createGain();
+      micSilentGain.gain.value = 0;
+      micSourceNode.connect(micSilentGain);
+      micSilentGain.connect(micAudioCtx.destination);
+    }
+
+    // Stop netjes zodra de gebruiker op 'Delen stoppen' klikt in de browser
+    audioTrack.addEventListener('ended', () => {
+      if (micStream === audioOnlyStream) stopLiveMic();
+    });
+
+    harmMode = 'mic';
+    resetLiveTuningTracker();
+    updateHarmStatusUI();
+    updateRawInputMeter(null, 'measuring', true);
+    const badge = document.getElementById('modeBadge');
+    const stTitle = document.getElementById('statusTitle');
+    if (badge) { badge.className = 'badge badge-direct'; badge.textContent = T('live_tab_badge'); }
+    if (stTitle) stTitle.textContent = T('live_tab_st_title');
+    startMicHarmonicsLoop();
+    if (typeof ensureCymaticsLoopRunning === 'function') ensureCymaticsLoopRunning();
+    return true;
+  } catch (err) {
+    stopLiveMic();
+    updateLivePcUI(T('live_tab_firefox_tip'), true);
+    return false;
+  }
+}
+
 async function toggleLivePcAudio() {
-  if (micStream && liveInputKind === 'pc') {
+  if (micStream && (liveInputKind === 'pc' || liveInputKind === 'tab')) {
     stopLiveMic();
     return;
   }
@@ -10485,7 +10778,17 @@ async function toggleLivePcAudio() {
   stopTestTone();
   if (typeof stopHarmonicSynth === 'function') stopHarmonicSynth();
 
+  // Route A (hoogste prioriteit): Lokale PipeWire 432 Hz Smart DAC & 10-bands EQ brug (Linux Mint PC)
   const pcDev = await findPcMonitorAudioInputDevice();
+  const bridgeInfo = pcDev ? null : await probePcBridge(220);
+  const usePipeWirePc = Boolean(pcDev || (bridgeInfo && bridgeInfo.ok));
+
+  if (!usePipeWirePc) {
+    // Route B (universeel voor alle andere PC's: Windows / Mac / Linux zonder PipeWire-brug in Chrome, Edge, Brave, Vivaldi)
+    await startLiveTabAudio();
+    return;
+  }
+
   const ok = await startLiveMic({ mode: 'pc', deviceId: pcDev ? pcDev.deviceId : null });
   if (!ok) return;
 
@@ -10509,7 +10812,7 @@ async function toggleLivePcAudio() {
     if (stReason) stReason.textContent = T('live_pc_det_active');
   }
   // Koppel direct met de lokale PipeWire EQ & Smart DAC brug (alleen op PC waar 127.0.0.1:4320 draait)
-  probePcBridge().then((info) => {
+  probePcBridge(600).then((info) => {
     if (info && info.ok && micStream && liveInputKind === 'pc') {
       sendPcBridgeEq(eqEnabled, true);
       sendPcBridgeMode(userMode);
@@ -10524,14 +10827,23 @@ const PC_BRIDGE_URL = 'http://127.0.0.1:4320';
 let pcBridgeConnected = false;
 let pcBridgeEqTimer = null;
 
-async function probePcBridge() {
+async function probePcBridge(timeoutMs = 500) {
+  let timer = null;
   try {
-    const r = await fetch(`${PC_BRIDGE_URL}/status`, { mode: 'cors', cache: 'no-store' });
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    if (ctrl && timeoutMs > 0) timer = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, timeoutMs);
+    const r = await fetch(`${PC_BRIDGE_URL}/status`, {
+      mode: 'cors',
+      cache: 'no-store',
+      signal: ctrl ? ctrl.signal : undefined
+    });
+    if (timer) clearTimeout(timer);
     if (!r.ok) { pcBridgeConnected = false; return null; }
     const d = await r.json();
     pcBridgeConnected = Boolean(d && d.ok && d.eq_ready);
     return d;
   } catch (e) {
+    if (timer) clearTimeout(timer);
     pcBridgeConnected = false;
     return null;
   }
@@ -10689,7 +11001,9 @@ function feedLiveTuningFromFreqBins(freqBins, sampleRate, ts) {
     ? (Math.abs(a4 - 432.0) <= 2.2
         ? T('live_pc_det_432_live', { hz: a4.toFixed(1) })
         : T('live_pc_det_other_live', { hz: a4.toFixed(1), dev: dev432.toFixed(1) }))
-    : T('live_mic_det', { hz: a4.toFixed(1) });
+    : (liveInputKind === 'tab'
+        ? T('live_tab_det_live', { hz: a4.toFixed(1) })
+        : T('live_mic_det', { hz: a4.toFixed(1) }));
 
   updateRawInputMeter({
     silent: false,
@@ -10701,7 +11015,14 @@ function feedLiveTuningFromFreqBins(freqBins, sampleRate, ts) {
     reason: liveReason
   }, 'done', true);
 
-  if (liveInputKind === 'pc') {
+  if (liveInputKind === 'tab') {
+    const badge = document.getElementById('modeBadge');
+    const stTitle = document.getElementById('statusTitle');
+    const stReason = document.getElementById('statusReason');
+    if (badge) { badge.className = 'badge badge-direct'; badge.textContent = T('live_tab_badge_hz', { hz: a4.toFixed(1) }); }
+    if (stTitle) stTitle.textContent = T('live_tab_st_title');
+    if (stReason) stReason.textContent = liveReason;
+  } else if (liveInputKind === 'pc') {
     const badge = document.getElementById('modeBadge');
     const stTitle = document.getElementById('statusTitle');
     const stReason = document.getElementById('statusReason');
@@ -13144,7 +13465,9 @@ function updateDigAnFastFrame(tsMs) {
   let srcName = '';
 
   if (micAnalyser && micStream) {
-    srcName = liveInputKind === 'pc' ? T('live_pc_short') : T('src_mic');
+    srcName = liveInputKind === 'pc'
+      ? T('live_pc_short')
+      : (liveInputKind === 'tab' ? T('live_tab_short') : T('src_mic'));
     const len = Math.min(1024, micAnalyser.fftSize);
     if (digAnTmpRaw.length !== len) digAnTmpRaw = new Float32Array(len);
     micAnalyser.getFloatTimeDomainData(digAnTmpRaw);
@@ -13562,7 +13885,9 @@ function updateAllExtraVisualizers(tickNum) {
 
   // 1. Live Microfoon
   if (micAnalyser && micStream) {
-    srcName = liveInputKind === 'pc' ? T('live_pc_short') : T('src_mic');
+    srcName = liveInputKind === 'pc'
+      ? T('live_pc_short')
+      : (liveInputKind === 'tab' ? T('live_tab_short') : T('src_mic'));
     const res = buildSpecAndVocalFromAnalyser(micAnalyser, micActualSampleRate);
     if (isPanelVisible('studioPanelSpec') || tickNum % 2 === 0) drawSpectrogramColumn(res.spec64);
     if (isPanelVisible('studioPanelFormant') || tickNum % 6 === 1) drawFormantsFrame(res.smoothVocal, 120, 4000, res.hasSig);
@@ -14746,8 +15071,6 @@ function setVocalBalance(val) {
 }
 
 function applyVocalMidSideNow() {
-  if (!window.msNodes || !eqAudioCtx) return;
-  const now = eqAudioCtx.currentTime;
   const keepBass = Boolean((document.getElementById('vocalKeepBassChk') || {}).checked);
   let midG = 1.0, sideG = 1.0, bassG = 0.0;
   if (vocalBalance > 0) {
@@ -14760,11 +15083,22 @@ function applyVocalMidSideNow() {
     sideG = 1.0 + f * 0.45;
     bassG = keepBass ? (f * 0.92) : 0.0;
   }
-  try {
-    window.msNodes.midGain.gain.setTargetAtTime(midG, now, 0.03);
-    window.msNodes.sideGain.gain.setTargetAtTime(sideG, now, 0.03);
-    window.msNodes.bassGain.gain.setTargetAtTime(bassG, now, 0.03);
-  } catch (e) {}
+  if (window.msNodes && eqAudioCtx) {
+    const now = eqAudioCtx.currentTime;
+    try {
+      window.msNodes.midGain.gain.setTargetAtTime(midG, now, 0.03);
+      window.msNodes.sideGain.gain.setTargetAtTime(sideG, now, 0.03);
+      window.msNodes.bassGain.gain.setTargetAtTime(bassG, now, 0.03);
+    } catch (e) {}
+  }
+  if (typeof tabEqNodes !== 'undefined' && tabEqNodes && tabEqNodes.ms && micAudioCtx) {
+    const nowT = micAudioCtx.currentTime;
+    try {
+      tabEqNodes.ms.midGain.gain.setTargetAtTime(midG, nowT, 0.03);
+      tabEqNodes.ms.sideGain.gain.setTargetAtTime(sideG, nowT, 0.03);
+      tabEqNodes.ms.bassGain.gain.setTargetAtTime(bassG, nowT, 0.03);
+    } catch (e) {}
+  }
 }
 
 function refreshExtra6UI() {
