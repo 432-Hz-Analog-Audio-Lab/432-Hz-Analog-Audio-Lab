@@ -2745,7 +2745,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.63</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.64</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -7417,8 +7417,9 @@ async function setUserMode(mode) {
   try { localStorage.setItem('smart_dac_432_mode', mode); } catch (e) {}
   cancelMeasurement();
 
-  // Als Live PC-Geluid actief is, werk direct het Afstemmings-Modus schermpje bij (zonder oude track te laden!)
+  // Als Live PC-Geluid actief is, werk direct het Afstemmings-Modus schermpje én de PipeWire Smart DAC bij!
   if (typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc') {
+    if (typeof sendPcBridgeMode === 'function') sendPcBridgeMode(mode);
     const is432Out = mode !== 'direct';
     const liveRes = (lastRawMeterRes && lastRawMeterRes.isLiveMonitor) ? lastRawMeterRes : null;
     updateRawInputMeter(liveRes, liveRes ? 'done' : 'measuring', true);
@@ -9166,6 +9167,7 @@ function setEqScaleMode(mode, skipSave) {
     b.classList.toggle('active', b.getAttribute('data-eqscale') === mode);
   });
   if (eqEnabled) applyEqFilterValues();
+  if (typeof syncPcBridgeEqIfLive === 'function') syncPcBridgeEqIfLive(true);
   if (!skipSave) saveEqSettings();
   updateEqUI();
 }
@@ -9462,10 +9464,19 @@ function disconnectEqForHardwareBypass() {
 
 function setEqEnabled(enabled) {
   const nextState = Boolean(enabled);
-  if (nextState === eqEnabled) { if (eqEnabled) ensureEqReady(); updateEqUI(); return; }
+  const isLivePc = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
+  if (nextState === eqEnabled) {
+    if (eqEnabled && !isLivePc) ensureEqReady();
+    if (typeof syncPcBridgeEqIfLive === 'function') syncPcBridgeEqIfLive(true);
+    updateEqUI();
+    return;
+  }
   eqEnabled = nextState;
-  if (eqEnabled) ensureEqReady();
-  else disconnectEqForHardwareBypass();
+  if (!isLivePc) {
+    if (eqEnabled) ensureEqReady();
+    else disconnectEqForHardwareBypass();
+  }
+  if (typeof syncPcBridgeEqIfLive === 'function') syncPcBridgeEqIfLive(true);
   saveEqSettings();
   updateEqUI();
 }
@@ -9473,28 +9484,36 @@ function setEqEnabled(enabled) {
 function applyEqPreset(presetKey) {
   const preset = EQ_PRESETS[presetKey];
   if (!preset) return;
+  const isLivePc = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
   eqPreset = presetKey;
   eqGains = preset.gains.slice();
   if (presetKey !== 'flat' && !eqEnabled) eqEnabled = true;
-  if (eqEnabled) { ensureEqReady(); applyEqFilterValues(); }
+  if (eqEnabled && !isLivePc) { ensureEqReady(); applyEqFilterValues(); }
+  if (typeof syncPcBridgeEqIfLive === 'function') syncPcBridgeEqIfLive(true);
   saveEqSettings();
   updateEqUI();
 }
 
 function onEqSliderInput(bandIndex, rawValue) {
+  const isLivePc = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
   eqGains[bandIndex] = Math.max(-12, Math.min(12, Number(rawValue) || 0));
   eqPreset = 'custom';
   if (!eqEnabled) eqEnabled = true;
-  ensureEqReady();
-  applyEqFilterValues();
+  if (!isLivePc) {
+    ensureEqReady();
+    applyEqFilterValues();
+  }
+  if (typeof syncPcBridgeEqIfLive === 'function') syncPcBridgeEqIfLive(false);
   saveEqSettings();
   updateEqUI();
 }
 
 function resetEqFlat() {
+  const isLivePc = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
   eqPreset = 'flat';
   eqGains = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-  if (eqEnabled) applyEqFilterValues();
+  if (eqEnabled && !isLivePc) applyEqFilterValues();
+  if (typeof syncPcBridgeEqIfLive === 'function') syncPcBridgeEqIfLive(true);
   saveEqSettings();
   updateEqUI();
 }
@@ -9750,8 +9769,9 @@ function updateLivePcUI(customMsg, isWarn = false) {
       st.style.background = looksLikePc ? 'rgba(16,185,129,0.12)' : 'rgba(245,158,11,0.14)';
       st.style.borderColor = looksLikePc ? 'rgba(16,185,129,0.4)' : 'rgba(245,158,11,0.45)';
       st.style.color = looksLikePc ? '#a7f3d0' : '#fde68a';
+      const eqBridgeTag = pcBridgeConnected ? ' • 🎛️ 10-bands PipeWire EQ & Afstemmings-Modus live gekoppeld!' : '';
       st.textContent = looksLikePc
-        ? `🖥️ Live verbonden met "${lbl}" (${srTxt} kHz ${chTxt}) — Alle 16 schermen bewegen nu live mee met YouTube, Spotify & al je PC-geluid (0% echo).`
+        ? `🖥️ Live verbonden met "${lbl}" (${srTxt} kHz ${chTxt}) — Alle 16 schermen bewegen nu live mee met YouTube, Spotify & al je PC-geluid (0% echo)${eqBridgeTag}`
         : `⚠️ Verbonden met "${lbl}" (${srTxt} kHz ${chTxt}). Kies in het browser-icoontje linksboven de ingang "432 Hz Studio — Live PC-Geluid" om al je PC-geluid live te zien!`;
     } else {
       st.style.display = 'none';
@@ -10305,6 +10325,11 @@ function stopLiveMic() {
   const wasPc = liveInputKind === 'pc';
   liveInputKind = 'mic';
   liveInputLabel = '';
+  if (wasPc && typeof sendPcBridgeEq === 'function') {
+    // Zet de PipeWire Live EQ direct op 0 dB (uit) zodat eigen muziekbestanden nooit dubbele EQ krijgen!
+    sendPcBridgeEq(false, true);
+  }
+  pcBridgeConnected = false;
   resetLiveTuningTracker();
   updateRecMeterVisual(0, true);
   harmMode = 'track';
@@ -10364,8 +10389,86 @@ async function toggleLivePcAudio() {
     if (stTitle) stTitle.textContent = '🖥️ Live PC-Geluid actief — Output 432.0 Hz';
     if (stReason) stReason.textContent = '🖥️ Live PC-geluid actief via jouw systeem 432 Hz Smart DAC.';
   }
+  // Koppel direct met de lokale PipeWire EQ & Smart DAC brug (alleen op PC waar 127.0.0.1:4320 draait)
+  probePcBridge().then((info) => {
+    if (info && info.ok && micStream && liveInputKind === 'pc') {
+      sendPcBridgeEq(eqEnabled, true);
+      sendPcBridgeMode(userMode);
+      updateLivePcUI();
+    }
+  });
   if (typeof ensureCymaticsLoopRunning === 'function') ensureCymaticsLoopRunning();
 }
+
+// Lokale PipeWire 10-bands EQ & Smart DAC brug (127.0.0.1:4320 — alleen actief tijdens Live PC-Geluid)
+const PC_BRIDGE_URL = 'http://127.0.0.1:4320';
+let pcBridgeConnected = false;
+let pcBridgeEqTimer = null;
+
+async function probePcBridge() {
+  try {
+    const r = await fetch(`${PC_BRIDGE_URL}/status`, { mode: 'cors', cache: 'no-store' });
+    if (!r.ok) { pcBridgeConnected = false; return null; }
+    const d = await r.json();
+    pcBridgeConnected = Boolean(d && d.ok && d.eq_ready);
+    return d;
+  } catch (e) {
+    pcBridgeConnected = false;
+    return null;
+  }
+}
+
+function sendPcBridgeEq(enabled, immediate = false) {
+  if (pcBridgeEqTimer) { clearTimeout(pcBridgeEqTimer); pcBridgeEqTimer = null; }
+  const doSend = () => {
+    const payload = JSON.stringify({
+      enabled: Boolean(enabled),
+      scale: eqScaleMode === 'f432' ? 'f432' : 'classic',
+      gains: eqGains.map((v) => Math.max(-12, Math.min(12, Number(v) || 0)))
+    });
+    fetch(`${PC_BRIDGE_URL}/eq`, {
+      method: 'POST',
+      mode: 'cors',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: payload
+    }).then((r) => {
+      if (r && r.ok) {
+        const wasConn = pcBridgeConnected;
+        pcBridgeConnected = true;
+        if (!wasConn && micStream && liveInputKind === 'pc') updateLivePcUI();
+      }
+    }).catch(() => {});
+  };
+  if (immediate) doSend();
+  else pcBridgeEqTimer = setTimeout(doSend, 45);
+}
+
+function syncPcBridgeEqIfLive(immediate = false) {
+  if (typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc') {
+    sendPcBridgeEq(eqEnabled, immediate);
+  }
+}
+
+function sendPcBridgeMode(mode) {
+  if (typeof micStream === 'undefined' || !micStream || typeof liveInputKind === 'undefined' || liveInputKind !== 'pc') return;
+  fetch(`${PC_BRIDGE_URL}/mode`, {
+    method: 'POST',
+    mode: 'cors',
+    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+    body: JSON.stringify({ mode })
+  }).catch(() => {});
+}
+
+window.addEventListener('beforeunload', () => {
+  if (typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc') {
+    try {
+      const payload = JSON.stringify({ enabled: false, scale: 'classic', gains: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(`${PC_BRIDGE_URL}/eq`, new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
+      }
+    } catch (e) {}
+  }
+});
 
 // Live voortschrijdende 1-cent A4-stemmingsmeter voor Live PC-Geluid & Microfoon
 const LIVE_TUNE_BINS = 100;
