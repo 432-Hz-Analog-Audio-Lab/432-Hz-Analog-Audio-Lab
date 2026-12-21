@@ -7944,7 +7944,8 @@ function startRawDotFluctuation(dotEl, hzEl, outDotEl) {
 }
 
 function refreshRawInputMeterLang() {
-  if (lastRawMeterState === 'measuring' && !lastRawMeterRes) {
+  const isLivePcNow = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
+  if (lastRawMeterState === 'measuring' && !lastRawMeterRes && !isLivePcNow) {
     const badgeEl = document.getElementById('rawInputBadge');
     const outBadgeEl = document.getElementById('rawOutputBadge');
     const detEl = document.getElementById('rawInputDetails');
@@ -7992,17 +7993,32 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
 
   if (state === 'measuring') {
     const isLivePcMeasuring = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
-    if (meterEl) meterEl.classList.add('is-measuring');
     if (isLivePcMeasuring) {
+      // Bij Live PC-Geluid staat boven altijd 'via systeem-DAC' en onder bij Auto/432Hz direct '432.0 Hz' (groen bolletje);
+      // alleen bij Direct 1:1 tonen we de live onbewerkte meting.
       hzEl.textContent = 'via systeem-DAC';
       badgeEl.textContent = '🖥️ PC-bron';
       dotEl.style.left = '50%';
-    } else {
-      hzEl.classList.add('is-measuring');
-      badgeEl.textContent = T('raw_measuring');
-      badgeEl.classList.add('is-measuring');
-      dotEl.classList.add('is-measuring');
+      if (userMode !== 'direct') {
+        if (outHzEl) { outHzEl.textContent = '432.0 Hz'; outHzEl.classList.add('is-432'); }
+        if (outBadgeEl) { outBadgeEl.textContent = '🖥️ Live 432 Hz (Systeem-DAC)'; outBadgeEl.classList.add('is-432'); }
+        if (outDotEl) { outDotEl.style.left = '2%'; outDotEl.classList.add('active', 'is-432'); }
+        detEl.textContent = '🖥️ Live PC-geluid actief via jouw systeem 432 Hz Smart DAC (alle 16 schermen bewegen live mee).';
+        return;
+      }
+      if (meterEl) meterEl.classList.add('is-measuring');
+      if (outHzEl) { outHzEl.textContent = '... Hz'; outHzEl.classList.add('is-measuring'); }
+      if (outBadgeEl) { outBadgeEl.textContent = T('raw_measuring'); outBadgeEl.classList.add('is-measuring'); }
+      if (outDotEl) outDotEl.classList.add('is-measuring');
+      detEl.textContent = '🖥️ Direct 1:1 — meet live het binnenkomende PC-geluid...';
+      startRawDotFluctuation(null, null, outDotEl);
+      return;
     }
+    if (meterEl) meterEl.classList.add('is-measuring');
+    hzEl.classList.add('is-measuring');
+    badgeEl.textContent = T('raw_measuring');
+    badgeEl.classList.add('is-measuring');
+    dotEl.classList.add('is-measuring');
     if (outHzEl) {
       outHzEl.textContent = '... Hz';
       outHzEl.classList.add('is-measuring');
@@ -8012,10 +8028,8 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
       outBadgeEl.classList.add('is-measuring');
     }
     if (outDotEl) outDotEl.classList.add('is-measuring');
-    detEl.textContent = isLivePcMeasuring
-      ? '🖥️ Luistert live mee met PC-geluid — wacht op muziek om de uitgangs-Hz te meten...'
-      : T('raw_measuring_det');
-    startRawDotFluctuation(isLivePcMeasuring ? null : dotEl, isLivePcMeasuring ? null : hzEl, outDotEl);
+    detEl.textContent = T('raw_measuring_det');
+    startRawDotFluctuation(dotEl, hzEl, outDotEl);
     return;
   }
 
@@ -8066,23 +8080,25 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
     badgeEl.classList.add(cls);
   }
 
-  // Output balkje: bij Live PC-Geluid/Microfoon tonen we rechtstreeks de live gemeten uitgangs-Hz;
-  // bij lokale tracks berekenen we de uitgangs-Hz op basis van activeRatio (en evt. halve tonen)
+  // Output balkje: altijd 432.0 Hz (groen) behalve bij Direct 1:1 (of wanneer halve tonen verschoven zijn)
   if (outHzEl && outBadgeEl && outDotEl) {
     const semiMult = (!isLive && typeof practiceSemitones === 'number' && practiceSemitones !== 0) ? Math.pow(2, practiceSemitones / 12) : 1.0;
-    const outA4 = isLive ? a4 : ((activeRoute === 'convert' ? (a4 * activeRatio) : a4) * semiMult);
+    const force432Output = (userMode !== 'direct') && semiMult === 1.0 && (isLivePc || activeRoute === 'convert' || Math.abs(a4 - 432.0) <= 0.15);
+    const outA4 = force432Output
+      ? 432.0
+      : (isLive ? a4 : ((activeRoute === 'convert' ? (a4 * activeRatio) : a4) * semiMult));
     const outPct = Math.max(2, Math.min(98, ((outA4 - 432.0) / 8.0) * 100));
-    const isExact432 = Math.abs(outA4 - 432.0) <= (isLive ? 0.35 : 0.15);
-    const outCls = Math.abs(outA4 - 432.0) <= 2.2
+    const isExact432 = force432Output || Math.abs(outA4 - 432.0) <= 0.15;
+    const outCls = isExact432 || Math.abs(outA4 - 432.0) <= 2.2
       ? 'is-432'
       : (Math.abs(outA4 - 440.0) <= 2.2 ? 'is-440' : 'is-uncertain');
     outHzEl.textContent = isExact432 ? '432.0 Hz' : `~${outA4.toFixed(1)} Hz`;
     outHzEl.classList.add(outCls);
-    outDotEl.style.left = `${outPct.toFixed(1)}%`;
+    outDotEl.style.left = isExact432 ? '2%' : `${outPct.toFixed(1)}%`;
     outDotEl.classList.add('active', outCls);
     if (isLive) {
       const liveLbl = res.liveKind === 'pc'
-        ? (Math.abs(outA4 - 432.0) <= 2.2 ? '🖥️ Live 432 Hz (Systeem-DAC)' : `🖥️ Live ~${outA4.toFixed(1)} Hz`)
+        ? (userMode !== 'direct' ? '🖥️ Live 432 Hz (Systeem-DAC)' : `🖥️ Direct 1:1 (~${outA4.toFixed(1)} Hz)`)
         : (Math.abs(outA4 - 432.0) <= 2.2 ? '🎤 Live 432 Hz' : `🎤 Live ~${outA4.toFixed(1)} Hz`);
       outBadgeEl.textContent = liveLbl;
     } else {
@@ -10310,6 +10326,14 @@ async function toggleLivePcAudio() {
   }
   resetLiveTuningTracker();
   updateRawInputMeter(null, 'measuring');
+  if (userMode !== 'direct') {
+    const badge = document.getElementById('modeBadge');
+    const stTitle = document.getElementById('statusTitle');
+    const stReason = document.getElementById('statusReason');
+    if (badge) { badge.className = 'badge badge-direct'; badge.textContent = '🖥️ LIVE PC-GELUID • 432.0 Hz ✓'; }
+    if (stTitle) stTitle.textContent = '🖥️ Live PC-Geluid actief — Output 432.0 Hz';
+    if (stReason) stReason.textContent = '🖥️ Live PC-geluid actief via jouw systeem 432 Hz Smart DAC.';
+  }
   if (typeof ensureCymaticsLoopRunning === 'function') ensureCymaticsLoopRunning();
 }
 
@@ -10429,17 +10453,17 @@ function feedLiveTuningFromFreqBins(freqBins, sampleRate, ts) {
     const badge = document.getElementById('modeBadge');
     const stTitle = document.getElementById('statusTitle');
     const stReason = document.getElementById('statusReason');
-    const isNear432 = Math.abs(a4 - 432.0) <= 2.2;
+    const is432Out = userMode !== 'direct';
     if (badge) {
-      badge.className = isNear432 ? 'badge badge-direct' : 'badge badge-convert';
-      badge.textContent = isNear432
-        ? `🖥️ LIVE PC-GELUID • ${Math.abs(a4 - 432.0) <= 0.35 ? '432.0 Hz' : '~' + a4.toFixed(1) + ' Hz'} ✓`
-        : `🖥️ LIVE PC-GELUID • ~${a4.toFixed(1)} Hz`;
+      badge.className = is432Out ? 'badge badge-direct' : 'badge badge-convert';
+      badge.textContent = is432Out
+        ? '🖥️ LIVE PC-GELUID • 432.0 Hz ✓'
+        : `🖥️ LIVE PC-GELUID (1:1) • ~${a4.toFixed(1)} Hz`;
     }
     if (stTitle) {
-      stTitle.textContent = isNear432
-        ? '🖥️ Live PC-Geluid actief — klinkt op 432 Hz'
-        : `🖥️ Live PC-Geluid actief (~${a4.toFixed(1)} Hz)`;
+      stTitle.textContent = is432Out
+        ? '🖥️ Live PC-Geluid actief — Output 432.0 Hz'
+        : `🖥️ Live PC-Geluid actief (Direct 1:1 • ~${a4.toFixed(1)} Hz)`;
     }
     if (stReason) stReason.textContent = liveReason;
   }
