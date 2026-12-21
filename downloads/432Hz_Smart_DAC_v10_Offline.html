@@ -2770,7 +2770,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.69</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.70</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -8158,6 +8158,60 @@ let liveOutAnchorHz = 432.0;
 let liveOutAnchorActive = false;
 let liveOutFluctSmoothHz = 0.0;
 let liveOutLastFluctMs = 0;
+let pcBridgePollTimer = null;
+let pcBridgeDetectedTuning = '440'; // '440' | '432' | 'neutral'
+let pcBridgeActiveRoute = 'convert';
+
+function applyLivePcInputAnchorFromBridge(info) {
+  if (!info || !info.ok) return;
+  pcBridgeDetectedTuning = info.detected_tuning || pcBridgeDetectedTuning || '440';
+  pcBridgeActiveRoute = info.active_route || pcBridgeActiveRoute || 'convert';
+  if (!(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc')) return;
+  const isSrc440 = pcBridgeDetectedTuning === '440' || pcBridgeActiveRoute === 'convert';
+  liveInAnchorHz = isSrc440 ? 440.0 : 432.0;
+  liveInAnchorActive = true;
+  const hzEl = document.getElementById('rawInputHz');
+  const badgeEl = document.getElementById('rawInputBadge');
+  const dotEl = document.getElementById('rawInputDot');
+  const cls = isSrc440 ? 'is-440' : 'is-432';
+  const scaleToIn = liveOutAnchorHz > 100 ? (liveInAnchorHz / liveOutAnchorHz) : 1.0;
+  const dispIn = liveInAnchorHz + liveOutFluctSmoothHz * scaleToIn;
+  if (hzEl) {
+    hzEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
+    hzEl.classList.add(cls);
+    hzEl.textContent = `${dispIn.toFixed(1)} Hz`;
+  }
+  if (badgeEl) {
+    badgeEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
+    badgeEl.classList.add(cls);
+    badgeEl.textContent = T('live_pc_via_dac');
+  }
+  if (dotEl) {
+    dotEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
+    dotEl.classList.add('active', cls);
+    dotEl.style.left = `${hzToRawBarPct(dispIn).toFixed(2)}%`;
+  }
+}
+
+function startPcBridgeStatusPoll() {
+  stopPcBridgeStatusPoll();
+  pcBridgePollTimer = setInterval(() => {
+    if (!(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc')) {
+      stopPcBridgeStatusPoll();
+      return;
+    }
+    probePcBridge(450).then((info) => {
+      if (info && info.ok) applyLivePcInputAnchorFromBridge(info);
+    });
+  }, 1500);
+}
+
+function stopPcBridgeStatusPoll() {
+  if (pcBridgePollTimer) {
+    clearInterval(pcBridgePollTimer);
+    pcBridgePollTimer = null;
+  }
+}
 
 function hzToRawBarPct(hz) {
   return Math.max(2, Math.min(98, ((hz - 430.0) / 12.0) * 100));
@@ -8165,8 +8219,7 @@ function hzToRawBarPct(hz) {
 
 function resetLiveOutputFluctuationToAnchor() {
   liveOutFluctSmoothHz = 0.0;
-  const isLivePcNow = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
-  if (liveInAnchorActive && !isLivePcNow) {
+  if (liveInAnchorActive) {
     const hzEl = document.getElementById('rawInputHz');
     const dotEl = document.getElementById('rawInputDot');
     if (dotEl) dotEl.style.left = `${hzToRawBarPct(liveInAnchorHz).toFixed(2)}%`;
@@ -8188,20 +8241,16 @@ function updateLiveOutputFluctuation(binsDb, sr, tsMs) {
   const isLivePcNow = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
   if (lastRawMeterState === 'measuring' && !(isLivePcNow && userMode !== 'direct')) return;
   const nowMs = tsMs || performance.now();
-  if (nowMs - liveOutLastFluctMs < 130) return;
+  if (nowMs - liveOutLastFluctMs < 110) return;
   liveOutLastFluctMs = nowMs;
 
   const lockExactConvert = (userMode === 'convert') && !(typeof practiceSemitones === 'number' && practiceSemitones !== 0);
-  // Als zowel Output vast op 432.0 Hz staat als Input op 'via systeem-DAC' (Live PC-Geluid), is er niets om te laten fluctueren
-  if (lockExactConvert && isLivePcNow) {
-    if (liveOutFluctSmoothHz !== 0.0) resetLiveOutputFluctuationToAnchor();
-    return;
-  }
 
   const fftN = binsDb.length * 2;
   const binHz = sr / fftN;
-  const minB = Math.max(6, Math.ceil(105.0 / binHz));
-  const maxB = Math.min(binsDb.length - 6, Math.floor(2200.0 / binHz));
+  const flank = binsDb.length >= 4096 ? 4 : (binsDb.length >= 2048 ? 3 : 2);
+  const minB = Math.max(flank + 2, Math.ceil(105.0 / binHz));
+  const maxB = Math.min(binsDb.length - flank - 2, Math.floor(2200.0 / binHz));
 
   let maxDb = -120;
   for (let b = minB; b <= maxB; b++) {
@@ -8209,13 +8258,13 @@ function updateLiveOutputFluctuation(binsDb, sr, tsMs) {
   }
 
   let targetDeltaHz = 0.0;
-  if (isFinite(maxDb) && maxDb >= -78) {
+  if (isFinite(maxDb) && maxDb >= -80) {
     const peaks = [];
     for (let b = minB; b < maxB; b++) {
       const db = binsDb[b];
-      if (db < maxDb - 24) continue;
-      const localAvg = (binsDb[b - 5] + binsDb[b - 4] + binsDb[b + 4] + binsDb[b + 5]) * 0.25;
-      if (db > binsDb[b - 1] && db >= binsDb[b + 1] && db > localAvg + 2.2) {
+      if (db < maxDb - 26) continue;
+      const localAvg = (binsDb[b - flank - 1] + binsDb[b - flank] + binsDb[b + flank] + binsDb[b + flank + 1]) * 0.25;
+      if (db > binsDb[b - 1] && db >= binsDb[b + 1] && db > localAvg + 1.5) {
         const a = binsDb[b - 1], g = binsDb[b + 1];
         const den = a - 2 * db + g;
         const delta = Math.abs(den) > 1e-6 ? Math.max(-0.5, Math.min(0.5, (0.5 * (a - g)) / den)) : 0;
@@ -8233,8 +8282,8 @@ function updateLiveOutputFluctuation(binsDb, sr, tsMs) {
       for (const pk of top) {
         const midi = 69 + 12 * Math.log2(pk.freq / refA4);
         const centsOff = (midi - Math.round(midi)) * 100;
-        // Alleen natuurlijke muzikale micro-fluctuaties rond de toon (±22 cents) meenemen
-        if (Math.abs(centsOff) <= 22) {
+        // Natuurlijke muzikale micro-fluctuaties rond de toon (±26 cents) meenemen
+        if (Math.abs(centsOff) <= 26) {
           const w = Math.pow(10, (pk.db - maxDb) / 24);
           cSum += centsOff * w;
           wSum += w;
@@ -8243,17 +8292,17 @@ function updateLiveOutputFluctuation(binsDb, sr, tsMs) {
       if (wSum > 1e-6) {
         const avgCents = cSum / wSum;
         const rawDelta = refA4 * (Math.pow(2, avgCents / 1200) - 1);
-        targetDeltaHz = Math.max(-1.6, Math.min(1.6, rawDelta));
+        targetDeltaHz = Math.max(-1.8, Math.min(1.8, rawDelta));
       }
     }
   }
 
-  // Organische, vloeiende demping (ademt rustig mee met de muziek, zakt op stilte terug naar het ankerpunt)
-  liveOutFluctSmoothHz = liveOutFluctSmoothHz * 0.72 + targetDeltaHz * 0.28;
+  // Organische, vloeiende demping (ademt duidelijk zichtbaar mee met de muziek, zakt op stilte terug naar het ankerpunt)
+  liveOutFluctSmoothHz = liveOutFluctSmoothHz * 0.62 + targetDeltaHz * 0.38;
   if (Math.abs(liveOutFluctSmoothHz) < 0.03) liveOutFluctSmoothHz = 0.0;
 
-  // 1. Bovenste balkje (🎯 Echte bron-input): fluctueert levendig rondom de bron-stemming (behalve bij 'via systeem-DAC')
-  if (liveInAnchorActive && !isLivePcNow) {
+  // 1. Bovenste balkje (🎯 Echte bron-input): fluctueert altijd levendig mee rondom de bron-stemming (ook bij Live PC-Geluid!)
+  if (liveInAnchorActive) {
     const scaleToIn = liveOutAnchorHz > 100 ? (liveInAnchorHz / liveOutAnchorHz) : 1.0;
     const inDispHz = liveInAnchorHz + liveOutFluctSmoothHz * scaleToIn;
     const hzEl = document.getElementById('rawInputHz');
@@ -8352,12 +8401,17 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
   if (state === 'measuring') {
     const isLivePcMeasuring = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
     if (isLivePcMeasuring) {
-      liveInAnchorActive = false;
-      // Bij Live PC-Geluid staat boven altijd 'via systeem-DAC' en onder bij Auto/432Hz direct '432.0 Hz' (groen bolletje);
-      // alleen bij Direct 1:1 tonen we de live onbewerkte meting.
-      hzEl.textContent = T('live_pc_via_dac');
-      badgeEl.textContent = T('live_pc_src_badge');
-      dotEl.style.left = '50%';
+      const isSrc440 = pcBridgeDetectedTuning === '440' || pcBridgeActiveRoute === 'convert';
+      const inCls = isSrc440 ? 'is-440' : 'is-432';
+      liveInAnchorHz = isSrc440 ? 440.0 : 432.0;
+      liveInAnchorActive = true;
+      const inDisp = liveInAnchorHz + liveOutFluctSmoothHz;
+      hzEl.textContent = `${inDisp.toFixed(1)} Hz`;
+      hzEl.classList.add(inCls);
+      badgeEl.textContent = T('live_pc_via_dac');
+      badgeEl.classList.add(inCls);
+      dotEl.style.left = `${hzToRawBarPct(inDisp).toFixed(2)}%`;
+      dotEl.classList.add('active', inCls);
       if (userMode !== 'direct') {
         liveOutAnchorHz = 432.0;
         liveOutAnchorActive = true;
@@ -8424,10 +8478,18 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
   const cls = isUncertain ? 'is-uncertain' : (res.tuning === '440' ? 'is-440' : 'is-432');
 
   if (isLivePc) {
-    liveInAnchorActive = false;
-    hzEl.textContent = T('live_pc_via_dac');
-    dotEl.style.left = '50%';
-    badgeEl.textContent = T('live_pc_src_badge');
+    const isSrc440 = pcBridgeDetectedTuning === '440' || pcBridgeActiveRoute === 'convert';
+    const inCls = isSrc440 ? 'is-440' : 'is-432';
+    liveInAnchorHz = isSrc440 ? 440.0 : 432.0;
+    liveInAnchorActive = true;
+    const scaleToIn = liveOutAnchorHz > 100 ? (liveInAnchorHz / liveOutAnchorHz) : 1.0;
+    const inDisp = liveInAnchorHz + liveOutFluctSmoothHz * scaleToIn;
+    hzEl.textContent = `${inDisp.toFixed(1)} Hz`;
+    hzEl.classList.add(inCls);
+    dotEl.style.left = `${hzToRawBarPct(inDisp).toFixed(2)}%`;
+    dotEl.classList.add('active', inCls);
+    badgeEl.textContent = T('live_pc_via_dac');
+    badgeEl.classList.add(inCls);
   } else {
     liveInAnchorHz = a4;
     liveInAnchorActive = true;
@@ -10722,6 +10784,7 @@ function stopLiveMic() {
     sendPcBridgeEq(false, true);
   }
   pcBridgeConnected = false;
+  if (typeof stopPcBridgeStatusPoll === 'function') stopPcBridgeStatusPoll();
   resetLiveTuningTracker();
   updateRecMeterVisual(0, true);
   harmMode = 'track';
@@ -11010,8 +11073,10 @@ async function toggleLivePcAudio() {
   // Koppel direct met de lokale PipeWire EQ & Smart DAC brug (alleen op PC waar 127.0.0.1:4320 draait)
   probePcBridge(600).then((info) => {
     if (info && info.ok && micStream && liveInputKind === 'pc') {
+      applyLivePcInputAnchorFromBridge(info);
       sendPcBridgeEq(eqEnabled, true);
       sendPcBridgeMode(userMode);
+      startPcBridgeStatusPoll();
       updateLivePcUI();
     }
   });
