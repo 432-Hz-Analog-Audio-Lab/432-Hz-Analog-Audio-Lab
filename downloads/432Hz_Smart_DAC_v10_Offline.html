@@ -6739,6 +6739,8 @@ let eqFilters = [];
 let eqLimiter = null;
 let eqShaper = null;
 let eqMaster = null;
+let eqPlayGate = null;
+let eqSuspendTimer = null;
 let eqConnectedToCurrentPlayer = false;
 
 let playlist = [];
@@ -6930,11 +6932,13 @@ try {
 updateVolumeVisual(appVolumePct);
 if (volumeBar) volumeBar.addEventListener('input', () => setAppVolume(volumeBar.value, true));
 
-function buildSoftClipCurve(threshold = 0.89125, ceiling = 0.985, samples = 8192) {
-  const curve = new Float32Array(samples);
+function buildSoftClipCurve(threshold = 0.89125, ceiling = 0.985, samples = 8193) {
+  // Altijd oneven aantal punten zodat invoer 0.0 exact op het middelpunt 0.0 valt (0% DC-offset of stilteruis)
+  const n = (samples % 2 === 0) ? (samples + 1) : samples;
+  const curve = new Float32Array(n);
   const span = ceiling - threshold;
-  for (let i = 0; i < samples; i++) {
-    const x = (i * 2) / (samples - 1) - 1;
+  for (let i = 0; i < n; i++) {
+    const x = (i * 2) / (n - 1) - 1;
     const ax = Math.abs(x);
     if (ax <= threshold) {
       curve[i] = x;
@@ -6942,6 +6946,7 @@ function buildSoftClipCurve(threshold = 0.89125, ceiling = 0.985, samples = 8192
       curve[i] = Math.sign(x) * (threshold + span * Math.tanh((ax - threshold) / span));
     }
   }
+  curve[(n - 1) >> 1] = 0;
   return curve;
 }
 
@@ -8810,7 +8815,7 @@ async function loadTrack(index, autoPlay) {
   }
   if (typeof resetLufsMeter === 'function') resetLufsMeter(true);
   if (autoPlay && currentTrackIndex === index) {
-    ensureEqReady();
+    ensureEqReady(true);
     player.play().catch(() => {});
   }
 }
@@ -8829,7 +8834,7 @@ async function togglePlayPause() {
   if (player.paused) {
     stopTestTone();
     if (typeof stopHarmonicSynth === 'function') stopHarmonicSynth();
-    ensureEqReady();
+    ensureEqReady(true);
     player.play().catch(() => {});
   } else {
     player.pause();
@@ -8949,11 +8954,12 @@ function bindPlayerEvents(el) {
     if (el !== player) return;
     playPauseBtn.textContent = T('btn_pause');
     applyPlayerRate(activeRoute);
-    ensureEqReady();
+    ensureEqReady(true);
   });
   el.addEventListener('pause', () => {
     if (el !== player) return;
     playPauseBtn.textContent = T('btn_play');
+    muteEqForPause();
   });
   el.addEventListener('ended', () => {
     if (el !== player) return;
@@ -8972,7 +8978,11 @@ function bindPlayerEvents(el) {
     }
     repeatDoneForTrack = 0;
     updateRepeatBtnUI();
-    if (currentTrackIndex + 1 < playlist.length) loadTrack(currentTrackIndex + 1, true);
+    if (currentTrackIndex + 1 < playlist.length) {
+      loadTrack(currentTrackIndex + 1, true);
+    } else {
+      muteEqForPause();
+    }
   });
   el.addEventListener('loadedmetadata', () => { if (el === player) syncDurationAndSeek(); });
   el.addEventListener('durationchange', () => { if (el === player) syncDurationAndSeek(); });
@@ -9086,9 +9096,53 @@ function applyEqFilterValues() {
   }
 }
 
-function ensureEqReady() {
+function muteEqForPause() {
+  if (eqSuspendTimer) { clearTimeout(eqSuspendTimer); eqSuspendTimer = null; }
+  if (!eqAudioCtx) return;
+  try {
+    const now = eqAudioCtx.currentTime;
+    if (eqPlayGate) {
+      eqPlayGate.gain.cancelScheduledValues(now);
+      eqPlayGate.gain.setValueAtTime(eqPlayGate.gain.value, now);
+      eqPlayGate.gain.linearRampToValueAtTime(0.0, now + 0.015);
+    }
+  } catch (e) {}
+  const ctxRef = eqAudioCtx;
+  eqSuspendTimer = setTimeout(() => {
+    eqSuspendTimer = null;
+    if (ctxRef !== eqAudioCtx || !eqAudioCtx) return;
+    const isStillPaused = !player || player.paused || player.ended;
+    if (isStillPaused && eqAudioCtx.state === 'running') {
+      eqAudioCtx.suspend().catch(() => {});
+    }
+  }, 45);
+}
+
+function unmuteEqForPlay() {
+  if (eqSuspendTimer) { clearTimeout(eqSuspendTimer); eqSuspendTimer = null; }
+  if (!eqAudioCtx) return;
+  const rampUp = () => {
+    if (!eqAudioCtx || !eqPlayGate) return;
+    try {
+      const now = eqAudioCtx.currentTime;
+      eqPlayGate.gain.cancelScheduledValues(now);
+      eqPlayGate.gain.setValueAtTime(eqPlayGate.gain.value, now);
+      eqPlayGate.gain.linearRampToValueAtTime(1.0, now + 0.018);
+    } catch (e) {}
+  };
+  if (eqAudioCtx.state === 'suspended') {
+    eqAudioCtx.resume().then(() => {
+      if (player && !player.paused && !player.ended) rampUp();
+    }).catch(() => {});
+  } else {
+    rampUp();
+  }
+}
+
+function ensureEqReady(startingPlay = false) {
   if (!eqEnabled) return;
   try {
+    const isPlayingNow = Boolean(startingPlay || (player && !player.paused && !player.ended));
     if (!eqConnectedToCurrentPlayer) {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       eqAudioCtx = new AudioContextClass({ latencyHint: 'playback' });
@@ -9117,11 +9171,14 @@ function ensureEqReady() {
       eqLimiter.release.value = 0.16;
 
       eqShaper = eqAudioCtx.createWaveShaper();
-      eqShaper.curve = buildSoftClipCurve(0.89125, 0.985, 4096);
+      eqShaper.curve = buildSoftClipCurve(0.89125, 0.985, 4097);
       eqShaper.oversample = 'none';
 
       eqMaster = eqAudioCtx.createGain();
       eqMaster.gain.value = appVolumePct / 100.0;
+
+      eqPlayGate = eqAudioCtx.createGain();
+      eqPlayGate.gain.value = isPlayingNow ? 1.0 : 0.0;
 
       // Mid/Side Zang-Focus / Meespeel-matrix (100% transparant bij normaal/0%)
       window.msNodes = (function buildMsMatrix(ctx) {
@@ -9190,7 +9247,8 @@ function ensureEqReady() {
       eqLimiter.connect(eqShaper);
       eqShaper.connect(window.msNodes.split);
       window.msNodes.merge.connect(eqMaster);
-      eqMaster.connect(eqAudioCtx.destination);
+      eqMaster.connect(eqPlayGate);
+      eqPlayGate.connect(eqAudioCtx.destination);
       // Sluit alle live studio-meters aan VÓÓR eqMaster (pre-fader), zodat een lager speler-volume
       // nooit de LUFS-, RTA-, Dynamiek-, Cymatics- of andere schermen platdrukt!
       window.msNodes.merge.connect(window.eqCymAnalyser);
@@ -9203,11 +9261,16 @@ function ensureEqReady() {
     applyEqFilterValues();
     if (typeof applyVocalMidSideNow === 'function') applyVocalMidSideNow();
     applyEffectiveVolume();
-    if (eqAudioCtx && eqAudioCtx.state === 'suspended') eqAudioCtx.resume().catch(() => {});
+    if (isPlayingNow) {
+      unmuteEqForPlay();
+    } else {
+      muteEqForPause();
+    }
   } catch (e) {}
 }
 
 function disconnectEqForHardwareBypass() {
+  if (eqSuspendTimer) { clearTimeout(eqSuspendTimer); eqSuspendTimer = null; }
   if (!eqConnectedToCurrentPlayer && !eqAudioCtx) return;
   const oldPlayer = player;
   const hadSrc = Boolean(oldPlayer.getAttribute('src'));
@@ -9220,7 +9283,7 @@ function disconnectEqForHardwareBypass() {
     window.msNodes.all.forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} });
   }
   window.msNodes = null;
-  [eqSource, eqHeadroom, eqPreamp, eqLimiter, eqShaper, eqMaster, window.eqRawAnalyser, window.eqCymAnalyser, window.eqStereoSplitter, window.eqStereoL, window.eqStereoR].forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} });
+  [eqSource, eqHeadroom, eqPreamp, eqLimiter, eqShaper, eqMaster, eqPlayGate, window.eqRawAnalyser, window.eqCymAnalyser, window.eqStereoSplitter, window.eqStereoL, window.eqStereoR].forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} });
   window.eqRawAnalyser = null;
   window.eqCymAnalyser = null;
   window.eqStereoSplitter = null;
@@ -9228,7 +9291,7 @@ function disconnectEqForHardwareBypass() {
   window.eqStereoR = null;
   eqFilters.forEach((f) => { try { f.disconnect(); } catch (e) {} });
   if (eqAudioCtx) { const c = eqAudioCtx; eqAudioCtx = null; try { c.close(); } catch (e) {} }
-  eqSource = eqHeadroom = eqPreamp = eqLimiter = eqShaper = eqMaster = null;
+  eqSource = eqHeadroom = eqPreamp = eqLimiter = eqShaper = eqMaster = eqPlayGate = null;
   eqFilters = [];
   eqConnectedToCurrentPlayer = false;
 
