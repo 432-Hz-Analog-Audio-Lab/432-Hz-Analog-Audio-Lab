@@ -1346,7 +1346,26 @@
       bottom: -1px;
       width: 2px;
       transform: translateX(-50%);
-      background: rgba(148, 163, 184, 0.5);
+      background: rgba(148, 163, 184, 0.45);
+    }
+    .raw-input-mark {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      width: 2px;
+      transform: translateX(-50%);
+      border-radius: 1px;
+      pointer-events: none;
+    }
+    .raw-input-mark.m432 {
+      left: 16.67%;
+      background: rgba(52, 211, 153, 0.88);
+      box-shadow: 0 0 6px rgba(52, 211, 153, 0.55);
+    }
+    .raw-input-mark.m440 {
+      left: 83.33%;
+      background: rgba(56, 189, 248, 0.88);
+      box-shadow: 0 0 6px rgba(56, 189, 248, 0.55);
     }
     .raw-input-dot {
       position: absolute;
@@ -1396,12 +1415,18 @@
       100% { transform: translate(-50%, -50%) scale(1.0); }
     }
     .raw-input-scale {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.67rem;
+      position: relative;
+      height: 14px;
+      font-size: 0.66rem;
       color: #94a3b8;
       margin-bottom: 4px;
     }
+    .raw-input-scale .sc { position: absolute; top: 0; white-space: nowrap; }
+    .raw-input-scale .sc-430 { left: 0; opacity: 0.62; }
+    .raw-input-scale .sc-432 { left: 16.67%; transform: translateX(-50%); color: #6ee7b7; font-weight: 700; }
+    .raw-input-scale .sc-436 { left: 50%; transform: translateX(-50%); opacity: 0.72; }
+    .raw-input-scale .sc-440 { left: 83.33%; transform: translateX(-50%); color: #7dd3fc; font-weight: 700; }
+    .raw-input-scale .sc-442 { right: 0; opacity: 0.62; }
     .raw-output-block {
       margin-top: 7px;
       padding-top: 7px;
@@ -2745,7 +2770,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.66</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.67</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -2806,13 +2831,17 @@
             </span>
           </div>
           <div class="raw-input-bar">
+            <div class="raw-input-mark m432"></div>
             <div class="raw-input-mid"></div>
+            <div class="raw-input-mark m440"></div>
             <div id="rawInputDot" class="raw-input-dot"></div>
           </div>
           <div class="raw-input-scale">
-            <span>432 Hz</span>
-            <span>436 Hz</span>
-            <span>440 Hz</span>
+            <span class="sc sc-430">430</span>
+            <span class="sc sc-432">432 Hz</span>
+            <span class="sc sc-436">436</span>
+            <span class="sc sc-440">440 Hz</span>
+            <span class="sc sc-442">442</span>
           </div>
           <div class="raw-output-block">
             <div class="raw-input-head" style="margin-bottom:4px;">
@@ -2823,13 +2852,17 @@
               </span>
             </div>
             <div class="raw-input-bar">
+              <div class="raw-input-mark m432"></div>
               <div class="raw-input-mid"></div>
+              <div class="raw-input-mark m440"></div>
               <div id="rawOutputDot" class="raw-input-dot"></div>
             </div>
             <div class="raw-input-scale">
-              <span>432 Hz</span>
-              <span>436 Hz</span>
-              <span>440 Hz</span>
+              <span class="sc sc-430">430</span>
+              <span class="sc sc-432">432 Hz</span>
+              <span class="sc sc-436">436</span>
+              <span class="sc sc-440">440 Hz</span>
+              <span class="sc sc-442">442</span>
             </div>
           </div>
           <div id="rawInputDetails" class="raw-input-details" data-t="raw_idle_det">Meet automatisch stil het hele originele audiobestand.</div>
@@ -8116,6 +8149,100 @@ function stopRawDotFluctuation() {
   }
 }
 
+let liveOutAnchorHz = 432.0;
+let liveOutAnchorActive = false;
+let liveOutFluctSmoothHz = 0.0;
+let liveOutLastFluctMs = 0;
+
+function hzToRawBarPct(hz) {
+  return Math.max(2, Math.min(98, ((hz - 430.0) / 12.0) * 100));
+}
+
+function resetLiveOutputFluctuationToAnchor() {
+  liveOutFluctSmoothHz = 0.0;
+  if (!liveOutAnchorActive) return;
+  const outHzEl = document.getElementById('rawOutputHz');
+  const outDotEl = document.getElementById('rawOutputDot');
+  if (outDotEl) outDotEl.style.left = `${hzToRawBarPct(liveOutAnchorHz).toFixed(2)}%`;
+  if (outHzEl) {
+    outHzEl.textContent = Math.abs(liveOutAnchorHz - 432.0) <= 0.15
+      ? '432.0 Hz'
+      : `~${liveOutAnchorHz.toFixed(1)} Hz`;
+  }
+}
+
+function updateLiveOutputFluctuation(binsDb, sr, tsMs) {
+  if (!liveOutAnchorActive || !binsDb || !binsDb.length || !sr) return;
+  if (lastRawMeterState === 'measuring' && !(typeof micStream !== 'undefined' && micStream && liveInputKind === 'pc' && userMode !== 'direct')) return;
+  const nowMs = tsMs || performance.now();
+  if (nowMs - liveOutLastFluctMs < 130) return;
+  liveOutLastFluctMs = nowMs;
+
+  const fftN = binsDb.length * 2;
+  const binHz = sr / fftN;
+  const minB = Math.max(6, Math.ceil(105.0 / binHz));
+  const maxB = Math.min(binsDb.length - 6, Math.floor(2200.0 / binHz));
+
+  let maxDb = -120;
+  for (let b = minB; b <= maxB; b++) {
+    if (binsDb[b] > maxDb) maxDb = binsDb[b];
+  }
+
+  let targetDeltaHz = 0.0;
+  if (isFinite(maxDb) && maxDb >= -78) {
+    const peaks = [];
+    for (let b = minB; b < maxB; b++) {
+      const db = binsDb[b];
+      if (db < maxDb - 24) continue;
+      const localAvg = (binsDb[b - 5] + binsDb[b - 4] + binsDb[b + 4] + binsDb[b + 5]) * 0.25;
+      if (db > binsDb[b - 1] && db >= binsDb[b + 1] && db > localAvg + 2.2) {
+        const a = binsDb[b - 1], g = binsDb[b + 1];
+        const den = a - 2 * db + g;
+        const delta = Math.abs(den) > 1e-6 ? Math.max(-0.5, Math.min(0.5, (0.5 * (a - g)) / den)) : 0;
+        const freq = (b + delta) * binHz;
+        if (freq >= 100 && freq <= 2300) {
+          peaks.push({ freq, db });
+        }
+      }
+    }
+    if (peaks.length > 0) {
+      peaks.sort((x, y) => y.db - x.db);
+      const top = peaks.slice(0, 6);
+      let wSum = 0, cSum = 0;
+      const refA4 = liveOutAnchorHz;
+      for (const pk of top) {
+        const midi = 69 + 12 * Math.log2(pk.freq / refA4);
+        const centsOff = (midi - Math.round(midi)) * 100;
+        // Alleen natuurlijke muzikale micro-fluctuaties rond de toon (±22 cents) meenemen
+        if (Math.abs(centsOff) <= 22) {
+          const w = Math.pow(10, (pk.db - maxDb) / 24);
+          cSum += centsOff * w;
+          wSum += w;
+        }
+      }
+      if (wSum > 1e-6) {
+        const avgCents = cSum / wSum;
+        const rawDelta = refA4 * (Math.pow(2, avgCents / 1200) - 1);
+        targetDeltaHz = Math.max(-1.6, Math.min(1.6, rawDelta));
+      }
+    }
+  }
+
+  // Organische, vloeiende demping (ademt rustig mee met de muziek, zakt op stilte terug naar het ankerpunt)
+  liveOutFluctSmoothHz = liveOutFluctSmoothHz * 0.72 + targetDeltaHz * 0.28;
+  if (Math.abs(liveOutFluctSmoothHz) < 0.03) liveOutFluctSmoothHz = 0.0;
+
+  const displayHz = liveOutAnchorHz + liveOutFluctSmoothHz;
+  const outHzEl = document.getElementById('rawOutputHz');
+  const outDotEl = document.getElementById('rawOutputDot');
+  if (outDotEl) outDotEl.style.left = `${hzToRawBarPct(displayHz).toFixed(2)}%`;
+  if (outHzEl) {
+    outHzEl.textContent = (Math.abs(liveOutAnchorHz - 432.0) <= 0.15 && Math.abs(liveOutFluctSmoothHz) < 0.06)
+      ? '432.0 Hz'
+      : `${displayHz.toFixed(1)} Hz`;
+  }
+}
+
 function startRawDotFluctuation(dotEl, hzEl, outDotEl) {
   stopRawDotFluctuation();
   rawMeterFluctStep = 0;
@@ -8193,9 +8320,15 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
       badgeEl.textContent = T('live_pc_src_badge');
       dotEl.style.left = '50%';
       if (userMode !== 'direct') {
-        if (outHzEl) { outHzEl.textContent = '432.0 Hz'; outHzEl.classList.add('is-432'); }
+        liveOutAnchorHz = 432.0;
+        liveOutAnchorActive = true;
+        const dispHz = liveOutAnchorHz + liveOutFluctSmoothHz;
+        if (outHzEl) {
+          outHzEl.textContent = Math.abs(liveOutFluctSmoothHz) < 0.06 ? '432.0 Hz' : `${dispHz.toFixed(1)} Hz`;
+          outHzEl.classList.add('is-432');
+        }
         if (outBadgeEl) { outBadgeEl.textContent = T('live_pc_out_432'); outBadgeEl.classList.add('is-432'); }
-        if (outDotEl) { outDotEl.style.left = '2%'; outDotEl.classList.add('active', 'is-432'); }
+        if (outDotEl) { outDotEl.style.left = `${hzToRawBarPct(dispHz).toFixed(2)}%`; outDotEl.classList.add('active', 'is-432'); }
         detEl.textContent = T('live_pc_det_active');
         return;
       }
@@ -8229,6 +8362,8 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
   rawMeterScanStartedAt = 0;
 
   if (!res || res.silent) {
+    liveOutAnchorActive = false;
+    liveOutFluctSmoothHz = 0.0;
     hzEl.textContent = '— Hz';
     badgeEl.textContent = res && res.silent ? T('raw_silent') : T('raw_wait');
     dotEl.style.left = '50%';
@@ -8242,7 +8377,7 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
   const isLive = Boolean(res.isLiveMonitor);
   const isLivePc = isLive && res.liveKind === 'pc';
   const a4 = typeof res.estA4 === 'number' ? res.estA4 : (res.tuning === '440' ? 440.0 : 432.0);
-  const pct = Math.max(2, Math.min(98, ((a4 - 432.0) / 8.0) * 100));
+  const pct = hzToRawBarPct(a4);
   const isUncertain = res.confidence === 'low';
   const cls = isUncertain ? 'is-uncertain' : (res.tuning === '440' ? 'is-440' : 'is-432');
 
@@ -8273,7 +8408,8 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
     badgeEl.classList.add(cls);
   }
 
-  // Output balkje: altijd 432.0 Hz (groen) behalve bij Direct 1:1 (of wanneer halve tonen verschoven zijn)
+  // Output balkje: anker op 432.0 Hz (groen) behalve bij Direct 1:1 (of halve tonen),
+  // met behoud van echte natuurlijke live fluctuaties rondom het ankerpunt tijdens het spelen!
   if (outHzEl && outBadgeEl && outDotEl) {
     const semiMult = (!isLive && typeof practiceSemitones === 'number' && practiceSemitones !== 0) ? Math.pow(2, practiceSemitones / 12) : 1.0;
     const isLiveMicOnly = isLive && !isLivePc;
@@ -8281,14 +8417,22 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
     const outA4 = force432Output
       ? 432.0
       : (isLive ? a4 : ((activeRoute === 'convert' ? (a4 * activeRatio) : a4) * semiMult));
-    const outPct = Math.max(2, Math.min(98, ((outA4 - 432.0) / 8.0) * 100));
+    const anchorChanged = Math.abs(liveOutAnchorHz - outA4) > 0.25;
+    liveOutAnchorHz = outA4;
+    liveOutAnchorActive = true;
+    if (anchorChanged) liveOutFluctSmoothHz = 0.0;
+    const playingNow = Boolean((typeof micStream !== 'undefined' && micStream) || (player && !player.paused && !player.ended));
+    const dispA4 = playingNow ? (outA4 + liveOutFluctSmoothHz) : outA4;
+    const outPct = hzToRawBarPct(dispA4);
     const isExact432 = force432Output || Math.abs(outA4 - 432.0) <= 0.15;
     const outCls = isExact432 || Math.abs(outA4 - 432.0) <= 2.2
       ? 'is-432'
       : (Math.abs(outA4 - 440.0) <= 2.2 ? 'is-440' : 'is-uncertain');
-    outHzEl.textContent = isExact432 ? '432.0 Hz' : `~${outA4.toFixed(1)} Hz`;
+    outHzEl.textContent = (isExact432 && (!playingNow || Math.abs(liveOutFluctSmoothHz) < 0.06))
+      ? '432.0 Hz'
+      : `${dispA4.toFixed(1)} Hz`;
     outHzEl.classList.add(outCls);
-    outDotEl.style.left = isExact432 ? '2%' : `${outPct.toFixed(1)}%`;
+    outDotEl.style.left = `${outPct.toFixed(2)}%`;
     outDotEl.classList.add('active', outCls);
     if (isLive) {
       const liveLbl = res.liveKind === 'pc'
@@ -9265,6 +9409,7 @@ function bindPlayerEvents(el) {
     if (el !== player) return;
     playPauseBtn.textContent = T('btn_play');
     muteEqForPause();
+    if (typeof resetLiveOutputFluctuationToAnchor === 'function') resetLiveOutputFluctuationToAnchor();
   });
   el.addEventListener('ended', () => {
     if (el !== player) return;
@@ -11058,6 +11203,7 @@ function startMicHarmonicsLoop() {
         updatePitchTunerFromAnalyser(micAnalyser, micActualSampleRate);
       }
       feedLiveTuningFromFreqBins(freqBins, micActualSampleRate, ts);
+      updateLiveOutputFluctuation(freqBins, micActualSampleRate, ts);
     }
     micRafId = requestAnimationFrame(tick);
   };
@@ -13969,6 +14115,7 @@ function updateAllExtraVisualizers(tickNum) {
       updateChromaFromBins(res.bins, sr, isPanelVisible('studioPanelChroma') || tickNum % 5 === 3);
       updateTimbreFromBins(res.bins, sr, isPanelVisible('studioPanelTimbre') || tickNum % 6 === 2);
       if (tickNum % 6 === 0) maybeFallbackLiveRawMeter(res.bins, sr, rateScale);
+      updateLiveOutputFluctuation(res.bins, sr);
       const anaTd = new Float32Array(Math.min(1024, window.eqCymAnalyser.fftSize));
       window.eqCymAnalyser.getFloatTimeDomainData(anaTd);
       if (window.eqStereoL && window.eqStereoR) {
@@ -13995,6 +14142,7 @@ function updateAllExtraVisualizers(tickNum) {
         updateVuAndDynamics(live.bufL, live.bufR, srcName, tickNum);
         if (tickNum % 3 === 0 && live.domFreq > 55 && live.domFreq < 1800) updatePitchTunerHz(live.domFreq);
         if (tickNum % 6 === 0) maybeFallbackLiveRawMeter(live.bins, live.sr, rateScale);
+        updateLiveOutputFluctuation(live.bins, live.sr);
       }
     } else if (tr && tr.demoId === 'chladniSweep') {
       const curT = (isFinite(player.currentTime) ? player.currentTime : 0) * (usingPatchedWavSrc ? usingPatchedWavRatio : 1.0);
