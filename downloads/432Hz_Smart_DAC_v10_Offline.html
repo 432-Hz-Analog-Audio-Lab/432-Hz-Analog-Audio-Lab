@@ -7019,7 +7019,7 @@ function updateMediaPositionState() {
 
 let usingPatchedWavSrc = false;
 let activeDecoded432Track = null;
-const MAX_BROWSER_432_DECODE_BYTES = 22 * 1024 * 1024; // tot ~22 MB (alle normale MP3/M4A/OGG tracks)
+const MAX_BROWSER_432_DECODE_BYTES = 95 * 1024 * 1024; // tot ~95 MB (ook CD-kwaliteit FLAC-tracks tot ~14 min)
 const MAX_BROWSER_432_DECODE_FRAMES = 48000 * 60 * 14; // tot ~14 minuten (veilig voor telefoon-RAM)
 
 /**
@@ -7451,7 +7451,9 @@ async function setUserMode(mode) {
     } else if (tr) {
       if (tr.measuredResult) {
         const plan = resolveExact432FromResult(tr.measuredResult);
-        const forceConv = mode === 'convert' && plan.route === 'direct';
+        const hasKnownA4 = typeof tr.measuredResult.estA4 === 'number' && isFinite(tr.measuredResult.estA4);
+        // Trek een track die al exact 432,0 Hz is NOOIT nog een keer omlaag naar ~424 Hz!
+        const forceConv = mode === 'convert' && !hasKnownA4 && plan.route === 'direct';
         const useRoute = forceConv ? 'convert' : plan.route;
         const useRatio = forceConv ? RATIO_432 : plan.ratio;
         const useReason = forceConv ? T('rs_manual_convert') : plan.reason;
@@ -7674,7 +7676,7 @@ async function extractSamplesForAnalysis(file, deepScan) {
       return { samples: combined, sampleRate: parts[0].sampleRate };
     } catch (e) {}
   }
-  if (file.size > 25 * 1024 * 1024) return { tooLarge: true };
+  if (file.size > 120 * 1024 * 1024) return { tooLarge: true };
   const decoded = await decodeAudioSilently(await file.arrayBuffer());
   // Gebruik tot 90 seconden uit het originele bestand voor een stabiele meting over het hele nummer
   return audioBufferToMonoSlice(decoded, 0, Math.min(90, decoded.duration || 90));
@@ -7735,7 +7737,7 @@ async function analyzePcmSamples(samples, sampleRate, jobId) {
   }
   if (candidates.length === 0) return { silent: true, avgPower: null };
 
-  const targetFrames = 16;
+  const targetFrames = 24;
   let chosen;
   if (candidates.length <= targetFrames) {
     chosen = candidates;
@@ -7755,6 +7757,8 @@ async function analyzePcmSamples(samples, sampleRate, jobId) {
   const binHz = sampleRate / FFT_SIZE;
   const minBin = Math.max(3, Math.ceil(65.0 / binHz));
   const maxBin = Math.min(halfN - 4, Math.floor(2000.0 / binHz));
+  const histMinBin = Math.max(minBin + 2, Math.ceil(110.0 / binHz));
+  const histMaxBin = Math.min(halfN - 4, Math.floor(2400.0 / binHz));
 
   const avgPower = new Float64Array(halfN);
   const framePower = new Float64Array(halfN);
@@ -7762,14 +7766,47 @@ async function analyzePcmSamples(samples, sampleRate, jobId) {
   let votes432 = 0, votes440 = 0;
   const frameA4s = [];
 
+  // Circulair 1-cent tuning-histogram (-50..+49c t.o.v. A4=440 Hz) — 100% vrij van 436-Hz midden-bias!
+  const HIST_BINS = 100;
+  const tuningHist = new Float64Array(HIST_BINS);
+  const histSigma = 4.5;
+
   for (const frame of chosen) {
     if (typeof jobId === 'number' && jobId !== measureJobId) return null;
     for (let i = 0; i < FFT_SIZE; i++) { re[i] = samples[frame.pos + i] * HANN_WIN[i]; im[i] = 0; }
     fftRadix2(re, im);
+    let fMaxPow = 0;
     for (let b = 0; b < halfN; b++) {
       const p = re[b] * re[b] + im[b] * im[b];
       framePower[b] = p;
       avgPower[b] += p / chosen.length;
+      if (b >= histMinBin && b <= histMaxBin && p > fMaxPow) fMaxPow = p;
+    }
+    if (fMaxPow > 1e-12) {
+      const fMaxDb = 10 * Math.log10(fMaxPow);
+      for (let b = histMinBin; b < histMaxBin - 2; b++) {
+        const p = framePower[b];
+        if (p <= 0) continue;
+        const db = 10 * Math.log10(p);
+        if (db < fMaxDb - 24) continue;
+        const localAvg = (framePower[b - 3] + framePower[b - 2] + framePower[b + 2] + framePower[b + 3]) * 0.25;
+        if (p > framePower[b - 1] && p >= framePower[b + 1] && p > localAvg * 4.0) {
+          const alpha = 10 * Math.log10(Math.max(1e-18, framePower[b - 1]));
+          const gamma = 10 * Math.log10(Math.max(1e-18, framePower[b + 1]));
+          const denom = alpha - 2 * db + gamma;
+          const delta = Math.abs(denom) > 1e-6 ? Math.max(-0.5, Math.min(0.5, (0.5 * (alpha - gamma)) / denom)) : 0;
+          const freq = (b + delta) * binHz;
+          const midi440 = 69 + 12 * Math.log2(freq / 440.0);
+          const fracCents = (midi440 - Math.round(midi440)) * 100;
+          const w = Math.pow(p / fMaxPow, 0.35);
+          const center = Math.round(fracCents + 50);
+          for (let d = -14; d <= 14; d++) {
+            const bi = ((center + d) % HIST_BINS + HIST_BINS) % HIST_BINS;
+            const dist = (center + d) - (fracCents + 50);
+            tuningHist[bi] += w * Math.exp(-0.5 * dist * dist / (histSigma * histSigma));
+          }
+        }
+      }
     }
     const fScore = scoreSpectrumPower(framePower, binHz, minBin, maxBin);
     if (fScore && Math.min(fScore.dev432, fScore.dev440) <= 20.0) {
@@ -7789,13 +7826,31 @@ async function analyzePcmSamples(samples, sampleRate, jobId) {
     return { silent: false, tuning: '432', avgPower, reason: T('rs_nontonal'), framesUsed: chosen.length, votes432, votes440, confidence: 'low', estA4: null };
   }
 
-  // Gebruik mediaan van frame-A4 schattingen (ongevoelig voor losse uitschieters/vibrato!)
+  // Gebruik eerst het bias-vrije circulaire cent-histogram als er een duidelijke piek is,
+  // en val anders veilig terug op de mediaan van frame-A4 schattingen
   let estA4 = scored.estA4;
   if (frameA4s.length >= 3) {
     frameA4s.sort((a, b) => a - b);
     const mid = Math.floor(frameA4s.length / 2);
     estA4 = frameA4s.length % 2 === 1 ? frameA4s[mid] : (frameA4s[mid - 1] + frameA4s[mid]) * 0.5;
   }
+  let histBestB = 0, histBestV = -1, histAvgV = 0;
+  for (let b = 0; b < HIST_BINS; b++) {
+    histAvgV += tuningHist[b] / HIST_BINS;
+    if (tuningHist[b] > histBestV) { histBestV = tuningHist[b]; histBestB = b; }
+  }
+  const histSharp = histAvgV > 1e-9 ? (histBestV / histAvgV) : 0;
+  if (histSharp >= 1.55) {
+    const vL = tuningHist[(histBestB - 1 + HIST_BINS) % HIST_BINS];
+    const vC = tuningHist[histBestB];
+    const vR = tuningHist[(histBestB + 1) % HIST_BINS];
+    const den = vL - 2 * vC + vR;
+    const sub = Math.abs(den) > 1e-9 ? Math.max(-0.5, Math.min(0.5, (0.5 * (vL - vR)) / den)) : 0;
+    const peakCents = (histBestB + sub) - 50;
+    const histA4 = 440.0 * Math.pow(2, peakCents / 1200);
+    if (histA4 >= 424.0 && histA4 <= 452.0) estA4 = histA4;
+  }
+  const exactRatio = computeExact432Ratio(estA4);
 
   const { domFreq, domRatio, dev440, dev432 } = scored;
   const fStr = domFreq.toFixed(1);
@@ -7804,9 +7859,9 @@ async function analyzePcmSamples(samples, sampleRate, jobId) {
   const majorityRatio = totalVotes > 0 ? Math.max(votes432, votes440) / totalVotes : 0;
 
   let confidence = 'low';
-  if ((domRatio > 0.65 && Math.min(dev432, dev440) < 8.5) || (diffCents >= 8.0 && (totalVotes === 0 || majorityRatio >= 0.7))) {
+  if ((domRatio > 0.65 && Math.min(dev432, dev440) < 8.5) || histSharp >= 2.2 || (diffCents >= 8.0 && (totalVotes === 0 || majorityRatio >= 0.7))) {
     confidence = 'high';
-  } else if (diffCents >= 3.5 || (totalVotes >= 4 && majorityRatio >= 0.65)) {
+  } else if (histSharp >= 1.55 || diffCents >= 3.5 || (totalVotes >= 4 && majorityRatio >= 0.65)) {
     confidence = 'medium';
   }
 
@@ -7816,6 +7871,7 @@ async function analyzePcmSamples(samples, sampleRate, jobId) {
     dev432,
     dev440,
     estA4,
+    exactRatio,
     votes432,
     votes440,
     framesUsed: chosen.length,
@@ -10683,7 +10739,7 @@ async function buildCymaticsTimelineForTrack(track) {
   const nameLower = (file.name || '').toLowerCase();
   const isWav = nameLower.endsWith('.wav') || file.type === 'audio/wav' || file.type === 'audio/x-wav';
   if (!isWav) {
-    if (file.size > 25 * 1024 * 1024) return;
+    if (file.size > 120 * 1024 * 1024) return;
     track._cymLoading = true;
     try {
       const decoded = await decodeAudioSilently(await file.arrayBuffer());
@@ -13532,7 +13588,9 @@ async function setAbCompare(side) {
     await applyRoute('direct', T('rs_manual_direct'), true, 1.0);
   } else {
     let ratio = abSavedRatio;
-    if (tr && tr.measuredResult && tr.measuredResult.exactRatio && Math.abs(tr.measuredResult.exactRatio - 1.0) > 1e-4) {
+    if (tr && tr.measuredResult && typeof tr.measuredResult.estA4 === 'number' && isFinite(tr.measuredResult.estA4)) {
+      ratio = computeExact432Ratio(tr.measuredResult.estA4);
+    } else if (tr && tr.measuredResult && tr.measuredResult.exactRatio && Math.abs(tr.measuredResult.exactRatio - 1.0) > 1e-4) {
       ratio = tr.measuredResult.exactRatio;
     } else if (testOsc && testOsc._baseFreq) {
       ratio = computeExact432Ratio(testOsc._baseFreq);
@@ -13540,7 +13598,11 @@ async function setAbCompare(side) {
       ratio = RATIO_432;
     }
     abSavedRatio = ratio;
-    await applyRoute('convert', T('rs_manual_convert'), true, ratio);
+    if (Math.abs(ratio - 1.0) <= 1e-4) {
+      await applyRoute('direct', T('rs_exact_already_432', { a4: tr.measuredResult.estA4.toFixed(1) }), true, 1.0);
+    } else {
+      await applyRoute('convert', T('rs_manual_convert'), true, ratio);
+    }
   }
   if (tr && !tr.measuredResult) {
     measureRawInputDisplayOnly(tr);
@@ -15205,7 +15267,7 @@ async function buildTrackOverviewWave(track) {
 
   const cols = 320;
   try {
-    if (track.file && track.file.size <= 38 * 1024 * 1024) {
+    if (track.file && track.file.size <= 120 * 1024 * 1024) {
       const ab = await track.file.arrayBuffer();
       if (currentTrackIndex < 0 || playlist[currentTrackIndex] !== track) return;
       const dec = await decodeAudioSilently(ab.slice(0));
