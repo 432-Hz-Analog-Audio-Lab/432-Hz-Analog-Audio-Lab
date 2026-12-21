@@ -2770,7 +2770,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.67</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.68</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -7618,6 +7618,9 @@ async function setUserMode(mode) {
   userMode = mode;
   try { localStorage.setItem('smart_dac_432_mode', mode); } catch (e) {}
   cancelMeasurement();
+  if (mode === 'convert' && typeof resetLiveOutputFluctuationToAnchor === 'function') {
+    liveOutFluctSmoothHz = 0.0;
+  }
 
   // Als Live PC-Geluid actief is, werk direct het Afstemmings-Modus schermpje én de PipeWire Smart DAC bij!
   if (typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc') {
@@ -8173,6 +8176,10 @@ function resetLiveOutputFluctuationToAnchor() {
 
 function updateLiveOutputFluctuation(binsDb, sr, tsMs) {
   if (!liveOutAnchorActive || !binsDb || !binsDb.length || !sr) return;
+  if (userMode === 'convert' && !(typeof practiceSemitones === 'number' && practiceSemitones !== 0)) {
+    if (liveOutFluctSmoothHz !== 0.0) resetLiveOutputFluctuationToAnchor();
+    return;
+  }
   if (lastRawMeterState === 'measuring' && !(typeof micStream !== 'undefined' && micStream && liveInputKind === 'pc' && userMode !== 'direct')) return;
   const nowMs = tsMs || performance.now();
   if (nowMs - liveOutLastFluctMs < 130) return;
@@ -8322,9 +8329,11 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
       if (userMode !== 'direct') {
         liveOutAnchorHz = 432.0;
         liveOutAnchorActive = true;
-        const dispHz = liveOutAnchorHz + liveOutFluctSmoothHz;
+        const lockExact = userMode === 'convert';
+        if (lockExact) liveOutFluctSmoothHz = 0.0;
+        const dispHz = lockExact ? 432.0 : (liveOutAnchorHz + liveOutFluctSmoothHz);
         if (outHzEl) {
-          outHzEl.textContent = Math.abs(liveOutFluctSmoothHz) < 0.06 ? '432.0 Hz' : `${dispHz.toFixed(1)} Hz`;
+          outHzEl.textContent = (lockExact || Math.abs(liveOutFluctSmoothHz) < 0.06) ? '432.0 Hz' : `${dispHz.toFixed(1)} Hz`;
           outHzEl.classList.add('is-432');
         }
         if (outBadgeEl) { outBadgeEl.textContent = T('live_pc_out_432'); outBadgeEl.classList.add('is-432'); }
@@ -8420,15 +8429,16 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
     const anchorChanged = Math.abs(liveOutAnchorHz - outA4) > 0.25;
     liveOutAnchorHz = outA4;
     liveOutAnchorActive = true;
-    if (anchorChanged) liveOutFluctSmoothHz = 0.0;
+    const lockExactConvert = (userMode === 'convert') && semiMult === 1.0 && !isLiveMicOnly;
+    if (anchorChanged || lockExactConvert) liveOutFluctSmoothHz = 0.0;
     const playingNow = Boolean((typeof micStream !== 'undefined' && micStream) || (player && !player.paused && !player.ended));
-    const dispA4 = playingNow ? (outA4 + liveOutFluctSmoothHz) : outA4;
+    const dispA4 = (playingNow && !lockExactConvert) ? (outA4 + liveOutFluctSmoothHz) : outA4;
     const outPct = hzToRawBarPct(dispA4);
     const isExact432 = force432Output || Math.abs(outA4 - 432.0) <= 0.15;
     const outCls = isExact432 || Math.abs(outA4 - 432.0) <= 2.2
       ? 'is-432'
       : (Math.abs(outA4 - 440.0) <= 2.2 ? 'is-440' : 'is-uncertain');
-    outHzEl.textContent = (isExact432 && (!playingNow || Math.abs(liveOutFluctSmoothHz) < 0.06))
+    outHzEl.textContent = (isExact432 && (lockExactConvert || !playingNow || Math.abs(liveOutFluctSmoothHz) < 0.06))
       ? '432.0 Hz'
       : `${dispA4.toFixed(1)} Hz`;
     outHzEl.classList.add(outCls);
