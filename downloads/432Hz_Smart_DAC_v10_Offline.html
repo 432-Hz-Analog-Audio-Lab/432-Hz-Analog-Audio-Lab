@@ -2745,7 +2745,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.64</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.65</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -3046,7 +3046,7 @@
         <input type="file" id="audioFileInput" accept="audio/*" multiple style="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0.001;overflow:hidden;" />
         <input type="file" id="addFileInput" accept="audio/*" multiple style="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0.001;overflow:hidden;" />
         <div class="live-pc-row" id="livePcRow" style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="livePcBtn" class="mini-btn" style="flex:1;min-width:190px;padding:8px 12px;font-size:0.82rem;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-weight:700;" onclick="toggleLivePcAudio()">🖥️ Live PC-Geluid (YouTube / Spotify / PC)</button>
+          <button type="button" id="livePcBtn" class="mini-btn" style="flex:1;min-width:190px;padding:8px 12px;font-size:0.82rem;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-weight:700;" onclick="toggleLivePcAudio()" data-t="live_pc_btn">🖥️ Live PC-Geluid (YouTube / Spotify / PC)</button>
         </div>
         <div id="livePcStatus" style="display:none;margin-top:6px;padding:7px 10px;border-radius:8px;font-size:0.76rem;line-height:1.35;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;"></div>
         <div class="subtitle" style="margin-top:8px; margin-bottom:4px;" data-t-html="pick_tip"></div>
@@ -4748,6 +4748,30 @@ const I18N = {
     ex9_inphase: '✅ In Fase',
     ex9_outphase: '⚠ Uit Fase',
     ex9_idle: 'Test kamer-akoestiek, gehoorgrens of of links/rechts goed aangesloten zijn.',
+    live_pc_btn: '🖥️ Live PC-Geluid (YouTube / Spotify / PC)',
+    live_pc_btn_stop: '🟢 Live PC-Geluid actief — Klik om te stoppen',
+    live_pc_short: '🖥️ Live PC-Geluid',
+    live_pc_via_dac: 'via systeem-DAC',
+    live_pc_src_badge: '🖥️ PC-bron',
+    live_pc_out_432: '🖥️ Live 432 Hz (Systeem-DAC)',
+    live_pc_out_dir: '🖥️ Direct 1:1 (~{hz} Hz)',
+    live_pc_det_active: '🖥️ Live PC-geluid actief via jouw systeem 432 Hz Smart DAC (alle 16 schermen bewegen live mee).',
+    live_pc_det_dir: '🖥️ Direct 1:1 — meet live het binnenkomende PC-geluid...',
+    live_pc_det_dir_sig: '🖥️ Direct 1:1 — toont het live binnenkomende signaal.',
+    live_pc_det_432_live: '🖥️ Live PC-geluid klinkt op ~{hz} Hz (432 Hz actief via je systeem-DAC!)',
+    live_pc_det_other_live: '🖥️ Live PC-geluid gemeten op ~{hz} Hz (afwijking t.o.v. 432 Hz: {dev}c)',
+    live_pc_st_title_432: '🖥️ Live PC-Geluid actief — Output 432.0 Hz',
+    live_pc_st_title_dir: '🖥️ Live PC-Geluid actief (Direct 1:1)',
+    live_pc_st_title_dir_hz: '🖥️ Live PC-Geluid actief (Direct 1:1 • ~{hz} Hz)',
+    live_pc_badge_432: '🖥️ LIVE PC-GELUID • 432.0 Hz ✓',
+    live_pc_badge_dir: '🖥️ LIVE PC-GELUID • Direct 1:1',
+    live_pc_badge_dir_hz: '🖥️ LIVE PC-GELUID (1:1) • ~{hz} Hz',
+    live_pc_eq_bridge: ' • 🎛️ 10-bands PipeWire EQ & Afstemmings-Modus live gekoppeld!',
+    live_pc_connected: '🖥️ Live verbonden met "{lbl}" ({sr} kHz {ch}) — Alle 16 schermen bewegen nu live mee met YouTube, Spotify & al je PC-geluid (0% echo){eq}',
+    live_pc_wrong_dev: '⚠️ Verbonden met "{lbl}" ({sr} kHz {ch}). Kies in het browser-icoontje linksboven de ingang "432 Hz Studio — Live PC-Geluid" om al je PC-geluid live te zien!',
+    live_pc_https_err: '⚠️ Live PC-geluid werkt alleen via https:// of localhost (niet via een los file:// bestand).',
+    live_mic_badge: '🎤 Live microfoon',
+    live_mic_det: '🎤 Live microfoon gemeten op ~{hz} Hz',
     ex9_st_pink: '🌸 Roze ruis actief (gelijke energie per octaaf — ideaal voor speaker- & ruimtecheck)',
     ex9_st_brown: '🟤 Bruine ruis actief (diep en rustgevend, warm laag)',
     ex9_st_sweep: '📈 Langzame sweep 20 Hz → 20 kHz actief (versleep de schuif om een frequentie vast te houden)',
@@ -5222,6 +5246,30 @@ const I18N = {
     ex9_inphase: '✅ In Phase',
     ex9_outphase: '⚠ Out of Phase',
     ex9_idle: 'Test room acoustics, hearing range, or Left/Right speaker polarity.',
+    live_pc_btn: '🖥️ Live PC Audio (YouTube / Spotify / PC)',
+    live_pc_btn_stop: '🟢 Live PC Audio active — Click to stop',
+    live_pc_short: '🖥️ Live PC Audio',
+    live_pc_via_dac: 'via system DAC',
+    live_pc_src_badge: '🖥️ PC source',
+    live_pc_out_432: '🖥️ Live 432 Hz (System DAC)',
+    live_pc_out_dir: '🖥️ Direct 1:1 (~{hz} Hz)',
+    live_pc_det_active: '🖥️ Live PC audio active via your system 432 Hz Smart DAC (all 16 live screens respond in real time).',
+    live_pc_det_dir: '🖥️ Direct 1:1 — measuring incoming PC audio live...',
+    live_pc_det_dir_sig: '🖥️ Direct 1:1 — showing live incoming signal.',
+    live_pc_det_432_live: '🖥️ Live PC audio plays at ~{hz} Hz (432 Hz active via your system DAC!)',
+    live_pc_det_other_live: '🖥️ Live PC audio measured at ~{hz} Hz (deviation from 432 Hz: {dev}c)',
+    live_pc_st_title_432: '🖥️ Live PC Audio active — Output 432.0 Hz',
+    live_pc_st_title_dir: '🖥️ Live PC Audio active (Direct 1:1)',
+    live_pc_st_title_dir_hz: '🖥️ Live PC Audio active (Direct 1:1 • ~{hz} Hz)',
+    live_pc_badge_432: '🖥️ LIVE PC AUDIO • 432.0 Hz ✓',
+    live_pc_badge_dir: '🖥️ LIVE PC AUDIO • Direct 1:1',
+    live_pc_badge_dir_hz: '🖥️ LIVE PC AUDIO (1:1) • ~{hz} Hz',
+    live_pc_eq_bridge: ' • 🎛️ 10-band PipeWire EQ & Tuning Mode linked live!',
+    live_pc_connected: '🖥️ Live connected to "{lbl}" ({sr} kHz {ch}) — All 16 screens now move live with YouTube, Spotify & all PC audio (0% echo){eq}',
+    live_pc_wrong_dev: '⚠️ Connected to "{lbl}" ({sr} kHz {ch}). Select "432 Hz Studio — Live PC-Geluid" in the browser icon at top-left to visualize all PC audio live!',
+    live_pc_https_err: '⚠️ Live PC audio only works over https:// or localhost (not from a local file:// file).',
+    live_mic_badge: '🎤 Live microphone',
+    live_mic_det: '🎤 Live microphone measured at ~{hz} Hz',
     ex9_st_pink: '🌸 Pink noise active (equal energy per octave — ideal for speaker & room checks)',
     ex9_st_brown: '🟤 Brown noise active (deep, warm & soothing low end)',
     ex9_st_sweep: '📈 Slow 20 Hz → 20 kHz sweep active (drag slider to hold any frequency)',
@@ -5690,6 +5738,30 @@ const I18N = {
     ex9_inphase: '✅ In Phase',
     ex9_outphase: '⚠ Gegenphase',
     ex9_idle: 'Teste Raumakustik, Hörgrenze oder Links/Rechts-Anschluss.',
+    live_pc_btn: '🖥️ Live-PC-Audio (YouTube / Spotify / PC)',
+    live_pc_btn_stop: '🟢 Live-PC-Audio aktiv — Zum Stoppen klicken',
+    live_pc_short: '🖥️ Live-PC-Audio',
+    live_pc_via_dac: 'über System-DAC',
+    live_pc_src_badge: '🖥️ PC-Quelle',
+    live_pc_out_432: '🖥️ Live 432 Hz (System-DAC)',
+    live_pc_out_dir: '🖥️ Direkt 1:1 (~{hz} Hz)',
+    live_pc_det_active: '🖥️ Live-PC-Audio aktiv über deinen 432-Hz-System-DAC (alle 16 Anzeigen laufen live mit).',
+    live_pc_det_dir: '🖥️ Direkt 1:1 — misst eingehendes PC-Audio live...',
+    live_pc_det_dir_sig: '🖥️ Direkt 1:1 — zeigt das eingehende Live-Signal.',
+    live_pc_det_432_live: '🖥️ Live-PC-Audio klingt bei ~{hz} Hz (432 Hz über System-DAC aktiv!)',
+    live_pc_det_other_live: '🖥️ Live-PC-Audio gemessen bei ~{hz} Hz (Abweichung zu 432 Hz: {dev}c)',
+    live_pc_st_title_432: '🖥️ Live-PC-Audio aktiv — Ausgang 432.0 Hz',
+    live_pc_st_title_dir: '🖥️ Live-PC-Audio aktiv (Direkt 1:1)',
+    live_pc_st_title_dir_hz: '🖥️ Live-PC-Audio aktiv (Direkt 1:1 • ~{hz} Hz)',
+    live_pc_badge_432: '🖥️ LIVE-PC-AUDIO • 432.0 Hz ✓',
+    live_pc_badge_dir: '🖥️ LIVE-PC-AUDIO • Direkt 1:1',
+    live_pc_badge_dir_hz: '🖥️ LIVE-PC-AUDIO (1:1) • ~{hz} Hz',
+    live_pc_eq_bridge: ' • 🎛️ 10-Band-PipeWire-EQ & Stimmungsmodus live gekoppelt!',
+    live_pc_connected: '🖥️ Live verbunden mit "{lbl}" ({sr} kHz {ch}) — Alle 16 Anzeigen reagieren live auf YouTube, Spotify & alles PC-Audio (0% Echo){eq}',
+    live_pc_wrong_dev: '⚠️ Verbunden mit "{lbl}" ({sr} kHz {ch}). Wähle oben links im Browser-Symbol "432 Hz Studio — Live PC-Geluid" für Live-PC-Audio!',
+    live_pc_https_err: '⚠️ Live-PC-Audio funktioniert nur über https:// oder localhost (nicht über eine lokale file://-Datei).',
+    live_mic_badge: '🎤 Live-Mikrofon',
+    live_mic_det: '🎤 Live-Mikrofon gemessen bei ~{hz} Hz',
     ex9_st_pink: '🌸 Rosa Rauschen aktiv (ideal für Lautsprecher- & Raumtest)',
     ex9_st_brown: '🟤 Braunes Rauschen aktiv (tief und beruhigend)',
     ex9_st_sweep: '📈 Langsamer Sweep 20 Hz → 20 kHz aktiv',
@@ -6158,6 +6230,30 @@ const I18N = {
     ex9_inphase: '✅ En phase',
     ex9_outphase: '⚠ Hors phase',
     ex9_idle: 'Testez l’acoustique, votre audition ou le câblage Gauche/Droite.',
+    live_pc_btn: '🖥️ Audio PC en direct (YouTube / Spotify / PC)',
+    live_pc_btn_stop: '🟢 Audio PC en direct actif — Cliquer pour arrêter',
+    live_pc_short: '🖥️ Audio PC en direct',
+    live_pc_via_dac: 'via DAC système',
+    live_pc_src_badge: '🖥️ Source PC',
+    live_pc_out_432: '🖥️ 432 Hz direct (DAC système)',
+    live_pc_out_dir: '🖥️ Direct 1:1 (~{hz} Hz)',
+    live_pc_det_active: '🖥️ Audio PC en direct actif via votre DAC système 432 Hz (les 16 écrans réagissent en temps réel).',
+    live_pc_det_dir: '🖥️ Direct 1:1 — mesure en direct du signal audio PC...',
+    live_pc_det_dir_sig: '🖥️ Direct 1:1 — affiche le signal entrant en direct.',
+    live_pc_det_432_live: '🖥️ Audio PC en direct à ~{hz} Hz (432 Hz actif via votre DAC système !)',
+    live_pc_det_other_live: '🖥️ Audio PC en direct mesuré à ~{hz} Hz (écart par rapport à 432 Hz : {dev}c)',
+    live_pc_st_title_432: '🖥️ Audio PC en direct actif — Sortie 432.0 Hz',
+    live_pc_st_title_dir: '🖥️ Audio PC en direct actif (Direct 1:1)',
+    live_pc_st_title_dir_hz: '🖥️ Audio PC en direct actif (Direct 1:1 • ~{hz} Hz)',
+    live_pc_badge_432: '🖥️ AUDIO PC EN DIRECT • 432.0 Hz ✓',
+    live_pc_badge_dir: '🖥️ AUDIO PC EN DIRECT • Direct 1:1',
+    live_pc_badge_dir_hz: '🖥️ AUDIO PC EN DIRECT (1:1) • ~{hz} Hz',
+    live_pc_eq_bridge: ' • 🎛️ Égaliseur 10 bandes PipeWire et Mode d’accord liés en direct !',
+    live_pc_connected: '🖥️ Connecté en direct à "{lbl}" ({sr} kHz {ch}) — Les 16 écrans suivent en direct YouTube, Spotify et tout l’audio du PC (0% écho){eq}',
+    live_pc_wrong_dev: '⚠️ Connecté à "{lbl}" ({sr} kHz {ch}). Choisissez "432 Hz Studio — Live PC-Geluid" dans l’icône du navigateur en haut à gauche !',
+    live_pc_https_err: '⚠️ L’audio PC en direct fonctionne uniquement via https:// ou localhost (pas depuis un fichier file://).',
+    live_mic_badge: '🎤 Micro en direct',
+    live_mic_det: '🎤 Micro en direct mesuré à ~{hz} Hz',
     ex9_st_pink: '🌸 Bruit rose actif (idéal pour tester enceintes et pièce)',
     ex9_st_brown: '🟤 Bruit brun actif (profond et apaisant)',
     ex9_st_sweep: '📈 Balayage 20 Hz → 20 kHz actif',
@@ -6626,6 +6722,30 @@ const I18N = {
     ex9_inphase: '✅ En fase',
     ex9_outphase: '⚠ Fuera de fase',
     ex9_idle: 'Prueba la acústica de tu sala, tu audición o los canales I/D.',
+    live_pc_btn: '🖥️ Audio PC en vivo (YouTube / Spotify / PC)',
+    live_pc_btn_stop: '🟢 Audio PC en vivo activo — Clic para detener',
+    live_pc_short: '🖥️ Audio PC en vivo',
+    live_pc_via_dac: 'vía DAC del sistema',
+    live_pc_src_badge: '🖥️ Fuente PC',
+    live_pc_out_432: '🖥️ 432 Hz en vivo (DAC sistema)',
+    live_pc_out_dir: '🖥️ Directo 1:1 (~{hz} Hz)',
+    live_pc_det_active: '🖥️ Audio PC en vivo activo mediante tu DAC de sistema 432 Hz (las 16 pantallas se mueven en tiempo real).',
+    live_pc_det_dir: '🖥️ Directo 1:1 — midiendo el audio entrante del PC en vivo...',
+    live_pc_det_dir_sig: '🖥️ Directo 1:1 — mostrando la señal entrante en vivo.',
+    live_pc_det_432_live: '🖥️ Audio PC en vivo sonando a ~{hz} Hz (¡432 Hz activo mediante tu DAC de sistema!)',
+    live_pc_det_other_live: '🖥️ Audio PC en vivo medido a ~{hz} Hz (desviación respecto a 432 Hz: {dev}c)',
+    live_pc_st_title_432: '🖥️ Audio PC en vivo activo — Salida 432.0 Hz',
+    live_pc_st_title_dir: '🖥️ Audio PC en vivo activo (Directo 1:1)',
+    live_pc_st_title_dir_hz: '🖥️ Audio PC en vivo activo (Directo 1:1 • ~{hz} Hz)',
+    live_pc_badge_432: '🖥️ AUDIO PC EN VIVO • 432.0 Hz ✓',
+    live_pc_badge_dir: '🖥️ AUDIO PC EN VIVO • Directo 1:1',
+    live_pc_badge_dir_hz: '🖥️ AUDIO PC EN VIVO (1:1) • ~{hz} Hz',
+    live_pc_eq_bridge: ' • 🎛️ ¡EQ de 10 bandas PipeWire y Modo de Afinación enlazados en vivo!',
+    live_pc_connected: '🖥️ Conectado en vivo a "{lbl}" ({sr} kHz {ch}) — Las 16 pantallas siguen en vivo YouTube, Spotify y todo el audio del PC (0% eco){eq}',
+    live_pc_wrong_dev: '⚠️ Conectado a "{lbl}" ({sr} kHz {ch}). Elige "432 Hz Studio — Live PC-Geluid" en el icono del navegador arriba a la izquierda.',
+    live_pc_https_err: '⚠️ El audio PC en vivo solo funciona por https:// o localhost (no desde un archivo file://).',
+    live_mic_badge: '🎤 Micrófono en vivo',
+    live_mic_det: '🎤 Micrófono en vivo medido a ~{hz} Hz',
     ex9_st_pink: '🌸 Ruido rosa activo (ideal para probar altavoces y sala)',
     ex9_st_brown: '🟤 Ruido marrón activo (profundo y relajante)',
     ex9_st_sweep: '📈 Barrido 20 Hz → 20 kHz activo',
@@ -6841,6 +6961,7 @@ function applyAppLanguage(lang) {
   if (typeof refreshExtraVisualsLabels === 'function') refreshExtraVisualsLabels();
   if (typeof updateRepeatBtnUI === 'function') updateRepeatBtnUI();
   if (typeof refreshRawInputMeterLang === 'function') refreshRawInputMeterLang();
+  if (typeof updateLivePcUI === 'function') updateLivePcUI();
   updateEqUI();
   updateUI(null, null, false);
 }
@@ -7428,15 +7549,13 @@ async function setUserMode(mode) {
     const stReason = document.getElementById('statusReason');
     if (badge) {
       badge.className = is432Out ? 'badge badge-direct' : 'badge badge-convert';
-      badge.textContent = is432Out ? '🖥️ LIVE PC-GELUID • 432.0 Hz ✓' : '🖥️ LIVE PC-GELUID • Direct 1:1';
+      badge.textContent = is432Out ? T('live_pc_badge_432') : T('live_pc_badge_dir');
     }
     if (stTitle) {
-      stTitle.textContent = is432Out ? '🖥️ Live PC-Geluid actief — Output 432.0 Hz' : '🖥️ Live PC-Geluid actief (Direct 1:1)';
+      stTitle.textContent = is432Out ? T('live_pc_st_title_432') : T('live_pc_st_title_dir');
     }
     if (stReason) {
-      stReason.textContent = is432Out
-        ? '🖥️ Live PC-geluid actief via jouw systeem 432 Hz Smart DAC.'
-        : '🖥️ Direct 1:1 — toont het live binnenkomende signaal.';
+      stReason.textContent = is432Out ? T('live_pc_det_active') : T('live_pc_det_dir_sig');
     }
     syncAbCompareUI();
     return;
@@ -8022,21 +8141,21 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
     if (isLivePcMeasuring) {
       // Bij Live PC-Geluid staat boven altijd 'via systeem-DAC' en onder bij Auto/432Hz direct '432.0 Hz' (groen bolletje);
       // alleen bij Direct 1:1 tonen we de live onbewerkte meting.
-      hzEl.textContent = 'via systeem-DAC';
-      badgeEl.textContent = '🖥️ PC-bron';
+      hzEl.textContent = T('live_pc_via_dac');
+      badgeEl.textContent = T('live_pc_src_badge');
       dotEl.style.left = '50%';
       if (userMode !== 'direct') {
         if (outHzEl) { outHzEl.textContent = '432.0 Hz'; outHzEl.classList.add('is-432'); }
-        if (outBadgeEl) { outBadgeEl.textContent = '🖥️ Live 432 Hz (Systeem-DAC)'; outBadgeEl.classList.add('is-432'); }
+        if (outBadgeEl) { outBadgeEl.textContent = T('live_pc_out_432'); outBadgeEl.classList.add('is-432'); }
         if (outDotEl) { outDotEl.style.left = '2%'; outDotEl.classList.add('active', 'is-432'); }
-        detEl.textContent = '🖥️ Live PC-geluid actief via jouw systeem 432 Hz Smart DAC (alle 16 schermen bewegen live mee).';
+        detEl.textContent = T('live_pc_det_active');
         return;
       }
       if (meterEl) meterEl.classList.add('is-measuring');
       if (outHzEl) { outHzEl.textContent = '... Hz'; outHzEl.classList.add('is-measuring'); }
       if (outBadgeEl) { outBadgeEl.textContent = T('raw_measuring'); outBadgeEl.classList.add('is-measuring'); }
       if (outDotEl) outDotEl.classList.add('is-measuring');
-      detEl.textContent = '🖥️ Direct 1:1 — meet live het binnenkomende PC-geluid...';
+      detEl.textContent = T('live_pc_det_dir');
       startRawDotFluctuation(null, null, outDotEl);
       return;
     }
@@ -8080,9 +8199,9 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
   const cls = isUncertain ? 'is-uncertain' : (res.tuning === '440' ? 'is-440' : 'is-432');
 
   if (isLivePc) {
-    hzEl.textContent = 'via systeem-DAC';
+    hzEl.textContent = T('live_pc_via_dac');
     dotEl.style.left = '50%';
-    badgeEl.textContent = '🖥️ PC-bron';
+    badgeEl.textContent = T('live_pc_src_badge');
   } else {
     hzEl.textContent = (isLive && Math.abs(a4 - 432.0) <= 0.35) ? '432.0 Hz' : `~${a4.toFixed(1)} Hz`;
     hzEl.classList.add(cls);
@@ -8095,7 +8214,7 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
     }
 
     if (isLive) {
-      badgeEl.textContent = '🎤 Live microfoon';
+      badgeEl.textContent = T('live_mic_badge');
     } else if (isUncertain) {
       badgeEl.textContent = T('raw_doubt', { t: res.tuning });
     } else if (res.confidence === 'high') {
@@ -8125,7 +8244,7 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
     outDotEl.classList.add('active', outCls);
     if (isLive) {
       const liveLbl = res.liveKind === 'pc'
-        ? (userMode !== 'direct' ? '🖥️ Live 432 Hz (Systeem-DAC)' : `🖥️ Direct 1:1 (~${outA4.toFixed(1)} Hz)`)
+        ? (userMode !== 'direct' ? T('live_pc_out_432') : T('live_pc_out_dir', { hz: outA4.toFixed(1) }))
         : (Math.abs(outA4 - 432.0) <= 2.2 ? '🎤 Live 432 Hz' : `🎤 Live ~${outA4.toFixed(1)} Hz`);
       outBadgeEl.textContent = liveLbl;
     } else {
@@ -9728,7 +9847,7 @@ function updateHarmStatusUI() {
       pill.textContent = T('harm_pill_rec', { t: formatTime(sec), mb: estMb });
     } else if (micStream) {
       pill.classList.add('mic-live');
-      pill.textContent = liveInputKind === 'pc' ? '🖥️ Live PC-Geluid' : T('harm_pill_mic');
+      pill.textContent = liveInputKind === 'pc' ? T('live_pc_short') : T('harm_pill_mic');
     } else {
       pill.textContent = T('harm_pill_track');
     }
@@ -9742,12 +9861,12 @@ function updateLivePcUI(customMsg, isWarn = false) {
   const activePc = Boolean(micStream && liveInputKind === 'pc');
   if (btn) {
     if (activePc) {
-      btn.textContent = '🟢 Live PC-Geluid actief — Klik om te stoppen';
+      btn.textContent = T('live_pc_btn_stop');
       btn.style.background = '#059669';
       btn.style.borderColor = '#10b981';
       btn.style.color = '#ffffff';
     } else {
-      btn.textContent = '🖥️ Live PC-Geluid (YouTube / Spotify / PC)';
+      btn.textContent = T('live_pc_btn');
       btn.style.background = '#1e293b';
       btn.style.borderColor = '#334155';
       btn.style.color = '#e2e8f0';
@@ -9763,16 +9882,16 @@ function updateLivePcUI(customMsg, isWarn = false) {
     } else if (activePc) {
       const srTxt = (micActualSampleRate / 1000).toFixed(1).replace('.0', '');
       const chTxt = micActualChannels >= 2 ? 'stereo' : 'mono';
-      const lbl = liveInputLabel || 'PC-geluidsingang';
+      const lbl = liveInputLabel || 'PC Audio';
       const looksLikePc = /432\s*hz\s*studio|live\s*pc|studio_432hz_pc|monitor/i.test(lbl);
       st.style.display = 'block';
       st.style.background = looksLikePc ? 'rgba(16,185,129,0.12)' : 'rgba(245,158,11,0.14)';
       st.style.borderColor = looksLikePc ? 'rgba(16,185,129,0.4)' : 'rgba(245,158,11,0.45)';
       st.style.color = looksLikePc ? '#a7f3d0' : '#fde68a';
-      const eqBridgeTag = pcBridgeConnected ? ' • 🎛️ 10-bands PipeWire EQ & Afstemmings-Modus live gekoppeld!' : '';
+      const eqBridgeTag = pcBridgeConnected ? T('live_pc_eq_bridge') : '';
       st.textContent = looksLikePc
-        ? `🖥️ Live verbonden met "${lbl}" (${srTxt} kHz ${chTxt}) — Alle 16 schermen bewegen nu live mee met YouTube, Spotify & al je PC-geluid (0% echo)${eqBridgeTag}`
-        : `⚠️ Verbonden met "${lbl}" (${srTxt} kHz ${chTxt}). Kies in het browser-icoontje linksboven de ingang "432 Hz Studio — Live PC-Geluid" om al je PC-geluid live te zien!`;
+        ? T('live_pc_connected', { lbl, sr: srTxt, ch: chTxt, eq: eqBridgeTag })
+        : T('live_pc_wrong_dev', { lbl, sr: srTxt, ch: chTxt });
     } else {
       st.style.display = 'none';
       st.textContent = '';
@@ -10137,7 +10256,7 @@ async function startLiveMic(opts = {}) {
   const wantedDeviceId = (opts && opts.deviceId) ? opts.deviceId : null;
   showRecError('');
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    if (isPcMode) updateLivePcUI('⚠️ Live PC-geluid werkt alleen via https:// of localhost (niet via een los file:// bestand).', true);
+    if (isPcMode) updateLivePcUI(T('live_pc_https_err'), true);
     else showRecError(T('rec_err_https'));
     harmMode = 'track';
     updateHarmStatusUI();
@@ -10385,9 +10504,9 @@ async function toggleLivePcAudio() {
     const badge = document.getElementById('modeBadge');
     const stTitle = document.getElementById('statusTitle');
     const stReason = document.getElementById('statusReason');
-    if (badge) { badge.className = 'badge badge-direct'; badge.textContent = '🖥️ LIVE PC-GELUID • 432.0 Hz ✓'; }
-    if (stTitle) stTitle.textContent = '🖥️ Live PC-Geluid actief — Output 432.0 Hz';
-    if (stReason) stReason.textContent = '🖥️ Live PC-geluid actief via jouw systeem 432 Hz Smart DAC.';
+    if (badge) { badge.className = 'badge badge-direct'; badge.textContent = T('live_pc_badge_432'); }
+    if (stTitle) stTitle.textContent = T('live_pc_st_title_432');
+    if (stReason) stReason.textContent = T('live_pc_det_active');
   }
   // Koppel direct met de lokale PipeWire EQ & Smart DAC brug (alleen op PC waar 127.0.0.1:4320 draait)
   probePcBridge().then((info) => {
@@ -10568,9 +10687,9 @@ function feedLiveTuningFromFreqBins(freqBins, sampleRate, ts) {
   const dev440 = Math.abs(1200 * Math.log2(a4 / 440.0));
   const liveReason = liveInputKind === 'pc'
     ? (Math.abs(a4 - 432.0) <= 2.2
-        ? `🖥️ Live PC-geluid klinkt op ~${a4.toFixed(1)} Hz (432 Hz actief via je systeem-DAC!)`
-        : `🖥️ Live PC-geluid gemeten op ~${a4.toFixed(1)} Hz (afwijking t.o.v. 432 Hz: ${dev432.toFixed(1)}c)`)
-    : `🎤 Live microfoon gemeten op ~${a4.toFixed(1)} Hz`;
+        ? T('live_pc_det_432_live', { hz: a4.toFixed(1) })
+        : T('live_pc_det_other_live', { hz: a4.toFixed(1), dev: dev432.toFixed(1) }))
+    : T('live_mic_det', { hz: a4.toFixed(1) });
 
   updateRawInputMeter({
     silent: false,
@@ -10590,13 +10709,13 @@ function feedLiveTuningFromFreqBins(freqBins, sampleRate, ts) {
     if (badge) {
       badge.className = is432Out ? 'badge badge-direct' : 'badge badge-convert';
       badge.textContent = is432Out
-        ? '🖥️ LIVE PC-GELUID • 432.0 Hz ✓'
-        : `🖥️ LIVE PC-GELUID (1:1) • ~${a4.toFixed(1)} Hz`;
+        ? T('live_pc_badge_432')
+        : T('live_pc_badge_dir_hz', { hz: a4.toFixed(1) });
     }
     if (stTitle) {
       stTitle.textContent = is432Out
-        ? '🖥️ Live PC-Geluid actief — Output 432.0 Hz'
-        : `🖥️ Live PC-Geluid actief (Direct 1:1 • ~${a4.toFixed(1)} Hz)`;
+        ? T('live_pc_st_title_432')
+        : T('live_pc_st_title_dir_hz', { hz: a4.toFixed(1) });
     }
     if (stReason) stReason.textContent = liveReason;
   }
@@ -13025,7 +13144,7 @@ function updateDigAnFastFrame(tsMs) {
   let srcName = '';
 
   if (micAnalyser && micStream) {
-    srcName = liveInputKind === 'pc' ? '🖥️ Live PC-Geluid' : T('src_mic');
+    srcName = liveInputKind === 'pc' ? T('live_pc_short') : T('src_mic');
     const len = Math.min(1024, micAnalyser.fftSize);
     if (digAnTmpRaw.length !== len) digAnTmpRaw = new Float32Array(len);
     micAnalyser.getFloatTimeDomainData(digAnTmpRaw);
@@ -13443,7 +13562,7 @@ function updateAllExtraVisualizers(tickNum) {
 
   // 1. Live Microfoon
   if (micAnalyser && micStream) {
-    srcName = liveInputKind === 'pc' ? '🖥️ Live PC-Geluid' : T('src_mic');
+    srcName = liveInputKind === 'pc' ? T('live_pc_short') : T('src_mic');
     const res = buildSpecAndVocalFromAnalyser(micAnalyser, micActualSampleRate);
     if (isPanelVisible('studioPanelSpec') || tickNum % 2 === 0) drawSpectrogramColumn(res.spec64);
     if (isPanelVisible('studioPanelFormant') || tickNum % 6 === 1) drawFormantsFrame(res.smoothVocal, 120, 4000, res.hasSig);
