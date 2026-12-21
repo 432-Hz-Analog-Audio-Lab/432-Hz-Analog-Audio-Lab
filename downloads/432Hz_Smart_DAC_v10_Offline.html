@@ -2745,6 +2745,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.63</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -7416,6 +7417,30 @@ async function setUserMode(mode) {
   try { localStorage.setItem('smart_dac_432_mode', mode); } catch (e) {}
   cancelMeasurement();
 
+  // Als Live PC-Geluid actief is, werk direct het Afstemmings-Modus schermpje bij (zonder oude track te laden!)
+  if (typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc') {
+    const is432Out = mode !== 'direct';
+    const liveRes = (lastRawMeterRes && lastRawMeterRes.isLiveMonitor) ? lastRawMeterRes : null;
+    updateRawInputMeter(liveRes, liveRes ? 'done' : 'measuring', true);
+    const badge = document.getElementById('modeBadge');
+    const stTitle = document.getElementById('statusTitle');
+    const stReason = document.getElementById('statusReason');
+    if (badge) {
+      badge.className = is432Out ? 'badge badge-direct' : 'badge badge-convert';
+      badge.textContent = is432Out ? '🖥️ LIVE PC-GELUID • 432.0 Hz ✓' : '🖥️ LIVE PC-GELUID • Direct 1:1';
+    }
+    if (stTitle) {
+      stTitle.textContent = is432Out ? '🖥️ Live PC-Geluid actief — Output 432.0 Hz' : '🖥️ Live PC-Geluid actief (Direct 1:1)';
+    }
+    if (stReason) {
+      stReason.textContent = is432Out
+        ? '🖥️ Live PC-geluid actief via jouw systeem 432 Hz Smart DAC.'
+        : '🖥️ Direct 1:1 — toont het live binnenkomende signaal.';
+    }
+    syncAbCompareUI();
+    return;
+  }
+
   const tr = currentTrackIndex >= 0 ? playlist[currentTrackIndex] : null;
   if (tr && tr.isDemo && !tr.file) {
     try { await ensureDemoTrackReady(tr); } catch (e) {}
@@ -8083,7 +8108,8 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
   // Output balkje: altijd 432.0 Hz (groen) behalve bij Direct 1:1 (of wanneer halve tonen verschoven zijn)
   if (outHzEl && outBadgeEl && outDotEl) {
     const semiMult = (!isLive && typeof practiceSemitones === 'number' && practiceSemitones !== 0) ? Math.pow(2, practiceSemitones / 12) : 1.0;
-    const force432Output = (userMode !== 'direct') && semiMult === 1.0 && (isLivePc || activeRoute === 'convert' || Math.abs(a4 - 432.0) <= 0.15);
+    const isLiveMicOnly = isLive && !isLivePc;
+    const force432Output = (userMode !== 'direct') && semiMult === 1.0 && !isLiveMicOnly;
     const outA4 = force432Output
       ? 432.0
       : (isLive ? a4 : ((activeRoute === 'convert' ? (a4 * activeRatio) : a4) * semiMult));
@@ -10231,6 +10257,10 @@ async function startLiveMic(opts = {}) {
 
     harmMode = 'mic';
     updateHarmStatusUI();
+    if (isPcMode) {
+      resetLiveTuningTracker();
+      updateRawInputMeter(null, 'measuring', true);
+    }
     startMicHarmonicsLoop();
     return true;
   } catch (err) {
