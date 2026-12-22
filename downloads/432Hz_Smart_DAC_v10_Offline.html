@@ -2770,7 +2770,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.70</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.71</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -8191,6 +8191,29 @@ function applyLivePcInputAnchorFromBridge(info) {
     dotEl.classList.add('active', cls);
     dotEl.style.left = `${hzToRawBarPct(dispIn).toFixed(2)}%`;
   }
+  // Bij Direct 1:1 moet Output altijd exact 1:1 gelijk zijn aan Input!
+  if (userMode === 'direct') {
+    liveOutAnchorHz = liveInAnchorHz;
+    liveOutAnchorActive = true;
+    const outHzEl = document.getElementById('rawOutputHz');
+    const outBadgeEl = document.getElementById('rawOutputBadge');
+    const outDotEl = document.getElementById('rawOutputDot');
+    if (outHzEl) {
+      outHzEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
+      outHzEl.classList.add(cls);
+      outHzEl.textContent = `${dispIn.toFixed(1)} Hz`;
+    }
+    if (outBadgeEl) {
+      outBadgeEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
+      outBadgeEl.classList.add(cls);
+      outBadgeEl.textContent = T('live_pc_out_dir', { hz: liveOutAnchorHz.toFixed(1) });
+    }
+    if (outDotEl) {
+      outDotEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
+      outDotEl.classList.add('active', cls);
+      outDotEl.style.left = `${hzToRawBarPct(dispIn).toFixed(2)}%`;
+    }
+  }
 }
 
 function startPcBridgeStatusPoll() {
@@ -8311,13 +8334,22 @@ function updateLiveOutputFluctuation(binsDb, sr, tsMs) {
     if (hzEl) hzEl.textContent = `${inDispHz.toFixed(1)} Hz`;
   }
 
-  // 2. Onderste balkje (🔊 Output): in 'Altijd exact naar 432 Hz' strak op 432.0 Hz; anders levendig rond het ankerpunt!
+  // 2. Onderste balkje (🔊 Output):
+  // - in 'Altijd exact naar 432 Hz': strak op 432.0 Hz
+  // - in 'Direct 1:1' (zonder halve tonen): exact 1-op-1 gelijk aan 🎯 Echte bron-input!
+  // - anders (Auto): levendig rond het 432 Hz ankerpunt
   if (liveOutAnchorActive) {
     const outHzEl = document.getElementById('rawOutputHz');
     const outDotEl = document.getElementById('rawOutputDot');
+    const isExact1to1 = (userMode === 'direct') && !(typeof practiceSemitones === 'number' && practiceSemitones !== 0) && liveInAnchorActive;
     if (lockExactConvert) {
       if (outDotEl) outDotEl.style.left = `${hzToRawBarPct(liveOutAnchorHz).toFixed(2)}%`;
       if (outHzEl) outHzEl.textContent = '432.0 Hz';
+    } else if (isExact1to1) {
+      const scaleToIn = liveOutAnchorHz > 100 ? (liveInAnchorHz / liveOutAnchorHz) : 1.0;
+      const inDispHz = liveInAnchorHz + liveOutFluctSmoothHz * scaleToIn;
+      if (outDotEl) outDotEl.style.left = `${hzToRawBarPct(inDispHz).toFixed(2)}%`;
+      if (outHzEl) outHzEl.textContent = `${inDispHz.toFixed(1)} Hz`;
     } else {
       const displayHz = liveOutAnchorHz + liveOutFluctSmoothHz;
       if (outDotEl) outDotEl.style.left = `${hzToRawBarPct(displayHz).toFixed(2)}%`;
@@ -8427,12 +8459,13 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
         detEl.textContent = T('live_pc_det_active');
         return;
       }
-      if (meterEl) meterEl.classList.add('is-measuring');
-      if (outHzEl) { outHzEl.textContent = '... Hz'; outHzEl.classList.add('is-measuring'); }
-      if (outBadgeEl) { outBadgeEl.textContent = T('raw_measuring'); outBadgeEl.classList.add('is-measuring'); }
-      if (outDotEl) outDotEl.classList.add('is-measuring');
-      detEl.textContent = T('live_pc_det_dir');
-      startRawDotFluctuation(null, null, outDotEl);
+      // Direct 1:1 bij Live PC-Geluid: Output is exact 1-op-1 gelijk aan Input!
+      liveOutAnchorHz = liveInAnchorHz;
+      liveOutAnchorActive = true;
+      if (outHzEl) { outHzEl.textContent = `${inDisp.toFixed(1)} Hz`; outHzEl.classList.add(inCls); }
+      if (outBadgeEl) { outBadgeEl.textContent = T('live_pc_out_dir', { hz: liveOutAnchorHz.toFixed(1) }); outBadgeEl.classList.add(inCls); }
+      if (outDotEl) { outDotEl.style.left = `${hzToRawBarPct(inDisp).toFixed(2)}%`; outDotEl.classList.add('active', inCls); }
+      detEl.textContent = T('live_pc_det_dir_sig');
       return;
     }
     if (meterEl) meterEl.classList.add('is-measuring');
@@ -8526,9 +8559,10 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
     const semiMult = (!isLive && typeof practiceSemitones === 'number' && practiceSemitones !== 0) ? Math.pow(2, practiceSemitones / 12) : 1.0;
     const isLiveMicOnly = isLive && !isLivePc;
     const force432Output = (userMode !== 'direct') && semiMult === 1.0 && !isLiveMicOnly;
+    const isDirect1to1 = (userMode === 'direct') && semiMult === 1.0 && !isLiveMicOnly;
     const outA4 = force432Output
       ? 432.0
-      : (isLive ? a4 : ((activeRoute === 'convert' ? (a4 * activeRatio) : a4) * semiMult));
+      : (isDirect1to1 ? liveInAnchorHz : (isLive ? a4 : ((activeRoute === 'convert' ? (a4 * activeRatio) : a4) * semiMult)));
     const anchorChanged = Math.abs(liveOutAnchorHz - outA4) > 0.25;
     liveOutAnchorHz = outA4;
     liveOutAnchorActive = true;
