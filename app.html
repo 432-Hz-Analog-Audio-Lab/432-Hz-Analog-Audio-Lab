@@ -2770,7 +2770,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.73</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.74</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -8558,8 +8558,9 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
   if (outHzEl && outBadgeEl && outDotEl) {
     const semiMult = (!isLive && typeof practiceSemitones === 'number' && practiceSemitones !== 0) ? Math.pow(2, practiceSemitones / 12) : 1.0;
     const isLiveMicOnly = isLive && !isLivePc;
-    const force432Output = (userMode !== 'direct') && semiMult === 1.0 && !isLiveMicOnly;
-    const isDirect1to1 = (userMode === 'direct') && semiMult === 1.0 && !isLiveMicOnly;
+    const isTrackDirect1to1 = !isLive && activeRoute === 'direct' && Math.abs(a4 - 432.0) > 0.15;
+    const isDirect1to1 = ((isLivePc && userMode === 'direct') || isTrackDirect1to1) && semiMult === 1.0 && !isLiveMicOnly;
+    const force432Output = !isDirect1to1 && (userMode !== 'direct') && semiMult === 1.0 && !isLiveMicOnly;
     const outA4 = force432Output
       ? 432.0
       : (isDirect1to1 ? liveInAnchorHz : (isLive ? a4 : ((activeRoute === 'convert' ? (a4 * activeRatio) : a4) * semiMult)));
@@ -14746,8 +14747,9 @@ function drawVuMetersCanvas(valL, valR, peakL, peakR) {
 let abSavedRatio = RATIO_432;
 
 function syncAbCompareUI() {
-  const isB = activeRoute === 'convert';
-  if (isB && activeRatio && Math.abs(activeRatio - 1.0) > 1e-4) {
+  const isLivePc = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
+  const isB = isLivePc ? (userMode !== 'direct') : (activeRoute === 'convert');
+  if (!isLivePc && isB && activeRatio && Math.abs(activeRatio - 1.0) > 1e-4) {
     abSavedRatio = activeRatio;
   }
   const btnA = document.getElementById('abBtnA');
@@ -14762,6 +14764,16 @@ function syncAbCompareUI() {
 }
 
 async function setAbCompare(side) {
+  const isLivePc = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
+  if (isLivePc) {
+    // Schakel tijdens Live PC-Geluid rechtstreeks jouw PipeWire 432 Hz Smart DAC (A = Origineel 1:1 <-> B = Exact 432 Hz)!
+    const targetMode = side === 'A' ? 'direct' : 'convert';
+    const radio = document.querySelector(`input[name="dacmode"][value="${targetMode}"]`);
+    if (radio) radio.checked = true;
+    await setUserMode(targetMode);
+    syncAbCompareUI();
+    return;
+  }
   const tr = currentTrackIndex >= 0 ? playlist[currentTrackIndex] : null;
   if (tr && tr.isDemo && !tr.file) {
     try { await ensureDemoTrackReady(tr); } catch (e) {}
@@ -14798,7 +14810,9 @@ async function setAbCompare(side) {
 }
 
 function toggleAbCompare() {
-  setAbCompare(activeRoute === 'convert' ? 'A' : 'B');
+  const isLivePc = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
+  const isCurrentlyB = isLivePc ? (userMode !== 'direct') : (activeRoute === 'convert');
+  setAbCompare(isCurrentlyB ? 'A' : 'B');
 }
 
 // =========================================================================
