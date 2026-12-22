@@ -2770,7 +2770,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.77</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.78</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -8333,12 +8333,17 @@ function updateLiveOutputFluctuation(binsDb, sr, tsMs) {
       peaks.sort((x, y) => y.db - x.db);
       const top = peaks.slice(0, 6);
       let wSum = 0, cSum = 0;
-      const refA4 = liveOutAnchorActive ? liveOutAnchorHz : liveInAnchorHz;
+      // Bij Live PC-Geluid vergelijken we het uitgaande signaal met de WERKELIJKE uitgaande referentie
+      // (bron * 432/440 bij convert, bron * 1 bij direct), zodat switchen tussen de 3 knoppen
+      // geen kunstmatige verschuiving (bias) meer op het bovenste bron-balkje veroorzaakt!
+      const refA4 = (isLivePcNow && liveInAnchorActive)
+        ? (pcBridgeActiveRoute === 'convert' ? (liveInAnchorHz * (432.0 / 440.0)) : liveInAnchorHz)
+        : (liveOutAnchorActive ? liveOutAnchorHz : liveInAnchorHz);
       for (const pk of top) {
         const midi = 69 + 12 * Math.log2(pk.freq / refA4);
         const centsOff = (midi - Math.round(midi)) * 100;
-        // Natuurlijke muzikale micro-fluctuaties rond de toon (±26 cents) meenemen
-        if (Math.abs(centsOff) <= 26) {
+        // Natuurlijke muzikale micro-fluctuaties rond de toon (±20 cents) meenemen
+        if (Math.abs(centsOff) <= 20) {
           const w = Math.pow(10, (pk.db - maxDb) / 24);
           cSum += centsOff * w;
           wSum += w;
@@ -8347,7 +8352,8 @@ function updateLiveOutputFluctuation(binsDb, sr, tsMs) {
       if (wSum > 1e-6) {
         const avgCents = cSum / wSum;
         const rawDelta = refA4 * (Math.pow(2, avgCents / 1200) - 1);
-        targetDeltaHz = Math.max(-1.8, Math.min(1.8, rawDelta));
+        const maxSwing = isLivePcNow ? 0.65 : 1.8;
+        targetDeltaHz = Math.max(-maxSwing, Math.min(maxSwing, rawDelta));
       }
     }
   }
@@ -8356,9 +8362,11 @@ function updateLiveOutputFluctuation(binsDb, sr, tsMs) {
   liveOutFluctSmoothHz = liveOutFluctSmoothHz * 0.62 + targetDeltaHz * 0.38;
   if (Math.abs(liveOutFluctSmoothHz) < 0.03) liveOutFluctSmoothHz = 0.0;
 
-  // 1. Bovenste balkje (🎯 Echte bron-input): fluctueert altijd levendig mee rondom de bron-stemming (ook bij Live PC-Geluid!)
+  // 1. Bovenste balkje (🎯 Echte bron-input): fluctueert subtiel mee rondom de echte bron-stemming
   if (liveInAnchorActive) {
-    const scaleToIn = liveOutAnchorHz > 100 ? (liveInAnchorHz / liveOutAnchorHz) : 1.0;
+    const scaleToIn = (isLivePcNow && pcBridgeActiveRoute === 'convert')
+      ? (440.0 / 432.0)
+      : (liveOutAnchorHz > 100 ? (liveInAnchorHz / liveOutAnchorHz) : 1.0);
     const inDispHz = liveInAnchorHz + liveOutFluctSmoothHz * scaleToIn;
     const hzEl = document.getElementById('rawInputHz');
     const dotEl = document.getElementById('rawInputDot');
