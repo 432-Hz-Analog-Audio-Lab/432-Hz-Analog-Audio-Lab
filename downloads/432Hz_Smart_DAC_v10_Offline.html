@@ -2770,7 +2770,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.81</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.82</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -10089,21 +10089,22 @@ for (let i = 0; i < EQ_BAND_CONFIG.length; i++) {
     else if (ev.key === 'ArrowDown' || ev.key === 'ArrowLeft') { ev.preventDefault(); onEqSliderInput(i, (Number(eqGains[i]) || 0) - 0.5); }
     else if (ev.key === 'Home') { ev.preventDefault(); onEqSliderInput(i, 0); }
   });
-  // Muiswiel boven de hele EQ-kolom (schuif, knop én dB-waarde): omhoog = harder, omlaag = zachter (Shift = 0.5 dB fijn)
+  // Muiswiel boven de hele EQ-kolom (schuif, knop én dB-waarde): hele fijne stapjes van 0.1 dB (Shift = 0.5 dB)
   const eqCol = fader.closest('.eq-band-col') || fader;
   eqCol.addEventListener('wheel', (ev) => {
     if (!ev.deltaY) return;
     ev.preventDefault();
     const dir = ev.deltaY < 0 ? 1 : -1;
-    const stepDb = ev.shiftKey ? 0.5 : 1.0;
+    const stepDb = ev.shiftKey ? 0.5 : 0.1;
     const cur = Number(eqGains[i]) || 0;
-    const next = Math.max(-12, Math.min(12, Math.round((cur + dir * stepDb) * 2) / 2));
+    let next = Math.max(-12, Math.min(12, Math.round((cur + dir * stepDb) * 10) / 10));
+    if (Math.abs(next) < 0.05) next = 0;
     onEqSliderInput(i, next);
   }, { passive: false });
 }
 
-// Universele muiswiel-bediening voor ALLE <input type="range"> schuiven in de hele app
-// (volume, tijdbalk, 8 harmonische faders, metronoom, snelheid, toonhoogte, zang-focus, frequentie, trim, enz.)
+// Universele muiswiel-bediening in hele kleine, fijne stapjes voor ALLE <input type="range"> schuiven
+// (slepen = snel grof instellen, muiswiel = uiterst precies fijn-afstellen; Shift + muiswiel = 5x sneller)
 document.addEventListener('wheel', (ev) => {
   if (!ev.deltaY || !ev.target || !(ev.target instanceof Element)) return;
   let slider = ev.target.closest('input[type="range"]');
@@ -10123,18 +10124,9 @@ document.addEventListener('wheel', (ev) => {
 
   let deltaStep = baseStep;
   if (slider.id === 'seekBar') {
-    deltaStep = ev.shiftKey ? 1 : 5;
-  } else if (!ev.shiftKey) {
-    const nSteps = (max - min) / baseStep;
-    if (slider.classList.contains('synth-harm-range')) {
-      deltaStep = 5 * baseStep;
-    } else if (slider.id === 'metroBpmSlider') {
-      deltaStep = baseStep;
-    } else if (nSteps > 150) {
-      deltaStep = Math.max(baseStep, Math.round(((max - min) / 100) / baseStep) * baseStep);
-    } else if (nSteps > 40) {
-      deltaStep = 2 * baseStep;
-    }
+    deltaStep = ev.shiftKey ? 5 : 1;
+  } else if (ev.shiftKey) {
+    deltaStep = baseStep * 5;
   }
 
   const rawNext = Math.max(min, Math.min(max, cur + dir * deltaStep));
