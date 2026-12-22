@@ -2770,7 +2770,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.80</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.81</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -10089,7 +10089,68 @@ for (let i = 0; i < EQ_BAND_CONFIG.length; i++) {
     else if (ev.key === 'ArrowDown' || ev.key === 'ArrowLeft') { ev.preventDefault(); onEqSliderInput(i, (Number(eqGains[i]) || 0) - 0.5); }
     else if (ev.key === 'Home') { ev.preventDefault(); onEqSliderInput(i, 0); }
   });
+  // Muiswiel boven de hele EQ-kolom (schuif, knop én dB-waarde): omhoog = harder, omlaag = zachter (Shift = 0.5 dB fijn)
+  const eqCol = fader.closest('.eq-band-col') || fader;
+  eqCol.addEventListener('wheel', (ev) => {
+    if (!ev.deltaY) return;
+    ev.preventDefault();
+    const dir = ev.deltaY < 0 ? 1 : -1;
+    const stepDb = ev.shiftKey ? 0.5 : 1.0;
+    const cur = Number(eqGains[i]) || 0;
+    const next = Math.max(-12, Math.min(12, Math.round((cur + dir * stepDb) * 2) / 2));
+    onEqSliderInput(i, next);
+  }, { passive: false });
 }
+
+// Universele muiswiel-bediening voor ALLE <input type="range"> schuiven in de hele app
+// (volume, tijdbalk, 8 harmonische faders, metronoom, snelheid, toonhoogte, zang-focus, frequentie, trim, enz.)
+document.addEventListener('wheel', (ev) => {
+  if (!ev.deltaY || !ev.target || !(ev.target instanceof Element)) return;
+  let slider = ev.target.closest('input[type="range"]');
+  if (!slider) {
+    const harmCol = ev.target.closest('.synth-harm-col');
+    if (harmCol) slider = harmCol.querySelector('input[type="range"]');
+  }
+  if (!slider || slider.disabled) return;
+  ev.preventDefault();
+
+  const dir = ev.deltaY < 0 ? 1 : -1;
+  const min = slider.min !== '' ? Number(slider.min) : 0;
+  const max = slider.max !== '' ? Number(slider.max) : 100;
+  const baseStep = (slider.step && slider.step !== 'any' && Number(slider.step) > 0) ? Number(slider.step) : 1;
+  const cur = Number(slider.value);
+  if (!isFinite(min) || !isFinite(max) || !isFinite(cur) || max <= min) return;
+
+  let deltaStep = baseStep;
+  if (slider.id === 'seekBar') {
+    deltaStep = ev.shiftKey ? 1 : 5;
+  } else if (!ev.shiftKey) {
+    const nSteps = (max - min) / baseStep;
+    if (slider.classList.contains('synth-harm-range')) {
+      deltaStep = 5 * baseStep;
+    } else if (slider.id === 'metroBpmSlider') {
+      deltaStep = baseStep;
+    } else if (nSteps > 150) {
+      deltaStep = Math.max(baseStep, Math.round(((max - min) / 100) / baseStep) * baseStep);
+    } else if (nSteps > 40) {
+      deltaStep = 2 * baseStep;
+    }
+  }
+
+  const rawNext = Math.max(min, Math.min(max, cur + dir * deltaStep));
+  const stepStr = String(baseStep);
+  const decimals = stepStr.includes('.') ? stepStr.split('.')[1].length : 0;
+  const nextVal = Number(rawNext.toFixed(decimals));
+  if (nextVal === cur) return;
+
+  slider.value = String(nextVal);
+  slider.dispatchEvent(new Event('input', { bubbles: true }));
+  if (slider.id === 'seekBar' && typeof commitSeekBar === 'function') {
+    commitSeekBar();
+  } else {
+    slider.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+}, { passive: false });
 
 try {
   const rawEq = localStorage.getItem(EQ_STORAGE_KEY);
