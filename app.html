@@ -2770,7 +2770,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.79</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.80</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -3080,7 +3080,6 @@
         <input type="file" id="addFileInput" accept="audio/*" multiple style="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0.001;overflow:hidden;" />
         <div class="live-pc-row" id="livePcRow" style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <button type="button" id="livePcBtn" class="mini-btn" style="flex:1;min-width:190px;padding:8px 12px;font-size:0.82rem;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-weight:700;" onclick="toggleLivePcAudio()" data-t="live_pc_btn">🖥️ Live PC-Geluid (YouTube / Spotify / PC)</button>
-          <button type="button" id="livePcRemeasureBtn" class="mini-btn" style="display:none;padding:8px 11px;font-size:0.78rem;border:1px solid #334155;background:#0f172a;color:#93c5fd;font-weight:700;white-space:nowrap;" onclick="triggerPcBridgeRemeasure()" title="Meet het huidige liedje éénmalig opnieuw (handig bij lange YouTube-mixen)">🔍 Meet bron opnieuw</button>
         </div>
         <div id="livePcStatus" style="display:none;margin-top:6px;padding:7px 10px;border-radius:8px;font-size:0.76rem;line-height:1.35;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;"></div>
         <div class="subtitle" style="margin-top:8px; margin-bottom:4px;" data-t-html="pick_tip"></div>
@@ -8259,7 +8258,7 @@ function startPcBridgeStatusPoll() {
     probePcBridge(450).then((info) => {
       if (info && info.ok) applyLivePcInputAnchorFromBridge(info);
     });
-  }, 1500);
+  }, 1000);
 }
 
 function stopPcBridgeStatusPoll() {
@@ -10272,12 +10271,8 @@ function updateHarmStatusUI() {
 
 function updateLivePcUI(customMsg, isWarn = false) {
   const btn = document.getElementById('livePcBtn');
-  const reBtn = document.getElementById('livePcRemeasureBtn');
   const st = document.getElementById('livePcStatus');
   const activePcOrTab = Boolean(micStream && (liveInputKind === 'pc' || liveInputKind === 'tab'));
-  if (reBtn) {
-    reBtn.style.display = Boolean(micStream && liveInputKind === 'pc' && pcBridgeConnected) ? 'inline-flex' : 'none';
-  }
   if (btn) {
     if (activePcOrTab) {
       btn.textContent = T('live_pc_btn_stop');
