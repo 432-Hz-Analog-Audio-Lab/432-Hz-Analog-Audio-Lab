@@ -2770,7 +2770,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.71</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.72</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -9690,7 +9690,8 @@ function applyEqFilterValues() {
   }
   if (eqPreamp) {
     const maxCombinedDb = computeCombinedEqMaxBoostDb(clamped, eqAudioCtx.sampleRate);
-    const preampDb = -Math.min(14.0, Math.max(0, maxCombinedDb));
+    // Behoud constant volume bij bas-/hoog-boost (tot +6 dB geen volumedaling; alleen bij extreme boost > +6 dB lichte rem max -3 dB)
+    const preampDb = maxCombinedDb > 6.0 ? -Math.min(3.0, (maxCombinedDb - 6.0) * 0.25) : 0.0;
     eqPreamp.gain.setTargetAtTime(Math.pow(10, preampDb / 20), now, 0.025);
   }
 }
@@ -10859,7 +10860,7 @@ function applyTabEqNow() {
   }
   if (tabEqNodes.preamp) {
     const maxCombinedDb = eqEnabled ? computeCombinedEqMaxBoostDb(clamped, micAudioCtx.sampleRate) : 0;
-    const preampDb = -Math.min(14.0, Math.max(0, maxCombinedDb));
+    const preampDb = maxCombinedDb > 6.0 ? -Math.min(3.0, (maxCombinedDb - 6.0) * 0.25) : 0.0;
     tabEqNodes.preamp.gain.setTargetAtTime(Math.pow(10, preampDb / 20), now, 0.025);
   }
 }
