@@ -2770,7 +2770,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.76</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.77</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -8170,16 +8170,17 @@ let pcBridgeEstA4 = null;
 let pcBridgeActiveRoute = 'direct';
 
 function resolveLivePcSourceA4() {
-  // 1. Live terug-berekende bron-A4 uit het continue 1-cent histogram (gecorrigeerd voor active_route!)
-  if (typeof liveSourceSmoothA4 === 'number' && isFinite(liveSourceSmoothA4) && liveSourceSmoothA4 >= 424.0 && liveSourceSmoothA4 <= 452.0) {
-    return liveSourceSmoothA4;
-  }
-  // 2. Meting van de Smart DAC daemon vóór de pitch-shifter
+  // 1. HOOGSTE PRIORITEIT: Echte bron-meting van de PipeWire Smart DAC VÓÓR de pitch-shifter!
+  //    Dit signaal verandert 0,0 Hz wanneer je tussen de 3 Afstemmings-Modi schakelt -> 100% rotsvast!
   if (typeof pcBridgeEstA4 === 'number' && isFinite(pcBridgeEstA4) && pcBridgeEstA4 >= 424.0 && pcBridgeEstA4 <= 452.0) {
     return pcBridgeEstA4;
   }
   if (pcBridgeDetectedTuning === '440') return 440.0;
   if (pcBridgeDetectedTuning === '432') return 432.0;
+  // 2. Fallback (alleen wanneer brug nog geen meting heeft of op PC zonder brug): terug-berekend live histogram
+  if (typeof liveSourceSmoothA4 === 'number' && isFinite(liveSourceSmoothA4) && liveSourceSmoothA4 >= 424.0 && liveSourceSmoothA4 <= 452.0) {
+    return liveSourceSmoothA4;
+  }
   return null;
 }
 
@@ -8556,9 +8557,12 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
   const cls = isUncertain ? 'is-uncertain' : (res.tuning === '440' ? 'is-440' : 'is-432');
 
   if (isLivePc) {
-    const srcA4 = typeof res.sourceA4 === 'number' && isFinite(res.sourceA4)
-      ? res.sourceA4
-      : (resolveLivePcSourceA4() || a4);
+    // Gebruik primair de echte bron-meting (vóór de pitch-shifter via Smart DAC brug),
+    // zodat switchen tussen Automatisch / Direct 1:1 / Altijd Exact 432 Hz de bron-input NOOIT doet verspringen!
+    const bridgeSrc = resolveLivePcSourceA4();
+    const srcA4 = (bridgeSrc !== null)
+      ? bridgeSrc
+      : (typeof res.sourceA4 === 'number' && isFinite(res.sourceA4) ? res.sourceA4 : a4);
     const isSrc440 = Math.abs(srcA4 - 440.0) < Math.abs(srcA4 - 432.0);
     const inCls = isSrc440 ? 'is-440' : 'is-432';
     liveInAnchorHz = srcA4;
@@ -11418,16 +11422,20 @@ function feedLiveTuningFromFreqBins(freqBins, sampleRate, ts) {
   const den = vL - 2 * vC + vR;
   const sub = Math.abs(den) > 1e-9 ? Math.max(-0.5, Math.min(0.5, (0.5 * (vL - vR)) / den)) : 0;
   const peakCents = (bestB + sub) - 50;
-  const rawA4 = 440.0 * Math.pow(2, peakCents / 1200);
+  // Voorkom ±50c omklap-fout: een 432 Hz bron (-31.77c) die extra door 'convert' (-31.77c) gaat
+  // komt op -63.5c terecht, wat modulo 100c op +36.5c verschijnt -> pak netjes terug uit!
+  const unwrappedCents = (liveInputKind === 'pc' && pcBridgeActiveRoute === 'convert' && peakCents > 25.0)
+    ? (peakCents - 100.0)
+    : peakCents;
+  const rawA4 = 440.0 * Math.pow(2, unwrappedCents / 1200);
   if (!isFinite(rawA4) || rawA4 < 418.0 || rawA4 > 452.0) return;
 
   // Vloeiende demping voor het gemeten live-signaal
   liveTuningSmoothA4 = liveTuningSmoothA4 === null ? rawA4 : (liveTuningSmoothA4 * 0.70 + rawA4 * 0.30);
   const a4 = liveTuningSmoothA4;
 
-  // Reken bij Live PC-Geluid het uitgaande signaal (ná PipeWire Pitch Shifter) exact terug naar de ECHTE bron-A4!
-  // - Als PipeWire op 'convert' staat (* 432/440): echte bron = gemeten output * (440/432).
-  // - Als PipeWire op 'direct' staat (* 1.0):      echte bron = gemeten output.
+  // Reken bij Live PC-Geluid het uitgaande signaal (ná PipeWire Pitch Shifter) exact terug naar de ECHTE bron-A4
+  // als fallback (wanneer de PipeWire Smart DAC brug een echte pre-shifter meting heeft, gaat die altijd voor!).
   let sourceA4 = a4;
   if (liveInputKind === 'pc') {
     const rawSrcA4 = (pcBridgeActiveRoute === 'convert') ? (rawA4 * (440.0 / 432.0)) : rawA4;
@@ -11439,6 +11447,8 @@ function feedLiveTuningFromFreqBins(freqBins, sampleRate, ts) {
     } else if (liveSourceSmoothA4 !== null) {
       sourceA4 = liveSourceSmoothA4;
     }
+    const bridgeAuthoritative = resolveLivePcSourceA4();
+    if (bridgeAuthoritative !== null) sourceA4 = bridgeAuthoritative;
   }
 
   const is432 = Math.abs(sourceA4 - 432.0) <= Math.abs(sourceA4 - 440.0);
