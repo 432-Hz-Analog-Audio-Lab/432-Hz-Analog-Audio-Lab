@@ -2770,7 +2770,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.74</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.75</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -10659,9 +10659,11 @@ async function startLiveMic(opts = {}) {
     const trackSettings = (track0 && track0.getSettings) ? track0.getSettings() : {};
     const wantedSr = trackSettings.sampleRate || undefined;
     try {
+      // Gebruik altijd 'playback' latencyHint (nooit 'interactive'), zodat PipeWire/ALSA
+      // de audiobuffer niet terugtrekt naar 512 samples en Live PC-Geluid 100% kraakvrij blijft!
       micAudioCtx = wantedSr
-        ? new AudioContextClass({ sampleRate: wantedSr, latencyHint: 'interactive' })
-        : new AudioContextClass({ latencyHint: 'interactive' });
+        ? new AudioContextClass({ sampleRate: wantedSr, latencyHint: 'playback' })
+        : new AudioContextClass({ latencyHint: 'playback' });
     } catch (e) {
       micAudioCtx = new AudioContextClass();
     }
@@ -10689,6 +10691,7 @@ async function startLiveMic(opts = {}) {
     micSilentGain = micAudioCtx.createGain();
     micSilentGain.gain.value = 0;
 
+    let lastMeterUiTs = 0;
     const handleRawBlock = (channelBlocks) => {
       if (!channelBlocks || !channelBlocks.length) return;
       const ch0 = channelBlocks[0];
@@ -10701,7 +10704,11 @@ async function startLiveMic(opts = {}) {
           if (isPureRecording && a >= 0.995) recClipCount++;
         }
       }
-      updateRecMeterVisual(blockPeak);
+      const nowMs = performance.now();
+      if ((!isPcMode || isPureRecording) && (nowMs - lastMeterUiTs >= 45)) {
+        lastMeterUiTs = nowMs;
+        updateRecMeterVisual(blockPeak);
+      }
       if (isPureRecording) {
         if (blockPeak > recPeakAbs) recPeakAbs = blockPeak;
         const copy = channelBlocks.map((b) => new Float32Array(b));
@@ -10719,12 +10726,46 @@ async function startLiveMic(opts = {}) {
       try {
         const workletCode = `
           class PurePcmCapture extends AudioWorkletProcessor {
+            constructor() {
+              super();
+              this.recording = false;
+              this.peak = 0;
+              this.frames = 0;
+              this.port.onmessage = (ev) => {
+                if (ev.data && typeof ev.data.recording === 'boolean') {
+                  this.recording = ev.data.recording;
+                }
+              };
+            }
             process(inputs) {
               const input = inputs[0];
               if (input && input.length > 0 && input[0].length > 0) {
-                const chans = [];
-                for (let c = 0; c < Math.min(2, input.length); c++) chans.push(new Float32Array(input[c]));
-                this.port.postMessage(chans);
+                const nCh = Math.min(2, input.length);
+                if (this.recording) {
+                  const chans = [];
+                  const xfer = [];
+                  for (let c = 0; c < nCh; c++) {
+                    const cp = new Float32Array(input[c]);
+                    chans.push(cp);
+                    xfer.push(cp.buffer);
+                  }
+                  this.port.postMessage({ type: 'pcm', chans }, xfer);
+                } else {
+                  for (let c = 0; c < nCh; c++) {
+                    const buf = input[c];
+                    for (let i = 0; i < buf.length; i++) {
+                      const a = buf[i] < 0 ? -buf[i] : buf[i];
+                      if (a > this.peak) this.peak = a;
+                    }
+                  }
+                  this.frames += input[0].length;
+                  // Max ~20 berichten/sec i.p.v. 375/sec en 0 geheugenallocaties buiten opname!
+                  if (this.frames >= 2400) {
+                    this.port.postMessage({ type: 'peak', peak: this.peak });
+                    this.peak = 0;
+                    this.frames = 0;
+                  }
+                }
               }
               return true;
             }
@@ -10736,7 +10777,17 @@ async function startLiveMic(opts = {}) {
         micCaptureNode = new AudioWorkletNode(micAudioCtx, 'pure-pcm-capture', {
           numberOfInputs: 1, numberOfOutputs: 1, channelCount: micActualChannels
         });
-        micCaptureNode.port.onmessage = (ev) => handleRawBlock(ev.data);
+        micCaptureNode.port.onmessage = (ev) => {
+          const msg = ev.data;
+          if (!msg) return;
+          if (msg.type === 'pcm') {
+            handleRawBlock(msg.chans);
+          } else if (msg.type === 'peak') {
+            if (!isPcMode || isPureRecording) updateRecMeterVisual(msg.peak || 0);
+          } else if (Array.isArray(msg)) {
+            handleRawBlock(msg);
+          }
+        };
         micSourceNode.connect(micCaptureNode);
         micCaptureNode.connect(micSilentGain);
         micSilentGain.connect(micAudioCtx.destination);
@@ -11110,8 +11161,17 @@ async function toggleLivePcAudio() {
   probePcBridge(600).then((info) => {
     if (info && info.ok && micStream && liveInputKind === 'pc') {
       applyLivePcInputAnchorFromBridge(info);
-      sendPcBridgeEq(eqEnabled, true);
-      sendPcBridgeMode(userMode);
+      // Stuur EQ en Modus alleen door als ze echt afwijken van de lopende Smart DAC (voorkomt tik/kraak bij start!)
+      const curScale = eqScaleMode === 'f432' ? 'f432' : 'classic';
+      const bridgeScale = info.eq_scale === 'f432' ? 'f432' : 'classic';
+      const eqDiffers = Boolean(eqEnabled) !== Boolean(info.eq_enabled) ||
+        (eqEnabled && (
+          curScale !== bridgeScale ||
+          !Array.isArray(info.eq_gains) ||
+          eqGains.some((g, i) => Math.abs((Number(g) || 0) - (Number(info.eq_gains[i]) || 0)) > 0.05)
+        ));
+      if (eqDiffers) sendPcBridgeEq(eqEnabled, true);
+      if (info.user_mode !== userMode) sendPcBridgeMode(userMode);
       startPcBridgeStatusPoll();
       updateLivePcUI();
     }
@@ -11416,6 +11476,9 @@ async function togglePureRecording() {
   recClipCount = 0;
   recStartMs = Date.now();
   isPureRecording = true;
+  if (micCaptureNode && micCaptureNode.port) {
+    try { micCaptureNode.port.postMessage({ recording: true }); } catch (e) {}
+  }
   const resBox = document.getElementById('recResultBox');
   if (resBox) resBox.classList.remove('visible');
   updateHarmStatusUI();
@@ -11473,6 +11536,9 @@ function encodePurePcmWav(chunks, totalFrames, numChannels, sampleRate, bitsPerS
 function stopPureRecording() {
   if (!isPureRecording) return;
   isPureRecording = false;
+  if (micCaptureNode && micCaptureNode.port) {
+    try { micCaptureNode.port.postMessage({ recording: false }); } catch (e) {}
+  }
   if (recTimerId) { clearInterval(recTimerId); recTimerId = null; }
   updateHarmStatusUI();
 
