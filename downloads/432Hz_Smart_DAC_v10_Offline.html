@@ -2770,7 +2770,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.82</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.83</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -4195,6 +4195,7 @@
               <button type="button" class="spec-mini-btn" onclick="applySynthPreset('choir')" data-t="synth_pre_choir">Koor / Stem</button>
               <button type="button" class="spec-mini-btn" onclick="applySynthPreset('bowl')" data-t="synth_pre_bowl">Klankschaal</button>
               <button type="button" class="spec-mini-btn" onclick="applySynthPreset('organ')" data-t="synth_pre_organ">Rijk / Orgel</button>
+              <button type="button" class="spec-mini-btn" style="margin-left:auto;border-color:#475569;color:#fca5a5;" onclick="resetHarmonicSynth()" data-t="synth_btn_reset">↺ Reset</button>
             </div>
           </div>
         </div>
@@ -4558,6 +4559,7 @@ const I18N = {
     synth_pre_choir: 'Koor / Stem',
     synth_pre_bowl: 'Klankschaal',
     synth_pre_organ: 'Rijk / Orgel',
+    synth_btn_reset: '↺ Reset',
     hub_title: '🖥️ Live Schermen (Groot Scherm Studio)',
     hub_btn_open: '⛶ Open volledig scherm',
     hub_s_cym: '🌀 Cymatics',
@@ -5065,6 +5067,7 @@ const I18N = {
     synth_pre_choir: 'Choir / Voice',
     synth_pre_bowl: 'Singing Bowl',
     synth_pre_organ: 'Rich / Organ',
+    synth_btn_reset: '↺ Reset',
     hub_title: '🖥️ Live Screens (Full-Screen Studio)',
     hub_btn_open: '⛶ Open full screen',
     hub_s_cym: '🌀 Cymatics',
@@ -5566,6 +5569,7 @@ const I18N = {
     synth_pre_choir: 'Chor / Stimme',
     synth_pre_bowl: 'Klangschale',
     synth_pre_organ: 'Reich / Orgel',
+    synth_btn_reset: '↺ Zurücksetzen',
     hub_title: '🖥️ Live-Ansichten (Vollbild-Studio)',
     hub_btn_open: '⛶ Vollbild öffnen',
     hub_s_cym: '🌀 Kymatik',
@@ -6067,6 +6071,7 @@ const I18N = {
     synth_pre_choir: 'Chœur / Voix',
     synth_pre_bowl: 'Bol Chantant',
     synth_pre_organ: 'Riche / Orgue',
+    synth_btn_reset: '↺ Réinitialiser',
     hub_title: '🖥️ Écrans Live (Studio Plein Écran)',
     hub_btn_open: '⛶ Ouvrir plein écran',
     hub_s_cym: '🌀 Cymatique',
@@ -6568,6 +6573,7 @@ const I18N = {
     synth_pre_choir: 'Coro / Voz',
     synth_pre_bowl: 'Cuenco Tibetano',
     synth_pre_organ: 'Rico / Órgano',
+    synth_btn_reset: '↺ Restablecer',
     hub_title: '🖥️ Pantallas en Vivo (Estudio Pantalla Completa)',
     hub_btn_open: '⛶ Abrir pantalla completa',
     hub_s_cym: '🌀 Cimática',
@@ -13627,6 +13633,26 @@ function applySynthPreset(key) {
   if (!arr) return;
   for (let i = 0; i < 8; i++) window.synthHarmWeights[i] = arr[i] / 100;
   updateSynthHarmLabels();
+  applySynthNodesNow();
+}
+
+function resetHarmonicSynth() {
+  const defaults = [100, 35, 20, 10, 5, 0, 0, 0];
+  for (let i = 0; i < 8; i++) window.synthHarmWeights[i] = defaults[i] / 100;
+  window.synthBaseFreq = 432;
+  window.synthVolumePct = 55;
+  synthStereoWide = false;
+  const volEl = document.getElementById('synthVolSlider');
+  if (volEl) volEl.value = '55';
+  const volLbl = document.getElementById('synthVolLbl');
+  if (volLbl) volLbl.textContent = '55%';
+  const freqEl = document.getElementById('synthFreqSlider');
+  if (freqEl) freqEl.value = '432';
+  const binEl = document.getElementById('synthBinSlider');
+  if (binEl) binEl.value = '0';
+  if (typeof setSynthBinaural === 'function') setSynthBinaural(0);
+  updateSynthHarmLabels();
+  refreshSynthStatusUI();
   applySynthNodesNow();
 }
 
