@@ -2770,7 +2770,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.72</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.73</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -11118,31 +11118,37 @@ async function toggleLivePcAudio() {
   if (typeof ensureCymaticsLoopRunning === 'function') ensureCymaticsLoopRunning();
 }
 
-// Lokale PipeWire 10-bands EQ & Smart DAC brug (127.0.0.1:4320 — alleen actief tijdens Live PC-Geluid)
-const PC_BRIDGE_URL = 'http://127.0.0.1:4320';
+// Lokale PipeWire 10-bands EQ & Smart DAC brug (localhost:4320 primair voor Firefox Secure Context, met 127.0.0.1 fallback)
+const PC_BRIDGE_CANDIDATES = ['http://localhost:4320', 'http://127.0.0.1:4320'];
+let activePcBridgeUrl = 'http://localhost:4320';
 let pcBridgeConnected = false;
 let pcBridgeEqTimer = null;
 
 async function probePcBridge(timeoutMs = 500) {
-  let timer = null;
-  try {
-    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    if (ctrl && timeoutMs > 0) timer = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, timeoutMs);
-    const r = await fetch(`${PC_BRIDGE_URL}/status`, {
-      mode: 'cors',
-      cache: 'no-store',
-      signal: ctrl ? ctrl.signal : undefined
-    });
-    if (timer) clearTimeout(timer);
-    if (!r.ok) { pcBridgeConnected = false; return null; }
-    const d = await r.json();
-    pcBridgeConnected = Boolean(d && d.ok && d.eq_ready);
-    return d;
-  } catch (e) {
-    if (timer) clearTimeout(timer);
-    pcBridgeConnected = false;
-    return null;
+  for (const baseUrl of PC_BRIDGE_CANDIDATES) {
+    let timer = null;
+    try {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      if (ctrl && timeoutMs > 0) timer = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, timeoutMs);
+      const r = await fetch(`${baseUrl}/status`, {
+        mode: 'cors',
+        cache: 'no-store',
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if (timer) clearTimeout(timer);
+      if (!r.ok) continue;
+      const d = await r.json();
+      if (d && d.ok) {
+        activePcBridgeUrl = baseUrl;
+        pcBridgeConnected = Boolean(d.eq_ready);
+        return d;
+      }
+    } catch (e) {
+      if (timer) clearTimeout(timer);
+    }
   }
+  pcBridgeConnected = false;
+  return null;
 }
 
 function sendPcBridgeEq(enabled, immediate = false) {
@@ -11153,7 +11159,7 @@ function sendPcBridgeEq(enabled, immediate = false) {
       scale: eqScaleMode === 'f432' ? 'f432' : 'classic',
       gains: eqGains.map((v) => Math.max(-12, Math.min(12, Number(v) || 0)))
     });
-    fetch(`${PC_BRIDGE_URL}/eq`, {
+    fetch(`${activePcBridgeUrl}/eq`, {
       method: 'POST',
       mode: 'cors',
       headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
@@ -11178,7 +11184,7 @@ function syncPcBridgeEqIfLive(immediate = false) {
 
 function sendPcBridgeMode(mode) {
   if (typeof micStream === 'undefined' || !micStream || typeof liveInputKind === 'undefined' || liveInputKind !== 'pc') return;
-  fetch(`${PC_BRIDGE_URL}/mode`, {
+  fetch(`${activePcBridgeUrl}/mode`, {
     method: 'POST',
     mode: 'cors',
     headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
@@ -11191,7 +11197,7 @@ window.addEventListener('beforeunload', () => {
     try {
       const payload = JSON.stringify({ enabled: false, scale: 'classic', gains: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] });
       if (navigator.sendBeacon) {
-        navigator.sendBeacon(`${PC_BRIDGE_URL}/eq`, new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
+        navigator.sendBeacon(`${activePcBridgeUrl}/eq`, new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
       }
     } catch (e) {}
   }
