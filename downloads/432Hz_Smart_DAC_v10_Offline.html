@@ -2770,7 +2770,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.75</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.76</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -7624,6 +7624,12 @@ async function setUserMode(mode) {
 
   // Als Live PC-Geluid actief is, werk direct het Afstemmings-Modus schermpje én de PipeWire Smart DAC bij!
   if (typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc') {
+    // Optimistisch route bijwerken en live-histogram kort laten stabiliseren (0,9s) ZONDER de bekende bron-A4 te verliezen!
+    if (mode === 'direct') pcBridgeActiveRoute = 'direct';
+    else if (mode === 'convert') pcBridgeActiveRoute = 'convert';
+    else if (pcBridgeDetectedTuning === '440') pcBridgeActiveRoute = 'convert';
+    else if (pcBridgeDetectedTuning === '432') pcBridgeActiveRoute = 'direct';
+    if (typeof pauseLiveTuningAfterSwitch === 'function') pauseLiveTuningAfterSwitch(900);
     if (typeof sendPcBridgeMode === 'function') sendPcBridgeMode(mode);
     const is432Out = mode !== 'direct';
     const liveRes = (lastRawMeterRes && lastRawMeterRes.isLiveMonitor) ? lastRawMeterRes : null;
@@ -8159,59 +8165,84 @@ let liveOutAnchorActive = false;
 let liveOutFluctSmoothHz = 0.0;
 let liveOutLastFluctMs = 0;
 let pcBridgePollTimer = null;
-let pcBridgeDetectedTuning = '440'; // '440' | '432' | 'neutral'
-let pcBridgeActiveRoute = 'convert';
+let pcBridgeDetectedTuning = 'neutral'; // '440' | '432' | 'neutral'
+let pcBridgeEstA4 = null;
+let pcBridgeActiveRoute = 'direct';
+
+function resolveLivePcSourceA4() {
+  // 1. Live terug-berekende bron-A4 uit het continue 1-cent histogram (gecorrigeerd voor active_route!)
+  if (typeof liveSourceSmoothA4 === 'number' && isFinite(liveSourceSmoothA4) && liveSourceSmoothA4 >= 424.0 && liveSourceSmoothA4 <= 452.0) {
+    return liveSourceSmoothA4;
+  }
+  // 2. Meting van de Smart DAC daemon vóór de pitch-shifter
+  if (typeof pcBridgeEstA4 === 'number' && isFinite(pcBridgeEstA4) && pcBridgeEstA4 >= 424.0 && pcBridgeEstA4 <= 452.0) {
+    return pcBridgeEstA4;
+  }
+  if (pcBridgeDetectedTuning === '440') return 440.0;
+  if (pcBridgeDetectedTuning === '432') return 432.0;
+  return null;
+}
 
 function applyLivePcInputAnchorFromBridge(info) {
   if (!info || !info.ok) return;
-  pcBridgeDetectedTuning = info.detected_tuning || pcBridgeDetectedTuning || '440';
-  pcBridgeActiveRoute = info.active_route || pcBridgeActiveRoute || 'convert';
+  if (info.detected_tuning) pcBridgeDetectedTuning = info.detected_tuning;
+  if (typeof info.est_a4_hz === 'number' && isFinite(info.est_a4_hz) && info.est_a4_hz >= 424.0 && info.est_a4_hz <= 452.0) {
+    pcBridgeEstA4 = info.est_a4_hz;
+  } else if (info.detected_tuning === 'neutral') {
+    pcBridgeEstA4 = null;
+  }
+  if (info.active_route) pcBridgeActiveRoute = info.active_route;
   if (!(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc')) return;
-  const isSrc440 = pcBridgeDetectedTuning === '440' || pcBridgeActiveRoute === 'convert';
-  liveInAnchorHz = isSrc440 ? 440.0 : 432.0;
-  liveInAnchorActive = true;
+
+  const srcA4 = resolveLivePcSourceA4();
   const hzEl = document.getElementById('rawInputHz');
   const badgeEl = document.getElementById('rawInputBadge');
   const dotEl = document.getElementById('rawInputDot');
-  const cls = isSrc440 ? 'is-440' : 'is-432';
-  const scaleToIn = liveOutAnchorHz > 100 ? (liveInAnchorHz / liveOutAnchorHz) : 1.0;
-  const dispIn = liveInAnchorHz + liveOutFluctSmoothHz * scaleToIn;
-  if (hzEl) {
-    hzEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
-    hzEl.classList.add(cls);
-    hzEl.textContent = `${dispIn.toFixed(1)} Hz`;
-  }
-  if (badgeEl) {
-    badgeEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
-    badgeEl.classList.add(cls);
-    badgeEl.textContent = T('live_pc_via_dac');
-  }
-  if (dotEl) {
-    dotEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
-    dotEl.classList.add('active', cls);
-    dotEl.style.left = `${hzToRawBarPct(dispIn).toFixed(2)}%`;
-  }
-  // Bij Direct 1:1 moet Output altijd exact 1:1 gelijk zijn aan Input!
-  if (userMode === 'direct') {
-    liveOutAnchorHz = liveInAnchorHz;
-    liveOutAnchorActive = true;
-    const outHzEl = document.getElementById('rawOutputHz');
-    const outBadgeEl = document.getElementById('rawOutputBadge');
-    const outDotEl = document.getElementById('rawOutputDot');
-    if (outHzEl) {
-      outHzEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
-      outHzEl.classList.add(cls);
-      outHzEl.textContent = `${dispIn.toFixed(1)} Hz`;
+
+  if (srcA4 !== null) {
+    const isSrc440 = Math.abs(srcA4 - 440.0) < Math.abs(srcA4 - 432.0);
+    liveInAnchorHz = srcA4;
+    liveInAnchorActive = true;
+    const cls = isSrc440 ? 'is-440' : 'is-432';
+    const scaleToIn = liveOutAnchorHz > 100 ? (liveInAnchorHz / liveOutAnchorHz) : 1.0;
+    const dispIn = liveInAnchorHz + liveOutFluctSmoothHz * scaleToIn;
+    if (hzEl) {
+      hzEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
+      hzEl.classList.add(cls);
+      hzEl.textContent = `${dispIn.toFixed(1)} Hz`;
     }
-    if (outBadgeEl) {
-      outBadgeEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
-      outBadgeEl.classList.add(cls);
-      outBadgeEl.textContent = T('live_pc_out_dir', { hz: liveOutAnchorHz.toFixed(1) });
+    if (badgeEl) {
+      badgeEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
+      badgeEl.classList.add(cls);
+      badgeEl.textContent = T('live_pc_via_dac');
     }
-    if (outDotEl) {
-      outDotEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
-      outDotEl.classList.add('active', cls);
-      outDotEl.style.left = `${hzToRawBarPct(dispIn).toFixed(2)}%`;
+    if (dotEl) {
+      dotEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
+      dotEl.classList.add('active', cls);
+      dotEl.style.left = `${hzToRawBarPct(dispIn).toFixed(2)}%`;
+    }
+    // Bij Direct 1:1 moet Output altijd exact 1:1 gelijk zijn aan Input!
+    if (userMode === 'direct') {
+      liveOutAnchorHz = liveInAnchorHz;
+      liveOutAnchorActive = true;
+      const outHzEl = document.getElementById('rawOutputHz');
+      const outBadgeEl = document.getElementById('rawOutputBadge');
+      const outDotEl = document.getElementById('rawOutputDot');
+      if (outHzEl) {
+        outHzEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
+        outHzEl.classList.add(cls);
+        outHzEl.textContent = `${dispIn.toFixed(1)} Hz`;
+      }
+      if (outBadgeEl) {
+        outBadgeEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
+        outBadgeEl.classList.add(cls);
+        outBadgeEl.textContent = T('live_pc_out_dir', { hz: liveOutAnchorHz.toFixed(1) });
+      }
+      if (outDotEl) {
+        outDotEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
+        outDotEl.classList.add('active', cls);
+        outDotEl.style.left = `${hzToRawBarPct(dispIn).toFixed(2)}%`;
+      }
     }
   }
 }
@@ -8433,17 +8464,24 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
   if (state === 'measuring') {
     const isLivePcMeasuring = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
     if (isLivePcMeasuring) {
-      const isSrc440 = pcBridgeDetectedTuning === '440' || pcBridgeActiveRoute === 'convert';
-      const inCls = isSrc440 ? 'is-440' : 'is-432';
-      liveInAnchorHz = isSrc440 ? 440.0 : 432.0;
-      liveInAnchorActive = true;
-      const inDisp = liveInAnchorHz + liveOutFluctSmoothHz;
-      hzEl.textContent = `${inDisp.toFixed(1)} Hz`;
+      const srcA4 = resolveLivePcSourceA4();
+      const hasSrc = srcA4 !== null;
+      const isSrc440 = hasSrc && Math.abs(srcA4 - 440.0) < Math.abs(srcA4 - 432.0);
+      const inCls = hasSrc ? (isSrc440 ? 'is-440' : 'is-432') : 'is-measuring';
+      if (hasSrc) {
+        liveInAnchorHz = srcA4;
+        liveInAnchorActive = true;
+        const inDisp = liveInAnchorHz + liveOutFluctSmoothHz;
+        hzEl.textContent = `${inDisp.toFixed(1)} Hz`;
+        dotEl.style.left = `${hzToRawBarPct(inDisp).toFixed(2)}%`;
+        dotEl.classList.add('active', inCls);
+      } else {
+        hzEl.textContent = '... Hz';
+        dotEl.classList.add('is-measuring');
+      }
       hzEl.classList.add(inCls);
-      badgeEl.textContent = T('live_pc_via_dac');
+      badgeEl.textContent = hasSrc ? T('live_pc_via_dac') : T('raw_measuring');
       badgeEl.classList.add(inCls);
-      dotEl.style.left = `${hzToRawBarPct(inDisp).toFixed(2)}%`;
-      dotEl.classList.add('active', inCls);
       if (userMode !== 'direct') {
         liveOutAnchorHz = 432.0;
         liveOutAnchorActive = true;
@@ -8460,11 +8498,18 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
         return;
       }
       // Direct 1:1 bij Live PC-Geluid: Output is exact 1-op-1 gelijk aan Input!
-      liveOutAnchorHz = liveInAnchorHz;
-      liveOutAnchorActive = true;
-      if (outHzEl) { outHzEl.textContent = `${inDisp.toFixed(1)} Hz`; outHzEl.classList.add(inCls); }
-      if (outBadgeEl) { outBadgeEl.textContent = T('live_pc_out_dir', { hz: liveOutAnchorHz.toFixed(1) }); outBadgeEl.classList.add(inCls); }
-      if (outDotEl) { outDotEl.style.left = `${hzToRawBarPct(inDisp).toFixed(2)}%`; outDotEl.classList.add('active', inCls); }
+      if (hasSrc) {
+        liveOutAnchorHz = liveInAnchorHz;
+        liveOutAnchorActive = true;
+        const inDisp = liveInAnchorHz + liveOutFluctSmoothHz;
+        if (outHzEl) { outHzEl.textContent = `${inDisp.toFixed(1)} Hz`; outHzEl.classList.add(inCls); }
+        if (outBadgeEl) { outBadgeEl.textContent = T('live_pc_out_dir', { hz: liveOutAnchorHz.toFixed(1) }); outBadgeEl.classList.add(inCls); }
+        if (outDotEl) { outDotEl.style.left = `${hzToRawBarPct(inDisp).toFixed(2)}%`; outDotEl.classList.add('active', inCls); }
+      } else {
+        if (outHzEl) { outHzEl.textContent = '... Hz'; outHzEl.classList.add('is-measuring'); }
+        if (outBadgeEl) { outBadgeEl.textContent = T('raw_measuring'); outBadgeEl.classList.add('is-measuring'); }
+        if (outDotEl) outDotEl.classList.add('is-measuring');
+      }
       detEl.textContent = T('live_pc_det_dir_sig');
       return;
     }
@@ -8511,9 +8556,12 @@ function updateRawInputMeter(res, state = 'idle', immediate = false) {
   const cls = isUncertain ? 'is-uncertain' : (res.tuning === '440' ? 'is-440' : 'is-432');
 
   if (isLivePc) {
-    const isSrc440 = pcBridgeDetectedTuning === '440' || pcBridgeActiveRoute === 'convert';
+    const srcA4 = typeof res.sourceA4 === 'number' && isFinite(res.sourceA4)
+      ? res.sourceA4
+      : (resolveLivePcSourceA4() || a4);
+    const isSrc440 = Math.abs(srcA4 - 440.0) < Math.abs(srcA4 - 432.0);
     const inCls = isSrc440 ? 'is-440' : 'is-432';
-    liveInAnchorHz = isSrc440 ? 440.0 : 432.0;
+    liveInAnchorHz = srcA4;
     liveInAnchorActive = true;
     const scaleToIn = liveOutAnchorHz > 100 ? (liveInAnchorHz / liveOutAnchorHz) : 1.0;
     const inDisp = liveInAnchorHz + liveOutFluctSmoothHz * scaleToIn;
@@ -11250,6 +11298,10 @@ function sendPcBridgeMode(mode) {
     mode: 'cors',
     headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
     body: JSON.stringify({ mode })
+  }).then((r) => (r && r.ok ? r.json() : null)).then((d) => {
+    if (d && d.ok && micStream && liveInputKind === 'pc') {
+      applyLivePcInputAnchorFromBridge(d);
+    }
   }).catch(() => {});
 }
 
@@ -11271,6 +11323,8 @@ let liveTuningEnergy = 0;
 let liveTuningLastFeedMs = 0;
 let liveTuningLastUiMs = 0;
 let liveTuningSmoothA4 = null;
+let liveSourceSmoothA4 = null;
+let liveTuningPauseUntilMs = 0;
 
 function resetLiveTuningTracker() {
   liveTuningHist.fill(0);
@@ -11278,16 +11332,28 @@ function resetLiveTuningTracker() {
   liveTuningLastFeedMs = 0;
   liveTuningLastUiMs = 0;
   liveTuningSmoothA4 = null;
+  liveSourceSmoothA4 = null;
+  liveTuningPauseUntilMs = 0;
+}
+
+function pauseLiveTuningAfterSwitch(ms = 900) {
+  // Wis alleen het tijdelijke histogram na een route-wissel zodat oud en nieuw signaal niet mengen,
+  // maar behoud liveSourceSmoothA4 zodat het bron-balkje nooit verspringt door op een modusknop te klikken!
+  liveTuningHist.fill(0);
+  liveTuningEnergy = 0;
+  liveTuningSmoothA4 = null;
+  liveTuningPauseUntilMs = performance.now() + ms;
 }
 
 function feedLiveTuningFromFreqBins(freqBins, sampleRate, ts) {
   if (!freqBins || !freqBins.length || !sampleRate) return;
+  if (liveTuningPauseUntilMs > 0 && performance.now() < liveTuningPauseUntilMs) return;
   if (ts - liveTuningLastFeedMs < 95) return;
   liveTuningLastFeedMs = ts;
 
   const fftN = freqBins.length * 2;
   const binHz = sampleRate / fftN;
-  const minB = Math.max(6, Math.ceil(95.0 / binHz));
+  const minB = Math.max(6, Math.ceil(105.0 / binHz));
   const maxB = Math.min(freqBins.length - 6, Math.floor(2600.0 / binHz));
 
   let maxDb = -120;
@@ -11302,23 +11368,23 @@ function feedLiveTuningFromFreqBins(freqBins, sampleRate, ts) {
     return;
   }
 
-  // Lichte vervaging (~1.5 sec geheugen) zodat hij vloeiend meebeweegt bij nieuw nummer
-  for (let i = 0; i < LIVE_TUNE_BINS; i++) liveTuningHist[i] *= 0.91;
-  liveTuningEnergy *= 0.91;
+  // Lichte vervaging (~2.2 sec geheugen) voor een rotsvaste, maar soepel meebewegende meting
+  for (let i = 0; i < LIVE_TUNE_BINS; i++) liveTuningHist[i] *= 0.93;
+  liveTuningEnergy *= 0.93;
 
   const sigma = 4.5;
   let added = 0;
   for (let b = minB; b < maxB; b++) {
     const db = freqBins[b];
-    if (db < maxDb - 28) continue;
+    if (db < maxDb - 26) continue;
     // Vergelijk buiten de Blackman-hoofdlob van Web Audio's AnalyserNode (±4..5 bins)
     const localAvg = (freqBins[b - 5] + freqBins[b - 4] + freqBins[b + 4] + freqBins[b + 5]) * 0.25;
-    if (db > freqBins[b - 1] && db >= freqBins[b + 1] && db > localAvg + 2.2) {
+    if (db > freqBins[b - 1] && db >= freqBins[b + 1] && db > localAvg + 2.5) {
       const a = freqBins[b - 1], g = freqBins[b + 1];
       const den = a - 2 * db + g;
       const delta = Math.abs(den) > 1e-6 ? Math.max(-0.5, Math.min(0.5, (0.5 * (a - g)) / den)) : 0;
       const freq = (b + delta) * binHz;
-      if (freq < 90 || freq > 2700) continue;
+      if (freq < 105 || freq > 2700) continue;
       const midi440 = 69 + 12 * Math.log2(freq / 440.0);
       const fracCents = (midi440 - Math.round(midi440)) * 100;
       const w = Math.pow(10, (db - maxDb) / 26);
@@ -11333,7 +11399,7 @@ function feedLiveTuningFromFreqBins(freqBins, sampleRate, ts) {
   }
   liveTuningEnergy += added;
 
-  if (liveTuningLastUiMs > 0 && ts - liveTuningLastUiMs < 300) return;
+  if (liveTuningLastUiMs > 0 && ts - liveTuningLastUiMs < 320) return;
   liveTuningLastUiMs = ts;
 
   let bestB = 0, bestV = -1, avgV = 0;
@@ -11342,7 +11408,9 @@ function feedLiveTuningFromFreqBins(freqBins, sampleRate, ts) {
     if (liveTuningHist[i] > bestV) { bestV = liveTuningHist[i]; bestB = i; }
   }
   const sharp = avgV > 1e-9 ? (bestV / avgV) : 0;
-  if (liveTuningEnergy < 0.35 || sharp < 1.12) return;
+  const minSharp = liveInputKind === 'pc' ? 1.38 : 1.15;
+  const minEnergy = liveInputKind === 'pc' ? 0.65 : 0.35;
+  if (liveTuningEnergy < minEnergy || sharp < minSharp) return;
 
   const vL = liveTuningHist[(bestB - 1 + LIVE_TUNE_BINS) % LIVE_TUNE_BINS];
   const vC = liveTuningHist[bestB];
@@ -11351,15 +11419,31 @@ function feedLiveTuningFromFreqBins(freqBins, sampleRate, ts) {
   const sub = Math.abs(den) > 1e-9 ? Math.max(-0.5, Math.min(0.5, (0.5 * (vL - vR)) / den)) : 0;
   const peakCents = (bestB + sub) - 50;
   const rawA4 = 440.0 * Math.pow(2, peakCents / 1200);
-  if (!isFinite(rawA4) || rawA4 < 424.0 || rawA4 > 452.0) return;
+  if (!isFinite(rawA4) || rawA4 < 418.0 || rawA4 > 452.0) return;
 
-  // Vloeiende demping zodat het bolletje rustig op zijn plek zakt
-  liveTuningSmoothA4 = liveTuningSmoothA4 === null ? rawA4 : (liveTuningSmoothA4 * 0.65 + rawA4 * 0.35);
+  // Vloeiende demping voor het gemeten live-signaal
+  liveTuningSmoothA4 = liveTuningSmoothA4 === null ? rawA4 : (liveTuningSmoothA4 * 0.70 + rawA4 * 0.30);
   const a4 = liveTuningSmoothA4;
-  const is432 = Math.abs(a4 - 432.0) <= Math.abs(a4 - 440.0);
+
+  // Reken bij Live PC-Geluid het uitgaande signaal (ná PipeWire Pitch Shifter) exact terug naar de ECHTE bron-A4!
+  // - Als PipeWire op 'convert' staat (* 432/440): echte bron = gemeten output * (440/432).
+  // - Als PipeWire op 'direct' staat (* 1.0):      echte bron = gemeten output.
+  let sourceA4 = a4;
+  if (liveInputKind === 'pc') {
+    const rawSrcA4 = (pcBridgeActiveRoute === 'convert') ? (rawA4 * (440.0 / 432.0)) : rawA4;
+    if (isFinite(rawSrcA4) && rawSrcA4 >= 424.0 && rawSrcA4 <= 452.0) {
+      liveSourceSmoothA4 = liveSourceSmoothA4 === null
+        ? rawSrcA4
+        : (liveSourceSmoothA4 * 0.72 + rawSrcA4 * 0.28);
+      sourceA4 = liveSourceSmoothA4;
+    } else if (liveSourceSmoothA4 !== null) {
+      sourceA4 = liveSourceSmoothA4;
+    }
+  }
+
+  const is432 = Math.abs(sourceA4 - 432.0) <= Math.abs(sourceA4 - 440.0);
   const conf = sharp >= 2.1 ? 'high' : (sharp >= 1.55 ? 'medium' : 'low');
   const dev432 = Math.abs(1200 * Math.log2(a4 / 432.0));
-  const dev440 = Math.abs(1200 * Math.log2(a4 / 440.0));
   const liveReason = liveInputKind === 'pc'
     ? (Math.abs(a4 - 432.0) <= 2.2
         ? T('live_pc_det_432_live', { hz: a4.toFixed(1) })
@@ -11373,6 +11457,7 @@ function feedLiveTuningFromFreqBins(freqBins, sampleRate, ts) {
     isLiveMonitor: true,
     liveKind: liveInputKind,
     estA4: a4,
+    sourceA4,
     tuning: is432 ? '432' : '440',
     confidence: conf,
     reason: liveReason
