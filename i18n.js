@@ -4,9 +4,9 @@
 
   const TRANSLATIONS = {
     nl: {
-      brand_name: '432 Hz Analoge Geluidsstudio',
-      page_title_home: '432 Hz Analoge Geluidsstudio v10 — Zuivere 432 Hz Studio & Downloads',
-      page_title_guide: 'Uitgebreide Uitleg — 432 Hz Analoge Geluidsstudio v10, Voorbeeld-afbeelding & DAC-dongle',
+      brand_name: '432 Hz Analoog Geluidslab',
+      page_title_home: '432 Hz Analoog Geluidslab v10 — Zuivere 432 Hz Studio & Downloads',
+      page_title_guide: 'Uitgebreide Uitleg — 432 Hz Analoog Geluidslab v10, Voorbeeld-afbeelding & DAC-dongle',
       nav_home: '🏠 Start & Downloads',
       nav_app: '🎵 Start App',
       nav_guide: '📖 Uitgebreide Uitleg',
@@ -20,14 +20,14 @@
       motto_main: 'In den Beginne was er Klank',
       motto_sub: 'Oerenergie van Alle Manifestatie',
       motto_gif_alt: 'Holografische gouden klankmandala in beweging',
-      hero_title: '432 Hz Analoge Geluidsstudio',
+      hero_title: '432 Hz Analoog Geluidslab',
       hero_lead:
-        'Stem 440Hz af naar 432Hz en laat 432Hz-opnames onaangeroerd — met slimme frequentiedetectie! Verander kille, levenloze digitale audio in warm, levend ANALOOG geluid voor muziek, helende frequenties en gesproken woord. Zelfs de meest gevoelige oren horen het verschil met het echte werk niet. Inclusief Boventonen-Schermpje, Zuivere WAV-Recorder en Cymatics-Weergave.',
+        'Stem 440Hz af naar 432Hz en laat 432Hz-opnames onaangeroerd — met slimme frequentiedetectie! Verander kille digitale audio in warm, levend en analoog klinkend geluid dankzij de ingebouwde Analoge Klankmotor (Buizen-/Bandwarmte met 4× oversampling, Zacht Hoog-filter & Koptelefoon-Crossfeed), Boventonen-Schermpje, Zuivere WAV-Recorder en Cymatics-Weergave.',
 
       concise_title: '⚡ In het kort — wat maakt deze app bijzonder en multifunctioneel?',
       concise_more_link: '📖 Lees de uitgebreide toelichting bij alle 20 functies →',
       feat_all_title: '⚡ Alle functies op een rij — wat maakt deze app bijzonder en multifunctioneel?',
-      feat_all_intro: 'De <strong>432 Hz Analoge Geluidsstudio</strong> is veel meer dan een muziekspeler. De app combineert vier werelden in één gratis, 100% offline studio:',
+      feat_all_intro: 'De <strong>432 Hz Analoog Geluidslab</strong> is veel meer dan een muziekspeler. De app combineert vier werelden in één gratis, 100% offline studio:',
       feat_p1: '<strong>Luisteren:</strong> 440 Hz zuiver afstemmen op 432 Hz (of 1:1 onaangeroerd laten) met een warm, analoog karakter.',
       feat_p2: '<strong>Zien &amp; vergelijken:</strong> 8 live schermen — van Chladni-zand &amp; Water-Cymatics tot de live vergelijking tussen digitale trapjes en een vloeiende analoge golf.',
       feat_p3: '<strong>Zang &amp; instrument:</strong> oefen direct met Zang-formanten (F1–F3) en de 432/440 Hz Toonhoogtemeter.',
@@ -39,7 +39,7 @@
       c3_title: '🌀 Chladni-Zand & Water-Cymatics (4-kant & Rond)',
       c3_desc: 'Zie geluidsgolven en resonanties live tot leven komen op een 4-kantige of ronde trilplaat — als klassiek natuurzand, in meerkleurige paletten of als Water-Cymascoop, inclusief groot scherm en 20 Hz → 2 kHz zand-sweep.',
       c4_title: '🌊 Digitaal vs. Analoog (Golfvorm)',
-      c4_desc: 'Vergelijk live bovenin de ruwe, getrapte digitale geluidsgolf (PCM-blokjes met clipping-waarschuwing) met onderin de vloeiende, warme analoge reconstructie uit je Smart DAC — inclusief 3 zoomstanden en pauzeknop.',
+      c4_desc: 'Vergelijk live bovenin het ingangssignaal (visueel als digitale PCM-trapjes met clipping-waarschuwing) met onderin het vloeiende, verwarmde uitgangssignaal uit de Analoge Klankmotor — inclusief 3 zoomstanden en pauzeknop.',
       c5_title: '🌈 Live Spectrogram (Watervaldiagram)',
       c5_desc: 'Volg alle frequenties (40 Hz – 16 kHz) schuivend door de tijd als kleurkaart met een vaste referentielijn op 432 Hz, 3 kleurpaletten, pauze- en wisknop.',
       c6_title: '📡 Stereoscoop / Fasescoop',
@@ -119,12 +119,12 @@
       cmt_title: '💬 Reacties, vragen & verbeterpunten',
       cmt_desc: 'Deel hieronder gerust je luisterervaring, vragen of suggesties in je eigen taal — elk bericht helpt ons om de app voor jouw apparaat en browser nog beter te maken.',
 
-      footer_text: '432 Hz Analoge Geluidsstudio v10 • Vrij, 100% offline en zonder advertenties of dataverzameling.',
+      footer_text: '432 Hz Analoog Geluidslab v10 • Vrij, 100% offline en zonder advertenties of dataverzameling.',
       footer_collab: '✨ Met zorg ontstaan in samenwerking met <strong>Antigravity AI</strong>, gekoppeld aan andere slimme AI-applicaties — samen gebouwd om digitale muziek weer warm, zuiver en levend te laten klinken.',
 
       // ===== UITLEGPAGINA =====
       guide_badge: '📖 Achtergronden, Voorbeeld-afbeelding, DAC-dongle & Handleiding',
-      guide_title: 'Alles over de 432 Hz Analoge Geluidsstudio (v10)',
+      guide_title: 'Alles over de 432 Hz Analoog Geluidslab (v10)',
       guide_lead:
         'Waarom klinkt muziek soms warm, ruimtelijk en ontspannend — en op andere momenten hard, vlak of vermoeiend? Op deze pagina leggen we alle muzikale en technische aspecten in begrijpelijke taal uit, met een duidelijke voorbeeld-afbeelding.',
 
@@ -236,14 +236,14 @@
       extras_btn_lin: '🐧 Linux PC Pakket (.zip) — Desktop-app & PipeWire DAC',
       extras_btn_yt: '📺 YouTube 432 Hz Script (.user.js) — Firefox Android',
 
-      guide_cta_app: '▶ Open de 432 Hz Analoge Geluidsstudio (v10)',
+      guide_cta_app: '▶ Open de 432 Hz Analoog Geluidslab (v10)',
       guide_cta_home: '← Terug naar Start & Downloads'
     },
 
     en: {
-      brand_name: '432 Hz Analog Sound Studio',
-      page_title_home: '432 Hz Analog Sound Studio v10 — Pure 432 Hz Studio & Downloads',
-      page_title_guide: 'In-Depth Guide — 432 Hz Analog Sound Studio v10, Visual Example & DAC Dongle Info',
+      brand_name: '432 Hz Analog Audio Lab',
+      page_title_home: '432 Hz Analog Audio Lab v10 — Pure 432 Hz Studio & Downloads',
+      page_title_guide: 'In-Depth Guide — 432 Hz Analog Audio Lab v10, Visual Example & DAC Dongle Info',
       nav_home: '🏠 Home & Downloads',
       nav_app: '🎵 Launch App',
       nav_guide: '📖 In-Depth Guide',
@@ -257,14 +257,14 @@
       motto_main: 'In the Beginning was Sound',
       motto_sub: 'Foundational Energy of All Manifestation',
       motto_gif_alt: 'Holographic golden sound mandala in motion',
-      hero_title: '432 Hz Analog Sound Studio',
+      hero_title: '432 Hz Analog Audio Lab',
       hero_lead:
-        'Drop 440Hz to 432Hz, leave 432Hz tracks untouched — with smart frequency detection! Turn cold, lifeless digital audio into warm, living ANALOG sound for music, healing frequencies, and spoken word. Even the most sensitive ears won\'t hear the difference from the real thing. Includes a Harmonics Analyzer, Pure WAV Recorder, and Cymatics Display.',
+        'Drop 440Hz to 432Hz, leave 432Hz tracks untouched — with smart frequency detection! Transform cold digital audio into warm, living, analog-sounding playback with the built-in Analog Sound Engine (Tube/Tape warmth with 4× oversampling, Soft High Filter & Headphone Crossfeed), Harmonics Analyzer, Pure WAV Recorder, and Cymatics Display.',
 
       concise_title: '⚡ At a glance — what makes this app special and multifunctional?',
       concise_more_link: '📖 Read the full explanation of all 20 features →',
       feat_all_title: '⚡ All features explained — what makes this app special and multifunctional?',
-      feat_all_intro: 'The <strong>432 Hz Analog Sound Studio</strong> is much more than a music player. It brings four worlds together in one free, 100% offline studio:',
+      feat_all_intro: 'The <strong>432 Hz Analog Audio Lab</strong> is much more than a music player. It brings four worlds together in one free, 100% offline studio:',
       feat_p1: '<strong>Listen:</strong> smoothly tune 440 Hz to 432 Hz (or pass 432 Hz &amp; healing tones 1:1 untouched) with warm analog character.',
       feat_p2: '<strong>See &amp; compare:</strong> 8 live screens — from Chladni Sand &amp; Water Cymatics to the live comparison between stepped digital blocks and a smooth analog wave.',
       feat_p3: '<strong>Voice &amp; instrument:</strong> practice live with Vocal Formants (F1–F3) and the 432/440 Hz Pitch Tuner.',
@@ -276,7 +276,7 @@
       c3_title: '🌀 Chladni Sand & Water Cymatics (4-Sided & Round)',
       c3_desc: 'Watch sound waves and resonances form live on a 4-sided or round vibrating plate — as classic natural sand, multi-color palettes, or Water CymaScope, with fullscreen mode and a 20 Hz → 2 kHz sand sweep.',
       c4_title: '🌊 Digital vs. Analog (Waveform)',
-      c4_desc: 'Compare the raw stepped digital waveform (PCM blocks with clipping alerts) on top with the smooth, warm analog reconstruction from your Smart DAC below — including 3 zoom levels and a freeze/pause button.',
+      c4_desc: 'Compare the input signal on top (visualized as stepped digital PCM samples with clipping alerts) with the smooth, warmed output from the Analog Sound Engine below — including 3 zoom levels and a freeze/pause button.',
       c5_title: '🌈 Live Spectrogram (Waterfall Display)',
       c5_desc: 'Watch the full frequency spectrum (40 Hz – 16 kHz) scroll live over time as a color heatmap with a 432 Hz reference guide, 3 color palettes, pause, and clear controls.',
       c6_title: '📡 Stereoscope / Phase Scope',
@@ -356,11 +356,11 @@
       cmt_title: '💬 Comments, questions & feedback',
       cmt_desc: 'Feel free to share your listening impressions, questions, or suggestions below in your own language — every message helps us improve the app for your device and browser.',
 
-      footer_text: '432 Hz Analog Sound Studio v10 • Free, 100% offline, with zero ads or data collection.',
+      footer_text: '432 Hz Analog Audio Lab v10 • Free, 100% offline, with zero ads or data collection.',
       footer_collab: '✨ Crafted in collaboration with <strong>Antigravity AI</strong>, connected with other smart AI applications — created together to bring warmth, clarity, and life back to digital music.',
 
       guide_badge: '📖 Background, Visual Comparison, DAC Dongle & Listening Guide',
-      guide_title: 'Everything about the 432 Hz Analog Sound Studio (v10)',
+      guide_title: 'Everything about the 432 Hz Analog Audio Lab (v10)',
       guide_lead:
         'Why does music sometimes feel warm, spacious, and deeply restorative — while at other times digital playback feels sterile, harsh, or tiring? Here we explain every musical and technical aspect clearly, with a visual waveform comparison.',
 
@@ -472,14 +472,14 @@
       extras_btn_lin: '🐧 Linux PC Package (.zip) — Desktop App & PipeWire DAC',
       extras_btn_yt: '📺 YouTube 432 Hz Script (.user.js) — Firefox Android',
 
-      guide_cta_app: '▶ Open the 432 Hz Analog Sound Studio (v10)',
+      guide_cta_app: '▶ Open the 432 Hz Analog Audio Lab (v10)',
       guide_cta_home: '← Back to Home & Downloads'
     },
 
     de: {
-      brand_name: '432 Hz Analoges Klangstudio',
-      page_title_home: '432 Hz Analoges Klangstudio v10 — Reines 432 Hz Studio & Downloads',
-      page_title_guide: 'Ausführliche Erklärung — 432 Hz Analoges Klangstudio v10, Beispielbild & DAC-Dongle',
+      brand_name: '432 Hz Analoges Audiolabor',
+      page_title_home: '432 Hz Analoges Audiolabor v10 — Reines 432 Hz Studio & Downloads',
+      page_title_guide: 'Ausführliche Erklärung — 432 Hz Analoges Audiolabor v10, Beispielbild & DAC-Dongle',
       nav_home: '🏠 Start & Downloads',
       nav_app: '🎵 App starten',
       nav_guide: '📖 Ausführliche Erklärung',
@@ -493,9 +493,9 @@
       motto_main: 'Im Anfang war der Klang',
       motto_sub: 'Urenergie aller Manifestation',
       motto_gif_alt: 'Holografisches goldenes Klangmandala in Bewegung',
-      hero_title: '432 Hz Analoges Klangstudio',
+      hero_title: '432 Hz Analoges Audiolabor',
       hero_lead:
-        'Stimme 440Hz auf 432Hz ab und lasse 432Hz-Aufnahmen unangetastet — mit smarter Frequenzerkennung! Verwandle kaltes, lebloses digitales Audio in warmen, lebendigen ANALOGEN Klang für Musik, Heilfrequenzen und gesprochenes Wort. Selbst die empfindlichsten Ohren hören keinen Unterschied zum Original. Inklusive Oberton-Analyzer, reinem WAV-Recorder und Cymatics-Anzeige.',
+        'Stimme 440Hz auf 432Hz ab und lasse 432Hz-Aufnahmen unangetastet — mit smarter Frequenzerkennung! Verwandle kaltes digitales Audio in warmen, lebendigen, analog klingenden Sound dank der eingebauten Analog-Klang-Engine (Röhren-/Bandwärme mit 4× Oversampling, sanftem Höhenfilter & Kopfhörer-Crossfeed), Oberton-Analyzer, reinem WAV-Recorder und Cymatics-Anzeige.',
 
       concise_title: '⚡ Auf einen Blick — was diese App besonders und vielseitig macht',
       concise_more_link: '📖 Ausführliche Erklärung zu allen 20 Funktionen lesen →',
@@ -512,7 +512,7 @@
       c3_title: '🌀 Chladni-Sand & Wasser-Cymatics (4-eckig & Rund)',
       c3_desc: 'Erlebe Klangresonanzen live auf einer 4-eckigen oder runden Platte — als klassischer Natursand, in Farbpaletten oder als Wasser-Cymaskop, inklusive Vollbild und 20 Hz → 2 kHz Sand-Sweep.',
       c4_title: '🌊 Digital vs. Analog (Wellenform)',
-      c4_desc: 'Vergleiche live oben die rohe, getreppte digitale Wellenform (PCM-Stufen mit Clipping-Warnung) mit unten der fließenden, warmen analogen Rekonstruktion deines Smart DAC — inklusive 3 Zoomstufen und Pause-Taste.',
+      c4_desc: 'Vergleiche live oben das Eingangssignal (visuell als digitale PCM-Treppen mit Clipping-Warnung) mit unten dem fließenden, gewärmten Ausgangssignal der Analog-Klang-Engine — inklusive 3 Zoomstufen und Pause-Taste.',
       c5_title: '🌈 Live-Spektrogramm (Wasserfalldiagramm)',
       c5_desc: 'Verfolge alle Frequenzen (40 Hz – 16 kHz) live im Zeitverlauf als Farbkarte mit 432-Hz-Referenzlinie, 3 Farbpaletten sowie Pause- und Leeren-Taste.',
       c6_title: '📡 Stereoskop / Phasenskop',
@@ -590,7 +590,7 @@
       cmt_title: '💬 Kommentare, Fragen & Feedback',
       cmt_desc: 'Teile unten gerne deine Höreindrücke, Fragen oder Vorschläge in deiner eigenen Sprache — jede Nachricht hilft uns, die App für dein Gerät und deinen Browser weiter zu verbessern.',
 
-      footer_text: '432 Hz Analoges Klangstudio v10 • Frei, 100% offline und ohne Werbung oder Datensammlung.',
+      footer_text: '432 Hz Analoges Audiolabor v10 • Frei, 100% offline und ohne Werbung oder Datensammlung.',
       footer_collab: '✨ Mit Sorgfalt entstanden in Zusammenarbeit mit <strong>Antigravity AI</strong>, verbunden mit weiteren intelligenten KI-Anwendungen — gemeinsam entwickelt, um digitaler Musik wieder Wärme, Reinheit und Lebendigkeit zu schenken.',
 
       guide_badge: '📖 Hintergründe, Beispielbild, DAC-Dongle & Hör-Tipps',
@@ -684,14 +684,14 @@
       extras_btn_lin: '🐧 Linux PC Paket (.zip) — Desktop-App & PipeWire DAC',
       extras_btn_yt: '📺 YouTube 432 Hz Skript (.user.js) — Firefox Android',
 
-      guide_cta_app: '▶ 432 Hz Analoges Klangstudio (v10) öffnen',
+      guide_cta_app: '▶ 432 Hz Analoges Audiolabor (v10) öffnen',
       guide_cta_home: '← Zurück zu Start & Downloads'
     },
 
     fr: {
-      brand_name: 'Studio Sonore Analogique 432 Hz',
-      page_title_home: 'Studio Sonore Analogique 432 Hz v10 — Studio 432 Hz Pur & Téléchargements',
-      page_title_guide: 'Guide Complet — Studio Sonore Analogique 432 Hz v10, Image d’Exemple & Dongle DAC',
+      brand_name: 'Laboratoire Audio Analogique 432 Hz',
+      page_title_home: 'Laboratoire Audio Analogique 432 Hz v10 — Studio 432 Hz Pur & Téléchargements',
+      page_title_guide: 'Guide Complet — Laboratoire Audio Analogique 432 Hz v10, Image d’Exemple & Dongle DAC',
       nav_home: '🏠 Accueil & Téléchargements',
       nav_app: '🎵 Lancer l’App',
       nav_guide: '📖 Guide Complet',
@@ -705,14 +705,14 @@
       motto_main: 'Au Commencement était le Son',
       motto_sub: 'Énergie Fondamentale de Toute Manifestation',
       motto_gif_alt: 'Mandala sonore holographique doré en mouvement',
-      hero_title: 'Studio Sonore Analogique 432 Hz',
+      hero_title: 'Laboratoire Audio Analogique 432 Hz',
       hero_lead:
-        'Accordez le 440Hz en 432Hz tout en laissant les pistes déjà en 432Hz intactes — grâce à la détection intelligente de fréquence ! Transformez l’audio numérique froid et sans vie en un son ANALOGIQUE chaud et vivant pour la musique, les fréquences harmoniques et la voix parlée. Même les oreilles les plus sensibles ne feront pas la différence avec l’original. Inclut un Analyseur d’Harmoniques, un Enregistreur WAV Pur et un Écran Cymatique.',
+        'Accordez le 440Hz en 432Hz tout en laissant les pistes déjà en 432Hz intactes — grâce à la détection intelligente de fréquence ! Transformez l’audio numérique froid en un son chaud, vivant et de style analogique grâce au Moteur Sonore Analogique intégré (chaleur Lampes/Bande avec suréchantillonnage 4×, Filtre Aigus Doux & Crossfeed Casque), Analyseur d’Harmoniques, Enregistreur WAV Pur et Écran Cymatique.',
 
       concise_title: '⚡ En un coup d’œil — ce qui rend cette app spéciale et multifonction',
       concise_more_link: '📖 Lire l’explication détaillée des 20 fonctionnalités →',
       feat_all_title: '⚡ Toutes les fonctionnalités — ce qui rend cette app spéciale et multifonction',
-      feat_all_intro: 'Le <strong>Studio Sonore Analogique 432 Hz</strong> est bien plus qu’un lecteur de musique. Il réunit quatre univers dans un seul studio gratuit et 100% hors-ligne :',
+      feat_all_intro: 'Le <strong>Laboratoire Audio Analogique 432 Hz</strong> est bien plus qu’un lecteur de musique. Il réunit quatre univers dans un seul studio gratuit et 100% hors-ligne :',
       feat_p1: '<strong>Écouter :</strong> accorder le 440 Hz en 432 Hz (ou laisser en 1:1 intact) avec un caractère analogique chaleureux.',
       feat_p2: '<strong>Voir &amp; comparer :</strong> 8 écrans en direct — du Sable Chladni &amp; Cymatique Eau à la comparaison en direct entre marches numériques et onde analogique fluide.',
       feat_p3: '<strong>Voix &amp; instrument :</strong> entraînez-vous en direct avec les Formants Vocaux (F1–F3) et l’Accordeur 432/440 Hz.',
@@ -724,7 +724,7 @@
       c3_title: '🌀 Sable Chladni & Cymatique Eau (4 côtés & Rond)',
       c3_desc: 'Observez les résonances en direct sur une plaque carrée ou ronde — en sable naturel classique, en palettes multicolores ou Cymascope Eau, avec plein écran et balayage 20 Hz → 2 kHz.',
       c4_title: '🌊 Numérique vs. Analogique (Onde)',
-      c4_desc: 'Comparez en direct en haut l’onde numérique en marches brutes (échantillons PCM avec alerte d’écrêtage) et en bas la reconstruction analogique fluide et chaleureuse du Smart DAC — avec 3 zooms et bouton pause.',
+      c4_desc: 'Comparez en direct en haut le signal d’entrée (illustré en marches PCM avec alerte d’écrêtage) et en bas le signal de sortie fluide et réchauffé par le Moteur Sonore Analogique — avec 3 zooms et bouton pause.',
       c5_title: '🌈 Spectrogramme Live (Cascade de fréquences)',
       c5_desc: 'Visualisez le spectre complet (40 Hz – 16 kHz) défiler en direct sous forme de carte thermique avec repère 432 Hz, 3 palettes, pause et effacement.',
       c6_title: '📡 Stéréoscope / Phase',
@@ -801,11 +801,11 @@
       cmt_title: '💬 Commentaires, questions & retours',
       cmt_desc: 'N’hésitez pas à partager vos impressions d’écoute, questions ou suggestions ci-dessous dans votre propre langue — chaque message nous aide à améliorer l’app pour votre appareil et votre navigateur.',
 
-      footer_text: 'Studio Sonore Analogique 432 Hz v10 • Libre, 100% hors-ligne, sans publicité ni collecte de données.',
+      footer_text: 'Laboratoire Audio Analogique 432 Hz v10 • Libre, 100% hors-ligne, sans publicité ni collecte de données.',
       footer_collab: '✨ Créé avec soin en collaboration avec <strong>Antigravity AI</strong>, associé à d’autres applications d’IA intelligentes — conçu ensemble pour redonner chaleur, pureté et vie à la musique numérique.',
 
       guide_badge: '📖 Comprendre le Son, Image d’Exemple & Dongle DAC',
-      guide_title: 'Tout savoir sur le Studio Sonore Analogique 432 Hz (v10)',
+      guide_title: 'Tout savoir sur le Laboratoire Audio Analogique 432 Hz (v10)',
       guide_lead: 'Pourquoi la musique paraît-elle parfois chaleureuse et vivante — et d’autres fois dure ou fatigante ? Voici tous les aspects expliqués simplement avec une comparaison visuelle.',
 
       hl_badge: '✨ Point Essentiel • À la une',
@@ -895,14 +895,14 @@
       extras_btn_lin: '🐧 Pack PC Linux (.zip) — App Bureau & DAC PipeWire',
       extras_btn_yt: '📺 Script YouTube 432 Hz (.user.js) — Firefox Android',
 
-      guide_cta_app: '▶ Ouvrir le Studio Sonore Analogique 432 Hz (v10)',
+      guide_cta_app: '▶ Ouvrir le Laboratoire Audio Analogique 432 Hz (v10)',
       guide_cta_home: '← Retour à l’Accueil & Téléchargements'
     },
 
     es: {
-      brand_name: 'Estudio de Sonido Analógico 432 Hz',
-      page_title_home: 'Estudio de Sonido Analógico 432 Hz v10 — Estudio 432 Hz Puro y Descargas',
-      page_title_guide: 'Guía Completa — Estudio de Sonido Analógico 432 Hz v10, Imagen de Ejemplo y Dongle DAC',
+      brand_name: 'Laboratorio de Audio Analógico 432 Hz',
+      page_title_home: 'Laboratorio de Audio Analógico 432 Hz v10 — Estudio 432 Hz Puro y Descargas',
+      page_title_guide: 'Guía Completa — Laboratorio de Audio Analógico 432 Hz v10, Imagen de Ejemplo y Dongle DAC',
       nav_home: '🏠 Inicio y Descargas',
       nav_app: '🎵 Abrir App',
       nav_guide: '📖 Guía Completa',
@@ -916,14 +916,14 @@
       motto_main: 'En el Principio era el Sonido',
       motto_sub: 'Energía Fundamental de Toda Manifestación',
       motto_gif_alt: 'Mandala sonoro holográfico dorado en movimiento',
-      hero_title: 'Estudio de Sonido Analógico 432 Hz',
+      hero_title: 'Laboratorio de Audio Analógico 432 Hz',
       hero_lead:
-        'Baja 440Hz a 432Hz y deja intactas las pistas que ya están en 432Hz — ¡con detección inteligente de frecuencia! Convierte el audio digital frío y sin vida en un sonido ANALÓGICO cálido y vivo para música, frecuencias sanadoras y palabra hablada. Ni los oídos más sensibles notarán la diferencia con lo real. Incluye Analizador de Armónicos, Grabadora WAV Pura y Pantalla Cimática.',
+        'Baja 440Hz a 432Hz y deja intactas las pistas que ya están en 432Hz — ¡con detección inteligente de frecuencia! Convierte el audio digital frío en un sonido cálido, vivo y de estilo analógico gracias al Motor Analógico integrado (calidez de Válvulas/Cinta con sobremuestreo 4×, Filtro Suave de Agudos y Crossfeed para Auriculares), Analizador de Armónicos, Grabadora WAV Pura y Pantalla Cimática.',
 
       concise_title: '⚡ De un vistazo — qué hace a esta app especial y multifuncional',
       concise_more_link: '📖 Leer la explicación completa de las 20 funciones →',
       feat_all_title: '⚡ Todas las funciones — qué hace a esta app especial y multifuncional',
-      feat_all_intro: 'El <strong>Estudio de Sonido Analógico 432 Hz</strong> es mucho más que un reproductor de música. Reúne cuatro mundos en un solo estudio gratuito y 100% sin conexión:',
+      feat_all_intro: 'El <strong>Laboratorio de Audio Analógico 432 Hz</strong> es mucho más que un reproductor de música. Reúne cuatro mundos en un solo estudio gratuito y 100% sin conexión:',
       feat_p1: '<strong>Escuchar:</strong> afinar el 440 Hz a 432 Hz con pureza (o dejarlo 1:1 intacto) con un cálido carácter analógico.',
       feat_p2: '<strong>Ver y comparar:</strong> 8 pantallas en vivo — desde Arena Chladni y Cimática de Agua hasta la comparación en directo entre escalones digitales y una onda analógica fluida.',
       feat_p3: '<strong>Voz e instrumento:</strong> practica en tiempo real con Formantes Vocales (F1–F3) y el Afinador 432/440 Hz.',
@@ -935,7 +935,7 @@
       c3_title: '🌀 Arena Chladni y Cimática de Agua (4 lados y Redonda)',
       c3_desc: 'Observa las resonancias en vivo sobre una placa cuadrada o redonda — como arena natural clásica, en paletas de color o Cimascopio Agua, con pantalla completa y barrido 20 Hz → 2 kHz.',
       c4_title: '🌊 Digital vs. Analógico (Onda)',
-      c4_desc: 'Compara en vivo arriba la onda digital escalonada bruta (bloques PCM con aviso de saturación) con abajo la reconstrucción analógica fluida y cálida de tu Smart DAC — con 3 niveles de zoom y pausa.',
+      c4_desc: 'Compara en vivo arriba la señal de entrada (ilustrada en escalones PCM con aviso de saturación) con abajo la salida fluida y cálida del Motor de Sonido Analógico — con 3 niveles de zoom y pausa.',
       c5_title: '🌈 Espectrograma en Vivo (Cascada)',
       c5_desc: 'Observa el espectro completo (40 Hz – 16 kHz) desplazarse en tiempo real como mapa de color con línea guía en 432 Hz, 3 paletas, pausa y borrado.',
       c6_title: '📡 Estereoscopio / Fase',
@@ -1012,11 +1012,11 @@
       cmt_title: '💬 Comentarios, preguntas y sugerencias',
       cmt_desc: 'Comparte abajo tus impresiones de escucha, preguntas o sugerencias en tu propio idioma — cada mensaje nos ayuda a mejorar la app para tu dispositivo y navegador.',
 
-      footer_text: 'Estudio de Sonido Analógico 432 Hz v10 • Libre, 100% sin conexión y sin anuncios ni rastreo.',
+      footer_text: 'Laboratorio de Audio Analógico 432 Hz v10 • Libre, 100% sin conexión y sin anuncios ni rastreo.',
       footer_collab: '✨ Creado con esmero en colaboración con <strong>Antigravity AI</strong>, conectado con otras aplicaciones inteligentes de IA — desarrollado juntos para devolver calidez, pureza y vida a la música digital.',
 
       guide_badge: '📖 Fundamentos, Imagen de Ejemplo y Dongle DAC',
-      guide_title: 'Todo sobre el Estudio de Sonido Analógico 432 Hz (v10)',
+      guide_title: 'Todo sobre el Laboratorio de Audio Analógico 432 Hz (v10)',
       guide_lead: '¿Por qué la música a veces se siente cálida y viva — y otras veces dura o agotadora? Aquí explicamos cada aspecto con una imagen comparativa clara.',
 
       hl_badge: '✨ Punto Clave • Destacado',
@@ -1106,7 +1106,7 @@
       extras_btn_lin: '🐧 Paquete PC Linux (.zip) — App de Escritorio y DAC PipeWire',
       extras_btn_yt: '📺 Script YouTube 432 Hz (.user.js) — Firefox Android',
 
-      guide_cta_app: '▶ Abrir el Estudio de Sonido Analógico 432 Hz (v10)',
+      guide_cta_app: '▶ Abrir el Laboratorio de Audio Analógico 432 Hz (v10)',
       guide_cta_home: '← Volver a Inicio y Descargas'
     }
   };
@@ -1157,7 +1157,7 @@
         giscusMounted = true;
         slot.innerHTML =
           '<div style="padding:12px 14px;border-radius:10px;background:rgba(15,23,42,0.75);border:1px dashed #334155;color:#94a3b8;font-size:0.86rem;">' +
-          '💬 Het live Giscus-reactieveld (<strong>432-Hz-Analog-Sound-Studio/432-Hz-Analog-Sound-Studio-App</strong>) wordt automatisch geladen zodra de pagina online staat op GitHub Pages of Netlify.' +
+          '💬 Het live Giscus-reactieveld (<strong>432-Hz-Analog-Sound-Studio/432-Hz-Analog-Audio-Lab</strong>) wordt automatisch geladen zodra de pagina online staat op GitHub Pages of Netlify.' +
           '</div>';
       }
       return;
@@ -1167,7 +1167,7 @@
       giscusMounted = true;
       const script = document.createElement('script');
       script.src = 'https://giscus.app/client.js';
-      script.setAttribute('data-repo', '432-Hz-Analog-Sound-Studio/432-Hz-Analog-Sound-Studio-App');
+      script.setAttribute('data-repo', '432-Hz-Analog-Sound-Studio/432-Hz-Analog-Audio-Lab');
       script.setAttribute('data-repo-id', 'R_kgDOWDaxsw');
       script.setAttribute('data-category', 'General');
       script.setAttribute('data-category-id', 'DIC_kwDOWDaxs84DMcAt');

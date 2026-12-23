@@ -11,9 +11,9 @@
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
   <link rel="shortcut icon" type="image/png" href="icon-192.png" />
   <!-- PWA_HEAD_END -->
-  <title>432 Hz Analog Sound Studio — 432 Hz Analoge Geluidsstudio v10.8</title>
-  <meta name="description" content="432 Hz Analog Sound Studio: Drop 440Hz to 432Hz, leave 432Hz untouched. 8 live screens (Cymatics, Digital vs Analog, Spectrogram, Stereoscope, Synthesizer, Harmonics & 24-bit WAV Recorder, Formants, Pitch Tuner), Analog VU Meters, A/B Switch, 432 Hz WAV Export & 10-Band EQ." />
-  <meta name="keywords" content="432 Hz, Analog Sound Studio, Analoge Geluidsstudio, Analoges Klangstudio, Studio Sonore Analogique, Estudio de Sonido Analógico, 440 to 432 Hz, Cymatics, 10-band equalizer, VU meters, WAV recorder, binaural beats" />
+  <title>432 Hz Analog Audio Lab — 432 Hz Analoog Geluidslab v10.8</title>
+  <meta name="description" content="432 Hz Analog Audio Lab: Drop 440Hz to 432Hz, leave 432Hz untouched. Built-in Analog Sound Engine (Tube/Tape with 4x oversampling, NOS High Filter, Crossfeed), 16 live screens (Cymatics, Digital vs Analog, Spectrogram, Stereoscope, Synthesizer, Harmonics & 24-bit WAV Recorder, Formants, Pitch Tuner), Analog VU Meters, A/B Switch, 432 Hz WAV Export & 10-Band EQ." />
+  <meta name="keywords" content="432 Hz, Analog Audio Lab, Analoog Geluidslab, Analoges Audiolabor, Laboratoire Audio Analogique, Laboratorio de Audio Analógico, 440 to 432 Hz, Cymatics, 10-band equalizer, VU meters, WAV recorder, binaural beats" />
   <style>
     :root {
       --bg: #0b1120;
@@ -2705,6 +2705,195 @@
       background: #fbbf24;
       box-shadow: 0 0 6px rgba(251, 191, 36, 0.7);
     }
+    .digan-honest-note {
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(51, 65, 85, 0.75);
+      color: #94a3b8;
+      font-size: 0.71rem;
+      line-height: 1.4;
+    }
+
+    /* Analoge Klankmotor (Warmte, Zacht Hoog-filter & Koptelefoon Crossfeed) */
+    .analog-engine-card {
+      border-color: rgba(245, 158, 11, 0.28);
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
+    }
+    .analog-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .analog-mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+    .analog-mode-btn small {
+      font-size: 0.66rem;
+      font-weight: 500;
+      color: #94a3b8;
+      line-height: 1.2;
+    }
+    .analog-mode-btn:hover {
+      border-color: #64748b;
+      background: #172033;
+    }
+    .analog-mode-btn.is-active {
+      border-color: rgba(251, 191, 36, 0.78);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.22), rgba(180, 83, 9, 0.14));
+      color: #fef3c7;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.18);
+    }
+    .analog-mode-btn.is-active small {
+      color: #fde68a;
+    }
+    .analog-mode-btn.is-off-active {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(14, 165, 233, 0.14);
+      color: #e0f2fe;
+    }
+    .analog-mode-btn.is-off-active small {
+      color: #bae6fd;
+    }
+    .analog-slider-box {
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid #1e293b;
+      transition: opacity 0.18s ease;
+    }
+    .analog-slider-box.is-dimmed {
+      opacity: 0.55;
+    }
+    .analog-slider-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+    .analog-slider-head strong {
+      color: #fcd34d;
+      font-variant-numeric: tabular-nums;
+    }
+    .analog-toggles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .analog-toggle-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+    .analog-toggle-btn small {
+      font-size: 0.67rem;
+      font-weight: 500;
+      color: #94a3b8;
+      line-height: 1.25;
+    }
+    .analog-toggle-btn:hover {
+      border-color: #64748b;
+      background: #172033;
+    }
+    .analog-toggle-btn.is-on {
+      border-color: rgba(52, 211, 153, 0.72);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.2), rgba(6, 95, 70, 0.14));
+      color: #d1fae5;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
+    }
+    .analog-toggle-btn.is-on small {
+      color: #a7f3d0;
+    }
+    .analog-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .analog-bypass-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .analog-bypass-btn:hover {
+      border-color: #94a3b8;
+    }
+    .analog-bypass-btn.is-bypassed {
+      border-color: rgba(248, 113, 113, 0.75);
+      background: rgba(239, 68, 68, 0.18);
+      color: #fecaca;
+    }
+    .analog-bypass-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .analog-engine-hint {
+      flex: 1;
+      min-width: 180px;
+      font-size: 0.71rem;
+      color: #94a3b8;
+      line-height: 1.35;
+    }
+    .ab-pure-opt, .wav-exp-opt {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 7px;
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+    }
+    .ab-pure-opt input, .wav-exp-opt input {
+      accent-color: #f59e0b;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+    @media (max-width: 520px) {
+      .analog-mode-grid { grid-template-columns: 1fr; }
+      .analog-toggles-grid { grid-template-columns: 1fr; }
+    }
     .studio-panel #pitchTunerBox {
       margin: 0;
       height: 100%;
@@ -2892,9 +3081,10 @@
               </div>
             </div>
             <div class="digan-legend-bar">
-              <span class="digan-legend-item"><span class="digan-swatch-dig"></span><span data-t="digan_leg_top">Boven: Ruwe digitale trapjes (PCM-samples)</span></span>
-              <span class="digan-legend-item"><span class="digan-swatch-an"></span><span data-t="digan_leg_bot">Onder: Vloeiende analoge reconstructie (Smart DAC)</span></span>
+              <span class="digan-legend-item"><span class="digan-swatch-dig"></span><span data-t="digan_leg_top">Boven: Ingangssignaal (visueel als digitale PCM-trapjes)</span></span>
+              <span class="digan-legend-item"><span class="digan-swatch-an"></span><span data-t="digan_leg_bot">Onder: Uitgangssignaal (vloeiende analoge curve)</span></span>
             </div>
+            <div class="digan-honest-note" data-t="digan_honest_note">ℹ️ De browser blijft digitaal tot de fysieke geluidschip (DAC) van je apparaat. Met de Analoge Klankmotor hieronder zie én hoor je het echte verschil tussen ruwe invoer en verwarmde uitvoer.</div>
           </div>
         </div>
         <div class="dr-meter-box">
@@ -2911,6 +3101,58 @@
             <span data-t="dr_high">Levend (14+ dB)</span>
           </div>
         </div>
+      </div>
+
+      <!-- 1B. ANALOGE KLANKMOTOR (BUIZEN / STUDIO-BAND + ZACHT HOOG-FILTER + KOPTELEFOON CROSSFEED) -->
+      <div class="card analog-engine-card" id="analogEngineCard">
+        <div class="eq-header" style="margin-bottom:6px;">
+          <div class="section-title" style="margin-bottom:0;" data-t="an_title">🔥 Analoge Klankmotor (Warmte • Filter • Crossfeed)</div>
+          <label class="eq-toggle-wrap" for="analogToggle">
+            <span id="analogToggleText" class="eq-toggle-text">Uit</span>
+            <span class="eq-switch">
+              <input type="checkbox" id="analogToggle" onchange="setAnalogEnabled(this.checked)" />
+              <span class="eq-switch-track"></span>
+            </span>
+          </label>
+        </div>
+
+        <div id="analogEngineBody" class="eq-body is-bypassed">
+          <div class="analog-mode-grid" role="group" aria-label="Analoge warmte">
+            <button type="button" id="anModeOff" class="analog-mode-btn is-off-active" onclick="setAnalogWarmthMode('off')">
+              <span data-t="an_mode_off">⚪ Uit (Zuiver)</span>
+              <small data-t="an_mode_off_sub">100% transparant</small>
+            </button>
+            <button type="button" id="anModeTube" class="analog-mode-btn" onclick="setAnalogWarmthMode('tube')">
+              <span data-t="an_mode_tube">🔥 Buizen (Warm)</span>
+              <small data-t="an_mode_tube_sub">Zachte 2e boventonen</small>
+            </button>
+            <button type="button" id="anModeTape" class="analog-mode-btn" onclick="setAnalogWarmthMode('tape')">
+              <span data-t="an_mode_tape">📼 Studio-band</span>
+              <small data-t="an_mode_tape_sub">Vloeiende tape-ronding</small>
+            </button>
+          </div>
+
+          <div id="analogSliderBox" class="analog-slider-box is-dimmed">
+            <div class="analog-slider-head">
+              <span data-t="an_amt_label">🎚️ Warmte-sterkte (4× oversampling)</span>
+              <strong id="analogWarmthVal">55%</strong>
+            </div>
+            <input type="range" id="analogWarmthSlider" class="seek-slider" min="0" max="100" step="1" value="55" oninput="setAnalogWarmthAmt(this.value)" />
+          </div>
+
+          <div class="analog-toggles-grid">
+            <button type="button" id="analogRollOffBtn" class="analog-toggle-btn" onclick="toggleAnalogRollOff()">
+              <span data-t="an_rolloff_title">🌙 Zacht Hoog-filter (NOS)</span>
+              <small data-t="an_rolloff_sub">Temt kil digitaal hoog (&gt;16 kHz)</small>
+            </button>
+            <button type="button" id="analogCrossfeedBtn" class="analog-toggle-btn" onclick="toggleAnalogCrossfeed()">
+              <span data-t="an_crossfeed_title">🎧 Natuurlijk Luisteren</span>
+              <small data-t="an_crossfeed_sub">Subtiele koptelefoon-crossfeed</small>
+            </button>
+          </div>
+        </div>
+
+        <div id="analogEngineHint" class="analog-engine-hint" style="margin-top:8px;" data-t="an_hint_off">Kies Buizen, Studio-band, Hoog-filter of Crossfeed om het verschil direct te horen.</div>
       </div>
 
       <!-- 2. DIRECTE A/B-SCHAKELAAR (ORIGINEEL 440 Hz <-> 432 Hz) -->
@@ -2930,6 +3172,10 @@
           </button>
         </div>
         <button type="button" class="ab-flip-btn" onclick="toggleAbCompare()" data-t="ab_btn_flip">⚡ Direct wisselen A ↔ B (hoor het verschil)</button>
+        <label class="ab-pure-opt" for="abPureBypassChk">
+          <input type="checkbox" id="abPureBypassChk" checked onchange="onAbPureOptChange()" />
+          <span data-t="ab_pure_opt">Bij A ook Analoge Klankmotor &amp; EQ tijdelijk uit (puur origineel vergelijken)</span>
+        </label>
         <div id="abStatusHint" class="subtitle" style="margin:6px 0 0;font-size:0.74rem;" data-t="ab_hint">Schakel zonder onderbreking heen en weer om met eigen oren te vergelijken.</div>
       </div>
 
@@ -3068,6 +3314,10 @@
     <div class="app-col">
       <div class="card" id="audioCard">
         <div class="section-title" data-t="play_section"></div>
+        <div class="live-pc-row" id="livePcRow" style="margin-top:0;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="livePcBtn" class="mini-btn" style="flex:1;min-width:190px;padding:8px 12px;font-size:0.82rem;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-weight:700;" onclick="toggleLivePcAudio()" data-t="live_pc_btn">🖥️ Live PC-Geluid (YouTube / Spotify / PC)</button>
+        </div>
+        <div id="livePcStatus" style="display:none;margin-bottom:8px;padding:7px 10px;border-radius:8px;font-size:0.76rem;line-height:1.35;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;"></div>
         <div class="btn-group" style="margin-top:0;">
           <button type="button" id="pickFilesBtn" class="primary" onclick="openAudioPicker(false)">
             <span data-t="pick_files"></span>
@@ -3078,10 +3328,6 @@
         </div>
         <input type="file" id="audioFileInput" accept="audio/*" multiple style="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0.001;overflow:hidden;" />
         <input type="file" id="addFileInput" accept="audio/*" multiple style="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0.001;overflow:hidden;" />
-        <div class="live-pc-row" id="livePcRow" style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="livePcBtn" class="mini-btn" style="flex:1;min-width:190px;padding:8px 12px;font-size:0.82rem;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-weight:700;" onclick="toggleLivePcAudio()" data-t="live_pc_btn">🖥️ Live PC-Geluid (YouTube / Spotify / PC)</button>
-        </div>
-        <div id="livePcStatus" style="display:none;margin-top:6px;padding:7px 10px;border-radius:8px;font-size:0.76rem;line-height:1.35;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;"></div>
         <div class="subtitle" style="margin-top:8px; margin-bottom:4px;" data-t-html="pick_tip"></div>
 
         <div class="now-playing">
@@ -3161,6 +3407,10 @@
           </select>
           <button type="button" id="wavExpBtn" class="primary" style="flex:1;min-width:170px;padding:9px 12px;font-size:0.83rem;" onclick="exportCurrentTrackTo432Wav()" data-t="wexp_btn">💾 Zet huidige track om naar 432 Hz WAV</button>
         </div>
+        <label class="wav-exp-opt" for="wavExpIncludeAnalog">
+          <input type="checkbox" id="wavExpIncludeAnalog" checked />
+          <span data-t="wexp_inc_analog">🔥 Analoge Klankmotor &amp; 10-Bands EQ meenemen in WAV (indien actief)</span>
+        </label>
         <div id="wavExpProg" class="wav-exp-progress">
           <div id="wavExpStatus" style="font-size:0.76rem;color:#93c5fd;"></div>
           <div class="wav-exp-bar"><div id="wavExpBarFill" class="wav-exp-bar-fill"></div></div>
@@ -4318,7 +4568,7 @@ const SUPPORTED_LANGS = ['nl', 'en', 'de', 'fr', 'es'];
 
 const I18N = {
   nl: {
-    page_title: '432 Hz Analoge Geluidsstudio v10',
+    page_title: '432 Hz Analoog Geluidslab v10',
     nav_downloads: '🏠 Downloads',
     nav_guide: '📖 Uitleg',
     btn_tr: '🌍 Vertaal',
@@ -4338,11 +4588,11 @@ const I18N = {
     og_li3: '<strong>Ruwe software-omzetting:</strong> Meerdere mixers in telefoons/browsers vervagen de natuurlijke warmte.',
     og_li4: '<strong>440 Hz vs. 432 Hz:</strong> 432 Hz (-31,77 cents) valt bij veel luisteraars rustiger, warmer en organischer.',
     og_v10: 'Deze v10 speler laat 432 Hz-opnames 100% 1-op-1 onaangeroerd en stemt 440 Hz vloeiend en zuiver af op 432 Hz.',
-    app_title: '🎵 432 Hz Analoge Geluidsstudio v10.8',
-    app_subtitle: 'Stem 440Hz af naar 432Hz en laat 432Hz-opnames onaangeroerd — met slimme frequentiedetectie! Verander kille, levenloze digitale audio in warm, levend ANALOOG geluid voor muziek, helende frequenties en gesproken woord. Zelfs de meest gevoelige oren horen het verschil met het echte werk niet. Inclusief Boventonen-Schermpje, Zuivere WAV-Recorder en Cymatics-Weergave.',
+    app_title: '🎵 432 Hz Analoog Geluidslab v10.8',
+    app_subtitle: 'Stem 440Hz af naar 432Hz en laat 432Hz-opnames onaangeroerd — met slimme frequentiedetectie! Verander kille digitale audio in warm, levend en analoog klinkend geluid met de ingebouwde Analoge Klankmotor (Buizen-/Bandwarmte met 4× oversampling, Zacht Hoog-filter en Koptelefoon-Crossfeed), Boventonen-Schermpje, Zuivere WAV-Recorder en Cymatics-Weergave.',
     status_ready: 'DAC Gereed — Kies één of meer muziekbestanden',
     status_reason_ready: 'Zuivere weergave met stille achtergrond-meting en directe 1-op-1 route.',
-    canvas_ready: '432 Hz Analoge Geluidsstudio v10 gereed (0% achtergrond-ruis)',
+    canvas_ready: '432 Hz Analoog Geluidslab v10 gereed (0% achtergrond-ruis)',
     mode_section: 'Afstemmings-Modus',
     raw_title: '🎯 Echte bron-input (onbewerkt)',
     raw_wait: 'Wacht op meting',
@@ -4573,17 +4823,44 @@ const I18N = {
     digan_title: '🌊 Digitaal vs. Analoog (Golfvorm)',
     digan_pill_idle: 'Klaar',
     digan_pill_live: '✨ Live • {src}',
-    digan_top_lbl: 'DIGITAAL • Trapjes / PCM-samples',
-    digan_bot_lbl: 'ANALOOG • Vloeiende golf (Smart DAC)',
-    digan_divider: '↓ Smart DAC — Analoge Reconstructie ↓',
+    digan_top_lbl: 'INGANG • Digitaal (PCM-trapjes)',
+    digan_bot_lbl: 'UITGANG • Vloeiende golf (Analoog-stijl)',
+    digan_divider: '↓ Visuele weergave — vloeiende golf (tot fysieke DAC) ↓',
+    digan_divider_active: '↓ Analoge Klankmotor actief ({summary} • 4× OS) ↓',
+    digan_divider_eq: '↓ Live klankketen actief (10-Bands EQ • 4× OS) ↓',
     digan_zoom_wide: 'Overzicht',
     digan_zoom_med: 'Ingezoomd',
     digan_zoom_micro: 'Micro-trapjes',
     digan_clip_warn: '⚠ Harde piek (clip)',
-    digan_smooth_ok: '✨ Vloeiend & warm',
+    digan_smooth_ok: '✨ Vloeiende weergave',
+    digan_real_ok: '✨ Live voor/na-meting',
     digan_idle_hint: 'Voorbeeldgolf — speel muziek of start microfoon/synthesizer',
-    digan_leg_top: 'Boven: Ruwe digitale trapjes (PCM-samples)',
-    digan_leg_bot: 'Onder: Vloeiende analoge reconstructie (Smart DAC)',
+    digan_leg_top: 'Boven: Ingangssignaal (visueel als digitale PCM-trapjes)',
+    digan_leg_bot: 'Onder: Uitgangssignaal (vloeiende analoge curve)',
+    digan_honest_note: 'ℹ️ De browser blijft digitaal tot de fysieke geluidschip (DAC) van je apparaat. Met de Analoge Klankmotor hieronder zie én hoor je het echte verschil tussen ruwe invoer en verwarmde uitvoer.',
+    an_title: '🔥 Analoge Klankmotor (Warmte • Filter • Crossfeed)',
+    an_badge_off: 'Uit (1:1)',
+    an_badge_bypass: '⏸ Bypass (Vergelijk)',
+    an_mode_off: '⚪ Uit (Zuiver)',
+    an_mode_off_sub: '100% transparant',
+    an_mode_tube: '🔥 Buizen (Warm)',
+    an_mode_tube_sub: 'Zachte 2e boventonen',
+    an_mode_tape: '📼 Studio-band',
+    an_mode_tape_sub: 'Vloeiende tape-ronding',
+    an_amt_label: '🎚️ Warmte-sterkte (4× oversampling)',
+    an_rolloff_title: '🌙 Zacht Hoog-filter (NOS)',
+    an_rolloff_sub: 'Temt kil digitaal hoog (>16 kHz)',
+    an_crossfeed_title: '🎧 Natuurlijk Luisteren',
+    an_crossfeed_sub: 'Subtiele koptelefoon-crossfeed',
+    an_bypass_off: '⚡ Vergelijk zonder (Bypass)',
+    an_bypass_on: '▶ Zet Analoge Motor weer aan',
+    an_hint_off: 'Kies Buizen, Studio-band, Hoog-filter of Crossfeed om het verschil direct te horen.',
+    an_hint_active: 'Actief: {summary} (4× oversampling & DC-blocker — 0% ruis of gekraak).',
+    an_hint_bypass: 'Tijdelijk overbrugd (1:1 vergelijking). Klik nogmaals om het warme geluid terug te horen.',
+    an_status_tube: 'Buizen',
+    an_status_tape: 'Studio-band',
+    an_status_rolloff: 'Hoog-filter',
+    an_status_crossfeed: 'Crossfeed',
     hub_tip: '💡 <strong>Tip:</strong> Klik op een scherm om alle schermen samen op 1 aparte pagina op volledig scherm te openen. Daar kun je elk afzonderlijk scherm (en de synthesizer-schuiven) apart op groot scherm zetten voor uitgebreide toepassingsmogelijkheden, zoals cymatics-projectie, zang- en stemtraining, harmonische analyse en eigen klankontwerp.',
     studio_title: '🖥️ Live Studio — Volledig Scherm',
     studio_close: '✕ Sluiten',
@@ -4611,6 +4888,7 @@ const I18N = {
     ab_btn_b_sub: 'Warm & afgestemd',
     ab_btn_flip: '⚡ Direct wisselen A ↔ B (hoor het verschil)',
     ab_hint: 'Schakel zonder onderbreking heen en weer om met eigen oren te vergelijken.',
+    ab_pure_opt: 'Bij A ook Analoge Klankmotor & EQ tijdelijk uit (puur origineel vergelijken)',
     hub_g1_title: '🖥️ Live Schermen — Klank & Golfvorm (1–8)',
     hub_g2_title: '🎛️ Live Schermen — Zang, Boventonen & Synth (9–16)',
     hub_btn_expand: '▾ Uitklappen',
@@ -4693,6 +4971,9 @@ const I18N = {
     wexp_title: '💾 432 Hz WAV-Export (omzetten & opslaan)',
     wexp_desc: 'Zet het huidige muziekbestand 100% offline om naar een zuiver 432 Hz WAV-bestand (voor USB, autoradio of andere speler).',
     wexp_btn: '💾 Zet huidige track om naar 432 Hz WAV',
+    wexp_inc_analog: '🔥 Analoge Klankmotor & 10-Bands EQ meenemen in WAV (indien actief)',
+    wexp_kept_432: 'Al 432 Hz (1:1 behouden)',
+    wexp_with_fx: 'incl. Analoge Klankmotor/EQ',
     wexp_dl_btn: '⬇️ Download 432 Hz WAV',
     wexp_no_track: 'Kies of speel eerst een audiobestand uit de afspeellijst.',
     wexp_decoding: '⏳ Audiobestand inlezen & decoderen...',
@@ -4826,7 +5107,7 @@ const I18N = {
     ex9_st_outphase: '⚠ Uit Fase: het geluid klinkt breed/hol — als dit bij jou strak klinkt, zitten + en − verwisseld'
   },
   en: {
-    page_title: '432 Hz Analog Sound Studio v10',
+    page_title: '432 Hz Analog Audio Lab v10',
     nav_downloads: '🏠 Downloads',
     nav_guide: '📖 Guide',
     btn_tr: '🌍 Translate',
@@ -4846,11 +5127,11 @@ const I18N = {
     og_li3: '<strong>Rough software mixers:</strong> Multiple software stages blur subtle phase warmth.',
     og_li4: '<strong>440 Hz vs. 432 Hz:</strong> A4 = 432 Hz (-31.77 cents) feels calmer, warmer, and more organic to many ears.',
     og_v10: 'This v10 player leaves 432 Hz recordings 100% 1:1 untouched and smoothly tunes 440 Hz music to 432 Hz.',
-    app_title: '🎵 432 Hz Analog Sound Studio v10.8',
-    app_subtitle: 'Drop 440Hz to 432Hz, leave 432Hz tracks untouched — with smart frequency detection! Turn cold, lifeless digital audio into warm, living ANALOG sound for music, healing frequencies, and spoken word. Even the most sensitive ears won\'t hear the difference from the real thing. Includes a Harmonics Analyzer, Pure WAV Recorder, and Cymatics Display.',
+    app_title: '🎵 432 Hz Analog Audio Lab v10.8',
+    app_subtitle: 'Drop 440Hz to 432Hz, leave 432Hz tracks untouched — with smart frequency detection! Transform cold digital audio into warm, living, analog-sounding playback with the built-in Analog Sound Engine (Tube/Tape warmth with 4× oversampling, Gentle High Roll-off & Headphone Crossfeed), Harmonics Analyzer, Pure WAV Recorder, and Cymatics Display.',
     status_ready: 'DAC Ready — Choose one or more audio files',
     status_reason_ready: 'Pure playback with silent background detection and direct 1:1 path.',
-    canvas_ready: '432 Hz Analog Sound Studio v10 ready (0% background noise)',
+    canvas_ready: '432 Hz Analog Audio Lab v10 ready (0% background noise)',
     mode_section: 'Tuning Mode',
     raw_title: '🎯 True source input (unprocessed)',
     raw_wait: 'Waiting to measure',
@@ -5081,17 +5362,44 @@ const I18N = {
     digan_title: '🌊 Digital vs. Analog (Waveform)',
     digan_pill_idle: 'Ready',
     digan_pill_live: '✨ Live • {src}',
-    digan_top_lbl: 'DIGITAL • Steps / PCM Samples',
-    digan_bot_lbl: 'ANALOG • Smooth Wave (Smart DAC)',
-    digan_divider: '↓ Smart DAC — Analog Reconstruction ↓',
+    digan_top_lbl: 'INPUT • Digital (PCM Steps)',
+    digan_bot_lbl: 'OUTPUT • Smooth Wave (Analog-Style)',
+    digan_divider: '↓ Visual illustration — smooth wave (until hardware DAC) ↓',
+    digan_divider_active: '↓ Analog Sound Engine active ({summary} • 4× OS) ↓',
+    digan_divider_eq: '↓ Live audio chain active (10-Band EQ • 4× OS) ↓',
     digan_zoom_wide: 'Overview',
     digan_zoom_med: 'Zoomed',
     digan_zoom_micro: 'Micro Steps',
     digan_clip_warn: '⚠ Hard peak (clip)',
-    digan_smooth_ok: '✨ Smooth & warm',
+    digan_smooth_ok: '✨ Smooth display',
+    digan_real_ok: '✨ Live before/after',
     digan_idle_hint: 'Preview wave — play music or start mic/synthesizer',
-    digan_leg_top: 'Top: Raw digital steps (PCM samples)',
-    digan_leg_bot: 'Bottom: Smooth analog reconstruction (Smart DAC)',
+    digan_leg_top: 'Top: Input signal (visualized as digital PCM steps)',
+    digan_leg_bot: 'Bottom: Output signal (smooth analog-style curve)',
+    digan_honest_note: 'ℹ️ Browser audio stays digital until your device\'s physical DAC chip. With the Analog Sound Engine below, you both see and hear the real difference between raw input and warmed output.',
+    an_title: '🔥 Analog Sound Engine (Warmth • Filter • Crossfeed)',
+    an_badge_off: 'Off (1:1)',
+    an_badge_bypass: '⏸ Bypass (Compare)',
+    an_mode_off: '⚪ Off (Pure)',
+    an_mode_off_sub: '100% transparent',
+    an_mode_tube: '🔥 Tube (Warm)',
+    an_mode_tube_sub: 'Gentle 2nd harmonics',
+    an_mode_tape: '📼 Studio Tape',
+    an_mode_tape_sub: 'Smooth tape rounding',
+    an_amt_label: '🎚️ Warmth intensity (4× oversampling)',
+    an_rolloff_title: '🌙 Soft High Filter (NOS)',
+    an_rolloff_sub: 'Tames harsh digital highs (>16 kHz)',
+    an_crossfeed_title: '🎧 Natural Listening',
+    an_crossfeed_sub: 'Subtle headphone crossfeed',
+    an_bypass_off: '⚡ Compare without (Bypass)',
+    an_bypass_on: '▶ Re-enable Analog Engine',
+    an_hint_off: 'Pick Tube, Studio Tape, High Filter or Crossfeed to hear the difference immediately.',
+    an_hint_active: 'Active: {summary} (4× oversampling & DC blocker — 0% noise or clipping).',
+    an_hint_bypass: 'Temporarily bypassed (1:1 comparison). Click again to bring back the warm sound.',
+    an_status_tube: 'Tube',
+    an_status_tape: 'Tape',
+    an_status_rolloff: 'High Filter',
+    an_status_crossfeed: 'Crossfeed',
     hub_tip: '💡 <strong>Tip:</strong> Click any screen to open all screens together on one dedicated full-screen page. Inside, every individual screen (and the synthesizer sliders) has its own full-screen button (⛶) offering dedicated applications such as cymatics projection, vocal &amp; pitch training, harmonic analysis, and live sound design.',
     studio_title: '🖥️ Live Studio — Full Screen',
     studio_close: '✕ Close',
@@ -5119,6 +5427,7 @@ const I18N = {
     ab_btn_b_sub: 'Warm & tuned',
     ab_btn_flip: '⚡ Flip A ↔ B instantly (hear the difference)',
     ab_hint: 'Switch back and forth seamlessly to compare with your own ears.',
+    ab_pure_opt: 'Also bypass Analog Engine & EQ on A (compare against pure original)',
     hub_g1_title: '🖥️ Live Screens — Sound & Waveforms (1–8)',
     hub_g2_title: '🎛️ Live Screens — Voice, Harmonics & Synth (9–16)',
     hub_btn_expand: '▾ Expand',
@@ -5201,6 +5510,9 @@ const I18N = {
     wexp_title: '💾 432 Hz WAV Export (Convert & Save)',
     wexp_desc: 'Convert the current audio file 100% offline to a pure 432 Hz WAV file (for USB, car stereo, or any player).',
     wexp_btn: '💾 Convert current track to 432 Hz WAV',
+    wexp_inc_analog: '🔥 Include Analog Sound Engine & 10-Band EQ in WAV (when active)',
+    wexp_kept_432: 'Already 432 Hz (kept 1:1)',
+    wexp_with_fx: 'incl. Analog Engine/EQ',
     wexp_dl_btn: '⬇️ Download 432 Hz WAV',
     wexp_no_track: 'Please select or play a track from the playlist first.',
     wexp_decoding: '⏳ Reading & decoding audio file...',
@@ -5334,7 +5646,7 @@ const I18N = {
     ex9_st_outphase: '⚠ Out of Phase: sound feels hollow/wide — if tight, + and − wires may be swapped'
   },
   de: {
-    page_title: '432 Hz Analoges Klangstudio v10',
+    page_title: '432 Hz Analoges Audiolabor v10',
     nav_downloads: '🏠 Downloads',
     nav_guide: '📖 Erklärung',
     btn_tr: '🌍 Übersetzen',
@@ -5354,11 +5666,11 @@ const I18N = {
     og_li3: '<strong>Grobe Software-Mixer:</strong> Mehrere Zwischenstufen nehmen dem Klang seine natürliche Wärme.',
     og_li4: '<strong>440 Hz vs. 432 Hz:</strong> A4 = 432 Hz (-31,77 Cent) klingt für viele Ohren ruhiger, voller und organischer.',
     og_v10: 'Dieser v10 Player lässt 432 Hz Aufnahmen 100% 1:1 unverändert und stimmt 440 Hz sauber auf 432 Hz ab.',
-    app_title: '🎵 432 Hz Analoges Klangstudio v10.8',
-    app_subtitle: 'Stimme 440Hz auf 432Hz ab und lasse 432Hz-Aufnahmen unangetastet — mit smarter Frequenzerkennung! Verwandle kaltes, lebloses digitales Audio in warmen, lebendigen ANALOGEN Klang für Musik, Heilfrequenzen und gesprochenes Wort. Selbst die empfindlichsten Ohren hören keinen Unterschied zum Original. Inklusive Oberton-Analyzer, reinem WAV-Recorder und Cymatics-Anzeige.',
+    app_title: '🎵 432 Hz Analoges Audiolabor v10.8',
+    app_subtitle: 'Stimme 440Hz auf 432Hz ab und lasse 432Hz-Aufnahmen unangetastet — mit smarter Frequenzerkennung! Verwandle kaltes digitales Audio in warmen, lebendigen, analog klingenden Sound mit der eingebauten Analog-Klang-Engine (Röhren-/Bandwärme mit 4× Oversampling, sanftem Höhenfilter & Kopfhörer-Crossfeed), Oberton-Analyzer, reinem WAV-Recorder und Cymatics-Anzeige.',
     status_ready: 'DAC Bereit — Wähle eine oder mehrere Audiodateien',
     status_reason_ready: 'Reine Wiedergabe mit stiller Hintergrund-Messung und direktem 1:1 Pfad.',
-    canvas_ready: '432 Hz Analoges Klangstudio v10 bereit (0% Hintergrundrauschen)',
+    canvas_ready: '432 Hz Analoges Audiolabor v10 bereit (0% Hintergrundrauschen)',
     mode_section: 'Stimmungs-Modus',
     raw_title: '🎯 Echter Quell-Eingang (unbearbeitet)',
     raw_wait: 'Wartet auf Messung',
@@ -5583,17 +5895,44 @@ const I18N = {
     digan_title: '🌊 Digital vs. Analog (Wellenform)',
     digan_pill_idle: 'Bereit',
     digan_pill_live: '✨ Live • {src}',
-    digan_top_lbl: 'DIGITAL • Treppen / PCM-Samples',
-    digan_bot_lbl: 'ANALOG • Fließende Welle (Smart DAC)',
-    digan_divider: '↓ Smart DAC — Analoge Rekonstruktion ↓',
+    digan_top_lbl: 'EINGANG • Digital (PCM-Treppen)',
+    digan_bot_lbl: 'AUSGANG • Fließende Welle (Analog-Stil)',
+    digan_divider: '↓ Visuelle Darstellung — fließende Welle (bis Hardware-DAC) ↓',
+    digan_divider_active: '↓ Analog-Klang-Engine aktiv ({summary} • 4× OS) ↓',
+    digan_divider_eq: '↓ Live-Audiokette aktiv (10-Band-EQ • 4× OS) ↓',
     digan_zoom_wide: 'Übersicht',
     digan_zoom_med: 'Gezoomt',
     digan_zoom_micro: 'Mikro-Stufen',
     digan_clip_warn: '⚠ Harte Spitze (Clip)',
-    digan_smooth_ok: '✨ Fließend & warm',
+    digan_smooth_ok: '✨ Fließende Ansicht',
+    digan_real_ok: '✨ Live Vorher/Nachher',
     digan_idle_hint: 'Beispielwelle — Musik abspielen oder Mikrofon/Synth starten',
-    digan_leg_top: 'Oben: Rohe digitale Treppen (PCM-Samples)',
-    digan_leg_bot: 'Unten: Fließende analoge Rekonstruktion (Smart DAC)',
+    digan_leg_top: 'Oben: Eingangssignal (visuell als digitale PCM-Treppen)',
+    digan_leg_bot: 'Unten: Ausgangssignal (fließende analoge Kurve)',
+    digan_honest_note: 'ℹ️ Browser-Audio bleibt bis zum physischen DAC-Chip deines Geräts digital. Mit der Analog-Klang-Engine darunter siehst und hörst du den echten Unterschied zwischen rohem Eingang und gewärmtem Ausgang.',
+    an_title: '🔥 Analog-Klang-Engine (Wärme • Filter • Crossfeed)',
+    an_badge_off: 'Aus (1:1)',
+    an_badge_bypass: '⏸ Bypass (Vergleich)',
+    an_mode_off: '⚪ Aus (Pur)',
+    an_mode_off_sub: '100% transparent',
+    an_mode_tube: '🔥 Röhre (Warm)',
+    an_mode_tube_sub: 'Sanfte 2. Obertöne',
+    an_mode_tape: '📼 Studio-Band',
+    an_mode_tape_sub: 'Weiche Tape-Rundung',
+    an_amt_label: '🎚️ Wärme-Stärke (4× Oversampling)',
+    an_rolloff_title: '🌙 Sanfter Höhenfilter (NOS)',
+    an_rolloff_sub: 'Zähmt kühle digitale Höhen (>16 kHz)',
+    an_crossfeed_title: '🎧 Natürliches Hören',
+    an_crossfeed_sub: 'Subtiles Kopfhörer-Crossfeed',
+    an_bypass_off: '⚡ Ohne vergleichen (Bypass)',
+    an_bypass_on: '▶ Analog-Engine wieder an',
+    an_hint_off: 'Wähle Röhre, Studio-Band, Höhenfilter oder Crossfeed, um den Unterschied sofort zu hören.',
+    an_hint_active: 'Aktiv: {summary} (4× Oversampling & DC-Blocker — 0% Rauschen oder Knacksen).',
+    an_hint_bypass: 'Vorübergehend überbrückt (1:1 Vergleich). Erneut klicken für den warmen Klang.',
+    an_status_tube: 'Röhre',
+    an_status_tape: 'Band',
+    an_status_rolloff: 'Höhenfilter',
+    an_status_crossfeed: 'Crossfeed',
     hub_tip: '💡 <strong>Tipp:</strong> Klicke ein Fenster an, um alle Ansichten gemeinsam auf einer eigenen Vollbild-Seite zu öffnen. Dort hat jede einzelne Ansicht (auch die Synthesizer-Regler) ein eigenes Vollbild-Symbol (⛶) mit vielseitigen Anwendungen wie Kymatik-Projektion, Stimmtraining, Oberton-Analyse und Klanggestaltung.',
     studio_title: '🖥️ Live-Studio — Vollbild',
     studio_close: '✕ Schließen',
@@ -5621,6 +5960,7 @@ const I18N = {
     ab_btn_b_sub: 'Warm & gestimmt',
     ab_btn_flip: '⚡ Direkt umschalten A ↔ B (Unterschied hören)',
     ab_hint: 'Schalte nahtlos hin und her, um direkt mit eigenen Ohren zu vergleichen.',
+    ab_pure_opt: 'Bei A auch Analog-Engine & EQ kurz umgehen (reiner Original-Vergleich)',
     hub_g1_title: '🖥️ Live-Ansichten — Klang & Wellenform (1–8)',
     hub_g2_title: '🎛️ Live-Ansichten — Stimme, Obertöne & Synth (9–16)',
     hub_btn_expand: '▾ Aufklappen',
@@ -5703,6 +6043,9 @@ const I18N = {
     wexp_title: '💾 432 Hz WAV-Export (umwandeln & speichern)',
     wexp_desc: 'Wandelt den aktuellen Titel 100% offline in eine reine 432-Hz-WAV-Datei um (für USB, Autoradio oder andere Player).',
     wexp_btn: '💾 Aktuellen Titel als 432 Hz WAV speichern',
+    wexp_inc_analog: '🔥 Analog-Klang-Engine & 10-Band-EQ mit in WAV speichern (falls aktiv)',
+    wexp_kept_432: 'Bereits 432 Hz (1:1 erhalten)',
+    wexp_with_fx: 'inkl. Analog-Engine/EQ',
     wexp_dl_btn: '⬇️ 432 Hz WAV herunterladen',
     wexp_no_track: 'Bitte zuerst einen Titel aus der Wiedergabeliste wählen.',
     wexp_decoding: '⏳ Audiodatei wird dekodiert...',
@@ -5836,7 +6179,7 @@ const I18N = {
     ex9_st_outphase: '⚠ Gegenphase: Klang wirkt hohl/breit'
   },
   fr: {
-    page_title: 'Studio Sonore Analogique 432 Hz v10',
+    page_title: 'Laboratoire Audio Analogique 432 Hz v10',
     nav_downloads: '🏠 Téléchargements',
     nav_guide: '📖 Guide',
     btn_tr: '🌍 Traduire',
@@ -5856,11 +6199,11 @@ const I18N = {
     og_li3: '<strong>Mixeurs logiciels grossiers :</strong> Les traitements superflus ternissent la chaleur naturelle.',
     og_li4: '<strong>440 Hz vs 432 Hz :</strong> Le La 432 Hz (-31,77 cents) est souvent perçu comme plus rond et apaisant.',
     og_v10: 'Ce lecteur v10 laisse le 432 Hz 100% intact (1:1) et accorde le 440 Hz avec précision en 432 Hz.',
-    app_title: '🎵 Studio Sonore Analogique 432 Hz v10.8',
-    app_subtitle: 'Accordez le 440Hz en 432Hz tout en laissant les pistes déjà en 432Hz intactes — grâce à la détection intelligente de fréquence ! Transformez l’audio numérique froid et sans vie en un son ANALOGIQUE chaud et vivant pour la musique, les fréquences harmoniques et la voix parlée. Même les oreilles les plus sensibles ne feront pas la différence avec l’original. Inclut un Analyseur d’Harmoniques, un Enregistreur WAV Pur et un Écran Cymatique.',
+    app_title: '🎵 Laboratoire Audio Analogique 432 Hz v10.8',
+    app_subtitle: 'Accordez le 440Hz en 432Hz tout en laissant les pistes déjà en 432Hz intactes — grâce à la détection intelligente de fréquence ! Transformez l’audio numérique froid en un son chaud, vivant et de style analogique grâce au Moteur Sonore Analogique intégré (chaleur Lampes/Bande avec suréchantillonnage 4×, Filtre Aigus Doux & Crossfeed Casque), Analyseur d’Harmoniques, Enregistreur WAV Pur et Écran Cymatique.',
     status_ready: 'DAC Prêt — Choisissez un ou plusieurs fichiers audio',
     status_reason_ready: 'Lecture pure avec analyse silencieuse et chemin matériel direct 1:1.',
-    canvas_ready: 'Studio Sonore Analogique 432 Hz v10 prêt (0% bruit de fond)',
+    canvas_ready: 'Laboratoire Audio Analogique 432 Hz v10 prêt (0% bruit de fond)',
     mode_section: 'Mode d’Accordage',
     raw_title: '🎯 Entrée source réelle (brute)',
     raw_wait: 'En attente',
@@ -6085,17 +6428,44 @@ const I18N = {
     digan_title: '🌊 Numérique vs. Analogique (Onde)',
     digan_pill_idle: 'Prêt',
     digan_pill_live: '✨ Direct • {src}',
-    digan_top_lbl: 'NUMÉRIQUE • Marches / Échantillons PCM',
-    digan_bot_lbl: 'ANALOGIQUE • Onde fluide (Smart DAC)',
-    digan_divider: '↓ Smart DAC — Reconstruction Analogique ↓',
+    digan_top_lbl: 'ENTRÉE • Numérique (Marches PCM)',
+    digan_bot_lbl: 'SORTIE • Onde fluide (Style analogique)',
+    digan_divider: '↓ Illustration visuelle — onde fluide (jusqu\'au DAC matériel) ↓',
+    digan_divider_active: '↓ Moteur Analogique actif ({summary} • 4× OS) ↓',
+    digan_divider_eq: '↓ Chaîne audio active (EQ 10 bandes • 4× OS) ↓',
     digan_zoom_wide: 'Vue large',
     digan_zoom_med: 'Zoomé',
     digan_zoom_micro: 'Micro-marches',
     digan_clip_warn: '⚠ Pic dur (écrêtage)',
-    digan_smooth_ok: '✨ Fluide & chaleureux',
+    digan_smooth_ok: '✨ Vue fluide',
+    digan_real_ok: '✨ Avant/après réel',
     digan_idle_hint: 'Onde d\'aperçu — lancez une piste ou le micro/synthé',
-    digan_leg_top: 'Haut : Marches numériques brutes (PCM)',
-    digan_leg_bot: 'Bas : Reconstruction analogique fluide (Smart DAC)',
+    digan_leg_top: 'Haut : Signal d\'entrée (illustré en marches PCM)',
+    digan_leg_bot: 'Bas : Signal de sortie (courbe fluide de style analogique)',
+    digan_honest_note: 'ℹ️ L\'audio du navigateur reste numérique jusqu\'à la puce DAC physique de votre appareil. Avec le Moteur Analogique ci-dessous, vous voyez et entendez la vraie différence entre l\'entrée brute et la sortie réchauffée.',
+    an_title: '🔥 Moteur Sonore Analogique (Chaleur • Filtre • Crossfeed)',
+    an_badge_off: 'Désactivé (1:1)',
+    an_badge_bypass: '⏸ Bypass (Comparer)',
+    an_mode_off: '⚪ Désactivé',
+    an_mode_off_sub: '100% transparent',
+    an_mode_tube: '🔥 Lampes (Chaud)',
+    an_mode_tube_sub: '2e harmoniques douces',
+    an_mode_tape: '📼 Bande Studio',
+    an_mode_tape_sub: 'Arrondi analogique',
+    an_amt_label: '🎚️ Intensité de chaleur (suréchantillonnage 4×)',
+    an_rolloff_title: '🌙 Filtre Aigus Doux (NOS)',
+    an_rolloff_sub: 'Adoucit les aigus numériques (>16 kHz)',
+    an_crossfeed_title: '🎧 Écoute Naturelle',
+    an_crossfeed_sub: 'Crossfeed subtil pour casque',
+    an_bypass_off: '⚡ Comparer sans (Bypass)',
+    an_bypass_on: '▶ Réactiver le Moteur Analogique',
+    an_hint_off: 'Choisissez Lampes, Bande Studio, Filtre Aigus ou Crossfeed pour entendre la différence.',
+    an_hint_active: 'Actif : {summary} (suréchantillonnage 4× & filtre DC — 0% bruit).',
+    an_hint_bypass: 'Temporairement contourné (comparaison 1:1). Cliquez à nouveau pour réactiver.',
+    an_status_tube: 'Lampes',
+    an_status_tape: 'Bande',
+    an_status_rolloff: 'Filtre Aigus',
+    an_status_crossfeed: 'Crossfeed',
     hub_tip: '💡 <strong>Astuce :</strong> Cliquez sur un écran pour ouvrir tous les écrans ensemble sur une page dédiée en plein écran. Chaque écran (et les curseurs du synthétiseur) y dispose de son propre bouton plein écran (⛶) offrant de multiples applications : projection cymatique, entraînement vocal, analyse harmonique et création sonore.',
     studio_title: '🖥️ Studio Live — Plein Écran',
     studio_close: '✕ Fermer',
@@ -6123,6 +6493,7 @@ const I18N = {
     ab_btn_b_sub: 'Chaleureux & accordé',
     ab_btn_flip: '⚡ Basculer A ↔ B en direct (écouter l’écart)',
     ab_hint: 'Basculez sans coupure pour comparer instantanément à l’oreille.',
+    ab_pure_opt: 'Sur A, contourner aussi le Moteur Analogique & EQ (comparaison pure)',
     hub_g1_title: '🖥️ Écrans Live — Son & Forme d’onde (1–8)',
     hub_g2_title: '🎛️ Écrans Live — Voix, Harmoniques & Synthé (9–16)',
     hub_btn_expand: '▾ Déplier',
@@ -6205,6 +6576,9 @@ const I18N = {
     wexp_title: '💾 Export WAV 432 Hz (convertir & sauvegarder)',
     wexp_desc: 'Convertit la piste actuelle 100% hors-ligne en fichier WAV 432 Hz pur (clé USB, voiture ou autre lecteur).',
     wexp_btn: '💾 Convertir cette piste en WAV 432 Hz',
+    wexp_inc_analog: '🔥 Inclure le Moteur Analogique & EQ 10 bandes dans le WAV (si actifs)',
+    wexp_kept_432: 'Déjà en 432 Hz (conservé 1:1)',
+    wexp_with_fx: 'avec Moteur Analogique/EQ',
     wexp_dl_btn: '⬇️ Télécharger le WAV 432 Hz',
     wexp_no_track: 'Choisissez d’abord un morceau dans la liste de lecture.',
     wexp_decoding: '⏳ Décodage du fichier audio...',
@@ -6338,7 +6712,7 @@ const I18N = {
     ex9_st_outphase: '⚠ Hors phase : son creux et diffus'
   },
   es: {
-    page_title: 'Estudio de Sonido Analógico 432 Hz v10',
+    page_title: 'Laboratorio de Audio Analógico 432 Hz v10',
     nav_downloads: '🏠 Descargas',
     nav_guide: '📖 Guía',
     btn_tr: '🌍 Traducir',
@@ -6358,11 +6732,11 @@ const I18N = {
     og_li3: '<strong>Mezcladores de software bruscos:</strong> Múltiples capas digitales apagan la calidez original.',
     og_li4: '<strong>440 Hz vs 432 Hz:</strong> La = 432 Hz (-31,77 cents) resulta más cálido, sereno y orgánico para muchos oídos.',
     og_v10: 'Este reproductor v10 deja el 432 Hz 100% intacto (1:1) y afina el 440 Hz con fluidez a 432 Hz.',
-    app_title: '🎵 Estudio de Sonido Analógico 432 Hz v10.8',
-    app_subtitle: 'Baja 440Hz a 432Hz y deja intactas las pistas que ya están en 432Hz — ¡con detección inteligente de frecuencia! Convierte el audio digital frío y sin vida en un sonido ANALÓGICO cálido y vivo para música, frecuencias sanadoras y palabra hablada. Ni los oídos más sensibles notarán la diferencia con lo real. Incluye Analizador de Armónicos, Grabadora WAV Pura y Pantalla Cimática.',
+    app_title: '🎵 Laboratorio de Audio Analógico 432 Hz v10.8',
+    app_subtitle: 'Baja 440Hz a 432Hz y deja intactas las pistas que ya están en 432Hz — ¡con detección inteligente de frecuencia! Convierte el audio digital frío en un sonido cálido, vivo y de estilo analógico con el Motor Analógico integrado (calidez de Válvulas/Cinta con sobremuestreo 4×, Filtro Suave de Agudos y Crossfeed para Auriculares), Analizador de Armónicos, Grabadora WAV Pura y Pantalla Cimática.',
     status_ready: 'DAC Listo — Elige uno o más archivos de audio',
     status_reason_ready: 'Reproducción pura con análisis silencioso y ruta directa 1:1.',
-    canvas_ready: 'Estudio de Sonido Analógico 432 Hz v10 listo (0% ruido de fondo)',
+    canvas_ready: 'Laboratorio de Audio Analógico 432 Hz v10 listo (0% ruido de fondo)',
     mode_section: 'Modo de Afinación',
     raw_title: '🎯 Entrada real original (sin procesar)',
     raw_wait: 'Esperando medición',
@@ -6587,17 +6961,44 @@ const I18N = {
     digan_title: '🌊 Digital vs. Analógico (Onda)',
     digan_pill_idle: 'Listo',
     digan_pill_live: '✨ Vivo • {src}',
-    digan_top_lbl: 'DIGITAL • Escalones / Muestras PCM',
-    digan_bot_lbl: 'ANALÓGICO • Onda fluida (Smart DAC)',
-    digan_divider: '↓ Smart DAC — Reconstrucción Analógica ↓',
+    digan_top_lbl: 'ENTRADA • Digital (Escalones PCM)',
+    digan_bot_lbl: 'SALIDA • Onda fluida (Estilo analógico)',
+    digan_divider: '↓ Ilustración visual — onda fluida (hasta el DAC físico) ↓',
+    digan_divider_active: '↓ Motor Analógico activo ({summary} • 4× OS) ↓',
+    digan_divider_eq: '↓ Cadena de audio activa (EQ 10 bandas • 4× OS) ↓',
     digan_zoom_wide: 'General',
     digan_zoom_med: 'Zoom',
     digan_zoom_micro: 'Micro-pasos',
     digan_clip_warn: '⚠ Pico duro (clip)',
-    digan_smooth_ok: '✨ Fluido y cálido',
+    digan_smooth_ok: '✨ Vista fluida',
+    digan_real_ok: '✨ Antes/después real',
     digan_idle_hint: 'Onda de muestra — reproduce música o activa micro/synth',
-    digan_leg_top: 'Arriba: Escalones digitales brutos (PCM)',
-    digan_leg_bot: 'Bajo: Reconstrucción analógica fluida (Smart DAC)',
+    digan_leg_top: 'Arriba: Señal de entrada (ilustrada en escalones PCM)',
+    digan_leg_bot: 'Bajo: Señal de salida (curva fluida de estilo analógico)',
+    digan_honest_note: 'ℹ️ El audio del navegador permanece digital hasta el chip DAC físico de tu dispositivo. Con el Motor Analógico de abajo ves y escuchas la diferencia real entre la entrada cruda y la salida cálida.',
+    an_title: '🔥 Motor de Sonido Analógico (Calidez • Filtro • Crossfeed)',
+    an_badge_off: 'Desactivado (1:1)',
+    an_badge_bypass: '⏸ Bypass (Comparar)',
+    an_mode_off: '⚪ Apagado',
+    an_mode_off_sub: '100% transparente',
+    an_mode_tube: '🔥 Válvulas (Cálido)',
+    an_mode_tube_sub: '2os armónicos suaves',
+    an_mode_tape: '📼 Cinta Estudio',
+    an_mode_tape_sub: 'Redondeo analógico',
+    an_amt_label: '🎚️ Intensidad de calidez (sobremuestreo 4×)',
+    an_rolloff_title: '🌙 Filtro Suave Agudos (NOS)',
+    an_rolloff_sub: 'Suaviza agudos digitales (>16 kHz)',
+    an_crossfeed_title: '🎧 Escucha Natural',
+    an_crossfeed_sub: 'Crossfeed sutil para auriculares',
+    an_bypass_off: '⚡ Comparar sin (Bypass)',
+    an_bypass_on: '▶ Reactivar Motor Analógico',
+    an_hint_off: 'Elige Válvulas, Cinta, Filtro de Agudos o Crossfeed para escuchar la diferencia al instante.',
+    an_hint_active: 'Activo: {summary} (sobremuestreo 4× y filtro DC — 0% ruido).',
+    an_hint_bypass: 'Temporalmente omitido (comparación 1:1). Haz clic de nuevo para volver al sonido cálido.',
+    an_status_tube: 'Válvulas',
+    an_status_tape: 'Cinta',
+    an_status_rolloff: 'Filtro Agudos',
+    an_status_crossfeed: 'Crossfeed',
     hub_tip: '💡 <strong>Consejo:</strong> Haz clic en cualquier pantalla para abrir todas juntas en una página dedicada a pantalla completa. Allí cada pantalla individual (y los deslizadores del sintetizador) tiene su propio botón de pantalla completa (⛶) con múltiples aplicaciones: proyección cimática, entrenamiento vocal, análisis armónico y diseño sonoro.',
     studio_title: '🖥️ Estudio en Vivo — Pantalla Completa',
     studio_close: '✕ Cerrar',
@@ -6625,6 +7026,7 @@ const I18N = {
     ab_btn_b_sub: 'Cálido y afinado',
     ab_btn_flip: '⚡ Alternar A ↔ B al instante (escucha el cambio)',
     ab_hint: 'Cambia sin cortes entre original y 432 Hz para comparar con tus propios oídos.',
+    ab_pure_opt: 'En A omitir también Motor Analógico y EQ (comparar con original puro)',
     hub_g1_title: '🖥️ Pantallas en Vivo — Sonido y Onda (1–8)',
     hub_g2_title: '🎛️ Pantallas en Vivo — Voz, Armónicos y Synth (9–16)',
     hub_btn_expand: '▾ Desplegar',
@@ -6707,6 +7109,9 @@ const I18N = {
     wexp_title: '💾 Exportar a WAV 432 Hz (convertir y guardar)',
     wexp_desc: 'Convierte la pista actual 100% sin conexión a un archivo WAV 432 Hz puro (para USB, coche u otro reproductor).',
     wexp_btn: '💾 Convertir pista actual a WAV 432 Hz',
+    wexp_inc_analog: '🔥 Incluir Motor Analógico y EQ de 10 bandas en el WAV (si están activos)',
+    wexp_kept_432: 'Ya en 432 Hz (mantenido 1:1)',
+    wexp_with_fx: 'con Motor Analógico/EQ',
     wexp_dl_btn: '⬇️ Descargar WAV 432 Hz',
     wexp_no_track: 'Selecciona o reproduce primero una pista de la lista.',
     wexp_decoding: '⏳ Decodificando archivo de audio...',
@@ -6875,6 +7280,7 @@ const WEBAUDIO_HEADROOM_GAIN = 0.75;   // -2.5 dB inside WebAudio (EQ On)
 const HARDWARE_HEADROOM_GAIN = 0.80;   // -1.94 dB on <audio> (EQ Off)
 const VOL_STORAGE_KEY = 'smart_dac_432_vol_v10';
 const EQ_STORAGE_KEY = 'smart_dac_432_eq_v1';
+const ANALOG_STORAGE_KEY = 'smart_dac_432_analog_v1';
 
 let userMode = 'auto';
 let activeRoute = 'direct';
@@ -6945,12 +7351,24 @@ let eqSource = null;
 let eqHeadroom = null;
 let eqPreamp = null;
 let eqFilters = [];
+let eqAnalogStage = null;
 let eqLimiter = null;
 let eqShaper = null;
 let eqMaster = null;
 let eqPlayGate = null;
 let eqSuspendTimer = null;
 let eqConnectedToCurrentPlayer = false;
+
+// Analoge Klankmotor status (Aan/Uit schakelaar + Warmte: off | tube | tape, sterkte 0..100, Zacht Hoog-filter, Koptelefoon Crossfeed)
+let analogEnabled = false;
+let analogWarmthMode = 'off';
+let analogWarmthAmt = 55;
+let analogRollOff = false;
+let analogCrossfeed = false;
+let analogBypass = false;
+let abCurrentSide = 'B';
+let abEqBypassed = false;
+let abMutedAnalogByA = false;
 
 let playlist = [];
 let currentTrackIndex = -1;
@@ -6984,7 +7402,7 @@ let isSeeking = false;
 if (IS_STANDALONE_OFFLINE_FILE) {
   const dlLink = document.getElementById('navDownloadsLink');
   if (dlLink) {
-    dlLink.href = 'https://432-hz-analog-sound-studio.github.io/432-Hz-Analog-Sound-Studio-App/#downloads';
+    dlLink.href = 'https://432-hz-analog-sound-studio.github.io/432-Hz-Analog-Audio-Lab/#downloads';
     dlLink.target = '_blank';
     dlLink.rel = 'noopener';
   }
@@ -7047,6 +7465,7 @@ function applyAppLanguage(lang) {
   if (typeof refreshRawInputMeterLang === 'function') refreshRawInputMeterLang();
   if (typeof updateLivePcUI === 'function') updateLivePcUI();
   updateEqUI();
+  if (typeof updateAnalogEngineUI === 'function') updateAnalogEngineUI();
   updateUI(null, null, false);
 }
 
@@ -7161,6 +7580,359 @@ function buildSoftClipCurve(threshold = 0.89125, ceiling = 0.985, samples = 8193
   }
   curve[(n - 1) >> 1] = 0;
   return curve;
+}
+
+function buildIdentityCurve(samples = 1025) {
+  const n = (samples % 2 === 0) ? (samples + 1) : samples;
+  const curve = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    curve[i] = (i * 2) / (n - 1) - 1;
+  }
+  curve[(n - 1) >> 1] = 0;
+  return curve;
+}
+
+function buildAnalogWarmthCurve(mode, amtPct, samples = 8193) {
+  const a = Math.max(0, Math.min(1, (Number(amtPct) || 0) / 100));
+  if (mode === 'off' || a <= 0.005) return buildIdentityCurve(1025);
+
+  const n = (samples % 2 === 0) ? (samples + 1) : samples;
+  const curve = new Float32Array(n);
+  const ref = 0.25; // -12 dBFS referentiepunt zodat volume gelijk blijft bij schakelen Uit <-> Buizen <-> Band
+
+  if (mode === 'tube') {
+    // Klasse-A triode-emulatie: subtiele asymmetrie (x + asym * x^2) geeft warme 2e boventonen
+    const k = 0.45 + 1.55 * a;
+    const asym = 0.16 * a;
+    const refPos = Math.tanh(k * (ref + asym * ref * ref));
+    const refNeg = -Math.tanh(k * (-ref + asym * ref * ref));
+    const norm = Math.max(0.05, ((refPos + refNeg) * 0.5) / ref);
+    for (let i = 0; i < n; i++) {
+      const x = (i * 2) / (n - 1) - 1;
+      const shaped = Math.tanh(k * (x + asym * x * x)) / norm;
+      curve[i] = Math.max(-0.985, Math.min(0.985, shaped));
+    }
+  } else {
+    // Studio-bandrecorder (15 IPS analoge tape): symmetrische 3e-harmonische warmte & zachte piek-ronding
+    const k = 0.65 + 2.05 * a;
+    const norm = Math.max(0.05, Math.tanh(k * ref) / ref);
+    for (let i = 0; i < n; i++) {
+      const x = (i * 2) / (n - 1) - 1;
+      const shaped = Math.tanh(k * x) / norm;
+      curve[i] = Math.max(-0.985, Math.min(0.985, shaped));
+    }
+  }
+  curve[(n - 1) >> 1] = 0;
+  return curve;
+}
+
+function createAnalogStage(ctx) {
+  const input = ctx.createGain();
+  input.gain.value = 1.0;
+
+  // Subtiele analoge body / tape head-bump
+  const bodyShelf = ctx.createBiquadFilter();
+  bodyShelf.type = 'peaking';
+  bodyShelf.frequency.value = 125;
+  bodyShelf.Q.value = 0.72;
+  bodyShelf.gain.value = 0.0;
+
+  // Harmonische warmte (WaveShaper met 4x oversampling wanneer actief)
+  const warmthShaper = ctx.createWaveShaper();
+  warmthShaper.curve = buildIdentityCurve(1025);
+  warmthShaper.oversample = 'none';
+
+  // DC-blocker (verwijdert eventuele micro-gelijkspanning van asymmetrische buizenwarmte; 18 Hz = 0% basverlies)
+  const dcBlocker = ctx.createBiquadFilter();
+  dcBlocker.type = 'highpass';
+  dcBlocker.frequency.value = 18;
+  dcBlocker.Q.value = 0.707;
+
+  // Zacht Analoog Hoog-filter (NOS roll-off) met klikvrije dry/wet overgang
+  const rollDry = ctx.createGain();
+  rollDry.gain.value = 1.0;
+  const rollWet = ctx.createGain();
+  rollWet.gain.value = 0.0;
+
+  const rollShelf = ctx.createBiquadFilter();
+  rollShelf.type = 'highshelf';
+  rollShelf.frequency.value = 10500;
+  rollShelf.gain.value = -2.4;
+
+  const rollLP = ctx.createBiquadFilter();
+  rollLP.type = 'lowpass';
+  rollLP.frequency.value = 16500;
+  rollLP.Q.value = 0.52;
+
+  const rollSum = ctx.createGain();
+  rollSum.gain.value = 1.0;
+
+  // Bauer/BS2B-stijl koptelefoon-crossfeed (0,28 ms akoestische hoofd-vertraging + 700 Hz laagdoorlaat)
+  const cfSplit = ctx.createChannelSplitter(2);
+  const cfMerge = ctx.createChannelMerger(2);
+  const cfDirectL = ctx.createGain(); cfDirectL.gain.value = 1.0;
+  const cfDirectR = ctx.createGain(); cfDirectR.gain.value = 1.0;
+
+  const cfLpL = ctx.createBiquadFilter();
+  cfLpL.type = 'lowpass'; cfLpL.frequency.value = 700; cfLpL.Q.value = 0.707;
+  const cfLpR = ctx.createBiquadFilter();
+  cfLpR.type = 'lowpass'; cfLpR.frequency.value = 700; cfLpR.Q.value = 0.707;
+
+  const cfDelayL = ctx.createDelay(0.01); cfDelayL.delayTime.value = 0.00028;
+  const cfDelayR = ctx.createDelay(0.01); cfDelayR.delayTime.value = 0.00028;
+
+  const cfCrossLtoR = ctx.createGain(); cfCrossLtoR.gain.value = 0.0;
+  const cfCrossRtoL = ctx.createGain(); cfCrossRtoL.gain.value = 0.0;
+
+  // Verbind keten
+  input.connect(bodyShelf);
+  bodyShelf.connect(warmthShaper);
+  warmthShaper.connect(dcBlocker);
+
+  dcBlocker.connect(rollDry);
+  rollDry.connect(rollSum);
+
+  dcBlocker.connect(rollShelf);
+  rollShelf.connect(rollLP);
+  rollLP.connect(rollWet);
+  rollWet.connect(rollSum);
+
+  rollSum.connect(cfSplit);
+  cfSplit.connect(cfDirectL, 0);
+  cfSplit.connect(cfDirectR, 1);
+  cfDirectL.connect(cfMerge, 0, 0);
+  cfDirectR.connect(cfMerge, 0, 1);
+
+  cfSplit.connect(cfLpL, 0);
+  cfLpL.connect(cfDelayL);
+  cfDelayL.connect(cfCrossLtoR);
+  cfCrossLtoR.connect(cfMerge, 0, 1);
+
+  cfSplit.connect(cfLpR, 1);
+  cfLpR.connect(cfDelayR);
+  cfDelayR.connect(cfCrossRtoL);
+  cfCrossRtoL.connect(cfMerge, 0, 0);
+
+  return {
+    input,
+    output: cfMerge,
+    bodyShelf,
+    warmthShaper,
+    dcBlocker,
+    rollDry,
+    rollWet,
+    rollShelf,
+    rollLP,
+    rollSum,
+    cfDirectL,
+    cfDirectR,
+    cfCrossLtoR,
+    cfCrossRtoL,
+    all: [
+      input, bodyShelf, warmthShaper, dcBlocker,
+      rollDry, rollWet, rollShelf, rollLP, rollSum,
+      cfSplit, cfMerge, cfDirectL, cfDirectR,
+      cfLpL, cfLpR, cfDelayL, cfDelayR, cfCrossLtoR, cfCrossRtoL
+    ]
+  };
+}
+
+function hasAnalogEngineConfigured() {
+  return Boolean(analogWarmthMode !== 'off' || analogRollOff || analogCrossfeed);
+}
+
+function hasAnalogEngineActive() {
+  return Boolean(analogEnabled && hasAnalogEngineConfigured());
+}
+
+function isAnalogEngineAudible() {
+  return Boolean(!analogBypass && hasAnalogEngineActive());
+}
+
+function needsWebAudioEngine() {
+  const vb = (typeof vocalBalance !== 'undefined') ? vocalBalance : 0;
+  return Boolean(eqEnabled || hasAnalogEngineActive() || vb !== 0);
+}
+
+function applyAnalogStageTo(stage, ctx, instant = false) {
+  if (!stage || !ctx) return;
+  const now = ctx.currentTime;
+  const engineOn = Boolean(analogEnabled && (instant || !analogBypass));
+  const effMode = engineOn ? analogWarmthMode : 'off';
+  const effAmt = engineOn ? analogWarmthAmt : 0;
+  const effRoll = Boolean(engineOn && analogRollOff);
+  const effCf = Boolean(engineOn && analogCrossfeed);
+  const setParam = (param, val) => {
+    if (instant) param.value = val;
+    else param.setTargetAtTime(val, now, 0.025);
+  };
+
+  // 1. Warmte-curve (met 4x oversampling zodra actief voor 0% aliasing)
+  try {
+    stage.warmthShaper.curve = buildAnalogWarmthCurve(effMode, effAmt, 8193);
+    stage.warmthShaper.oversample = (effMode !== 'off' && effAmt > 0) ? '4x' : 'none';
+  } catch (e) {}
+
+  // 2. Subtiele analoge body / tape head-bump
+  const a = Math.max(0, Math.min(1, effAmt / 100));
+  if (effMode === 'tube' && a > 0.01) {
+    setParam(stage.bodyShelf.frequency, 135);
+    setParam(stage.bodyShelf.gain, 0.95 * a);
+  } else if (effMode === 'tape' && a > 0.01) {
+    setParam(stage.bodyShelf.frequency, 92);
+    setParam(stage.bodyShelf.gain, 1.35 * a);
+  } else {
+    setParam(stage.bodyShelf.gain, 0.0);
+  }
+
+  // 3. Zacht Analoog Hoog-filter (klikvrij dry/wet)
+  setParam(stage.rollDry.gain, effRoll ? 0.0 : 1.0);
+  setParam(stage.rollWet.gain, effRoll ? 1.0 : 0.0);
+
+  // 4. Bauer-stijl Koptelefoon Crossfeed
+  setParam(stage.cfDirectL.gain, effCf ? 0.86 : 1.0);
+  setParam(stage.cfDirectR.gain, effCf ? 0.86 : 1.0);
+  setParam(stage.cfCrossLtoR.gain, effCf ? 0.26 : 0.0);
+  setParam(stage.cfCrossRtoL.gain, effCf ? 0.26 : 0.0);
+}
+
+function getAnalogActiveSummary() {
+  const parts = [];
+  if (analogWarmthMode === 'tube') parts.push(`${T('an_status_tube')} ${analogWarmthAmt}%`);
+  else if (analogWarmthMode === 'tape') parts.push(`${T('an_status_tape')} ${analogWarmthAmt}%`);
+  if (analogRollOff) parts.push(T('an_status_rolloff'));
+  if (analogCrossfeed) parts.push(T('an_status_crossfeed'));
+  return parts.join(' • ');
+}
+
+function saveAnalogSettings() {
+  try {
+    localStorage.setItem(ANALOG_STORAGE_KEY, JSON.stringify({
+      enabled: analogEnabled,
+      mode: analogWarmthMode,
+      amt: analogWarmthAmt,
+      rollOff: analogRollOff,
+      crossfeed: analogCrossfeed
+    }));
+  } catch (e) {}
+}
+
+function updateAnalogEngineUI() {
+  const toggleEl = document.getElementById('analogToggle');
+  const toggleTextEl = document.getElementById('analogToggleText');
+  const bodyEl = document.getElementById('analogEngineBody');
+  const offBtn = document.getElementById('anModeOff');
+  const tubeBtn = document.getElementById('anModeTube');
+  const tapeBtn = document.getElementById('anModeTape');
+  const slBox = document.getElementById('analogSliderBox');
+  const sl = document.getElementById('analogWarmthSlider');
+  const valEl = document.getElementById('analogWarmthVal');
+  const rollBtn = document.getElementById('analogRollOffBtn');
+  const cfBtn = document.getElementById('analogCrossfeedBtn');
+  const hint = document.getElementById('analogEngineHint');
+
+  const isOn = Boolean(analogEnabled && hasAnalogEngineConfigured());
+  const isAudible = Boolean(isOn && !analogBypass);
+
+  if (toggleEl) toggleEl.checked = isOn;
+  if (toggleTextEl) {
+    toggleTextEl.textContent = isOn ? T('eq_on') : T('eq_off');
+    toggleTextEl.classList.toggle('is-on', isAudible);
+  }
+  if (bodyEl) bodyEl.classList.toggle('is-bypassed', !isAudible);
+
+  if (offBtn) offBtn.classList.toggle('is-off-active', analogWarmthMode === 'off');
+  if (tubeBtn) tubeBtn.classList.toggle('is-active', analogWarmthMode === 'tube');
+  if (tapeBtn) tapeBtn.classList.toggle('is-active', analogWarmthMode === 'tape');
+  if (slBox) slBox.classList.toggle('is-dimmed', analogWarmthMode === 'off' || !isAudible);
+  if (sl) sl.value = String(analogWarmthAmt);
+  if (valEl) valEl.textContent = `${analogWarmthAmt}%`;
+  if (rollBtn) rollBtn.classList.toggle('is-on', analogRollOff);
+  if (cfBtn) cfBtn.classList.toggle('is-on', analogCrossfeed);
+
+  if (hint) {
+    if (!isOn) {
+      hint.textContent = T('an_hint_off');
+    } else if (analogBypass) {
+      hint.textContent = T('an_hint_bypass');
+    } else {
+      hint.textContent = T('an_hint_active', { summary: getAnalogActiveSummary() });
+    }
+  }
+}
+
+function syncAnalogEngineState() {
+  const isLiveExt = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && (liveInputKind === 'pc' || liveInputKind === 'tab'));
+  if (!hasAnalogEngineActive()) analogBypass = false;
+  if (!isLiveExt) {
+    if (needsWebAudioEngine()) {
+      ensureEqReady();
+      if (eqAnalogStage && eqAudioCtx) applyAnalogStageTo(eqAnalogStage, eqAudioCtx);
+      if (typeof applyEqFilterValues === 'function') applyEqFilterValues();
+    } else {
+      disconnectEqForHardwareBypass();
+    }
+  }
+  if (typeof tabEqNodes !== 'undefined' && tabEqNodes && tabEqNodes.analogStage && micAudioCtx) {
+    applyAnalogStageTo(tabEqNodes.analogStage, micAudioCtx);
+  }
+  saveAnalogSettings();
+  updateAnalogEngineUI();
+  updateUI(null, null, false);
+}
+
+function setAnalogEnabled(enabled) {
+  const next = Boolean(enabled);
+  analogEnabled = next;
+  if (next && !hasAnalogEngineConfigured()) {
+    analogWarmthMode = 'tube';
+  }
+  if (next) analogBypass = false;
+  syncAnalogEngineState();
+}
+
+function setAnalogWarmthMode(mode) {
+  if (mode !== 'off' && mode !== 'tube' && mode !== 'tape') return;
+  analogWarmthMode = mode;
+  if (mode !== 'off') {
+    analogEnabled = true;
+    analogBypass = false;
+  } else if (!analogRollOff && !analogCrossfeed) {
+    analogEnabled = false;
+  }
+  syncAnalogEngineState();
+}
+
+function setAnalogWarmthAmt(val) {
+  analogWarmthAmt = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
+  if (analogWarmthMode === 'off' && analogWarmthAmt > 0) {
+    analogWarmthMode = 'tube';
+  }
+  if (analogWarmthMode !== 'off') analogEnabled = true;
+  analogBypass = false;
+  syncAnalogEngineState();
+}
+
+function toggleAnalogRollOff() {
+  analogRollOff = !analogRollOff;
+  if (analogRollOff) {
+    analogEnabled = true;
+    analogBypass = false;
+  } else if (analogWarmthMode === 'off' && !analogCrossfeed) {
+    analogEnabled = false;
+  }
+  syncAnalogEngineState();
+}
+
+function toggleAnalogCrossfeed() {
+  analogCrossfeed = !analogCrossfeed;
+  if (analogCrossfeed) {
+    analogEnabled = true;
+    analogBypass = false;
+  } else if (analogWarmthMode === 'off' && !analogRollOff) {
+    analogEnabled = false;
+  }
+  syncAnalogEngineState();
 }
 
 function computeCombinedEqMaxBoostDb(gains, sampleRate) {
@@ -7319,7 +8091,10 @@ async function createDecoded432WavUrl(file, ratio = RATIO_432) {
           const src = offline.createBufferSource();
           src.buffer = decoded;
           src.playbackRate.value = useRatio;
-          src.connect(offline.destination);
+          const safeGain = offline.createGain();
+          safeGain.gain.value = 0.95; // -0.45 dB headroom tegen inter-sample peaks bij her-samplen
+          src.connect(safeGain);
+          safeGain.connect(offline.destination);
           src.start(0);
           const rendered = await offline.startRendering();
           if (rendered && rendered.length > 0) {
@@ -7361,19 +8136,23 @@ async function createDecoded432WavUrl(file, ratio = RATIO_432) {
       const end = Math.min(numFrames, start + chunkSize);
       if (numCh === 2) {
         for (let i = start; i < end; i++) {
-          let s0 = ch0[i];
-          let s1 = ch1[i];
+          // TPDF-dithering (±1 LSB) voor zijdezachte uitstervende klanken op 16-bit
+          const d0 = (Math.random() - Math.random()) / 32768;
+          const d1 = (Math.random() - Math.random()) / 32768;
+          let s0 = ch0[i] + d0;
+          let s1 = ch1[i] + d1;
           if (s0 > 1) s0 = 1; else if (s0 < -1) s0 = -1;
           if (s1 > 1) s1 = 1; else if (s1 < -1) s1 = -1;
           const idx = i << 1;
-          out[idx] = s0 < 0 ? (s0 * 32768) | 0 : (s0 * 32767) | 0;
-          out[idx + 1] = s1 < 0 ? (s1 * 32768) | 0 : (s1 * 32767) | 0;
+          out[idx] = Math.max(-32768, Math.min(32767, Math.round(s0 * 32767)));
+          out[idx + 1] = Math.max(-32768, Math.min(32767, Math.round(s1 * 32767)));
         }
       } else {
         for (let i = start; i < end; i++) {
-          let s0 = ch0[i];
+          const d0 = (Math.random() - Math.random()) / 32768;
+          let s0 = ch0[i] + d0;
           if (s0 > 1) s0 = 1; else if (s0 < -1) s0 = -1;
-          out[i] = s0 < 0 ? (s0 * 32768) | 0 : (s0 * 32767) | 0;
+          out[i] = Math.max(-32768, Math.min(32767, Math.round(s0 * 32767)));
         }
       }
       if (end < numFrames) await new Promise((r) => setTimeout(r, 0));
@@ -9749,14 +10528,15 @@ function updateEqUI() {
 function applyEqFilterValues() {
   if (!eqAudioCtx || eqFilters.length !== EQ_BAND_CONFIG.length) return;
   const now = eqAudioCtx.currentTime;
+  const eqActiveNow = Boolean(eqEnabled && !abEqBypassed);
   const clamped = [];
   for (let i = 0; i < eqFilters.length; i++) {
-    const g = Math.max(-12, Math.min(12, Number(eqGains[i]) || 0));
+    const g = eqActiveNow ? Math.max(-12, Math.min(12, Number(eqGains[i]) || 0)) : 0;
     clamped.push(g);
     eqFilters[i].gain.setTargetAtTime(g, now, 0.025);
   }
   if (eqPreamp) {
-    const maxCombinedDb = computeCombinedEqMaxBoostDb(clamped, eqAudioCtx.sampleRate);
+    const maxCombinedDb = eqActiveNow ? computeCombinedEqMaxBoostDb(clamped, eqAudioCtx.sampleRate) : 0;
     // Behoud constant volume bij bas-/hoog-boost (tot +6 dB geen volumedaling; alleen bij extreme boost > +6 dB lichte rem max -3 dB)
     const preampDb = maxCombinedDb > 6.0 ? -Math.min(3.0, (maxCombinedDb - 6.0) * 0.25) : 0.0;
     eqPreamp.gain.setTargetAtTime(Math.pow(10, preampDb / 20), now, 0.025);
@@ -9807,7 +10587,7 @@ function unmuteEqForPlay() {
 }
 
 function ensureEqReady(startingPlay = false) {
-  if (!eqEnabled) return;
+  if (!needsWebAudioEngine()) return;
   try {
     const isPlayingNow = Boolean(startingPlay || (player && !player.paused && !player.ended));
     if (!eqConnectedToCurrentPlayer) {
@@ -9830,6 +10610,8 @@ function ensureEqReady(startingPlay = false) {
         return filter;
       });
 
+      eqAnalogStage = createAnalogStage(eqAudioCtx);
+
       eqLimiter = eqAudioCtx.createDynamicsCompressor();
       eqLimiter.threshold.value = -2.0;
       eqLimiter.knee.value = 8;
@@ -9838,8 +10620,8 @@ function ensureEqReady(startingPlay = false) {
       eqLimiter.release.value = 0.16;
 
       eqShaper = eqAudioCtx.createWaveShaper();
-      eqShaper.curve = buildSoftClipCurve(0.89125, 0.985, 4097);
-      eqShaper.oversample = 'none';
+      eqShaper.curve = buildSoftClipCurve(0.89125, 0.985, 8193);
+      eqShaper.oversample = '4x';
 
       eqMaster = eqAudioCtx.createGain();
       eqMaster.gain.value = appVolumePct / 100.0;
@@ -9910,7 +10692,8 @@ function ensureEqReady(startingPlay = false) {
       eqHeadroom.connect(eqPreamp);
       let node = eqPreamp;
       for (const f of eqFilters) { node.connect(f); node = f; }
-      node.connect(eqLimiter);
+      node.connect(eqAnalogStage.input);
+      eqAnalogStage.output.connect(eqLimiter);
       eqLimiter.connect(eqShaper);
       eqShaper.connect(window.msNodes.split);
       window.msNodes.merge.connect(eqMaster);
@@ -9926,6 +10709,7 @@ function ensureEqReady(startingPlay = false) {
       try { player.volume = 1.0; } catch (e) {}
     }
     applyEqFilterValues();
+    if (eqAnalogStage && eqAudioCtx) applyAnalogStageTo(eqAnalogStage, eqAudioCtx);
     if (typeof applyVocalMidSideNow === 'function') applyVocalMidSideNow();
     applyEffectiveVolume();
     if (isPlayingNow) {
@@ -9950,6 +10734,10 @@ function disconnectEqForHardwareBypass() {
     window.msNodes.all.forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} });
   }
   window.msNodes = null;
+  if (eqAnalogStage && eqAnalogStage.all) {
+    eqAnalogStage.all.forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} });
+  }
+  eqAnalogStage = null;
   [eqSource, eqHeadroom, eqPreamp, eqLimiter, eqShaper, eqMaster, eqPlayGate, window.eqRawAnalyser, window.eqCymAnalyser, window.eqStereoSplitter, window.eqStereoL, window.eqStereoR].forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} });
   window.eqRawAnalyser = null;
   window.eqCymAnalyser = null;
@@ -10004,8 +10792,12 @@ function setEqEnabled(enabled) {
   }
   eqEnabled = nextState;
   if (!isLiveExt) {
-    if (eqEnabled) ensureEqReady();
-    else disconnectEqForHardwareBypass();
+    if (needsWebAudioEngine()) {
+      ensureEqReady();
+      applyEqFilterValues();
+    } else {
+      disconnectEqForHardwareBypass();
+    }
   }
   if (typeof syncPcBridgeEqIfLive === 'function') syncPcBridgeEqIfLive(true);
   if (typeof applyTabEqNow === 'function') applyTabEqNow();
@@ -10166,6 +10958,27 @@ try {
     if (parsed && typeof parsed.enabled === 'boolean') eqEnabled = parsed.enabled;
   }
 } catch (e) {}
+
+try {
+  const rawAn = localStorage.getItem(ANALOG_STORAGE_KEY);
+  if (rawAn) {
+    const parsedAn = JSON.parse(rawAn);
+    if (parsedAn && (parsedAn.mode === 'off' || parsedAn.mode === 'tube' || parsedAn.mode === 'tape')) {
+      analogWarmthMode = parsedAn.mode;
+    }
+    if (parsedAn && isFinite(Number(parsedAn.amt))) {
+      analogWarmthAmt = Math.max(0, Math.min(100, Math.round(Number(parsedAn.amt))));
+    }
+    if (parsedAn && typeof parsedAn.rollOff === 'boolean') analogRollOff = parsedAn.rollOff;
+    if (parsedAn && typeof parsedAn.crossfeed === 'boolean') analogCrossfeed = parsedAn.crossfeed;
+    if (parsedAn && typeof parsedAn.enabled === 'boolean') {
+      analogEnabled = parsedAn.enabled;
+    } else {
+      analogEnabled = hasAnalogEngineConfigured();
+    }
+  }
+} catch (e) {}
+updateAnalogEngineUI();
 
 seekBar.addEventListener('pointerdown', () => { isSeeking = true; });
 seekBar.addEventListener('touchstart', () => { isSeeking = true; }, { passive: true });
@@ -10964,6 +11777,7 @@ function stopLiveMic() {
     tabEqNodes.all.forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} });
   }
   tabEqNodes = null;
+  window.tabRawAnalyser = null;
   tabAudioPassThrough = false;
   try { if (micSourceNode) micSourceNode.disconnect(); } catch (e) {}
   try { if (micSilentGain) micSilentGain.disconnect(); } catch (e) {}
@@ -11130,6 +11944,7 @@ async function startLiveTabAudio() {
         flt.gain.value = 0;
         return flt;
       });
+      const analogStage = createAnalogStage(micAudioCtx);
       const limiter = micAudioCtx.createDynamicsCompressor();
       limiter.threshold.value = -2.0;
       limiter.knee.value = 8;
@@ -11137,8 +11952,8 @@ async function startLiveTabAudio() {
       limiter.attack.value = 0.002;
       limiter.release.value = 0.16;
       const shaper = micAudioCtx.createWaveShaper();
-      shaper.curve = buildSoftClipCurve(0.89125, 0.985, 4097);
-      shaper.oversample = 'none';
+      shaper.curve = buildSoftClipCurve(0.89125, 0.985, 8193);
+      shaper.oversample = '4x';
 
       // Mid/Side Zang-Focus / Karaoke matrix
       const split = micAudioCtx.createChannelSplitter(2);
@@ -11176,11 +11991,17 @@ async function startLiveTabAudio() {
       const master = micAudioCtx.createGain();
       master.gain.value = appVolumePct / 100.0;
 
+      const tabRawAnalyser = micAudioCtx.createAnalyser();
+      tabRawAnalyser.fftSize = 2048;
+      window.tabRawAnalyser = tabRawAnalyser;
+
+      micSourceNode.connect(tabRawAnalyser);
       micSourceNode.connect(headroom);
       headroom.connect(preamp);
       let node = preamp;
       for (const flt of filters) { node.connect(flt); node = flt; }
-      node.connect(limiter);
+      node.connect(analogStage.input);
+      analogStage.output.connect(limiter);
       limiter.connect(shaper);
       shaper.connect(split);
       // Pre-fader naar alle 16 live schermen (los van volumeknop) en naar speakers via master!
@@ -11192,11 +12013,12 @@ async function startLiveTabAudio() {
       master.connect(micAudioCtx.destination);
 
       tabEqNodes = {
-        headroom, preamp, filters, limiter, shaper, master,
+        headroom, preamp, filters, analogStage, limiter, shaper, master,
         ms: { midGain, sideGain, bassGain },
-        all: [headroom, preamp, ...filters, limiter, shaper, split, merge, lToMid, rToMid, lToSide, rToSide, midBus, sideBus, midGain, sideGain, bassLP, bassGain, sideInv, outL, outR, master]
+        all: [tabRawAnalyser, headroom, preamp, ...filters, ...analogStage.all, limiter, shaper, split, merge, lToMid, rToMid, lToSide, rToSide, midBus, sideBus, midGain, sideGain, bassLP, bassGain, sideInv, outL, outR, master]
       };
       applyTabEqNow();
+      applyAnalogStageTo(analogStage, micAudioCtx);
       if (typeof applyVocalMidSideNow === 'function') applyVocalMidSideNow();
     } else {
       // Monitor-only (0% echo bij systeemgeluid delen waar Windows/Mac het origineel al afspeelt)
@@ -11712,7 +12534,10 @@ function encodePurePcmWav(chunks, totalFrames, numChannels, sampleRate, bitsPerS
           view.setUint8(offset + 2, (intVal >> 16) & 0xFF);
           offset += 3;
         } else {
-          view.setInt16(offset, Math.round(sample * 32767), true);
+          // TPDF-dithering (±1 LSB) voorkomt afrondingsruis bij stille, uitstervende klanken op 16-bit WAV
+          const dither = (Math.random() - Math.random()) / 32768;
+          const dSample = Math.max(-1, Math.min(1, sample + dither));
+          view.setInt16(offset, Math.max(-32768, Math.min(32767, Math.round(dSample * 32767))), true);
           offset += 2;
         }
       }
@@ -14047,20 +14872,32 @@ function updateDigAnFastFrame(tsMs) {
       ? T('live_pc_short')
       : (liveInputKind === 'tab' ? T('live_tab_short') : T('src_mic'));
     const len = Math.min(1024, micAnalyser.fftSize);
-    if (digAnTmpRaw.length !== len) digAnTmpRaw = new Float32Array(len);
-    micAnalyser.getFloatTimeDomainData(digAnTmpRaw);
-    drawDigAnFrame(digAnTmpRaw, digAnTmpRaw, false, srcName);
+    if (digAnTmpAna.length !== len) digAnTmpAna = new Float32Array(len);
+    micAnalyser.getFloatTimeDomainData(digAnTmpAna);
+    if (liveInputKind === 'tab' && tabAudioPassThrough && window.tabRawAnalyser && (isAnalogEngineAudible() || eqEnabled)) {
+      const rLen = Math.min(1024, window.tabRawAnalyser.fftSize);
+      if (digAnTmpRaw.length !== rLen) digAnTmpRaw = new Float32Array(rLen);
+      window.tabRawAnalyser.getFloatTimeDomainData(digAnTmpRaw);
+      let rawClipPeak = 0;
+      for (let i = 0; i < rLen; i++) {
+        const av = Math.abs(digAnTmpRaw[i]);
+        if (av > rawClipPeak) rawClipPeak = av;
+      }
+      drawDigAnFrame(digAnTmpRaw, digAnTmpAna, false, srcName, rawClipPeak >= 0.96, true);
+    } else {
+      drawDigAnFrame(digAnTmpAna, digAnTmpAna, false, srcName, false, false);
+    }
   } else if (window.synthRunning && window.synthAnalyser && window.synthAudioCtx) {
     srcName = T('src_synth');
     const len = Math.min(1024, window.synthAnalyser.fftSize);
     if (digAnTmpRaw.length !== len) digAnTmpRaw = new Float32Array(len);
     window.synthAnalyser.getFloatTimeDomainData(digAnTmpRaw);
-    drawDigAnFrame(digAnTmpRaw, digAnTmpRaw, false, srcName);
+    drawDigAnFrame(digAnTmpRaw, digAnTmpRaw, false, srcName, false, false);
   } else if (testOsc && testOsc._baseFreq) {
     srcName = T('src_test');
     const f = activeRoute === 'convert' ? testOsc._baseFreq * activeRatio : testOsc._baseFreq;
     const testWave = buildSynthWaveSamples(f, [1.0], (tsMs || 0) * 0.006, 256);
-    drawDigAnFrame(testWave, testWave, false, srcName);
+    drawDigAnFrame(testWave, testWave, false, srcName, false, false);
   } else if (player && !player.paused && !player.ended) {
     srcName = T('src_track');
     const tr = currentTrackIndex >= 0 ? playlist[currentTrackIndex] : null;
@@ -14070,20 +14907,21 @@ function updateDigAnFastFrame(tsMs) {
       const len = Math.min(1024, window.eqCymAnalyser.fftSize);
       if (digAnTmpAna.length !== len) digAnTmpAna = new Float32Array(len);
       window.eqCymAnalyser.getFloatTimeDomainData(digAnTmpAna);
-      // Meet eventuele ruwe input-clipping apart, maar gebruik exact dezelfde tijd-synchrone golf
-      // voor boven (digitale trapjes) en onder (analoge reconstructie) zodat de Limiter-lookahead (~6 ms)
-      // ze nooit uit fase trekt!
       let rawClipPeak = 0;
+      let hasRaw = false;
       if (window.eqRawAnalyser) {
         const rLen = Math.min(1024, window.eqRawAnalyser.fftSize);
         if (digAnTmpRaw.length !== rLen) digAnTmpRaw = new Float32Array(rLen);
         window.eqRawAnalyser.getFloatTimeDomainData(digAnTmpRaw);
+        hasRaw = true;
         for (let i = 0; i < rLen; i++) {
           const av = Math.abs(digAnTmpRaw[i]);
           if (av > rawClipPeak) rawClipPeak = av;
         }
       }
-      drawDigAnFrame(digAnTmpAna, digAnTmpAna, false, srcName, rawClipPeak >= 0.96);
+      // Bij actieve Analoge Klankmotor of EQ vergelijken we ECHT de ruwe invoer (boven) met de verwerkte uitvoer (onder)!
+      const realCompare = Boolean(hasRaw && (isAnalogEngineAudible() || eqEnabled));
+      drawDigAnFrame(realCompare ? digAnTmpRaw : digAnTmpAna, digAnTmpAna, false, srcName, rawClipPeak >= 0.96, realCompare);
     } else if (tr && tr._livePcm && tr._livePcm.L) {
       const curT = (isFinite(player.currentTime) ? player.currentTime : 0) * (usingPatchedWavSrc ? usingPatchedWavRatio : 1.0);
       if (readLivePcmSamplesAt(tr, curT)) {
@@ -14116,7 +14954,29 @@ function updateDigAnFastFrame(tsMs) {
   if (daMainPill) { daMainPill.textContent = txt; daMainPill.classList.toggle('mic-live', Boolean(srcName)); }
 }
 
-function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName, forceClipWarn) {
+function findRisingTrigger(buf, winN) {
+  let pos = 0;
+  const maxTrig = Math.max(0, buf.length - winN - 3);
+  if (maxTrig > 4) {
+    let bestSlope = -1;
+    const scanLim = Math.min(maxTrig, Math.floor(buf.length * 0.55));
+    for (let i = 1; i < scanLim; i++) {
+      const a = buf[i - 1], b = buf[i];
+      if (a <= 0 && b > 0) {
+        const slope = b - a;
+        if (slope > bestSlope) {
+          bestSlope = slope;
+          const frac = slope > 1e-6 ? (-a / slope) : 0;
+          pos = (i - 1) + Math.max(0, Math.min(1, frac));
+          if (slope > 0.035) break;
+        }
+      }
+    }
+  }
+  return pos;
+}
+
+function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName, forceClipWarn, isRealCompare) {
   if (digAnPaused) return;
   const cv = document.getElementById('digAnCanvas');
   if (!cv) return;
@@ -14127,6 +14987,7 @@ function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName, forceClipWar
     ? rawSamples
     : buildSynthWaveSamples(432, [1.0, 0.28, 0.12], 0, 256);
   const ana = (analogSamples && analogSamples.length >= 16) ? analogSamples : raw;
+  const realCmp = Boolean(isRealCompare && !isIdle);
 
   lastDigAnRaw = raw;
   lastDigAnAna = ana;
@@ -14162,40 +15023,25 @@ function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName, forceClipWar
   const winN = Math.min(cfg.win, Math.max(16, srcLen - 2));
   const stepCount = Math.min(cfg.steps, Math.max(12, winN));
 
-  // Stabiele sub-sample stijgende nuldoorgang (trigger) zodat de golf rotsvast en zonder trillen staat
-  let triggerPos = 0;
-  const maxTrig = Math.max(0, srcLen - winN - 3);
-  if (maxTrig > 4) {
-    let bestSlope = -1;
-    const scanLim = Math.min(maxTrig, Math.floor(srcLen * 0.55));
-    for (let i = 1; i < scanLim; i++) {
-      const a = raw[i - 1], b = raw[i];
-      if (a <= 0 && b > 0) {
-        const slope = b - a;
-        if (slope > bestSlope) {
-          bestSlope = slope;
-          const frac = slope > 1e-6 ? (-a / slope) : 0;
-          triggerPos = (i - 1) + Math.max(0, Math.min(1, frac));
-          if (slope > 0.035) break;
-        }
-      }
-    }
-  }
+  // Stabiele sub-sample stijgende nuldoorgang (eigen trigger op ruwe invoer en verwerkte uitvoer zodat
+  // beide golven netjes op elkaar aansluiten ondanks de ~6 ms limiter-lookahead!)
+  const triggerRaw = findRisingTrigger(raw, winN);
+  const triggerAna = realCmp ? findRisingTrigger(ana, winN) : triggerRaw;
 
   // Extractie op exact sub-sample rooster + vloeiende temporele demping (geen geflikker!)
   if (!digAnSmoothRaw || digAnSmoothRaw.length !== winN) {
     digAnSmoothRaw = new Float32Array(winN);
     digAnSmoothAna = new Float32Array(winN);
     for (let i = 0; i < winN; i++) {
-      digAnSmoothRaw[i] = sampleLinear(raw, triggerPos + i);
-      digAnSmoothAna[i] = sampleLinear(ana, triggerPos + i);
+      digAnSmoothRaw[i] = sampleLinear(raw, triggerRaw + i);
+      digAnSmoothAna[i] = sampleLinear(ana, triggerAna + i);
     }
   } else {
     const blend = isIdle ? 1.0 : 0.42;
     const keep = 1.0 - blend;
     for (let i = 0; i < winN; i++) {
-      digAnSmoothRaw[i] = digAnSmoothRaw[i] * keep + sampleLinear(raw, triggerPos + i) * blend;
-      digAnSmoothAna[i] = digAnSmoothAna[i] * keep + sampleLinear(ana, triggerPos + i) * blend;
+      digAnSmoothRaw[i] = digAnSmoothRaw[i] * keep + sampleLinear(raw, triggerRaw + i) * blend;
+      digAnSmoothAna[i] = digAnSmoothAna[i] * keep + sampleLinear(ana, triggerAna + i) * blend;
     }
   }
 
@@ -14326,10 +15172,16 @@ function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName, forceClipWar
   ctx.stroke();
 
   ctx.font = '700 11.5px system-ui, -apple-system, sans-serif';
-  ctx.fillStyle = '#fde68a';
+  ctx.fillStyle = isAnalogEngineAudible() ? '#fde68a' : '#cbd5e1';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(T('digan_divider'), W * 0.5, divY + divH * 0.5);
+  let dividerText = T('digan_divider');
+  if (isAnalogEngineAudible()) {
+    dividerText = T('digan_divider_active', { summary: getAnalogActiveSummary() });
+  } else if (realCmp && eqEnabled) {
+    dividerText = T('digan_divider_eq');
+  }
+  ctx.fillText(dividerText, W * 0.5, divY + divH * 0.5);
   ctx.restore();
 
   // 5. Raster onder (warm analoog)
@@ -14350,20 +15202,23 @@ function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName, forceClipWar
   ctx.stroke();
   ctx.restore();
 
-  // 6. ONDERIN: Analoge weergave (vloeiende gereconstrueerde curve met warme gloed)
-  // Neem het tijdsvenster uit de analoge uitgang + zachte analoge reconstructiefilter
+  // 6. ONDERIN: Uitgangsgolfvorm (echte gemeten uitgang wanneer Analoge Klankmotor/EQ actief is,
+  // anders vloeiende visuele weergave van de golfvorm)
   const anaWin = new Float32Array(winN);
   for (let i = 0; i < winN; i++) {
     const rawA = (digAnSmoothAna[i] || 0) * gainAna;
-    anaWin[i] = softAnalogShape(rawA);
+    anaWin[i] = realCmp ? Math.max(-1, Math.min(1, rawA)) : softAnalogShape(rawA);
   }
-  // Lichte 3-punts gladdingsfilter om eventuele micro-ruis weg te nemen zoals een analoog LPF
   const smoothAna = new Float32Array(winN);
   for (let i = 0; i < winN; i++) {
-    const p = anaWin[Math.max(0, i - 1)];
-    const c = anaWin[i];
-    const n = anaWin[Math.min(winN - 1, i + 1)];
-    smoothAna[i] = 0.22 * p + 0.56 * c + 0.22 * n;
+    if (realCmp) {
+      smoothAna[i] = anaWin[i];
+    } else {
+      const p = anaWin[Math.max(0, i - 1)];
+      const c = anaWin[i];
+      const n = anaWin[Math.min(winN - 1, i + 1)];
+      smoothAna[i] = 0.22 * p + 0.56 * c + 0.22 * n;
+    }
   }
 
   const curvePts = 260;
@@ -14440,10 +15295,10 @@ function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName, forceClipWar
   const routeTag = activeRoute === 'convert' ? '432 Hz' : (activeRoute === 'direct' ? '1:1' : 'Smart DAC');
   ctx.fillText(`${T('digan_bot_lbl')} • ${routeTag}`, padL, botY0 + 8);
 
-  // Onder rechts: vloeiend & warm status of idle-hint
+  // Onder rechts: echte voor/na-meting of vloeiende weergave / idle-hint
   ctx.textAlign = 'right';
-  ctx.fillStyle = isIdle ? '#94a3b8' : '#86efac';
-  ctx.fillText(isIdle ? T('digan_idle_hint') : T('digan_smooth_ok'), W - padR, botY0 + 8);
+  ctx.fillStyle = isIdle ? '#94a3b8' : (realCmp ? '#fde68a' : '#86efac');
+  ctx.fillText(isIdle ? T('digan_idle_hint') : (realCmp ? T('digan_real_ok') : T('digan_smooth_ok')), W - padR, botY0 + 8);
   ctx.restore();
 }
 
@@ -15016,14 +15871,44 @@ function drawVuMetersCanvas(valL, valR, peakL, peakR) {
 }
 
 // =========================================================================
-// 7. DIRECTE A/B-SCHAKELAAR (ORIGINEEL 440 Hz <-> 432 Hz)
+// 7. DIRECTE A/B-SCHAKELAAR (ORIGINEEL 440 Hz <-> 432 Hz + ANALOGE KLANKMOTOR)
 // =========================================================================
 let abSavedRatio = RATIO_432;
 
+function applyAbPureBypassForSide(side) {
+  const pureChk = document.getElementById('abPureBypassChk');
+  const wantPureA = Boolean(side === 'A' && pureChk && pureChk.checked);
+  if (wantPureA) {
+    if (hasAnalogEngineActive() && !analogBypass) {
+      analogBypass = true;
+      abMutedAnalogByA = true;
+    }
+    abEqBypassed = Boolean(eqEnabled);
+  } else {
+    if (abMutedAnalogByA) {
+      analogBypass = false;
+      abMutedAnalogByA = false;
+    }
+    abEqBypassed = false;
+  }
+  if (eqAnalogStage && eqAudioCtx) applyAnalogStageTo(eqAnalogStage, eqAudioCtx);
+  if (typeof tabEqNodes !== 'undefined' && tabEqNodes && tabEqNodes.analogStage && micAudioCtx) {
+    applyAnalogStageTo(tabEqNodes.analogStage, micAudioCtx);
+  }
+  if (typeof applyEqFilterValues === 'function') applyEqFilterValues();
+  if (typeof updateAnalogEngineUI === 'function') updateAnalogEngineUI();
+}
+
+function onAbPureOptChange() {
+  applyAbPureBypassForSide(abCurrentSide);
+  syncAbCompareUI();
+}
+
 function syncAbCompareUI() {
   const isLivePc = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
-  const isB = isLivePc ? (userMode !== 'direct') : (activeRoute === 'convert');
-  if (!isLivePc && isB && activeRatio && Math.abs(activeRatio - 1.0) > 1e-4) {
+  const pureCompareActive = Boolean(abCurrentSide === 'A' && (abMutedAnalogByA || abEqBypassed));
+  const isB = isLivePc ? (userMode !== 'direct') : (!pureCompareActive && (activeRoute === 'convert' || abCurrentSide === 'B'));
+  if (!isLivePc && activeRoute === 'convert' && activeRatio && Math.abs(activeRatio - 1.0) > 1e-4) {
     abSavedRatio = activeRatio;
   }
   const btnA = document.getElementById('abBtnA');
@@ -15038,6 +15923,7 @@ function syncAbCompareUI() {
 }
 
 async function setAbCompare(side) {
+  abCurrentSide = side === 'A' ? 'A' : 'B';
   const isLivePc = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
   if (isLivePc) {
     // Schakel tijdens Live PC-Geluid rechtstreeks jouw PipeWire 432 Hz Smart DAC (A = Origineel 1:1 <-> B = Exact 432 Hz)!
@@ -15052,6 +15938,7 @@ async function setAbCompare(side) {
   if (tr && tr.isDemo && !tr.file) {
     try { await ensureDemoTrackReady(tr); } catch (e) {}
   }
+  applyAbPureBypassForSide(abCurrentSide);
   if (side === 'A') {
     if (activeRoute === 'convert' && activeRatio && Math.abs(activeRatio - 1.0) > 1e-4) {
       abSavedRatio = activeRatio;
@@ -15085,7 +15972,8 @@ async function setAbCompare(side) {
 
 function toggleAbCompare() {
   const isLivePc = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && liveInputKind === 'pc');
-  const isCurrentlyB = isLivePc ? (userMode !== 'direct') : (activeRoute === 'convert');
+  const pureCompareActive = Boolean(abCurrentSide === 'A' && (abMutedAnalogByA || abEqBypassed));
+  const isCurrentlyB = isLivePc ? (userMode !== 'direct') : (!pureCompareActive && (activeRoute === 'convert' || abCurrentSide === 'B'));
   setAbCompare(isCurrentlyB ? 'A' : 'B');
 }
 
@@ -15126,12 +16014,25 @@ async function exportCurrentTrackTo432Wav() {
     if (statusEl) statusEl.textContent = T('wexp_rendering');
     if (barEl) barEl.style.width = '48%';
 
+    // Veilige 432 Hz verhouding: laat een al-432 Hz opname 1:1 met rust (nooit per ongeluk naar 424 Hz!)
     let ratio = RATIO_432;
-    if (tr.measuredResult && tr.measuredResult.exactRatio && Math.abs(tr.measuredResult.exactRatio - 1.0) > 1e-4) {
+    let already432 = false;
+    if (tr.measuredResult && (tr.measuredResult.tuning === '432' || (typeof tr.measuredResult.exactRatio === 'number' && Math.abs(tr.measuredResult.exactRatio - 1.0) <= 1e-4))) {
+      ratio = 1.0;
+      already432 = true;
+    } else if (tr.measuredResult && tr.measuredResult.exactRatio && Math.abs(tr.measuredResult.exactRatio - 1.0) > 1e-4) {
       ratio = tr.measuredResult.exactRatio;
+    } else if (userMode === 'direct' && activeRoute === 'direct') {
+      ratio = 1.0;
+      already432 = true;
     } else if (activeRoute === 'convert' && activeRatio && Math.abs(activeRatio - 1.0) > 1e-4) {
       ratio = activeRatio;
     }
+
+    const incAnalogChk = document.getElementById('wavExpIncludeAnalog');
+    const wantIncludeFx = Boolean(!incAnalogChk || incAnalogChk.checked);
+    const bakeAnalog = Boolean(wantIncludeFx && hasAnalogEngineActive());
+    const bakeEq = Boolean(wantIncludeFx && eqEnabled);
 
     const sr = decoded.sampleRate || 44100;
     const numCh = Math.min(2, decoded.numberOfChannels || 1);
@@ -15141,10 +16042,64 @@ async function exportCurrentTrackTo432Wav() {
     const src = offline.createBufferSource();
     src.buffer = decoded;
     src.playbackRate.value = ratio;
-    const safeGain = offline.createGain();
-    safeGain.gain.value = 0.96; // -0.35 dB headroom tegen clipping
-    src.connect(safeGain);
-    safeGain.connect(offline.destination);
+
+    if (bakeAnalog || bakeEq) {
+      // Volledige studio-klankketen offline renderen (identiek aan live weergave, met 4x oversampling)
+      const offHeadroom = offline.createGain();
+      offHeadroom.gain.value = WEBAUDIO_HEADROOM_GAIN;
+      const offPreamp = offline.createGain();
+      const clampedGains = eqGains.map((g) => (bakeEq ? Math.max(-12, Math.min(12, Number(g) || 0)) : 0));
+      const maxComb = bakeEq ? computeCombinedEqMaxBoostDb(clampedGains, sr) : 0;
+      const preampDb = maxComb > 6.0 ? -Math.min(3.0, (maxComb - 6.0) * 0.25) : 0.0;
+      offPreamp.gain.value = Math.pow(10, preampDb / 20);
+
+      src.connect(offHeadroom);
+      offHeadroom.connect(offPreamp);
+      let node = offPreamp;
+
+      if (bakeEq) {
+        for (let i = 0; i < EQ_BAND_CONFIG.length; i++) {
+          const cfg = EQ_BAND_CONFIG[i];
+          const flt = offline.createBiquadFilter();
+          flt.type = cfg.type;
+          flt.frequency.value = cfg.freq;
+          flt.Q.value = cfg.q;
+          flt.gain.value = clampedGains[i];
+          node.connect(flt);
+          node = flt;
+        }
+      }
+      if (bakeAnalog) {
+        const offAnalog = createAnalogStage(offline);
+        applyAnalogStageTo(offAnalog, offline, true);
+        node.connect(offAnalog.input);
+        node = offAnalog.output;
+      }
+      const offLimiter = offline.createDynamicsCompressor();
+      offLimiter.threshold.value = -2.0;
+      offLimiter.knee.value = 8;
+      offLimiter.ratio.value = 8;
+      offLimiter.attack.value = 0.002;
+      offLimiter.release.value = 0.16;
+
+      const offShaper = offline.createWaveShaper();
+      offShaper.curve = buildSoftClipCurve(0.89125, 0.985, 8193);
+      offShaper.oversample = '4x';
+
+      // Herstel headroom subtiel VÓÓR de eind-limiter & soft-clipper zodat het eindresultaat nooit kan clippen!
+      const offMakeup = offline.createGain();
+      offMakeup.gain.value = 1.22;
+
+      node.connect(offMakeup);
+      offMakeup.connect(offLimiter);
+      offLimiter.connect(offShaper);
+      offShaper.connect(offline.destination);
+    } else {
+      const safeGain = offline.createGain();
+      safeGain.gain.value = 0.95; // -0.45 dB headroom tegen inter-sample clipping
+      src.connect(safeGain);
+      safeGain.connect(offline.destination);
+    }
     src.start(0);
 
     const rendered = await offline.startRendering();
@@ -15161,7 +16116,8 @@ async function exportCurrentTrackTo432Wav() {
     }
     lastExportedWavUrl = URL.createObjectURL(wavBlob);
     const cleanName = (tr.name || 'track').replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_\-\s]/g, '').trim() || 'track';
-    const outName = `${cleanName}_432Hz_${bits}bit.wav`;
+    const fxSuffix = bakeAnalog ? '_Analoog' : (bakeEq ? '_EQ' : '');
+    const outName = `${cleanName}_432Hz${fxSuffix}_${bits}bit.wav`;
 
     if (dlLink) {
       dlLink.href = lastExportedWavUrl;
@@ -15171,12 +16127,16 @@ async function exportCurrentTrackTo432Wav() {
     if (resEl) resEl.style.display = 'block';
     if (barEl) barEl.style.width = '100%';
     if (statusEl) {
-      statusEl.textContent = T('wexp_done', {
+      const extraNotes = [];
+      if (already432) extraNotes.push(T('wexp_kept_432'));
+      if (bakeAnalog || bakeEq) extraNotes.push(T('wexp_with_fx'));
+      const baseDone = T('wexp_done', {
         name: outName,
         dur: formatTime(rendered.duration),
         bits,
         ratio: ratio.toFixed(5)
       });
+      statusEl.textContent = extraNotes.length ? `${baseDone} • ${extraNotes.join(' • ')}` : baseDone;
     }
   } catch (e) {
     if (statusEl) statusEl.textContent = T('wexp_err');

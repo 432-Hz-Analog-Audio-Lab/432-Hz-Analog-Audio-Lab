@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         432 Hz Smart DAC (YouTube, Rumble, SoundCloud, Bandcamp & Vimeo)
-// @namespace    https://432-hz-analog-sound-studio.github.io/432-Hz-Analog-Sound-Studio-App/
+// @namespace    https://432-hz-analog-sound-studio.github.io/432-Hz-Analog-Audio-Lab/
 // @version      1.4.8
 // @description  Always tune music to exact 432.0 Hz (except in Direct 1:1 mode) — works on YouTube, Rumble, SoundCloud, Bandcamp & Vimeo, full 1.25x/1.5x/2x speed support in Firefox & Chrome, 100% crackle-free!
 // @author       Healthy Hz and Vibes
