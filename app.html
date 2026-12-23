@@ -4670,7 +4670,7 @@ const I18N = {
     btn_test_432: '432 Hz Bron<br><small>(Blijft 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Bron<br><small>(Wordt 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Analog Audio Lab v10.88 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.89 • 100% Offline',
     footer_collab: '✨ Met zorg ontstaan in samenwerking met <strong>Antigravity AI</strong>, gekoppeld aan andere slimme AI-applicaties.',
     badge_measure: '🔍 STILLE METING VOOR START...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 10-BANDS EQ • 🛡️ v10.8',
@@ -5209,7 +5209,7 @@ const I18N = {
     btn_test_432: '432 Hz Source<br><small>(Stays 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Source<br><small>(Tuned to 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Analog Audio Lab v10.88 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.89 • 100% Offline',
     footer_collab: '✨ Crafted in collaboration with <strong>Antigravity AI</strong>, connected with other smart AI applications.',
     badge_measure: '🔍 SILENT ANALYSIS BEFORE PLAY...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 10-BAND EQ • 🛡️ v10.8',
@@ -5742,7 +5742,7 @@ const I18N = {
     btn_test_432: '432 Hz Quelle<br><small>(Bleibt 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Quelle<br><small>(Wird 432 Hz)</small>',
     btn_stop: '⏹ Stopp',
-    footer: '432 Hz Analog Audio Lab v10.88 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.89 • 100% Offline',
     footer_collab: '✨ Entstanden in Zusammenarbeit mit <strong>Antigravity AI</strong>, verbunden mit weiteren intelligenten KI-Anwendungen.',
     badge_measure: '🔍 STILLE HINTERGRUND-MESSUNG...',
     badge_direct_eq: '✅ DIREKT 1:1 + 🎚️ 10-BAND EQ • 🛡️ v10.8',
@@ -7767,10 +7767,10 @@ function applyAnalogStageTo(stage, ctx, instant = false) {
     else param.setTargetAtTime(val, now, 0.025);
   };
 
-  // 1. Warmte-curve (met 4x oversampling zodra actief voor 0% aliasing)
+  // 1. Warmte-curve (live 2x oversampling voor 0% aliasing én 0% haperingen op achtergrondtabs; offline WAV-export gebruikt 4x!)
   try {
-    stage.warmthShaper.curve = buildAnalogWarmthCurve(effMode, effAmt, 8193);
-    stage.warmthShaper.oversample = (effMode !== 'off' && effAmt > 0) ? '4x' : 'none';
+    stage.warmthShaper.curve = buildAnalogWarmthCurve(effMode, effAmt, instant ? 8193 : 2049);
+    stage.warmthShaper.oversample = (effMode !== 'off' && effAmt > 0) ? (instant ? '4x' : '2x') : 'none';
   } catch (e) {}
 
   // 2. Subtiele analoge body / tape head-bump
@@ -9040,10 +9040,11 @@ function startPcBridgeStatusPoll() {
       stopPcBridgeStatusPoll();
       return;
     }
+    if (document.hidden) return;
     probePcBridge(450).then((info) => {
       if (info && info.ok) applyLivePcInputAnchorFromBridge(info);
     });
-  }, 1000);
+  }, 1500);
 }
 
 function stopPcBridgeStatusPoll() {
@@ -9191,6 +9192,7 @@ function startRawDotFluctuation(dotEl, hzEl, outDotEl) {
   stopRawDotFluctuation();
   rawMeterFluctStep = 0;
   const applyStep = () => {
+    if (document.hidden) return;
     const base = RAW_METER_FLUCT_PATH[rawMeterFluctStep % RAW_METER_FLUCT_PATH.length];
     const jitter = (Math.random() - 0.5) * 10;
     const pct = Math.max(4, Math.min(96, base + jitter));
@@ -10620,8 +10622,8 @@ function ensureEqReady(startingPlay = false) {
       eqLimiter.release.value = 0.16;
 
       eqShaper = eqAudioCtx.createWaveShaper();
-      eqShaper.curve = buildSoftClipCurve(0.89125, 0.985, 8193);
-      eqShaper.oversample = '4x';
+      eqShaper.curve = buildSoftClipCurve(0.89125, 0.985, 4097);
+      eqShaper.oversample = 'none';
 
       eqMaster = eqAudioCtx.createGain();
       eqMaster.gain.value = appVolumePct / 100.0;
@@ -11952,8 +11954,8 @@ async function startLiveTabAudio() {
       limiter.attack.value = 0.002;
       limiter.release.value = 0.16;
       const shaper = micAudioCtx.createWaveShaper();
-      shaper.curve = buildSoftClipCurve(0.89125, 0.985, 8193);
-      shaper.oversample = '4x';
+      shaper.curve = buildSoftClipCurve(0.89125, 0.985, 4097);
+      shaper.oversample = 'none';
 
       // Mid/Side Zang-Focus / Karaoke matrix
       const split = micAudioCtx.createChannelSplitter(2);
@@ -13580,6 +13582,10 @@ function cymaticsTick(ts) {
     if (typeof drawExtraVisualizersIdle === 'function') drawExtraVisualizersIdle();
     return;
   }
+  if (document.hidden) {
+    cymRafId = null;
+    return;
+  }
   const scrollingNow = (ts - lastTouchScrollMs) < 140;
   const minInterval = scrollingNow ? 80 : 16; // 60 FPS voor boterzachte Digitaal vs. Analoog golfvorm!
   if (ts - cymLastTick >= minInterval) {
@@ -13606,8 +13612,15 @@ function refreshCymaticsLabels() {
   drawCymaticsFrame(true);
 }
 
-// Start Cymatics & extra visualisaties automatisch zodra speler, microfoon, synth of test-toon actief wordt
+// Start Cymatics & extra visualisaties automatisch zodra speler, microfoon, synth of test-toon actief wordt (0% tekenwerk op achtergrondtabs!)
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) {
+    const active = (player && !player.paused && !player.ended) || Boolean(micStream) || Boolean(testOsc) || Boolean(window.synthRunning);
+    if (active && !cymRafId) ensureCymaticsLoopRunning();
+  }
+});
 setInterval(() => {
+  if (document.hidden) return;
   const active = (player && !player.paused && !player.ended) || Boolean(micStream) || Boolean(testOsc) || Boolean(window.synthRunning);
   if (active && !cymRafId) ensureCymaticsLoopRunning();
 }, 400);
