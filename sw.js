@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smart-dac-432hz-v10.86';
+const CACHE_NAME = 'smart-dac-432hz-v10.87';
 const ASSETS = [
   './',
   './index.html',

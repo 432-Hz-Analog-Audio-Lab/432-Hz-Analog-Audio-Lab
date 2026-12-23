@@ -12066,11 +12066,19 @@ async function toggleLivePcAudio() {
   if (typeof stopHarmonicSynth === 'function') stopHarmonicSynth();
 
   // Route A (hoogste prioriteit): Lokale PipeWire 432 Hz Smart DAC & 10-bands EQ brug (Linux Mint PC)
+  const isFirefox = /firefox/i.test(navigator.userAgent || '');
+  const isLinux = /linux/i.test(navigator.userAgent || '') && !/android/i.test(navigator.userAgent || '');
   const pcDev = await findPcMonitorAudioInputDevice();
-  const bridgeInfo = pcDev ? null : await probePcBridge(220);
-  const usePipeWirePc = Boolean(pcDev || (bridgeInfo && bridgeInfo.ok));
+  const bridgeInfo = pcDev ? null : await probePcBridge(750);
+  // In Firefox ondersteunt getDisplayMedia() geen tabblad-audio (en geeft een venster-deel-blokkade).
+  // Op Linux Firefox daarom direct Route A (PipeWire audio-ingang) gebruiken; op overige Firefox-systemen nette tip tonen.
+  const usePipeWirePc = Boolean(pcDev || (bridgeInfo && bridgeInfo.ok) || (isFirefox && isLinux));
 
   if (!usePipeWirePc) {
+    if (isFirefox) {
+      updateLivePcUI(T('live_tab_firefox_tip'), true);
+      return;
+    }
     // Route B (universeel voor alle andere PC's: Windows / Mac / Linux zonder PipeWire-brug in Chrome, Edge, Brave, Vivaldi)
     await startLiveTabAudio();
     return;
