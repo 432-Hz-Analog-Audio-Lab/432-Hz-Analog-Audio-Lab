@@ -1,9 +1,9 @@
 # 🎵 432 Hz Analog Audio Lab (v10)
 
 > **👉 Try it live — no download needed:**
-> - **▶️ [Open App — 432 Hz Analog Audio Lab](https://432-hz-analog-sound-studio.github.io/432-Hz-Analog-Audio-Lab/app.html)**
-> - **🏠 [Website, Info & Downloads](https://432-hz-analog-sound-studio.github.io/432-Hz-Analog-Audio-Lab/)**
-> - **📖 [Full Guide & Background](https://432-hz-analog-sound-studio.github.io/432-Hz-Analog-Audio-Lab/uitleg.html)**
+> - **▶️ [Open App — 432 Hz Analog Audio Lab](https://432-hz-analog-audio-lab.github.io/432-Hz-Analog-Audio-Lab/app.html)**
+> - **🏠 [Website, Info & Downloads](https://432-hz-analog-audio-lab.github.io/432-Hz-Analog-Audio-Lab/)**
+> - **📖 [Full Guide & Background](https://432-hz-analog-audio-lab.github.io/432-Hz-Analog-Audio-Lab/uitleg.html)**
 
 ---
 
