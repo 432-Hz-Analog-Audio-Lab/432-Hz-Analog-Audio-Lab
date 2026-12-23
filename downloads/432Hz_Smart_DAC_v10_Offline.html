@@ -4670,7 +4670,7 @@ const I18N = {
     btn_test_432: '432 Hz Bron<br><small>(Blijft 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Bron<br><small>(Wordt 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Smart DAC v10.8 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.88 • 100% Offline',
     footer_collab: '✨ Met zorg ontstaan in samenwerking met <strong>Antigravity AI</strong>, gekoppeld aan andere slimme AI-applicaties.',
     badge_measure: '🔍 STILLE METING VOOR START...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 10-BANDS EQ • 🛡️ v10.8',
@@ -5209,7 +5209,7 @@ const I18N = {
     btn_test_432: '432 Hz Source<br><small>(Stays 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Source<br><small>(Tuned to 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Smart DAC v10.8 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.88 • 100% Offline',
     footer_collab: '✨ Crafted in collaboration with <strong>Antigravity AI</strong>, connected with other smart AI applications.',
     badge_measure: '🔍 SILENT ANALYSIS BEFORE PLAY...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 10-BAND EQ • 🛡️ v10.8',
@@ -5742,7 +5742,7 @@ const I18N = {
     btn_test_432: '432 Hz Quelle<br><small>(Bleibt 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Quelle<br><small>(Wird 432 Hz)</small>',
     btn_stop: '⏹ Stopp',
-    footer: '432 Hz Smart DAC v10.8 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.88 • 100% Offline',
     footer_collab: '✨ Entstanden in Zusammenarbeit mit <strong>Antigravity AI</strong>, verbunden mit weiteren intelligenten KI-Anwendungen.',
     badge_measure: '🔍 STILLE HINTERGRUND-MESSUNG...',
     badge_direct_eq: '✅ DIREKT 1:1 + 🎚️ 10-BAND EQ • 🛡️ v10.8',
@@ -12066,20 +12066,25 @@ async function toggleLivePcAudio() {
   if (typeof stopHarmonicSynth === 'function') stopHarmonicSynth();
 
   // Route A (hoogste prioriteit): Lokale PipeWire 432 Hz Smart DAC & 10-bands EQ brug (Linux Mint PC)
-  const isFirefox = /firefox/i.test(navigator.userAgent || '');
-  const isLinux = /linux/i.test(navigator.userAgent || '') && !/android/i.test(navigator.userAgent || '');
+  const ua = navigator.userAgent || '';
+  const isMobileUa = /android|iphone|ipad|ipod|mobile/i.test(ua);
+  const supCons = (navigator.mediaDevices && typeof navigator.mediaDevices.getSupportedConstraints === 'function')
+    ? navigator.mediaDevices.getSupportedConstraints()
+    : {};
+  const isChromium = Boolean(window.chrome || supCons.suppressLocalAudioPlayback);
+  const isFirefox = Boolean(/firefox/i.test(ua) || typeof window.InstallTrigger !== 'undefined' || (!isChromium && !isMobileUa && !/safari/i.test(ua)));
   const pcDev = await findPcMonitorAudioInputDevice();
   const bridgeInfo = pcDev ? null : await probePcBridge(750);
-  // In Firefox ondersteunt getDisplayMedia() geen tabblad-audio (en geeft een venster-deel-blokkade).
-  // Op Linux Firefox daarom direct Route A (PipeWire audio-ingang) gebruiken; op overige Firefox-systemen nette tip tonen.
-  const usePipeWirePc = Boolean(pcDev || (bridgeInfo && bridgeInfo.ok) || (isFirefox && isLinux));
+  // Alleen Chromium (Chrome/Brave/Edge/Vivaldi) ondersteunt tabblad-audio via getDisplayMedia().
+  // In Firefox op desktop daarom NOOIT het geblokkeerde schermdeel-venster openen, maar direct Route A (PipeWire audio-ingang) gebruiken!
+  const usePipeWirePc = Boolean(pcDev || (bridgeInfo && bridgeInfo.ok) || (isFirefox && !isMobileUa));
 
   if (!usePipeWirePc) {
-    if (isFirefox) {
+    if (!isChromium) {
       updateLivePcUI(T('live_tab_firefox_tip'), true);
       return;
     }
-    // Route B (universeel voor alle andere PC's: Windows / Mac / Linux zonder PipeWire-brug in Chrome, Edge, Brave, Vivaldi)
+    // Route B (universeel voor Chrome, Edge, Brave, Vivaldi op Windows / Mac / Linux)
     await startLiveTabAudio();
     return;
   }
