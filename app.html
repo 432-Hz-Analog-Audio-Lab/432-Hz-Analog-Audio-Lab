@@ -390,6 +390,28 @@
       color: #ffffff;
       border-color: #60a5fa;
     }
+    button.salmon, .live-pc-btn {
+      background: linear-gradient(135deg, #fb7185 0%, #fa9189 100%);
+      color: #3b0a16;
+      border: 1px solid #fda4af;
+      box-shadow: 0 3px 12px rgba(251, 113, 133, 0.28);
+      font-weight: 700;
+    }
+    button.salmon:hover, .live-pc-btn:hover {
+      background: linear-gradient(135deg, #fda4af 0%, #fca5a5 100%);
+      border-color: #fecdd3;
+      box-shadow: 0 4px 14px rgba(251, 113, 133, 0.4);
+    }
+    .live-pc-btn.active {
+      background: #059669;
+      border-color: #10b981;
+      color: #ffffff;
+      box-shadow: 0 3px 12px rgba(16, 185, 129, 0.35);
+    }
+    .live-pc-btn.active:hover {
+      background: #047857;
+      border-color: #34d399;
+    }
     button.small-btn {
       flex: 0 0 auto;
       min-width: 56px;
@@ -3315,7 +3337,7 @@
       <div class="card" id="audioCard">
         <div class="section-title" data-t="play_section"></div>
         <div class="live-pc-row" id="livePcRow" style="margin-top:0;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="livePcBtn" class="mini-btn" style="flex:1;min-width:190px;padding:8px 12px;font-size:0.82rem;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-weight:700;" onclick="toggleLivePcAudio()" data-t="live_pc_btn">🖥️ Live PC-Geluid (YouTube / Spotify / PC)</button>
+          <button type="button" id="livePcBtn" class="mini-btn live-pc-btn" style="flex:1;min-width:190px;padding:10px 12px;font-size:0.85rem;border-radius:10px;" onclick="toggleLivePcAudio()" data-t="live_pc_btn">🖥️ Live PC-Geluid (YouTube / Spotify / PC)</button>
         </div>
         <div id="livePcStatus" style="display:none;margin-bottom:8px;padding:7px 10px;border-radius:8px;font-size:0.76rem;line-height:1.35;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;"></div>
         <div class="btn-group" style="margin-top:0;">
@@ -4670,7 +4692,7 @@ const I18N = {
     btn_test_432: '432 Hz Bron<br><small>(Blijft 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Bron<br><small>(Wordt 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Analog Audio Lab v10.89 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.90 • 100% Offline',
     footer_collab: '✨ Met zorg ontstaan in samenwerking met <strong>Antigravity AI</strong>, gekoppeld aan andere slimme AI-applicaties.',
     badge_measure: '🔍 STILLE METING VOOR START...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 10-BANDS EQ • 🛡️ v10.8',
@@ -5209,7 +5231,7 @@ const I18N = {
     btn_test_432: '432 Hz Source<br><small>(Stays 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Source<br><small>(Tuned to 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Analog Audio Lab v10.89 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.90 • 100% Offline',
     footer_collab: '✨ Crafted in collaboration with <strong>Antigravity AI</strong>, connected with other smart AI applications.',
     badge_measure: '🔍 SILENT ANALYSIS BEFORE PLAY...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 10-BAND EQ • 🛡️ v10.8',
@@ -5742,7 +5764,7 @@ const I18N = {
     btn_test_432: '432 Hz Quelle<br><small>(Bleibt 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Quelle<br><small>(Wird 432 Hz)</small>',
     btn_stop: '⏹ Stopp',
-    footer: '432 Hz Analog Audio Lab v10.89 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.90 • 100% Offline',
     footer_collab: '✨ Entstanden in Zusammenarbeit mit <strong>Antigravity AI</strong>, verbunden mit weiteren intelligenten KI-Anwendungen.',
     badge_measure: '🔍 STILLE HINTERGRUND-MESSUNG...',
     badge_direct_eq: '✅ DIREKT 1:1 + 🎚️ 10-BAND EQ • 🛡️ v10.8',
@@ -11150,14 +11172,10 @@ function updateLivePcUI(customMsg, isWarn = false) {
   if (btn) {
     if (activePcOrTab) {
       btn.textContent = T('live_pc_btn_stop');
-      btn.style.background = '#059669';
-      btn.style.borderColor = '#10b981';
-      btn.style.color = '#ffffff';
+      btn.classList.add('active');
     } else {
       btn.textContent = T('live_pc_btn');
-      btn.style.background = '#1e293b';
-      btn.style.borderColor = '#334155';
-      btn.style.color = '#e2e8f0';
+      btn.classList.remove('active');
     }
   }
   if (st) {
