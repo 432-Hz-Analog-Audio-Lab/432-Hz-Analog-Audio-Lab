@@ -12,7 +12,7 @@
   <link rel="shortcut icon" type="image/png" href="icon-192.png" />
   <!-- PWA_HEAD_END -->
   <title>432 Hz Analog Audio Lab — 432 Hz Analoog Geluidslab v10.8</title>
-  <meta name="description" content="432 Hz Analog Audio Lab: Drop 440Hz to 432Hz, leave 432Hz untouched. Built-in Analog Sound Engine (Tube/Tape with 4x oversampling, NOS High Filter, Crossfeed), 16 live screens (Cymatics, Digital vs Analog, Spectrogram, Stereoscope, Synthesizer, Harmonics & 24-bit WAV Recorder, Formants, Pitch Tuner), Analog VU Meters, A/B Switch, 432 Hz WAV Export & 10-Band EQ." />
+  <meta name="description" content="432 Hz Analog Audio Lab: Drop 440Hz to 432Hz, leave 432Hz untouched. Built-in Analog Sound Engine (Tube/Tape with 4x oversampling, NOS High Filter, Crossfeed), live screens (Digital vs Analog, Cymatics, Spectrogram, Harmony Wheel, Waveform, Stereoscope, Pitch Tuner, Harmonics & 24-bit WAV Recorder, Harmonic Synthesizer), A/B Switch, 432 Hz WAV Export & 10-Band EQ." />
   <meta name="keywords" content="432 Hz, Analog Audio Lab, Analoog Geluidslab, Analoges Audiolabor, Laboratoire Audio Analogique, Laboratorio de Audio Analógico, 440 to 432 Hz, Cymatics, 10-band equalizer, VU meters, WAV recorder, binaural beats" />
   <style>
     :root {
@@ -2684,6 +2684,40 @@
       min-height: 135px;
       max-height: 34vh;
     }
+    #digAnMainCard {
+      padding: 13px 15px;
+    }
+    .digan-body-row {
+      display: flex;
+      align-items: stretch;
+      gap: 9px;
+    }
+    .digan-side-controls {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      flex: 0 0 108px;
+      width: 108px;
+    }
+    .digan-side-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .digan-side-controls .spec-mini-btn {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 0.72rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .digan-canvas-col {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+    }
     #digAnCanvas {
       width: 100%;
       height: auto;
@@ -2691,12 +2725,66 @@
       border-radius: 10px;
       border: 1px solid #26344a;
       background: #050912;
+      margin-top: 0;
     }
     .studio-panel #digAnCanvas {
       width: 100%;
       flex: 1;
       min-height: 240px;
       max-height: 44vh;
+    }
+    @media (max-width: 520px) {
+      .digan-body-row {
+        flex-direction: column-reverse;
+      }
+      .digan-side-controls {
+        flex: none;
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .digan-side-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+        flex: 1;
+      }
+      .digan-side-controls .spec-mini-btn {
+        width: auto;
+        flex: 1;
+      }
+    }
+    details.wav-exp-card {
+      padding: 12px 15px;
+    }
+    details.wav-exp-card > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+      user-select: none;
+    }
+    details.wav-exp-card > summary::-webkit-details-marker { display: none; }
+    details.wav-exp-card > summary .wav-exp-caret {
+      font-size: 0.75rem;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 999px;
+      padding: 2px 9px;
+      transition: transform 0.15s;
+    }
+    details.wav-exp-card[open] > summary .wav-exp-caret {
+      transform: rotate(180deg);
+    }
+    .wav-exp-inner {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(51, 65, 85, 0.7);
     }
     .digan-legend-bar {
       display: flex;
@@ -2981,7 +3069,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.83</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.91</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -3080,9 +3168,9 @@
         </div>
       </div>
 
-      <!-- 1. DIGITAAL VS. ANALOOG (GOLFVORM) OP VOLLE BREEDTE + GROOTSCHERM-KNOP + DYNAMIEKMETER -->
+      <!-- 1. DIGITAAL VS. ANALOOG (GOLFVORM) COMPACT MET KNOPJES LINKS + GROOTSCHERM-KNOP + DYNAMIEKMETER -->
       <div class="card" id="digAnMainCard">
-        <div class="digan-main-head">
+        <div class="digan-main-head" style="margin-bottom:6px;">
           <div class="section-title" style="margin-bottom:0;" data-t="digan_title">🌊 Digitaal vs. Analoog (Golfvorm)</div>
           <div class="digan-main-head-right">
             <span id="digAnMainPill" class="harm-status-pill" data-t="digan_pill_idle">Klaar</span>
@@ -3091,25 +3179,27 @@
         </div>
         <div id="digAnHomeSlot">
           <div id="bodyDigAn">
-            <canvas id="digAnCanvas" width="760" height="320"></canvas>
-            <div class="spec-toolbar">
-              <div class="spec-pal-group" id="digAnZoomGroup">
-                <button type="button" class="spec-mini-btn" data-dzoom="wide" onclick="setDigAnZoom('wide')" data-t="digan_zoom_wide">Overzicht</button>
-                <button type="button" class="spec-mini-btn active" data-dzoom="med" onclick="setDigAnZoom('med')" data-t="digan_zoom_med">Ingezoomd</button>
-                <button type="button" class="spec-mini-btn" data-dzoom="micro" onclick="setDigAnZoom('micro')" data-t="digan_zoom_micro">Micro-trapjes</button>
-              </div>
-              <div class="spec-pal-group">
+            <div class="digan-body-row">
+              <div class="digan-side-controls">
+                <div class="digan-side-group" id="digAnZoomGroup">
+                  <button type="button" class="spec-mini-btn" data-dzoom="wide" onclick="setDigAnZoom('wide')" data-t="digan_zoom_wide">Overzicht</button>
+                  <button type="button" class="spec-mini-btn active" data-dzoom="med" onclick="setDigAnZoom('med')" data-t="digan_zoom_med">Ingezoomd</button>
+                  <button type="button" class="spec-mini-btn" data-dzoom="micro" onclick="setDigAnZoom('micro')" data-t="digan_zoom_micro">Micro-trapjes</button>
+                </div>
                 <button type="button" id="digAnPauseBtn" class="spec-mini-btn" onclick="toggleDigAnPause()" data-t="spec_btn_pause">⏸ Pauze</button>
               </div>
+              <div class="digan-canvas-col">
+                <canvas id="digAnCanvas" width="760" height="320"></canvas>
+              </div>
             </div>
-            <div class="digan-legend-bar">
+            <div class="digan-legend-bar" style="margin-top:5px;">
               <span class="digan-legend-item"><span class="digan-swatch-dig"></span><span data-t="digan_leg_top">Boven: Ingangssignaal (visueel als digitale PCM-trapjes)</span></span>
               <span class="digan-legend-item"><span class="digan-swatch-an"></span><span data-t="digan_leg_bot">Onder: Uitgangssignaal (vloeiende analoge curve)</span></span>
             </div>
             <div class="digan-honest-note" data-t="digan_honest_note">ℹ️ De browser blijft digitaal tot de fysieke geluidschip (DAC) van je apparaat. Met de Analoge Klankmotor hieronder zie én hoor je het echte verschil tussen ruwe invoer en verwarmde uitvoer.</div>
           </div>
         </div>
-        <div class="dr-meter-box">
+        <div class="dr-meter-box" style="margin-top:7px;padding:6px 9px;">
           <div class="dr-meter-head">
             <span data-t="dr_label">📈 Dynamiek (Ademruimte / Crest)</span>
             <span id="drValueLabel" class="dr-meter-val">— dB</span>
@@ -3201,135 +3291,6 @@
         <div id="abStatusHint" class="subtitle" style="margin:6px 0 0;font-size:0.74rem;" data-t="ab_hint">Schakel zonder onderbreking heen en weer om met eigen oren te vergelijken.</div>
       </div>
 
-      <!-- 3. SCHERMGROEP 1: 8 LIVE SCHERMEN (UITKLAPBAAR + GROOT SCHERM) -->
-      <div class="card" id="screensHubCard1">
-        <div class="hub-header">
-          <div class="section-title" style="margin-bottom:0;" data-t="hub_g1_title">🖥️ Live Schermen — Klank &amp; Golfvorm (1–8)</div>
-          <button type="button" class="hub-open-btn" onclick="openStudioOverlay()" data-t="hub_btn_open">⛶ Open volledig scherm</button>
-        </div>
-
-        <div class="hub-grid">
-          <div class="hub-tile" id="hubTile_studioPanelCym">
-            <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_cym">1. 🌀 Chladni-Zand &amp; Water-Cymatics</span>
-            </div>
-            <div class="hub-tile-preview is-square" onclick="toggleInlineScreen('studioPanelCym', 1)">
-              <canvas id="miniCymCanvas" width="140" height="140"></canvas>
-            </div>
-            <div class="hub-tile-actions">
-              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelCym" onclick="toggleInlineScreen('studioPanelCym', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
-              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelCym')" title="Groot scherm">⛶</button>
-            </div>
-          </div>
-
-          <div class="hub-tile" id="hubTile_studioPanelSpec">
-            <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_spec">2. 🌈 Live Spectrogram (Watervaldiagram)</span>
-            </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelSpec', 1)">
-              <canvas id="miniSpecCanvas" width="220" height="92"></canvas>
-            </div>
-            <div class="hub-tile-actions">
-              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelSpec" onclick="toggleInlineScreen('studioPanelSpec', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
-              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelSpec')" title="Groot scherm">⛶</button>
-            </div>
-          </div>
-
-          <div class="hub-tile" id="hubTile_studioPanelRta">
-            <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_rta">3. 📊 Live Frequentiespectrum (31-Bands RTA)</span>
-            </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelRta', 1)">
-              <canvas id="miniRtaCanvas" width="220" height="92"></canvas>
-            </div>
-            <div class="hub-tile-actions">
-              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelRta" onclick="toggleInlineScreen('studioPanelRta', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
-              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelRta')" title="Groot scherm">⛶</button>
-            </div>
-          </div>
-
-          <div class="hub-tile" id="hubTile_studioPanelDynTime">
-            <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_dyntime">4. 📉 Luidheid- &amp; Dynamiek-Tijdlijn (30–60s)</span>
-            </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelDynTime', 1)">
-              <canvas id="miniDynTimeCanvas" width="220" height="92"></canvas>
-            </div>
-            <div class="hub-tile-actions">
-              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelDynTime" onclick="toggleInlineScreen('studioPanelDynTime', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
-              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelDynTime')" title="Groot scherm">⛶</button>
-            </div>
-          </div>
-
-          <div class="hub-tile" id="hubTile_studioPanelChroma">
-            <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_chroma">5. 🧭 Harmonie- &amp; Notenwiel (12-Tonen)</span>
-            </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelChroma', 1)">
-              <canvas id="miniChromaCanvas" width="220" height="92"></canvas>
-            </div>
-            <div class="hub-tile-actions">
-              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelChroma" onclick="toggleInlineScreen('studioPanelChroma', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
-              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelChroma')" title="Groot scherm">⛶</button>
-            </div>
-          </div>
-
-          <div class="hub-tile" id="hubTile_studioPanelWave">
-            <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_wave">6. 🎞 Totaal-Golfvorm van de hele track</span>
-            </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelWave', 1)">
-              <canvas id="miniWaveCanvas" width="220" height="92"></canvas>
-            </div>
-            <div class="hub-tile-actions">
-              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelWave" onclick="toggleInlineScreen('studioPanelWave', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
-              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelWave')" title="Groot scherm">⛶</button>
-            </div>
-          </div>
-
-          <div class="hub-tile" id="hubTile_studioPanelLufs">
-            <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_lufs">7. 📏 Studio Luidheids- &amp; True-Peak (LUFS)</span>
-            </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelLufs', 1)">
-              <canvas id="miniLufsCanvas" width="220" height="92"></canvas>
-            </div>
-            <div class="hub-tile-actions">
-              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelLufs" onclick="toggleInlineScreen('studioPanelLufs', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
-              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelLufs')" title="Groot scherm">⛶</button>
-            </div>
-          </div>
-
-          <div class="hub-tile" id="hubTile_studioPanelStereo">
-            <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_stereo">8. 📡 Stereoscoop / Fasescoop</span>
-            </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelStereo', 1)">
-              <canvas id="miniStereoCanvas" width="200" height="92"></canvas>
-            </div>
-            <div class="hub-tile-actions">
-              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelStereo" onclick="toggleInlineScreen('studioPanelStereo', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
-              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelStereo')" title="Groot scherm">⛶</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="inlineExpandSlot1" class="inline-expand-slot"></div>
-        <div class="hub-tip-box" data-t-html="hub_tip"></div>
-      </div>
-
-      <!-- 4. UITLEG & PRAKTISCHE TOEPASSINGEN VOOR BOVENTONEN, ZANG & MUZIEK -->
-      <div class="card" id="applicationsGuideCard">
-        <div class="section-title" style="margin-bottom:6px;" data-t="apps_guide_title">📚 Toepassingen: Boventonen, Zang &amp; Muziek</div>
-        <p class="subtitle" style="margin-bottom:6px;" data-t="apps_guide_intro">Waar kun je alle schermen en gereedschappen in de praktijk voor gebruiken?</p>
-        <ul class="apps-guide-list">
-          <li data-t-html="apps_guide_li1"></li>
-          <li data-t-html="apps_guide_li2"></li>
-          <li data-t-html="apps_guide_li3"></li>
-          <li data-t-html="apps_guide_li4"></li>
-          <li data-t-html="apps_guide_li5"></li>
-        </ul>
-      </div>
     </div>
 
     <!-- KOLOM 2 (RECHTS): Speel Muziek, Test Tracks & Afspeellijst, Zang-formanten, Boventoon-Synthesizer, 5-Bands Equalizer -->
@@ -3414,37 +3375,8 @@
         <div id="plFeedback" class="pl-feedback"></div>
 
         <ul id="playlistEl" class="playlist"></ul>
-      </div>
 
-      <!-- 432 Hz WAV-EXPORT (vlak boven Mijn opgeslagen lijsten) -->
-      <div class="card" id="wavExportCard">
-        <div class="harm-header" style="margin-bottom:6px;">
-          <div class="section-title" style="margin-bottom:0;" data-t="wexp_title">💾 432 Hz WAV-Export (omzetten &amp; opslaan)</div>
-        </div>
-        <div class="subtitle" style="margin-bottom:4px;" data-t="wexp_desc">Zet het huidige muziekbestand 100% offline om naar een zuiver 432 Hz WAV-bestand (voor USB, autoradio of andere speler).</div>
-        <div class="wav-exp-controls">
-          <select id="wavExpBitDepth" class="rec-bit-select" aria-label="Export Bit Depth">
-            <option value="24" data-t="rec_opt_24">24-bit WAV (Studio)</option>
-            <option value="16" selected data-t="rec_opt_16">16-bit WAV (CD)</option>
-          </select>
-          <button type="button" id="wavExpBtn" class="primary" style="flex:1;min-width:170px;padding:9px 12px;font-size:0.83rem;" onclick="exportCurrentTrackTo432Wav()" data-t="wexp_btn">💾 Zet huidige track om naar 432 Hz WAV</button>
-        </div>
-        <label class="wav-exp-opt" for="wavExpIncludeAnalog">
-          <input type="checkbox" id="wavExpIncludeAnalog" checked />
-          <span data-t="wexp_inc_analog">🔥 Analoge Klankmotor &amp; 10-Bands EQ meenemen in WAV (indien actief)</span>
-        </label>
-        <div id="wavExpProg" class="wav-exp-progress">
-          <div id="wavExpStatus" style="font-size:0.76rem;color:#93c5fd;"></div>
-          <div class="wav-exp-bar"><div id="wavExpBarFill" class="wav-exp-bar-fill"></div></div>
-        </div>
-        <div id="wavExpResult" style="display:none;margin-top:8px;">
-          <a id="wavExpDownloadLink" class="file-label blue" style="display:inline-flex;padding:8px 12px;font-size:0.82rem;text-decoration:none;" download="track_432Hz.wav" data-t="wexp_dl_btn">⬇️ Download 432 Hz WAV</a>
-        </div>
-      </div>
-
-      <!-- MIJN OPGESLAGEN LIJSTEN (eigen kaart direct onder WAV-Export) -->
-      <div class="card" id="savedPlaylistsCard">
-        <div class="saved-pl-box" style="margin-top:0;padding-top:0;border-top:none;">
+        <div class="saved-pl-box">
           <div class="saved-pl-title">
             <span data-t="saved_pl_title"></span>
             <span style="font-weight:400;font-size:0.73rem;" data-t="saved_pl_sub"></span>
@@ -3453,19 +3385,142 @@
         </div>
       </div>
 
-      <!-- SCHERMGROEP 2 + 4 HANDIGE EXTRA'S (direct onder Mijn opgeslagen lijsten in een apart vak) -->
-      <div class="card" id="screensHubCard2">
+      <!-- 432 Hz WAV-EXPORT (compact uitklapbaar) -->
+      <details class="card wav-exp-card" id="wavExportCard">
+        <summary>
+          <span data-t="wexp_title">💾 432 Hz WAV-Export (omzetten &amp; opslaan)</span>
+          <span class="wav-exp-caret">▾</span>
+        </summary>
+        <div class="wav-exp-inner">
+          <div class="subtitle" style="margin-bottom:6px;" data-t="wexp_desc">Zet het huidige muziekbestand 100% offline om naar een zuiver 432 Hz WAV-bestand (voor USB, autoradio of andere speler).</div>
+          <div class="wav-exp-controls">
+            <select id="wavExpBitDepth" class="rec-bit-select" aria-label="Export Bit Depth">
+              <option value="24" data-t="rec_opt_24">24-bit WAV (Studio)</option>
+              <option value="16" selected data-t="rec_opt_16">16-bit WAV (CD)</option>
+            </select>
+            <button type="button" id="wavExpBtn" class="primary" style="flex:1;min-width:170px;padding:9px 12px;font-size:0.83rem;" onclick="exportCurrentTrackTo432Wav()" data-t="wexp_btn">💾 Zet huidige track om naar 432 Hz WAV</button>
+          </div>
+          <label class="wav-exp-opt" for="wavExpIncludeAnalog">
+            <input type="checkbox" id="wavExpIncludeAnalog" checked />
+            <span data-t="wexp_inc_analog">🔥 Analoge Klankmotor &amp; 10-Bands EQ meenemen in WAV (indien actief)</span>
+          </label>
+          <div id="wavExpProg" class="wav-exp-progress">
+            <div id="wavExpStatus" style="font-size:0.76rem;color:#93c5fd;"></div>
+            <div class="wav-exp-bar"><div id="wavExpBarFill" class="wav-exp-bar-fill"></div></div>
+          </div>
+          <div id="wavExpResult" style="display:none;margin-top:8px;">
+            <a id="wavExpDownloadLink" class="file-label blue" style="display:inline-flex;padding:8px 12px;font-size:0.82rem;text-decoration:none;" download="track_432Hz.wav" data-t="wexp_dl_btn">⬇️ Download 432 Hz WAV</a>
+          </div>
+        </div>
+      </details>
+
+      <!-- 8 OVERZICHTELIJKE LIVE SCHERMEN + 2 KLANKONDERZOEK EXTRA'S -->
+      <div class="card" id="screensHubCard1">
         <div class="hub-header">
-          <div class="section-title" style="margin-bottom:0;" data-t="hub_g2_title">🎛️ Live Schermen — Zang, Boventonen &amp; Synth (9–16)</div>
-          <button type="button" class="hub-open-btn" onclick="openStudioOverlay('studioPanelSynth')" data-t="hub_btn_open">⛶ Alle 8 volledig scherm</button>
+          <div class="section-title" style="margin-bottom:0;" data-t="hub_g1_title">🖥️ Live Schermen (8)</div>
+          <button type="button" class="hub-open-btn" onclick="openStudioOverlay()" data-t="hub_btn_open">⛶ Open volledig scherm</button>
         </div>
 
         <div class="hub-grid">
+          <div class="hub-tile" id="hubTile_studioPanelCym">
+            <div class="hub-tile-head">
+              <span class="hub-tile-title" data-t="hub_full_cym">1. 🌀 Chladni-Zand &amp; Water-Cymatics</span>
+            </div>
+            <div class="hub-tile-preview is-square" onclick="toggleInlineScreen('studioPanelCym', 1)">
+              <canvas id="miniCymCanvas" width="140" height="140"></canvas>
+            </div>
+            <div class="hub-tile-actions">
+              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelCym" onclick="toggleInlineScreen('studioPanelCym', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
+              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelCym')" title="Groot scherm">⛶</button>
+            </div>
+          </div>
+
+          <div class="hub-tile" id="hubTile_studioPanelSpec">
+            <div class="hub-tile-head">
+              <span class="hub-tile-title" data-t="hub_full_spec">2. 🌈 Live Spectrogram (Watervaldiagram)</span>
+            </div>
+            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelSpec', 1)">
+              <canvas id="miniSpecCanvas" width="220" height="92"></canvas>
+            </div>
+            <div class="hub-tile-actions">
+              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelSpec" onclick="toggleInlineScreen('studioPanelSpec', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
+              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelSpec')" title="Groot scherm">⛶</button>
+            </div>
+          </div>
+
+          <div class="hub-tile" id="hubTile_studioPanelChroma">
+            <div class="hub-tile-head">
+              <span class="hub-tile-title" data-t="hub_full_chroma">3. 🧭 Harmonie- &amp; Notenwiel (12-Tonen)</span>
+            </div>
+            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelChroma', 1)">
+              <canvas id="miniChromaCanvas" width="220" height="92"></canvas>
+            </div>
+            <div class="hub-tile-actions">
+              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelChroma" onclick="toggleInlineScreen('studioPanelChroma', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
+              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelChroma')" title="Groot scherm">⛶</button>
+            </div>
+          </div>
+
+          <div class="hub-tile" id="hubTile_studioPanelWave">
+            <div class="hub-tile-head">
+              <span class="hub-tile-title" data-t="hub_full_wave">4. 🎞 Totaal-Golfvorm van de hele track</span>
+            </div>
+            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelWave', 1)">
+              <canvas id="miniWaveCanvas" width="220" height="92"></canvas>
+            </div>
+            <div class="hub-tile-actions">
+              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelWave" onclick="toggleInlineScreen('studioPanelWave', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
+              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelWave')" title="Groot scherm">⛶</button>
+            </div>
+          </div>
+
+          <div class="hub-tile" id="hubTile_studioPanelStereo">
+            <div class="hub-tile-head">
+              <span class="hub-tile-title" data-t="hub_full_stereo">5. 📡 Stereoscoop / Fasescoop</span>
+            </div>
+            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelStereo', 1)">
+              <canvas id="miniStereoCanvas" width="200" height="92"></canvas>
+            </div>
+            <div class="hub-tile-actions">
+              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelStereo" onclick="toggleInlineScreen('studioPanelStereo', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
+              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelStereo')" title="Groot scherm">⛶</button>
+            </div>
+          </div>
+
+          <div class="hub-tile" id="hubTile_studioPanelPitch">
+            <div class="hub-tile-head">
+              <span class="hub-tile-title" data-t="hub_full_pitch">6. 🎤 Zang- &amp; Toonhoogtemeter (432 / 440 Hz)</span>
+            </div>
+            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelPitch', 1)">
+              <div class="hub-mini-pitch">
+                <span id="miniPitchNote" class="hub-mini-pitch-note" style="font-size:1.65rem;">—</span>
+                <span id="miniPitchHz" class="hub-mini-pitch-hz" style="font-size:0.78rem;">432 Hz</span>
+              </div>
+            </div>
+            <div class="hub-tile-actions">
+              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelPitch" onclick="toggleInlineScreen('studioPanelPitch', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
+              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelPitch')" title="Groot scherm">⛶</button>
+            </div>
+          </div>
+
+          <div class="hub-tile" id="hubTile_studioPanelHarm">
+            <div class="hub-tile-head">
+              <span class="hub-tile-title" data-t="hub_full_harm">7. 🎼 Boventonen-Schermpje &amp; Zuivere WAV-Recorder</span>
+            </div>
+            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelHarm', 1)">
+              <canvas id="miniHarmCanvas" width="220" height="92"></canvas>
+            </div>
+            <div class="hub-tile-actions">
+              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelHarm" onclick="toggleInlineScreen('studioPanelHarm', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
+              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelHarm')" title="Groot scherm">⛶</button>
+            </div>
+          </div>
+
           <div class="hub-tile" id="hubTile_studioPanelSynth">
             <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_synth">1. 🎹 Interactieve Boventoon-Synthesizer (f1–8f)</span>
+              <span class="hub-tile-title" data-t="hub_full_synth">8. 🎹 Interactieve Boventoon-Synthesizer (f1–8f)</span>
             </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelSynth', 2)">
+            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelSynth', 1)">
               <div class="hub-mini-synth">
                 <div id="miniSynthBars" class="hub-mini-bars" style="height:48px;">
                   <span style="height:100%;"></span><span style="height:35%;"></span><span style="height:20%;"></span><span style="height:10%;"></span>
@@ -3475,172 +3530,23 @@
               </div>
             </div>
             <div class="hub-tile-actions">
-              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelSynth" onclick="toggleInlineScreen('studioPanelSynth', 2)" data-t="hub_btn_expand">▾ Uitklappen</button>
+              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelSynth" onclick="toggleInlineScreen('studioPanelSynth', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
               <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelSynth')" title="Groot scherm">⛶</button>
-            </div>
-          </div>
-
-          <div class="hub-tile" id="hubTile_studioPanelHarm">
-            <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_harm">2. 🎼 Boventonen-Schermpje &amp; Zuivere WAV-Recorder</span>
-            </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelHarm', 2)">
-              <canvas id="miniHarmCanvas" width="220" height="92"></canvas>
-            </div>
-            <div class="hub-tile-actions">
-              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelHarm" onclick="toggleInlineScreen('studioPanelHarm', 2)" data-t="hub_btn_expand">▾ Uitklappen</button>
-              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelHarm')" title="Groot scherm">⛶</button>
-            </div>
-          </div>
-
-          <div class="hub-tile" id="hubTile_studioPanelFormant">
-            <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_formant">3. 🗣️ Zang-formanten F1–F3</span>
-            </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelFormant', 2)">
-              <canvas id="miniFormantCanvas" width="220" height="92"></canvas>
-            </div>
-            <div class="hub-tile-actions">
-              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelFormant" onclick="toggleInlineScreen('studioPanelFormant', 2)" data-t="hub_btn_expand">▾ Uitklappen</button>
-              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelFormant')" title="Groot scherm">⛶</button>
-            </div>
-          </div>
-
-          <div class="hub-tile" id="hubTile_studioPanelPitch">
-            <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_pitch">4. 🎤 Zang- &amp; Toonhoogtemeter (432 / 440 Hz)</span>
-            </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelPitch', 2)">
-              <div class="hub-mini-pitch">
-                <span id="miniPitchNote" class="hub-mini-pitch-note" style="font-size:1.65rem;">—</span>
-                <span id="miniPitchHz" class="hub-mini-pitch-hz" style="font-size:0.78rem;">432 Hz</span>
-              </div>
-            </div>
-            <div class="hub-tile-actions">
-              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelPitch" onclick="toggleInlineScreen('studioPanelPitch', 2)" data-t="hub_btn_expand">▾ Uitklappen</button>
-              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelPitch')" title="Groot scherm">⛶</button>
-            </div>
-          </div>
-
-          <div class="hub-tile" id="hubTile_studioPanelKeys">
-            <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_keys">5. 🎹 Interactief 432 Hz Toetsenbord (Boventonen)</span>
-            </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelKeys', 2)">
-              <canvas id="miniKeysCanvas" width="220" height="92"></canvas>
-            </div>
-            <div class="hub-tile-actions">
-              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelKeys" onclick="toggleInlineScreen('studioPanelKeys', 2)" data-t="hub_btn_expand">▾ Uitklappen</button>
-              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelKeys')" title="Groot scherm">⛶</button>
-            </div>
-          </div>
-
-          <div class="hub-tile" id="hubTile_studioPanelDecay">
-            <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_decay">6. 🛎️ Resonantie- &amp; Uitsterf-Monitor (Zwevingen)</span>
-            </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelDecay', 2)">
-              <canvas id="miniDecayCanvas" width="220" height="92"></canvas>
-            </div>
-            <div class="hub-tile-actions">
-              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelDecay" onclick="toggleInlineScreen('studioPanelDecay', 2)" data-t="hub_btn_expand">▾ Uitklappen</button>
-              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelDecay')" title="Groot scherm">⛶</button>
-            </div>
-          </div>
-
-          <div class="hub-tile" id="hubTile_studioPanelMelody">
-            <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_melody">7. 📈 Zang-Melodielijn &amp; Vibrato-Monitor</span>
-            </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelMelody', 2)">
-              <canvas id="miniMelodyCanvas" width="220" height="92"></canvas>
-            </div>
-            <div class="hub-tile-actions">
-              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelMelody" onclick="toggleInlineScreen('studioPanelMelody', 2)" data-t="hub_btn_expand">▾ Uitklappen</button>
-              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelMelody')" title="Groot scherm">⛶</button>
-            </div>
-          </div>
-
-          <div class="hub-tile" id="hubTile_studioPanelTimbre">
-            <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_timbre">8. 🔥 Klankkleur-, Warmte- &amp; Zangersformant</span>
-            </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelTimbre', 2)">
-              <canvas id="miniTimbreCanvas" width="220" height="92"></canvas>
-            </div>
-            <div class="hub-tile-actions">
-              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelTimbre" onclick="toggleInlineScreen('studioPanelTimbre', 2)" data-t="hub_btn_expand">▾ Uitklappen</button>
-              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelTimbre')" title="Groot scherm">⛶</button>
             </div>
           </div>
         </div>
 
-        <div id="inlineExpandSlot2" class="inline-expand-slot"></div>
+        <div id="inlineExpandSlot1" class="inline-expand-slot"></div>
+        <div class="hub-tip-box" data-t-html="hub_tip"></div>
 
-        <!-- 4 HANDIGE EXTRA'S VOOR ZANGERS, MUZIKANTEN & KLANKONDERZOEK -->
+        <!-- 2 RELEVANTE KLANKONDERZOEK EXTRA'S -->
         <div class="studio-extras-box">
-          <div class="studio-extras-heading" data-t="extras_heading">🎵 Handige extra's voor zangers, muzikanten &amp; klankonderzoek (9)</div>
+          <div class="studio-extras-heading" data-t="extras_heading">🎵 Klankonderzoek &amp; Harmonie Extra's (2)</div>
 
-          <!-- Extra 1: A-B Oefen-lus + Houten Metronoom -->
-          <div class="extra-tool-item" id="extraToolLoop">
-            <button type="button" class="extra-tool-head" onclick="toggleExtraAccordion('extraToolLoop')">
-              <span data-t="ex1_title">🔁 1. A–B Oefen-lus &amp; Houten Metronoom</span>
-              <span id="ex1Badge" class="extra-tool-badge" data-t="ex_off">Uit</span>
-            </button>
-            <div class="extra-tool-body">
-              <div class="extra-row">
-                <button type="button" class="spec-mini-btn" onclick="setAbLoopPoint('A')" data-t="ex1_set_a">📍 Zet A</button>
-                <span id="abLoopALbl" style="font-variant-numeric:tabular-nums;color:#93c5fd;">A: —</span>
-                <button type="button" class="spec-mini-btn" onclick="setAbLoopPoint('B')" data-t="ex1_set_b">📍 Zet B</button>
-                <span id="abLoopBLbl" style="font-variant-numeric:tabular-nums;color:#93c5fd;">B: —</span>
-                <button type="button" id="abLoopToggleBtn" class="spec-mini-btn" onclick="toggleAbLoop()" data-t="ex1_loop_on">🔁 Lus: Uit</button>
-                <button type="button" class="spec-mini-btn" onclick="clearAbLoop()" data-t="ex1_clear">✕ Wis</button>
-              </div>
-              <div class="extra-row" style="padding-top:6px;border-top:1px dashed #1e293b;">
-                <button type="button" id="metroToggleBtn" class="spec-mini-btn" onclick="toggleMetronome()" data-t="ex1_metro_start">⏱️ Metronoom: Uit</button>
-                <span id="metroLed" class="metro-led"></span>
-                <input type="range" id="metroBpmSlider" class="seek-slider" min="40" max="208" step="1" value="80" oninput="setMetronomeBpm(this.value)" style="flex:1;min-width:95px;" />
-                <strong id="metroBpmLbl" style="color:#fcd34d;min-width:60px;text-align:right;font-variant-numeric:tabular-nums;">80 BPM</strong>
-              </div>
-            </div>
-          </div>
-
-          <!-- Extra 2: Begin & eind wegknippen bij WAV-Recorder + Normaliseren -->
-          <div class="extra-tool-item" id="extraToolTrim">
-            <button type="button" class="extra-tool-head" onclick="toggleExtraAccordion('extraToolTrim')">
-              <span data-t="ex2_title">✂️ 2. WAV-Opname Bijsnijden &amp; Normaliseren</span>
-              <span id="ex2Badge" class="extra-tool-badge" data-t="ex2_no_rec">Geen opname</span>
-            </button>
-            <div class="extra-tool-body">
-              <div id="trimInfoMsg" style="margin-top:6px;color:#94a3b8;" data-t="ex2_hint">Maak eerst een opname via de Zuivere WAV-Recorder (scherm 2 hierboven), dan kun je hier stilte wegknippen en veilig normaliseren.</div>
-              <div id="trimControlsWrap" style="display:none;">
-                <div class="extra-row">
-                  <span data-t="ex2_start">Start:</span>
-                  <input type="range" id="trimStartSlider" class="seek-slider" min="0" max="10" step="0.1" value="0" oninput="updateTrimReadout()" style="flex:1;" />
-                  <strong id="trimStartLbl" style="min-width:46px;text-align:right;color:#93c5fd;">0.0s</strong>
-                </div>
-                <div class="extra-row">
-                  <span data-t="ex2_end">Einde:</span>
-                  <input type="range" id="trimEndSlider" class="seek-slider" min="0" max="10" step="0.1" value="10" oninput="updateTrimReadout()" style="flex:1;" />
-                  <strong id="trimEndLbl" style="min-width:46px;text-align:right;color:#93c5fd;">10.0s</strong>
-                </div>
-                <div class="extra-row">
-                  <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-                    <input type="checkbox" id="trimNormalizeChk" checked />
-                    <span data-t="ex2_norm">Veilig normaliseren (-1 dBFS, 0% clipping)</span>
-                  </label>
-                </div>
-                <div class="extra-row">
-                  <button type="button" class="primary" style="padding:7px 12px;font-size:0.78rem;" onclick="applyWavTrimAndNormalize()" data-t="ex2_apply">✂️ Knip bij &amp; werk WAV bij</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Extra 3: Binaurale Beats & Warme Ruimtegalm in Synthesizer -->
+          <!-- Extra 1: Binaurale Beats & Warme Ruimtegalm in Synthesizer -->
           <div class="extra-tool-item" id="extraToolBinaural">
             <button type="button" class="extra-tool-head" onclick="toggleExtraAccordion('extraToolBinaural')">
-              <span data-t="ex3_title">🎧 3. Binaurale Beats &amp; Ruimtegalm (Synthesizer)</span>
+              <span data-t="ex3_title">🎧 1. Binaurale Beats &amp; Ruimtegalm (Synthesizer)</span>
               <span id="ex3Badge" class="extra-tool-badge" data-t="ex_off">Uit</span>
             </button>
             <div class="extra-tool-body">
@@ -3666,92 +3572,10 @@
             </div>
           </div>
 
-          <!-- Extra 4: Referentie-stemvork (Drone / Akkoord) -->
-          <div class="extra-tool-item" id="extraToolDrone">
-            <button type="button" class="extra-tool-head" onclick="toggleExtraAccordion('extraToolDrone')">
-              <span data-t="ex4_title">🔔 4. Referentie-stemvork (Drone / Akkoord)</span>
-              <span id="ex4Badge" class="extra-tool-badge" data-t="ex_off">Uit</span>
-            </button>
-            <div class="extra-tool-body">
-              <div class="extra-row">
-                <button type="button" id="droneToggleBtn" class="primary" style="padding:7px 12px;font-size:0.78rem;" onclick="toggleDrone()" data-t="ex4_start">▶ Start Stemvork</button>
-                <span style="font-size:0.74rem;color:#94a3b8;" data-t="synth_vol">Vol</span>
-                <input type="range" id="droneVolSlider" class="seek-slider" min="5" max="100" step="1" value="35" oninput="setDroneVolume(this.value)" style="flex:1;min-width:80px;" />
-                <strong id="droneVolLbl" style="color:#fcd34d;min-width:34px;text-align:right;">35%</strong>
-              </div>
-              <div class="extra-row" id="dronePresetRow">
-                <button type="button" class="spec-mini-btn active" data-drone="a432" onclick="setDronePreset('a432')">A4 • 432 Hz</button>
-                <button type="button" class="spec-mini-btn" data-drone="c256" onclick="setDronePreset('c256')">C4 • 256 Hz</button>
-                <button type="button" class="spec-mini-btn" data-drone="g384" onclick="setDronePreset('g384')">G4 • 384 Hz</button>
-                <button type="button" class="spec-mini-btn" data-drone="fifth432" onclick="setDronePreset('fifth432')" data-t="ex4_fifth">Kwint 432+648</button>
-                <button type="button" class="spec-mini-btn" data-drone="s528" onclick="setDronePreset('s528')">528 Hz</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Extra 5: Oefen-tempo & Toonhoogte-schuif -->
-          <div class="extra-tool-item" id="extraToolTempo">
-            <button type="button" class="extra-tool-head" onclick="toggleExtraAccordion('extraToolTempo')">
-              <span data-t="ex5_title">🐢 5. Oefen-tempo &amp; Toonhoogte-schuif</span>
-              <span id="ex5Badge" class="extra-tool-badge" data-t="ex_off">Uit</span>
-            </button>
-            <div class="extra-tool-body">
-              <div class="extra-row">
-                <span data-t="ex5_speed_lbl">Tempo (zonder toonhoogte-wijziging):</span>
-                <strong id="pracSpeedLbl" style="color:#6ee7b7;margin-left:auto;font-variant-numeric:tabular-nums;">100%</strong>
-              </div>
-              <input type="range" id="pracSpeedSlider" class="seek-slider" min="50" max="125" step="5" value="100" oninput="setPracticeSpeed(this.value)" style="width:100%;margin-top:4px;" />
-              <div class="extra-row" id="pracSpeedPresetRow">
-                <button type="button" class="spec-mini-btn" data-pspd="70" onclick="setPracticeSpeed(70)">70%</button>
-                <button type="button" class="spec-mini-btn" data-pspd="80" onclick="setPracticeSpeed(80)">80%</button>
-                <button type="button" class="spec-mini-btn" data-pspd="90" onclick="setPracticeSpeed(90)">90%</button>
-                <button type="button" class="spec-mini-btn active" data-pspd="100" onclick="setPracticeSpeed(100)">100%</button>
-                <button type="button" class="spec-mini-btn" data-pspd="110" onclick="setPracticeSpeed(110)">110%</button>
-              </div>
-              <div class="extra-row" style="padding-top:7px;border-top:1px dashed #1e293b;">
-                <span data-t="ex5_pitch_lbl">Toonhoogte (± halve tonen, 432 Hz blijft):</span>
-                <strong id="pracSemiLbl" style="color:#fcd34d;margin-left:auto;font-variant-numeric:tabular-nums;">0 st</strong>
-              </div>
-              <div class="extra-row">
-                <button type="button" class="spec-mini-btn" onclick="stepPracticeSemitone(-1)">−1</button>
-                <input type="range" id="pracSemiSlider" class="seek-slider" min="-6" max="6" step="1" value="0" oninput="setPracticeSemitones(this.value)" style="flex:1;" />
-                <button type="button" class="spec-mini-btn" onclick="stepPracticeSemitone(1)">+1</button>
-                <button type="button" class="spec-mini-btn" onclick="resetPracticeTempoPitch()" data-t="ex5_reset">↺ Reset</button>
-              </div>
-              <div id="pracTempoNote" class="extra-status-line" data-t="ex5_note">Ideaal samen met de A–B Oefen-lus. Bij halve tonen verschuift de muziek analoog (snelheid beweegt zuiver mee).</div>
-            </div>
-          </div>
-
-          <!-- Extra 6: Zang-Focus / Meespeel-filter (Mid / Side) -->
-          <div class="extra-tool-item" id="extraToolVocal">
-            <button type="button" class="extra-tool-head" onclick="toggleExtraAccordion('extraToolVocal')">
-              <span data-t="ex6_title">🎤 6. Zang-Focus / Meespeel-filter (Mid / Side)</span>
-              <span id="ex6Badge" class="extra-tool-badge" data-t="ex_off">Uit</span>
-            </button>
-            <div class="extra-tool-body">
-              <div class="extra-row" id="vocalModeRow">
-                <button type="button" class="spec-mini-btn active" data-vmode="normal" onclick="setVocalFilterMode('normal')" data-t="ex6_norm">Normaal</button>
-                <button type="button" class="spec-mini-btn" data-vmode="focus" onclick="setVocalFilterMode('focus')" data-t="ex6_focus">🎤 Zang naar voren</button>
-                <button type="button" class="spec-mini-btn" data-vmode="karaoke" onclick="setVocalFilterMode('karaoke')" data-t="ex6_karaoke">🎸 Zang zachter</button>
-              </div>
-              <div class="extra-row">
-                <span data-t="ex6_bal_lbl">Balans (Zijkant ↔ Midden):</span>
-                <strong id="vocalBalLbl" style="color:#6ee7b7;margin-left:auto;font-variant-numeric:tabular-nums;">0%</strong>
-              </div>
-              <input type="range" id="vocalBalSlider" class="seek-slider" min="-100" max="100" step="5" value="0" oninput="setVocalBalance(this.value)" style="width:100%;margin-top:4px;" />
-              <div class="extra-row">
-                <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-                  <input type="checkbox" id="vocalKeepBassChk" checked onchange="applyVocalMidSideNow()" />
-                  <span data-t="ex6_keep_bass">Warme bas (&lt;180 Hz) behouden bij meespelen</span>
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <!-- Extra 7: Natuurzuiver vs. Modern Akkoord-vergelijker -->
+          <!-- Extra 2: Natuurzuiver vs. Modern Akkoord-vergelijker -->
           <div class="extra-tool-item" id="extraToolIntonation">
             <button type="button" class="extra-tool-head" onclick="toggleExtraAccordion('extraToolIntonation')">
-              <span data-t="ex7_title">⚖️ 7. Natuurzuiver vs. Modern Akkoord-vergelijker</span>
+              <span data-t="ex7_title">⚖️ 2. Natuurzuiver vs. Modern Akkoord-vergelijker</span>
               <span id="ex7Badge" class="extra-tool-badge" data-t="ex_off">Uit</span>
             </button>
             <div class="extra-tool-body">
@@ -3774,77 +3598,6 @@
                 <button type="button" class="spec-mini-btn" data-ichord="dom7" onclick="setIntonationChord('dom7')" data-t="ex7_c_7th">Natuur-Septiem (7:4)</button>
               </div>
               <div id="intReadout" class="extra-status-line">A4 = 432 Hz • Grote Drieklank (1 : 5/4 : 3/2)</div>
-            </div>
-          </div>
-
-          <!-- Extra 8: 432 Hz Stem-opwarmer -->
-          <div class="extra-tool-item" id="extraToolWarmup">
-            <button type="button" class="extra-tool-head" onclick="toggleExtraAccordion('extraToolWarmup')">
-              <span data-t="ex8_title">🎼 8. 432 Hz Stem-opwarmer</span>
-              <span id="ex8Badge" class="extra-tool-badge" data-t="ex_off">Uit</span>
-            </button>
-            <div class="extra-tool-body">
-              <div class="extra-row">
-                <button type="button" id="warmupToggleBtn" class="primary" style="padding:7px 12px;font-size:0.78rem;" onclick="toggleVocalWarmup()" data-t="ex8_start">▶ Start Opwarmer</button>
-                <span style="font-size:0.74rem;color:#94a3b8;" data-t="synth_vol">Vol</span>
-                <input type="range" id="warmupVolSlider" class="seek-slider" min="5" max="100" step="1" value="40" oninput="setWarmupVolume(this.value)" style="flex:1;min-width:75px;" />
-                <strong id="warmupVolLbl" style="color:#fcd34d;min-width:34px;text-align:right;">40%</strong>
-              </div>
-              <div class="extra-row" id="warmupVoiceRow">
-                <span data-t="ex8_voice_lbl">Stem:</span>
-                <button type="button" class="spec-mini-btn" data-wvoice="low" onclick="setWarmupVoice('low')" data-t="ex8_low">Laag (Bas/Bariton)</button>
-                <button type="button" class="spec-mini-btn active" data-wvoice="mid" onclick="setWarmupVoice('mid')" data-t="ex8_mid">Midden (Tenor/Alt)</button>
-                <button type="button" class="spec-mini-btn" data-wvoice="high" onclick="setWarmupVoice('high')" data-t="ex8_high">Hoog (Sopraan)</button>
-              </div>
-              <div class="extra-row" id="warmupPatternRow">
-                <button type="button" class="spec-mini-btn active" data-wpat="triad" onclick="setWarmupPattern('triad')" data-t="ex8_p_triad">Drieklank (1-3-5-3-1)</button>
-                <button type="button" class="spec-mini-btn" data-wpat="five" onclick="setWarmupPattern('five')" data-t="ex8_p_five">5-toons (1-2-3-4-5)</button>
-                <button type="button" class="spec-mini-btn" data-wpat="octave" onclick="setWarmupPattern('octave')" data-t="ex8_p_oct">Octaaf-boog</button>
-              </div>
-              <div class="extra-row" id="warmupSpeedRow">
-                <span data-t="ex8_tempo_lbl">Tempo:</span>
-                <button type="button" class="spec-mini-btn" data-wspd="slow" onclick="setWarmupSpeed('slow')" data-t="ex8_slow">Rustig</button>
-                <button type="button" class="spec-mini-btn active" data-wspd="med" onclick="setWarmupSpeed('med')" data-t="ex8_med">Normaal</button>
-                <button type="button" class="spec-mini-btn" data-wspd="fast" onclick="setWarmupSpeed('fast')" data-t="ex8_fast">Vlot</button>
-                <button type="button" class="spec-mini-btn active" data-wref="432" onclick="setWarmupRef(432)" style="margin-left:auto;">432 Hz</button>
-                <button type="button" class="spec-mini-btn" data-wref="440" onclick="setWarmupRef(440)">440 Hz</button>
-              </div>
-              <div id="warmupReadout" class="extra-status-line" data-t="ex8_idle">Kies je stemtype en klik op Start Opwarmer om mee te zingen in 432 Hz.</div>
-            </div>
-          </div>
-
-          <!-- Extra 9: Akoestiek-, Speaker- & Gehoor-test -->
-          <div class="extra-tool-item" id="extraToolAcoustics">
-            <button type="button" class="extra-tool-head" onclick="toggleExtraAccordion('extraToolAcoustics')">
-              <span data-t="ex9_title">🌊 9. Akoestiek-, Speaker- &amp; Gehoor-test</span>
-              <span id="ex9Badge" class="extra-tool-badge" data-t="ex_off">Uit</span>
-            </button>
-            <div class="extra-tool-body">
-              <div class="extra-row">
-                <span style="font-size:0.74rem;color:#94a3b8;" data-t="synth_vol">Vol</span>
-                <input type="range" id="acouVolSlider" class="seek-slider" min="5" max="100" step="1" value="30" oninput="setAcousticVolume(this.value)" style="flex:1;min-width:90px;" />
-                <strong id="acouVolLbl" style="color:#fcd34d;min-width:34px;text-align:right;">30%</strong>
-                <button type="button" class="spec-mini-btn" onclick="stopAcousticTest()" data-t="ex9_stop">⏹ Alles uit</button>
-              </div>
-              <div class="extra-row">
-                <span data-t="ex9_noise_lbl">Ruis:</span>
-                <button type="button" class="spec-mini-btn" data-acou="pink" onclick="startAcousticNoise('pink')" data-t="ex9_pink">🌸 Roze ruis</button>
-                <button type="button" class="spec-mini-btn" data-acou="brown" onclick="startAcousticNoise('brown')" data-t="ex9_brown">🟤 Bruine ruis</button>
-              </div>
-              <div class="extra-row" style="padding-top:6px;border-top:1px dashed #1e293b;">
-                <span data-t="ex9_sweep_lbl">Toon-sweep:</span>
-                <button type="button" id="acouSweepBtn" class="spec-mini-btn" data-acou="sweep" onclick="toggleAcousticSweep()" data-t="ex9_sweep_go">▶ Sweep 20 Hz→20 kHz</button>
-                <strong id="acouFreqLbl" style="color:#6ee7b7;margin-left:auto;font-variant-numeric:tabular-nums;">432 Hz</strong>
-              </div>
-              <input type="range" id="acouFreqSlider" class="seek-slider" min="0" max="1000" step="1" value="445" oninput="setAcousticManualFreqPos(this.value)" style="width:100%;margin-top:4px;" />
-              <div class="extra-row" style="padding-top:6px;border-top:1px dashed #1e293b;">
-                <span data-t="ex9_lr_lbl">Speakers:</span>
-                <button type="button" class="spec-mini-btn" data-acou="left" onclick="startAcousticLRTest('left')" data-t="ex9_left">◀ Links</button>
-                <button type="button" class="spec-mini-btn" data-acou="right" onclick="startAcousticLRTest('right')" data-t="ex9_right">▶ Rechts</button>
-                <button type="button" class="spec-mini-btn" data-acou="inphase" onclick="startAcousticLRTest('inphase')" data-t="ex9_inphase">✅ In Fase</button>
-                <button type="button" class="spec-mini-btn" data-acou="outphase" onclick="startAcousticLRTest('outphase')" data-t="ex9_outphase">⚠ Uit Fase</button>
-              </div>
-              <div id="acouReadout" class="extra-status-line" data-t="ex9_idle">Test kamer-akoestiek, gehoorgrens of of links/rechts goed aangesloten zijn.</div>
             </div>
           </div>
         </div>
@@ -4118,62 +3871,8 @@
       <div class="studio-panel-body" id="studioSlotDigAn"></div>
     </section>
 
-    <!-- SECTIE 1C: 5 NIEUWE LIVE STUDIO-SCHERMEN (RTA, Dynamiek-Tijdlijn, Notenwiel, Totaal-Golfvorm, LUFS) -->
+    <!-- SECTIE 1C: Harmonie- & Notenwiel + Zang- & Toonhoogtemeter -->
     <div class="studio-new-grid">
-      <section class="studio-panel" id="studioPanelRta">
-        <div class="studio-panel-head">
-          <span class="studio-panel-title" data-t="rta_title">📊 Live Frequentiespectrum (31-Bands RTA)</span>
-          <div class="studio-panel-head-right">
-            <span id="rtaPill" class="harm-status-pill" data-t="spec_pill_idle">Klaar</span>
-            <button type="button" class="studio-fs-btn" data-solo-for="studioPanelRta" onclick="toggleSoloPanel('studioPanelRta')" title="Groot scherm">⛶</button>
-          </div>
-        </div>
-        <div class="studio-panel-body" id="studioSlotRta">
-          <div id="bodyRta">
-            <canvas id="rtaCanvas" width="680" height="240"></canvas>
-            <div class="spec-toolbar">
-              <div class="spec-pal-group">
-                <button type="button" id="rtaPeakHoldBtn" class="spec-mini-btn active" onclick="toggleRtaPeakHold()" data-t="rta_peak_hold">Piek-streepjes</button>
-                <button type="button" id="rtaRefLineBtn" class="spec-mini-btn active" onclick="toggleRtaRefLine()" data-t="rta_ref_line">Balanslijn</button>
-              </div>
-              <div class="spec-pal-group">
-                <button type="button" class="spec-mini-btn" onclick="resetRtaPeaks()" data-t="rta_reset">↺ Reset pieken</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="studio-panel" id="studioPanelDynTime">
-        <div class="studio-panel-head">
-          <span class="studio-panel-title" data-t="dyntime_title">📉 Luidheid- &amp; Dynamiek-Tijdlijn</span>
-          <div class="studio-panel-head-right">
-            <span id="dynTimePill" class="harm-status-pill" data-t="spec_pill_idle">Klaar</span>
-            <button type="button" class="studio-fs-btn" data-solo-for="studioPanelDynTime" onclick="toggleSoloPanel('studioPanelDynTime')" title="Groot scherm">⛶</button>
-          </div>
-        </div>
-        <div class="studio-panel-body" id="studioSlotDynTime">
-          <div id="bodyDynTime">
-            <canvas id="dynTimeCanvas" width="680" height="230"></canvas>
-            <div class="spec-toolbar">
-              <div class="spec-pal-group" id="dynTimeWinGroup">
-                <button type="button" class="spec-mini-btn active" data-dwin="30" onclick="setDynTimeWindow(30)">30 sec</button>
-                <button type="button" class="spec-mini-btn" data-dwin="60" onclick="setDynTimeWindow(60)">60 sec</button>
-              </div>
-              <div class="spec-pal-group">
-                <button type="button" class="spec-mini-btn" onclick="clearDynTimeline()" data-t="spec_btn_clear">🧹 Wis</button>
-              </div>
-            </div>
-            <div class="studio-metrics-strip">
-              <div class="studio-metric-pill"><span data-t="dt_avg_crest">Gem. Ademruimte</span><strong id="dtAvgCrestVal">— dB</strong></div>
-              <div class="studio-metric-pill"><span data-t="dt_min_crest">Laagste Crest</span><strong id="dtMinCrestVal">— dB</strong></div>
-              <div class="studio-metric-pill"><span data-t="dt_max_peak">Hoogste Piek</span><strong id="dtMaxPeakVal">— dBFS</strong></div>
-              <div class="studio-metric-pill"><span data-t="dt_clips">Clip-momenten</span><strong id="dtClipsVal">0</strong></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="studio-panel" id="studioPanelChroma">
         <div class="studio-panel-head">
           <span class="studio-panel-title" data-t="chroma_title">🧭 Harmonie- &amp; Notenwiel (12-Tonen)</span>
@@ -4198,31 +3897,38 @@
         </div>
       </section>
 
-      <section class="studio-panel" id="studioPanelLufs">
+      <section class="studio-panel" id="studioPanelPitch">
         <div class="studio-panel-head">
-          <span class="studio-panel-title" data-t="lufs_title">📏 Studio Luidheids- &amp; True-Peak-Meter (LUFS)</span>
+          <span class="studio-panel-title" data-t="pitch_title">🎤 Zang- &amp; Toonhoogtemeter</span>
           <div class="studio-panel-head-right">
-            <span id="lufsStatePill" class="harm-status-pill" data-t="spec_pill_idle">Klaar</span>
-            <button type="button" class="studio-fs-btn" data-solo-for="studioPanelLufs" onclick="toggleSoloPanel('studioPanelLufs')" title="Groot scherm">⛶</button>
+            <button type="button" class="studio-fs-btn" data-solo-for="studioPanelPitch" onclick="toggleSoloPanel('studioPanelPitch')" title="Groot scherm">⛶</button>
           </div>
         </div>
-        <div class="studio-panel-body" id="studioSlotLufs">
-          <div id="bodyLufs">
-            <canvas id="lufsCanvas" width="640" height="220"></canvas>
-            <div class="spec-toolbar">
-              <div class="spec-pal-group">
-                <span style="font-size:0.73rem;color:#94a3b8;" data-t="lufs_target_lbl">Richtlijn: -14 LUFS • True Peak ≤ -1.0 dBTP</span>
+        <div class="studio-panel-body" id="studioSlotPitch">
+          <div id="bodyPitch">
+            <div class="pitch-tuner-box" id="pitchTunerBox">
+              <div class="pitch-tuner-head">
+                <div class="pitch-tuner-title" data-t="pitch_title">🎤 Zang- &amp; Toonhoogtemeter</div>
+                <div class="pitch-ref-group" role="group" aria-label="Pitch reference">
+                  <button type="button" id="pitchRef432" class="pitch-ref-btn active" onclick="setPitchRef(432)">432 Hz</button>
+                  <button type="button" id="pitchRef440" class="pitch-ref-btn" onclick="setPitchRef(440)">440 Hz</button>
+                </div>
               </div>
-              <div class="spec-pal-group">
-                <button type="button" class="spec-mini-btn" onclick="resetLufsMeter()" data-t="lufs_reset">↺ Reset meting</button>
+              <div class="pitch-readout-row">
+                <span id="pitchNoteVal" class="pitch-note-big">—</span>
+                <span id="pitchHzVal" class="pitch-hz-label" data-t="pitch_idle">Wacht op toon / zang...</span>
+                <span id="pitchCentsVal" class="pitch-cents-badge">0¢</span>
               </div>
-            </div>
-            <div class="studio-metrics-strip">
-              <div class="studio-metric-pill"><span>Momentary (M)</span><strong id="lufsMVal">— LUFS</strong></div>
-              <div class="studio-metric-pill"><span>Short-Term (S)</span><strong id="lufsSVal">— LUFS</strong></div>
-              <div class="studio-metric-pill"><span>Integrated (I)</span><strong id="lufsIVal">— LUFS</strong></div>
-              <div class="studio-metric-pill"><span>True Peak</span><strong id="lufsTpVal">— dBTP</strong></div>
-              <div class="studio-metric-pill"><span>LRA</span><strong id="lufsLraVal">— LU</strong></div>
+              <div class="pitch-bar-track">
+                <div class="pitch-bar-sweet"></div>
+                <div class="pitch-bar-center"></div>
+                <div id="pitchBarNeedle" class="pitch-bar-needle"></div>
+              </div>
+              <div class="pitch-scale-row">
+                <span>-50¢ (♭)</span>
+                <span id="pitchCenterLbl">0¢ • A4 = 432 Hz</span>
+                <span>+50¢ (♯)</span>
+              </div>
             </div>
           </div>
         </div>
@@ -4249,32 +3955,9 @@
       </div>
     </section>
 
-    <!-- SECTIE 2 (gescrold eronder): links Zang-formanten & Boventonen+WAV-Recorder onder elkaar, rechts Zang- & Toonhoogtemeter -->
-    <div class="studio-mid-grid">
-      <div class="studio-left-stack2">
-        <section class="studio-panel" id="studioPanelFormant">
-          <div class="studio-panel-head">
-            <span class="studio-panel-title" data-t="formant_title">🗣️ Zang-formanten</span>
-            <div class="studio-panel-head-right">
-              <span id="vowelBadge" class="vowel-pill">—</span>
-              <button type="button" class="studio-fs-btn" data-solo-for="studioPanelFormant" onclick="toggleSoloPanel('studioPanelFormant')" title="Groot scherm">⛶</button>
-            </div>
-          </div>
-          <div class="studio-panel-body" id="studioSlotFormant">
-            <div id="bodyFormant">
-              <div id="formantStage" class="viz-stage">
-                <canvas id="formantCanvas" width="640" height="210"></canvas>
-                <div class="formant-badges">
-                  <div class="formant-pill">F1<strong id="formantF1">—</strong></div>
-                  <div class="formant-pill">F2<strong id="formantF2">—</strong></div>
-                  <div class="formant-pill">F3<strong id="formantF3">—</strong></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="studio-panel" id="studioPanelHarm">
+    <!-- SECTIE 2: Boventonen & WAV-Recorder + Interactieve Boventoon-Synthesizer -->
+    <div class="studio-new-grid" style="margin-top:12px;">
+      <section class="studio-panel" id="studioPanelHarm">
           <div class="studio-panel-head">
             <span class="studio-panel-title" data-t="harm_title">🎼 Boventonen-Schermpje &amp; Zuivere WAV-Recorder</span>
             <div class="studio-panel-head-right">
@@ -4336,48 +4019,8 @@
             </div>
           </div>
         </section>
-      </div>
 
-      <section class="studio-panel" id="studioPanelPitch">
-        <div class="studio-panel-head">
-          <span class="studio-panel-title" data-t="pitch_title">🎤 Zang- &amp; Toonhoogtemeter</span>
-          <div class="studio-panel-head-right">
-            <button type="button" class="studio-fs-btn" data-solo-for="studioPanelPitch" onclick="toggleSoloPanel('studioPanelPitch')" title="Groot scherm">⛶</button>
-          </div>
-        </div>
-        <div class="studio-panel-body" id="studioSlotPitch">
-          <div id="bodyPitch">
-            <div class="pitch-tuner-box" id="pitchTunerBox">
-              <div class="pitch-tuner-head">
-                <div class="pitch-tuner-title" data-t="pitch_title">🎤 Zang- &amp; Toonhoogtemeter</div>
-                <div class="pitch-ref-group" role="group" aria-label="Pitch reference">
-                  <button type="button" id="pitchRef432" class="pitch-ref-btn active" onclick="setPitchRef(432)">432 Hz</button>
-                  <button type="button" id="pitchRef440" class="pitch-ref-btn" onclick="setPitchRef(440)">440 Hz</button>
-                </div>
-              </div>
-              <div class="pitch-readout-row">
-                <span id="pitchNoteVal" class="pitch-note-big">—</span>
-                <span id="pitchHzVal" class="pitch-hz-label" data-t="pitch_idle">Wacht op toon / zang...</span>
-                <span id="pitchCentsVal" class="pitch-cents-badge">0¢</span>
-              </div>
-              <div class="pitch-bar-track">
-                <div class="pitch-bar-sweet"></div>
-                <div class="pitch-bar-center"></div>
-                <div id="pitchBarNeedle" class="pitch-bar-needle"></div>
-              </div>
-              <div class="pitch-scale-row">
-                <span>-50¢ (♭)</span>
-                <span id="pitchCenterLbl">0¢ • A4 = 432 Hz</span>
-                <span>+50¢ (♯)</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- SECTIE 3 (daaronder): werkende schuiven van Interactieve Boventoon-Synthesizer met eigen groot-scherm knopje -->
-    <section class="studio-panel" id="studioPanelSynth">
+      <section class="studio-panel" id="studioPanelSynth">
       <div class="studio-panel-head">
         <span class="studio-panel-title" data-t="synth_title">🎹 Interactieve Boventoon-Synthesizer</span>
         <div class="studio-panel-head-right">
@@ -4473,112 +4116,6 @@
         </div>
       </div>
     </section>
-
-    <!-- SECTIE 4: 4 NIEUWE TOETSENBORD-, RESONANTIE-, MELODIELIJN- & KLANKKLEUR-SCHERMEN -->
-    <div class="studio-new-grid">
-      <section class="studio-panel" id="studioPanelKeys">
-        <div class="studio-panel-head">
-          <span class="studio-panel-title" data-t="keys_title">🎹 Interactief 432 Hz Toetsenbord (Boventonen)</span>
-          <div class="studio-panel-head-right">
-            <span id="keysNotePill" class="harm-status-pill">432 Hz</span>
-            <button type="button" class="studio-fs-btn" data-solo-for="studioPanelKeys" onclick="toggleSoloPanel('studioPanelKeys')" title="Groot scherm">⛶</button>
-          </div>
-        </div>
-        <div class="studio-panel-body" id="studioSlotKeys">
-          <div id="bodyKeys">
-            <canvas id="keysCanvas" width="720" height="210"></canvas>
-            <div class="spec-toolbar">
-              <div class="spec-pal-group" id="keysRefGroup">
-                <button type="button" class="spec-mini-btn active" data-kref="432" onclick="setKeysRef(432)">432 Hz</button>
-                <button type="button" class="spec-mini-btn" data-kref="440" onclick="setKeysRef(440)">440 Hz</button>
-                <button type="button" class="spec-mini-btn" onclick="shiftKeysOctave(-1)">Oct −</button>
-                <span id="keysOctLbl" style="font-size:0.74rem;color:#fcd34d;font-weight:700;align-self:center;">C3–C5</span>
-                <button type="button" class="spec-mini-btn" onclick="shiftKeysOctave(1)">Oct +</button>
-              </div>
-              <div class="spec-pal-group">
-                <button type="button" id="keysHarmBtn" class="spec-mini-btn active" onclick="toggleKeysHarmonics()" data-t="keys_harm">✨ Boventonen</button>
-                <button type="button" id="keysHoldBtn" class="spec-mini-btn" onclick="toggleKeysHold()" data-t="keys_hold">🔒 Vasthouden</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="studio-panel" id="studioPanelDecay">
-        <div class="studio-panel-head">
-          <span class="studio-panel-title" data-t="decay_title">🛎️ Resonantie- &amp; Uitsterf-Monitor (Zwevingen)</span>
-          <div class="studio-panel-head-right">
-            <span id="decayPill" class="harm-status-pill" data-t="spec_pill_idle">Klaar</span>
-            <button type="button" class="studio-fs-btn" data-solo-for="studioPanelDecay" onclick="toggleSoloPanel('studioPanelDecay')" title="Groot scherm">⛶</button>
-          </div>
-        </div>
-        <div class="studio-panel-body" id="studioSlotDecay">
-          <div id="bodyDecay">
-            <canvas id="decayCanvas" width="680" height="230"></canvas>
-            <div class="spec-toolbar">
-              <span style="font-size:0.73rem;color:#94a3b8;" data-t="decay_hint">Sla een klankschaal/snaar aan of zing een lange toon om naklinktijd &amp; zwevingen te meten.</span>
-              <button type="button" class="spec-mini-btn" onclick="resetDecayMonitor()" data-t="lufs_reset">↺ Reset meting</button>
-            </div>
-            <div class="studio-metrics-strip">
-              <div class="studio-metric-pill"><span data-t="dec_sustain">Naklinktijd</span><strong id="decSustainVal">— s</strong></div>
-              <div class="studio-metric-pill"><span data-t="dec_beat">Zwevingen (Beating)</span><strong id="decBeatVal">— Hz</strong></div>
-              <div class="studio-metric-pill"><span data-t="dec_peak">Piek-niveau</span><strong id="decPeakVal">— dBFS</strong></div>
-              <div class="studio-metric-pill"><span data-t="dec_drop">Huidige daling</span><strong id="decDropVal">— dB</strong></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="studio-panel" id="studioPanelMelody">
-        <div class="studio-panel-head">
-          <span class="studio-panel-title" data-t="melody_title">📈 Zang-Melodielijn &amp; Vibrato-Monitor</span>
-          <div class="studio-panel-head-right">
-            <span id="melodyPill" class="harm-status-pill" data-t="spec_pill_idle">Klaar</span>
-            <button type="button" class="studio-fs-btn" data-solo-for="studioPanelMelody" onclick="toggleSoloPanel('studioPanelMelody')" title="Groot scherm">⛶</button>
-          </div>
-        </div>
-        <div class="studio-panel-body" id="studioSlotMelody">
-          <div id="bodyMelody">
-            <canvas id="melodyCanvas" width="680" height="230"></canvas>
-            <div class="spec-toolbar">
-              <div class="spec-pal-group" id="melodyRefGroup">
-                <button type="button" class="spec-mini-btn active" data-mref="432" onclick="setMelodyRef(432)">432 Hz</button>
-                <button type="button" class="spec-mini-btn" data-mref="440" onclick="setMelodyRef(440)">440 Hz</button>
-              </div>
-              <div class="spec-pal-group">
-                <button type="button" class="spec-mini-btn" onclick="clearMelodyHistory()" data-t="spec_btn_clear">🧹 Wis</button>
-              </div>
-            </div>
-            <div class="studio-metrics-strip">
-              <div class="studio-metric-pill"><span data-t="mel_note">Huidige noot</span><strong id="melNoteVal">—</strong></div>
-              <div class="studio-metric-pill"><span data-t="mel_stab">Toonvastheid</span><strong id="melStabVal">—</strong></div>
-              <div class="studio-metric-pill"><span data-t="mel_vib_hz">Vibrato-snelheid</span><strong id="melVibHzVal">— Hz</strong></div>
-              <div class="studio-metric-pill"><span data-t="mel_vib_dep">Vibrato-diepte</span><strong id="melVibDepVal">±0¢</strong></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="studio-panel" id="studioPanelTimbre">
-        <div class="studio-panel-head">
-          <span class="studio-panel-title" data-t="timbre_title">🔥 Klankkleur-, Warmte- &amp; Zangersformant</span>
-          <div class="studio-panel-head-right">
-            <span id="timbrePill" class="harm-status-pill" data-t="spec_pill_idle">Klaar</span>
-            <button type="button" class="studio-fs-btn" data-solo-for="studioPanelTimbre" onclick="toggleSoloPanel('studioPanelTimbre')" title="Groot scherm">⛶</button>
-          </div>
-        </div>
-        <div class="studio-panel-body" id="studioSlotTimbre">
-          <div id="bodyTimbre">
-            <canvas id="timbreCanvas" width="660" height="230"></canvas>
-            <div class="studio-metrics-strip">
-              <div class="studio-metric-pill"><span data-t="tim_warmth">Warmte ↔ Helder</span><strong id="timCentroidVal">— Hz</strong></div>
-              <div class="studio-metric-pill"><span data-t="tim_ring">Zangersformant</span><strong id="timRingVal">— %</strong></div>
-              <div class="studio-metric-pill"><span data-t="tim_purity">Zuiverheid vs. Adem</span><strong id="timPurityVal">— %</strong></div>
-              <div class="studio-metric-pill"><span data-t="tim_char">Klankkarakter</span><strong id="timCharVal">—</strong></div>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   </div>
 </div>
@@ -4692,7 +4229,7 @@ const I18N = {
     btn_test_432: '432 Hz Bron<br><small>(Blijft 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Bron<br><small>(Wordt 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Analog Audio Lab v10.90 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.91 • 100% Offline',
     footer_collab: '✨ Met zorg ontstaan in samenwerking met <strong>Antigravity AI</strong>, gekoppeld aan andere slimme AI-applicaties.',
     badge_measure: '🔍 STILLE METING VOOR START...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 10-BANDS EQ • 🛡️ v10.8',
@@ -4911,7 +4448,7 @@ const I18N = {
     ab_btn_flip: '⚡ Direct wisselen A ↔ B (hoor het verschil)',
     ab_hint: 'Schakel zonder onderbreking heen en weer om met eigen oren te vergelijken.',
     ab_pure_opt: 'Bij A ook Analoge Klankmotor & EQ tijdelijk uit (puur origineel vergelijken)',
-    hub_g1_title: '🖥️ Live Schermen — Klank & Golfvorm (1–8)',
+    hub_g1_title: '🖥️ Live Schermen (8)',
     hub_g2_title: '🎛️ Live Schermen — Zang, Boventonen & Synth (9–16)',
     hub_btn_expand: '▾ Uitklappen',
     hub_btn_collapse: '▴ Inklappen',
@@ -4919,10 +4456,10 @@ const I18N = {
     hub_full_spec: '2. 🌈 Live Spectrogram (Watervaldiagram)',
     hub_full_rta: '3. 📊 Live Frequentiespectrum (31-Bands RTA-Analyzer)',
     hub_full_dyntime: '4. 📉 Luidheid- & Dynamiek-Tijdlijn (30–60 sec verloop)',
-    hub_full_chroma: '5. 🧭 Harmonie- & Notenwiel (12-Tonen Cirkel / Chromagram)',
-    hub_full_wave: '6. 🎞 Totaal-Golfvorm van de hele track (met afspeellijn)',
+    hub_full_chroma: '3. 🧭 Harmonie- & Notenwiel (12-Tonen Cirkel / Chromagram)',
+    hub_full_wave: '4. 🎞 Totaal-Golfvorm van de hele track (met afspeellijn)',
     hub_full_lufs: '7. 📏 Studio Luidheids- & True-Peak-Meter (LUFS)',
-    hub_full_stereo: '8. 📡 Stereoscoop / Fasescoop',
+    hub_full_stereo: '5. 📡 Stereoscoop / Fasescoop',
     rta_title: '📊 Live Frequentiespectrum (31-Bands RTA-Analyzer)',
     rta_peak_hold: 'Piek-streepjes',
     rta_ref_line: 'Balanslijn',
@@ -4943,10 +4480,10 @@ const I18N = {
     lufs_state_loud: '⚠ Erg luid / clipping-risico',
     lufs_state_good: '✨ Gezond studio-niveau',
     lufs_state_calm: '🍃 Rustig & open',
-    hub_full_synth: '1. 🎹 Interactieve Boventoon-Synthesizer (f1–8f)',
-    hub_full_harm: '2. 🎼 Boventonen-Schermpje & Zuivere WAV-Recorder',
+    hub_full_synth: '8. 🎹 Interactieve Boventoon-Synthesizer (f1–8f)',
+    hub_full_harm: '7. 🎼 Boventonen-Schermpje & Zuivere WAV-Recorder',
     hub_full_formant: '3. 🗣️ Zang-formanten F1–F3',
-    hub_full_pitch: '4. 🎤 Zang- & Toonhoogtemeter (432 / 440 Hz)',
+    hub_full_pitch: '6. 🎤 Zang- & Toonhoogtemeter (432 / 440 Hz)',
     hub_full_keys: '5. 🎹 Interactief 432 Hz Toetsenbord (Boventonen)',
     hub_full_decay: '6. 🛎️ Resonantie- & Uitsterf-Monitor (Zwevingen)',
     hub_full_melody: '7. 📈 Zang-Melodielijn & Vibrato-Monitor',
@@ -5003,7 +4540,7 @@ const I18N = {
     wexp_encoding: '💾 Ongecomprimeerde WAV opslaan...',
     wexp_done: '✅ Klaar! {name} ({dur}, {bits}-bit WAV, factor {ratio})',
     wexp_err: '⚠️ Omzetten niet gelukt voor dit bestand.',
-    extras_heading: '🎵 Handige extra\'s voor zangers, muzikanten & klankonderzoek (9)',
+    extras_heading: '🎵 Klankonderzoek & Harmonie Extra\'s (2)',
     ex_off: 'Uit',
     ex_on: 'Aan',
     ex1_title: '🔁 1. A–B Oefen-lus & Houten Metronoom',
@@ -5023,7 +4560,7 @@ const I18N = {
     ex2_norm: 'Veilig normaliseren (-1 dBFS, 0% clipping)',
     ex2_apply: '✂️ Knip bij & werk WAV bij',
     ex2_done: '✅ Bijgesneden ({dur}) — downloadlink bijgewerkt in WAV-Recorder!',
-    ex3_title: '🎧 3. Binaurale Beats & Ruimtegalm (Synthesizer)',
+    ex3_title: '🎧 1. Binaurale Beats & Ruimtegalm (Synthesizer)',
     ex3_bin_lbl: 'Binaural L/R verschil (koptelefoon):',
     ex3_rev_lbl: '🏛️ Ruimtegalm:',
     ex3_rev_studio: 'Studio',
@@ -5046,7 +4583,7 @@ const I18N = {
     ex6_keep_bass: 'Warme bas (<180 Hz) behouden bij meespelen',
     ex6_badge_focus: 'Zang focus',
     ex6_badge_kar: 'Meespelen',
-    ex7_title: '⚖️ 7. Natuurzuiver vs. Modern Akkoord-vergelijker',
+    ex7_title: '⚖️ 2. Natuurzuiver vs. Modern Akkoord-vergelijker',
     ex7_start: '▶ Start Akkoord',
     ex7_stop: '⏹ Stop Akkoord',
     ex7_just: '✨ Natuurzuiver (Just)',
@@ -5093,7 +4630,7 @@ const I18N = {
     live_pc_src_badge: '🖥️ PC-bron',
     live_pc_out_432: '🖥️ Live 432 Hz (Systeem-DAC)',
     live_pc_out_dir: '🖥️ Direct 1:1 (~{hz} Hz)',
-    live_pc_det_active: '🖥️ Live PC-geluid actief via jouw systeem 432 Hz Smart DAC (alle 16 schermen bewegen live mee).',
+    live_pc_det_active: '🖥️ Live PC-geluid actief via jouw systeem 432 Hz Smart DAC (alle 8 schermen bewegen live mee).',
     live_pc_det_dir: '🖥️ Direct 1:1 — meet live het binnenkomende PC-geluid...',
     live_pc_det_dir_sig: '🖥️ Direct 1:1 — toont het live binnenkomende signaal.',
     live_pc_det_432_live: '🖥️ Live PC-geluid klinkt op ~{hz} Hz (432 Hz actief via je systeem-DAC!)',
@@ -5105,14 +4642,14 @@ const I18N = {
     live_pc_badge_dir: '🖥️ LIVE PC-GELUID • Direct 1:1',
     live_pc_badge_dir_hz: '🖥️ LIVE PC-GELUID (1:1) • ~{hz} Hz',
     live_pc_eq_bridge: ' • 🎛️ 10-bands PipeWire EQ & Afstemmings-Modus live gekoppeld!',
-    live_pc_connected: '🖥️ Live verbonden met "{lbl}" ({sr} kHz {ch}) — Alle 16 schermen bewegen nu live mee met YouTube, Spotify & al je PC-geluid (0% echo){eq}',
+    live_pc_connected: '🖥️ Live verbonden met "{lbl}" ({sr} kHz {ch}) — Alle 8 schermen bewegen nu live mee met YouTube, Spotify & al je PC-geluid (0% echo){eq}',
     live_pc_wrong_dev: '⚠️ Verbonden met "{lbl}" ({sr} kHz {ch}). Kies in het browser-icoontje linksboven de ingang "432 Hz Studio — Live PC-Geluid" om al je PC-geluid live te zien!',
     live_pc_https_err: '⚠️ Live PC-geluid werkt alleen via https:// of localhost (niet via een los file:// bestand).',
     live_mic_badge: '🎤 Live microfoon',
     live_mic_det: '🎤 Live microfoon gemeten op ~{hz} Hz',
     live_tab_short: '🖥️ Live Tab / PC-Geluid',
-    live_tab_connected_eq: '🖥️ Live verbonden met "{lbl}" ({sr} kHz {ch}) — Alle 16 schermen, 10-bands EQ & Zang-Focus werken nu live (0% echo)!',
-    live_tab_connected_mon: '🖥️ Live verbonden met "{lbl}" ({sr} kHz {ch}) — Alle 16 schermen bewegen nu live mee (0% echo; deel een browsertabblad in Chrome/Edge voor live EQ).',
+    live_tab_connected_eq: '🖥️ Live verbonden met "{lbl}" ({sr} kHz {ch}) — Alle 8 schermen, 10-bands EQ & Zang-Focus werken nu live (0% echo)!',
+    live_tab_connected_mon: '🖥️ Live verbonden met "{lbl}" ({sr} kHz {ch}) — Alle 8 schermen bewegen nu live mee (0% echo; deel een browsertabblad in Chrome/Edge voor live EQ).',
     live_tab_no_audio: '⚠️ Geen geluid gedeeld! Vink in het deelvenster onderaan "Tabbladaudio delen" of "Systeemgeluid delen" aan en probeer opnieuw.',
     live_tab_firefox_tip: '⚠️ Deze browser ondersteunt geen Tabblad/PC-geluid delen. Gebruik Chrome, Edge, Brave of Vivaldi op Windows/Mac voor Live Tab/PC-geluid, of speel eigen muziekbestanden af.',
     live_tab_badge: '🖥️ LIVE TAB / PC-GELUID',
@@ -5231,7 +4768,7 @@ const I18N = {
     btn_test_432: '432 Hz Source<br><small>(Stays 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Source<br><small>(Tuned to 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Analog Audio Lab v10.90 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.91 • 100% Offline',
     footer_collab: '✨ Crafted in collaboration with <strong>Antigravity AI</strong>, connected with other smart AI applications.',
     badge_measure: '🔍 SILENT ANALYSIS BEFORE PLAY...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 10-BAND EQ • 🛡️ v10.8',
@@ -5450,7 +4987,7 @@ const I18N = {
     ab_btn_flip: '⚡ Flip A ↔ B instantly (hear the difference)',
     ab_hint: 'Switch back and forth seamlessly to compare with your own ears.',
     ab_pure_opt: 'Also bypass Analog Engine & EQ on A (compare against pure original)',
-    hub_g1_title: '🖥️ Live Screens — Sound & Waveforms (1–8)',
+    hub_g1_title: '🖥️ Live Screens (8)',
     hub_g2_title: '🎛️ Live Screens — Voice, Harmonics & Synth (9–16)',
     hub_btn_expand: '▾ Expand',
     hub_btn_collapse: '▴ Collapse',
@@ -5458,10 +4995,10 @@ const I18N = {
     hub_full_spec: '2. 🌈 Live Spectrogram (Waterfall Display)',
     hub_full_rta: '3. 📊 Live Frequency Spectrum (31-Band RTA)',
     hub_full_dyntime: '4. 📉 Loudness & Dynamics Timeline (30–60s)',
-    hub_full_chroma: '5. 🧭 Harmony & Note Wheel (12-Tone Chromagram)',
-    hub_full_wave: '6. 🎞 Full Track Waveform Overview (with playhead)',
+    hub_full_chroma: '3. 🧭 Harmony & Note Wheel (12-Tone Chromagram)',
+    hub_full_wave: '4. 🎞 Full Track Waveform Overview (with playhead)',
     hub_full_lufs: '7. 📏 Studio Loudness & True-Peak Meter (LUFS)',
-    hub_full_stereo: '8. 📡 Stereoscope / Phase Scope',
+    hub_full_stereo: '5. 📡 Stereoscope / Phase Scope',
     rta_title: '📊 Live Frequency Spectrum (31-Band RTA)',
     rta_peak_hold: 'Peak Hold',
     rta_ref_line: 'Balance Curve',
@@ -5482,10 +5019,10 @@ const I18N = {
     lufs_state_loud: '⚠ Very loud / clipping risk',
     lufs_state_good: '✨ Healthy studio level',
     lufs_state_calm: '🍃 Calm & open',
-    hub_full_synth: '1. 🎹 Interactive Harmonic Synthesizer (f1–8f)',
-    hub_full_harm: '2. 🎼 Harmonics Analyzer & Pure WAV Recorder',
+    hub_full_synth: '8. 🎹 Interactive Harmonic Synthesizer (f1–8f)',
+    hub_full_harm: '7. 🎼 Harmonics Analyzer & Pure WAV Recorder',
     hub_full_formant: '3. 🗣️ Vocal Formants F1–F3',
-    hub_full_pitch: '4. 🎤 Vocal & Pitch Tuner (432 / 440 Hz)',
+    hub_full_pitch: '6. 🎤 Vocal & Pitch Tuner (432 / 440 Hz)',
     hub_full_keys: '5. 🎹 Interactive 432 Hz Keyboard (Harmonics)',
     hub_full_decay: '6. 🛎️ Resonance & Decay Monitor (Beating)',
     hub_full_melody: '7. 📈 Vocal Pitch Contour & Vibrato Monitor',
@@ -5542,7 +5079,7 @@ const I18N = {
     wexp_encoding: '💾 Writing uncompressed WAV file...',
     wexp_done: '✅ Done! {name} ({dur}, {bits}-bit WAV, ratio {ratio})',
     wexp_err: '⚠️ Could not convert this audio file.',
-    extras_heading: '🎵 Handy extras for singers, musicians & sound exploration (9)',
+    extras_heading: '🎵 Sound Exploration & Harmony Extras (2)',
     ex_off: 'Off',
     ex_on: 'On',
     ex1_title: '🔁 1. A–B Practice Loop & Wooden Metronome',
@@ -5562,7 +5099,7 @@ const I18N = {
     ex2_norm: 'Safe normalize (-1 dBFS, 0% clipping)',
     ex2_apply: '✂️ Apply trim & update WAV',
     ex2_done: '✅ Trimmed ({dur}) — download link updated in WAV Recorder!',
-    ex3_title: '🎧 3. Binaural Beats & Warm Reverb (Synthesizer)',
+    ex3_title: '🎧 1. Binaural Beats & Warm Reverb (Synthesizer)',
     ex3_bin_lbl: 'Binaural L/R offset (headphones):',
     ex3_rev_lbl: '🏛️ Room Reverb:',
     ex3_rev_studio: 'Studio',
@@ -5585,7 +5122,7 @@ const I18N = {
     ex6_keep_bass: 'Keep warm bass (<180 Hz) during play-along',
     ex6_badge_focus: 'Vocal Focus',
     ex6_badge_kar: 'Play-Along',
-    ex7_title: '⚖️ 7. Just Intonation vs. Equal Temperament Chord',
+    ex7_title: '⚖️ 2. Just Intonation vs. Equal Temperament Chord',
     ex7_start: '▶ Start Chord',
     ex7_stop: '⏹ Stop Chord',
     ex7_just: '✨ Just Intonation',
@@ -5632,7 +5169,7 @@ const I18N = {
     live_pc_src_badge: '🖥️ PC source',
     live_pc_out_432: '🖥️ Live 432 Hz (System DAC)',
     live_pc_out_dir: '🖥️ Direct 1:1 (~{hz} Hz)',
-    live_pc_det_active: '🖥️ Live PC audio active via your system 432 Hz Smart DAC (all 16 live screens respond in real time).',
+    live_pc_det_active: '🖥️ Live PC audio active via your system 432 Hz Smart DAC (all 8 live screens respond in real time).',
     live_pc_det_dir: '🖥️ Direct 1:1 — measuring incoming PC audio live...',
     live_pc_det_dir_sig: '🖥️ Direct 1:1 — showing live incoming signal.',
     live_pc_det_432_live: '🖥️ Live PC audio plays at ~{hz} Hz (432 Hz active via your system DAC!)',
@@ -5644,14 +5181,14 @@ const I18N = {
     live_pc_badge_dir: '🖥️ LIVE PC AUDIO • Direct 1:1',
     live_pc_badge_dir_hz: '🖥️ LIVE PC AUDIO (1:1) • ~{hz} Hz',
     live_pc_eq_bridge: ' • 🎛️ 10-band PipeWire EQ & Tuning Mode linked live!',
-    live_pc_connected: '🖥️ Live connected to "{lbl}" ({sr} kHz {ch}) — All 16 screens now move live with YouTube, Spotify & all PC audio (0% echo){eq}',
+    live_pc_connected: '🖥️ Live connected to "{lbl}" ({sr} kHz {ch}) — All 8 screens now move live with YouTube, Spotify & all PC audio (0% echo){eq}',
     live_pc_wrong_dev: '⚠️ Connected to "{lbl}" ({sr} kHz {ch}). Select "432 Hz Studio — Live PC-Geluid" in the browser icon at top-left to visualize all PC audio live!',
     live_pc_https_err: '⚠️ Live PC audio only works over https:// or localhost (not from a local file:// file).',
     live_mic_badge: '🎤 Live microphone',
     live_mic_det: '🎤 Live microphone measured at ~{hz} Hz',
     live_tab_short: '🖥️ Live Tab / PC Audio',
-    live_tab_connected_eq: '🖥️ Live connected to "{lbl}" ({sr} kHz {ch}) — All 16 screens, 10-band EQ & Vocal Focus are now live (0% echo)!',
-    live_tab_connected_mon: '🖥️ Live connected to "{lbl}" ({sr} kHz {ch}) — All 16 screens move live (0% echo; share a browser tab in Chrome/Edge for live EQ).',
+    live_tab_connected_eq: '🖥️ Live connected to "{lbl}" ({sr} kHz {ch}) — All 8 screens, 10-band EQ & Vocal Focus are now live (0% echo)!',
+    live_tab_connected_mon: '🖥️ Live connected to "{lbl}" ({sr} kHz {ch}) — All 8 screens move live (0% echo; share a browser tab in Chrome/Edge for live EQ).',
     live_tab_no_audio: '⚠️ No audio was shared! Check "Share tab audio" or "Share system audio" in the browser picker and try again.',
     live_tab_firefox_tip: '⚠️ This browser does not support Tab/PC audio sharing. Use Chrome, Edge, Brave or Vivaldi on Windows/Mac for Live Tab/PC audio, or play local music files.',
     live_tab_badge: '🖥️ LIVE TAB / PC AUDIO',
@@ -5764,7 +5301,7 @@ const I18N = {
     btn_test_432: '432 Hz Quelle<br><small>(Bleibt 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Quelle<br><small>(Wird 432 Hz)</small>',
     btn_stop: '⏹ Stopp',
-    footer: '432 Hz Analog Audio Lab v10.90 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.91 • 100% Offline',
     footer_collab: '✨ Entstanden in Zusammenarbeit mit <strong>Antigravity AI</strong>, verbunden mit weiteren intelligenten KI-Anwendungen.',
     badge_measure: '🔍 STILLE HINTERGRUND-MESSUNG...',
     badge_direct_eq: '✅ DIREKT 1:1 + 🎚️ 10-BAND EQ • 🛡️ v10.8',
@@ -5983,7 +5520,7 @@ const I18N = {
     ab_btn_flip: '⚡ Direkt umschalten A ↔ B (Unterschied hören)',
     ab_hint: 'Schalte nahtlos hin und her, um direkt mit eigenen Ohren zu vergleichen.',
     ab_pure_opt: 'Bei A auch Analog-Engine & EQ kurz umgehen (reiner Original-Vergleich)',
-    hub_g1_title: '🖥️ Live-Ansichten — Klang & Wellenform (1–8)',
+    hub_g1_title: '🖥️ Live-Ansichten (8)',
     hub_g2_title: '🎛️ Live-Ansichten — Stimme, Obertöne & Synth (9–16)',
     hub_btn_expand: '▾ Aufklappen',
     hub_btn_collapse: '▴ Zuklappen',
@@ -5991,10 +5528,10 @@ const I18N = {
     hub_full_spec: '2. 🌈 Live-Spektrogramm (Wasserfalldiagramm)',
     hub_full_rta: '3. 📊 Live-Frequenzspektrum (31-Band RTA)',
     hub_full_dyntime: '4. 📉 Lautheits- & Dynamik-Zeitverlauf (30–60s)',
-    hub_full_chroma: '5. 🧭 Harmonie- & Notenrad (12-Ton Chromagramm)',
-    hub_full_wave: '6. 🎞 Gesamt-Wellenform des Titels (mit Abspiellinie)',
+    hub_full_chroma: '3. 🧭 Harmonie- & Notenrad (12-Ton Chromagramm)',
+    hub_full_wave: '4. 🎞 Gesamt-Wellenform des Titels (mit Abspiellinie)',
     hub_full_lufs: '7. 📏 Studio-Lautheits- & True-Peak-Meter (LUFS)',
-    hub_full_stereo: '8. 📡 Stereoskop / Phasenskop',
+    hub_full_stereo: '5. 📡 Stereoskop / Phasenskop',
     rta_title: '📊 Live-Frequenzspektrum (31-Band RTA)',
     rta_peak_hold: 'Peak-Hold',
     rta_ref_line: 'Balancelinie',
@@ -6015,10 +5552,10 @@ const I18N = {
     lufs_state_loud: '⚠ Sehr laut / Clipping-Risiko',
     lufs_state_good: '✨ Gesundes Studio-Niveau',
     lufs_state_calm: '🍃 Ruhig & offen',
-    hub_full_synth: '1. 🎹 Interaktiver Oberton-Synthesizer (f1–8f)',
-    hub_full_harm: '2. 🎼 Oberton-Anzeige & Reiner WAV-Recorder',
+    hub_full_synth: '8. 🎹 Interaktiver Oberton-Synthesizer (f1–8f)',
+    hub_full_harm: '7. 🎼 Oberton-Anzeige & Reiner WAV-Recorder',
     hub_full_formant: '3. 🗣️ Gesangsformanten F1–F3',
-    hub_full_pitch: '4. 🎤 Gesangs- & Stimmgerät (432 / 440 Hz)',
+    hub_full_pitch: '6. 🎤 Gesangs- & Stimmgerät (432 / 440 Hz)',
     hub_full_keys: '5. 🎹 Interaktive 432 Hz Klaviatur (Obertöne)',
     hub_full_decay: '6. 🛎️ Resonanz- & Auskling-Monitor (Schwebung)',
     hub_full_melody: '7. 📈 Gesangs-Melodielinie & Vibrato-Monitor',
@@ -6075,7 +5612,7 @@ const I18N = {
     wexp_encoding: '💾 Unkomprimierte WAV wird erstellt...',
     wexp_done: '✅ Fertig! {name} ({dur}, {bits}-bit WAV, Faktor {ratio})',
     wexp_err: '⚠️ Konvertierung für diese Datei fehlgeschlagen.',
-    extras_heading: '🎵 Praktische Extras für Sänger, Musiker & Klangforschung (9)',
+    extras_heading: '🎵 Klangforschung & Harmonie Extras (2)',
     ex_off: 'Aus',
     ex_on: 'An',
     ex1_title: '🔁 1. A–B Übungs-Loop & Holz-Metronom',
@@ -6095,7 +5632,7 @@ const I18N = {
     ex2_norm: 'Sicher normalisieren (-1 dBFS, 0% Clipping)',
     ex2_apply: '✂️ Zuschneiden & WAV aktualisieren',
     ex2_done: '✅ Zugeschnitten ({dur}) — Download-Link im WAV-Recorder aktualisiert!',
-    ex3_title: '🎧 3. Binaurale Beats & Raumhall (Synthesizer)',
+    ex3_title: '🎧 1. Binaurale Beats & Raumhall (Synthesizer)',
     ex3_bin_lbl: 'Binauraler L/R-Abstand (Kopfhörer):',
     ex3_rev_lbl: '🏛️ Raumhall:',
     ex3_rev_studio: 'Studio',
@@ -6118,7 +5655,7 @@ const I18N = {
     ex6_keep_bass: 'Warmen Bass (<180 Hz) beim Mitspielen behalten',
     ex6_badge_focus: 'Fokus',
     ex6_badge_kar: 'Mitspielen',
-    ex7_title: '⚖️ 7. Reine Stimmung vs. Gleichstufiger Akkord',
+    ex7_title: '⚖️ 2. Reine Stimmung vs. Gleichstufiger Akkord',
     ex7_start: '▶ Akkord starten',
     ex7_stop: '⏹ Akkord stoppen',
     ex7_just: '✨ Rein (Just Intonation)',
@@ -6165,7 +5702,7 @@ const I18N = {
     live_pc_src_badge: '🖥️ PC-Quelle',
     live_pc_out_432: '🖥️ Live 432 Hz (System-DAC)',
     live_pc_out_dir: '🖥️ Direkt 1:1 (~{hz} Hz)',
-    live_pc_det_active: '🖥️ Live-PC-Audio aktiv über deinen 432-Hz-System-DAC (alle 16 Anzeigen laufen live mit).',
+    live_pc_det_active: '🖥️ Live-PC-Audio aktiv über deinen 432-Hz-System-DAC (alle 8 Anzeigen laufen live mit).',
     live_pc_det_dir: '🖥️ Direkt 1:1 — misst eingehendes PC-Audio live...',
     live_pc_det_dir_sig: '🖥️ Direkt 1:1 — zeigt das eingehende Live-Signal.',
     live_pc_det_432_live: '🖥️ Live-PC-Audio klingt bei ~{hz} Hz (432 Hz über System-DAC aktiv!)',
@@ -6177,14 +5714,14 @@ const I18N = {
     live_pc_badge_dir: '🖥️ LIVE-PC-AUDIO • Direkt 1:1',
     live_pc_badge_dir_hz: '🖥️ LIVE-PC-AUDIO (1:1) • ~{hz} Hz',
     live_pc_eq_bridge: ' • 🎛️ 10-Band-PipeWire-EQ & Stimmungsmodus live gekoppelt!',
-    live_pc_connected: '🖥️ Live verbunden mit "{lbl}" ({sr} kHz {ch}) — Alle 16 Anzeigen reagieren live auf YouTube, Spotify & alles PC-Audio (0% Echo){eq}',
+    live_pc_connected: '🖥️ Live verbunden mit "{lbl}" ({sr} kHz {ch}) — Alle 8 Anzeigen reagieren live auf YouTube, Spotify & alles PC-Audio (0% Echo){eq}',
     live_pc_wrong_dev: '⚠️ Verbunden mit "{lbl}" ({sr} kHz {ch}). Wähle oben links im Browser-Symbol "432 Hz Studio — Live PC-Geluid" für Live-PC-Audio!',
     live_pc_https_err: '⚠️ Live-PC-Audio funktioniert nur über https:// oder localhost (nicht über eine lokale file://-Datei).',
     live_mic_badge: '🎤 Live-Mikrofon',
     live_mic_det: '🎤 Live-Mikrofon gemessen bei ~{hz} Hz',
     live_tab_short: '🖥️ Live-Tab / PC-Audio',
-    live_tab_connected_eq: '🖥️ Live verbunden mit "{lbl}" ({sr} kHz {ch}) — Alle 16 Anzeigen, 10-Band-EQ & Gesangs-Fokus sind live aktiv (0% Echo)!',
-    live_tab_connected_mon: '🖥️ Live verbunden mit "{lbl}" ({sr} kHz {ch}) — Alle 16 Anzeigen reagieren live (0% Echo; teile einen Tab in Chrome/Edge für Live-EQ).',
+    live_tab_connected_eq: '🖥️ Live verbunden mit "{lbl}" ({sr} kHz {ch}) — Alle 8 Anzeigen, 10-Band-EQ & Gesangs-Fokus sind live aktiv (0% Echo)!',
+    live_tab_connected_mon: '🖥️ Live verbunden mit "{lbl}" ({sr} kHz {ch}) — Alle 8 Anzeigen reagieren live (0% Echo; teile einen Tab in Chrome/Edge für Live-EQ).',
     live_tab_no_audio: '⚠️ Kein Ton geteilt! Aktiviere im Auswahlfenster "Tab-Audio teilen" oder "Systemaudio teilen" und versuche es erneut.',
     live_tab_firefox_tip: '⚠️ Dieser Browser unterstützt kein Tab-/PC-Audio-Teilen. Nutze Chrome, Edge, Brave oder Vivaldi unter Windows/Mac oder spiele lokale Musikdateien ab.',
     live_tab_badge: '🖥️ LIVE-TAB / PC-AUDIO',
@@ -6297,7 +5834,7 @@ const I18N = {
     btn_test_432: 'Source 432 Hz<br><small>(Reste 1:1 432 Hz)</small>',
     btn_test_440: 'Source 440 Hz<br><small>(Accordé à 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Smart DAC v10.8 • 100% Hors-ligne',
+    footer: '432 Hz Analog Audio Lab v10.91 • 100% Hors-ligne',
     footer_collab: '✨ Créé en collaboration avec <strong>Antigravity AI</strong>, associé à d’autres applications d’IA intelligentes.',
     badge_measure: '🔍 ANALYSE SILENCIEUSE...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ EQ 10 BANDES • 🛡️ v10.8',
@@ -6516,7 +6053,7 @@ const I18N = {
     ab_btn_flip: '⚡ Basculer A ↔ B en direct (écouter l’écart)',
     ab_hint: 'Basculez sans coupure pour comparer instantanément à l’oreille.',
     ab_pure_opt: 'Sur A, contourner aussi le Moteur Analogique & EQ (comparaison pure)',
-    hub_g1_title: '🖥️ Écrans Live — Son & Forme d’onde (1–8)',
+    hub_g1_title: '🖥️ Écrans Live (8)',
     hub_g2_title: '🎛️ Écrans Live — Voix, Harmoniques & Synthé (9–16)',
     hub_btn_expand: '▾ Déplier',
     hub_btn_collapse: '▴ Replier',
@@ -6524,10 +6061,10 @@ const I18N = {
     hub_full_spec: '2. 🌈 Spectrogramme Live (Cascade)',
     hub_full_rta: '3. 📊 Spectre de Fréquences Live (RTA 31 bandes)',
     hub_full_dyntime: '4. 📉 Courbe Volume & Dynamique (30–60s)',
-    hub_full_chroma: '5. 🧭 Roue des Notes & Harmonie (12 Tons)',
-    hub_full_wave: '6. 🎞 Forme d’onde complète de la piste',
+    hub_full_chroma: '3. 🧭 Roue des Notes & Harmonie (12 Tons)',
+    hub_full_wave: '4. 🎞 Forme d’onde complète de la piste',
     hub_full_lufs: '7. 📏 Mesure Studio Loudness & True-Peak (LUFS)',
-    hub_full_stereo: '8. 📡 Stéréoscope / Phase',
+    hub_full_stereo: '5. 📡 Stéréoscope / Phase',
     rta_title: '📊 Spectre de Fréquences Live (RTA 31 bandes)',
     rta_peak_hold: 'Crêtes',
     rta_ref_line: 'Courbe cible',
@@ -6548,10 +6085,10 @@ const I18N = {
     lufs_state_loud: '⚠ Très fort / risque d’écrêtage',
     lufs_state_good: '✨ Niveau studio sain',
     lufs_state_calm: '🍃 Calme & ouvert',
-    hub_full_synth: '1. 🎹 Synthétiseur d’Harmoniques Interactif (f1–8f)',
-    hub_full_harm: '2. 🎼 Écran Harmoniques & Enregistreur WAV Pur',
+    hub_full_synth: '8. 🎹 Synthétiseur d’Harmoniques Interactif (f1–8f)',
+    hub_full_harm: '7. 🎼 Écran Harmoniques & Enregistreur WAV Pur',
     hub_full_formant: '3. 🗣️ Formants Vocaux F1–F3',
-    hub_full_pitch: '4. 🎤 Accordeur Vocal & Hauteur (432 / 440 Hz)',
+    hub_full_pitch: '6. 🎤 Accordeur Vocal & Hauteur (432 / 440 Hz)',
     hub_full_keys: '5. 🎹 Clavier Interactif 432 Hz (Harmoniques)',
     hub_full_decay: '6. 🛎️ Moniteur de Résonance & Déclin (Battements)',
     hub_full_melody: '7. 📈 Courbe Mélodique & Vibrato Vocal',
@@ -6608,7 +6145,7 @@ const I18N = {
     wexp_encoding: '💾 Création du fichier WAV non compressé...',
     wexp_done: '✅ Prêt ! {name} ({dur}, WAV {bits}-bit, ratio {ratio})',
     wexp_err: '⚠️ Impossible de convertir ce fichier audio.',
-    extras_heading: '🎵 Outils pratiques pour chanteurs, musiciens & exploration sonore (9)',
+    extras_heading: '🎵 Exploration Sonore & Harmonie (2)',
     ex_off: 'Arrêt',
     ex_on: 'Actif',
     ex1_title: '🔁 1. Boucle A–B & Métronome Bois',
@@ -6628,7 +6165,7 @@ const I18N = {
     ex2_norm: 'Normaliser sûrement (-1 dBFS, 0% écrêtage)',
     ex2_apply: '✂️ Découper & mettre à jour le WAV',
     ex2_done: '✅ Découpé ({dur}) — lien mis à jour dans l’Enregistreur WAV !',
-    ex3_title: '🎧 3. Battements Binauraux & Réverbération (Synthé)',
+    ex3_title: '🎧 1. Battements Binauraux & Réverbération (Synthé)',
     ex3_bin_lbl: 'Écart binaural G/D (casque) :',
     ex3_rev_lbl: '🏛️ Réverbération :',
     ex3_rev_studio: 'Studio',
@@ -6651,7 +6188,7 @@ const I18N = {
     ex6_keep_bass: 'Conserver les basses (<180 Hz) en accompagnement',
     ex6_badge_focus: 'Voix',
     ex6_badge_kar: 'Accomp.',
-    ex7_title: '⚖️ 7. Accord Naturel (Juste) vs. Tempéré Moderne',
+    ex7_title: '⚖️ 2. Accord Naturel (Juste) vs. Tempéré Moderne',
     ex7_start: '▶ Jouer l’accord',
     ex7_stop: '⏹ Arrêter',
     ex7_just: '✨ Intonation Juste',
@@ -6698,7 +6235,7 @@ const I18N = {
     live_pc_src_badge: '🖥️ Source PC',
     live_pc_out_432: '🖥️ 432 Hz direct (DAC système)',
     live_pc_out_dir: '🖥️ Direct 1:1 (~{hz} Hz)',
-    live_pc_det_active: '🖥️ Audio PC en direct actif via votre DAC système 432 Hz (les 16 écrans réagissent en temps réel).',
+    live_pc_det_active: '🖥️ Audio PC en direct actif via votre DAC système 432 Hz (les 8 écrans réagissent en temps réel).',
     live_pc_det_dir: '🖥️ Direct 1:1 — mesure en direct du signal audio PC...',
     live_pc_det_dir_sig: '🖥️ Direct 1:1 — affiche le signal entrant en direct.',
     live_pc_det_432_live: '🖥️ Audio PC en direct à ~{hz} Hz (432 Hz actif via votre DAC système !)',
@@ -6710,14 +6247,14 @@ const I18N = {
     live_pc_badge_dir: '🖥️ AUDIO PC EN DIRECT • Direct 1:1',
     live_pc_badge_dir_hz: '🖥️ AUDIO PC EN DIRECT (1:1) • ~{hz} Hz',
     live_pc_eq_bridge: ' • 🎛️ Égaliseur 10 bandes PipeWire et Mode d’accord liés en direct !',
-    live_pc_connected: '🖥️ Connecté en direct à "{lbl}" ({sr} kHz {ch}) — Les 16 écrans suivent en direct YouTube, Spotify et tout l’audio du PC (0% écho){eq}',
+    live_pc_connected: '🖥️ Connecté en direct à "{lbl}" ({sr} kHz {ch}) — Les 8 écrans suivent en direct YouTube, Spotify et tout l’audio du PC (0% écho){eq}',
     live_pc_wrong_dev: '⚠️ Connecté à "{lbl}" ({sr} kHz {ch}). Choisissez "432 Hz Studio — Live PC-Geluid" dans l’icône du navigateur en haut à gauche !',
     live_pc_https_err: '⚠️ L’audio PC en direct fonctionne uniquement via https:// ou localhost (pas depuis un fichier file://).',
     live_mic_badge: '🎤 Micro en direct',
     live_mic_det: '🎤 Micro en direct mesuré à ~{hz} Hz',
     live_tab_short: '🖥️ Audio Onglet / PC en direct',
-    live_tab_connected_eq: '🖥️ Connecté en direct à "{lbl}" ({sr} kHz {ch}) — Les 16 écrans, l’EQ 10 bandes et le Focus Voix sont actifs en direct (0% écho) !',
-    live_tab_connected_mon: '🖥️ Connecté en direct à "{lbl}" ({sr} kHz {ch}) — Les 16 écrans réagissent en direct (0% écho ; partagez un onglet dans Chrome/Edge pour l’EQ live).',
+    live_tab_connected_eq: '🖥️ Connecté en direct à "{lbl}" ({sr} kHz {ch}) — Les 8 écrans, l’EQ 10 bandes et le Focus Voix sont actifs en direct (0% écho) !',
+    live_tab_connected_mon: '🖥️ Connecté en direct à "{lbl}" ({sr} kHz {ch}) — Les 8 écrans réagissent en direct (0% écho ; partagez un onglet dans Chrome/Edge pour l’EQ live).',
     live_tab_no_audio: '⚠️ Aucun audio partagé ! Cochez « Partager l’audio de l’onglet » ou « Audio système » dans la fenêtre de partage puis réessayez.',
     live_tab_firefox_tip: '⚠️ Ce navigateur ne prend pas en charge le partage audio d’onglet/PC. Utilisez Chrome, Edge, Brave ou Vivaldi sur Windows/Mac, ou lisez des fichiers locaux.',
     live_tab_badge: '🖥️ AUDIO ONGLET / PC',
@@ -6830,7 +6367,7 @@ const I18N = {
     btn_test_432: 'Fuente 432 Hz<br><small>(Sigue 1:1 432 Hz)</small>',
     btn_test_440: 'Fuente 440 Hz<br><small>(Pasa a 432 Hz)</small>',
     btn_stop: '⏹ Parar',
-    footer: '432 Hz Smart DAC v10.8 • 100% Sin Conexión',
+    footer: '432 Hz Analog Audio Lab v10.91 • 100% Sin Conexión',
     footer_collab: '✨ Creado en colaboración con <strong>Antigravity AI</strong>, conectado con otras aplicaciones inteligentes de IA.',
     badge_measure: '🔍 ANÁLISIS SILENCIOSO...',
     badge_direct_eq: '✅ DIRECTO 1:1 + 🎚️ EQ 10 BANDAS • 🛡️ v10.8',
@@ -7049,7 +6586,7 @@ const I18N = {
     ab_btn_flip: '⚡ Alternar A ↔ B al instante (escucha el cambio)',
     ab_hint: 'Cambia sin cortes entre original y 432 Hz para comparar con tus propios oídos.',
     ab_pure_opt: 'En A omitir también Motor Analógico y EQ (comparar con original puro)',
-    hub_g1_title: '🖥️ Pantallas en Vivo — Sonido y Onda (1–8)',
+    hub_g1_title: '🖥️ Pantallas en Vivo (8)',
     hub_g2_title: '🎛️ Pantallas en Vivo — Voz, Armónicos y Synth (9–16)',
     hub_btn_expand: '▾ Desplegar',
     hub_btn_collapse: '▴ Plegar',
@@ -7057,10 +6594,10 @@ const I18N = {
     hub_full_spec: '2. 🌈 Espectrograma en Vivo (Cascada)',
     hub_full_rta: '3. 📊 Espectro de Frecuencias (RTA 31 bandas)',
     hub_full_dyntime: '4. 📉 Línea Temporal de Volumen y Dinámica (30–60s)',
-    hub_full_chroma: '5. 🧭 Rueda Armónica y de Notas (12 Tonos)',
-    hub_full_wave: '6. 🎞 Onda Completa de la Pista (con cursor)',
+    hub_full_chroma: '3. 🧭 Rueda Armónica y de Notas (12 Tonos)',
+    hub_full_wave: '4. 🎞 Onda Completa de la Pista (con cursor)',
     hub_full_lufs: '7. 📏 Medidor Studio Loudness y True-Peak (LUFS)',
-    hub_full_stereo: '8. 📡 Estereoscopio / Fase',
+    hub_full_stereo: '5. 📡 Estereoscopio / Fase',
     rta_title: '📊 Espectro de Frecuencias (RTA 31 bandas)',
     rta_peak_hold: 'Picos',
     rta_ref_line: 'Curva guía',
@@ -7081,10 +6618,10 @@ const I18N = {
     lufs_state_loud: '⚠ Muy fuerte / riesgo de recorte',
     lufs_state_good: '✨ Nivel de estudio saludable',
     lufs_state_calm: '🍃 Tranquilo y abierto',
-    hub_full_synth: '1. 🎹 Sintetizador Interactivo de Armónicos (f1–8f)',
-    hub_full_harm: '2. 🎼 Visor de Armónicos y Grabadora WAV Pura',
+    hub_full_synth: '8. 🎹 Sintetizador Interactivo de Armónicos (f1–8f)',
+    hub_full_harm: '7. 🎼 Visor de Armónicos y Grabadora WAV Pura',
     hub_full_formant: '3. 🗣️ Formantes Vocales F1–F3',
-    hub_full_pitch: '4. 🎤 Afinador Vocal y de Tono (432 / 440 Hz)',
+    hub_full_pitch: '6. 🎤 Afinador Vocal y de Tono (432 / 440 Hz)',
     hub_full_keys: '5. 🎹 Teclado Interactivo 432 Hz (Armónicos)',
     hub_full_decay: '6. 🛎️ Monitor de Resonancia y Caída (Batidos)',
     hub_full_melody: '7. 📈 Línea Melódica Vocal y Vibrato',
@@ -7141,7 +6678,7 @@ const I18N = {
     wexp_encoding: '💾 Guardando archivo WAV sin compresión...',
     wexp_done: '✅ ¡Listo! {name} ({dur}, WAV {bits}-bit, factor {ratio})',
     wexp_err: '⚠️ No se pudo convertir este archivo.',
-    extras_heading: '🎵 Extras prácticos para cantantes, músicos e investigación sonora (9)',
+    extras_heading: '🎵 Investigación Sonora y Armonía (2)',
     ex_off: 'No',
     ex_on: 'Sí',
     ex1_title: '🔁 1. Bucle A–B y Metrónomo de Madera',
@@ -7161,7 +6698,7 @@ const I18N = {
     ex2_norm: 'Normalizar seguro (-1 dBFS, 0% clipping)',
     ex2_apply: '✂️ Recortar y actualizar WAV',
     ex2_done: '✅ Recortado ({dur}) — ¡enlace actualizado en la Grabadora WAV!',
-    ex3_title: '🎧 3. Ritmos Binaurales y Reverberación (Synth)',
+    ex3_title: '🎧 1. Ritmos Binaurales y Reverberación (Synth)',
     ex3_bin_lbl: 'Diferencia binaural I/D (auriculares):',
     ex3_rev_lbl: '🏛️ Reverberación:',
     ex3_rev_studio: 'Estudio',
@@ -7184,7 +6721,7 @@ const I18N = {
     ex6_keep_bass: 'Mantener graves cálidos (<180 Hz)',
     ex6_badge_focus: 'Voz',
     ex6_badge_kar: 'Acomp.',
-    ex7_title: '⚖️ 7. Acorde Natural (Justo) vs. Moderno',
+    ex7_title: '⚖️ 2. Acorde Natural (Justo) vs. Moderno',
     ex7_start: '▶ Iniciar Acorde',
     ex7_stop: '⏹ Detener',
     ex7_just: '✨ Entonación Justa',
@@ -7231,7 +6768,7 @@ const I18N = {
     live_pc_src_badge: '🖥️ Fuente PC',
     live_pc_out_432: '🖥️ 432 Hz en vivo (DAC sistema)',
     live_pc_out_dir: '🖥️ Directo 1:1 (~{hz} Hz)',
-    live_pc_det_active: '🖥️ Audio PC en vivo activo mediante tu DAC de sistema 432 Hz (las 16 pantallas se mueven en tiempo real).',
+    live_pc_det_active: '🖥️ Audio PC en vivo activo mediante tu DAC de sistema 432 Hz (las 8 pantallas se mueven en tiempo real).',
     live_pc_det_dir: '🖥️ Directo 1:1 — midiendo el audio entrante del PC en vivo...',
     live_pc_det_dir_sig: '🖥️ Directo 1:1 — mostrando la señal entrante en vivo.',
     live_pc_det_432_live: '🖥️ Audio PC en vivo sonando a ~{hz} Hz (¡432 Hz activo mediante tu DAC de sistema!)',
@@ -7243,14 +6780,14 @@ const I18N = {
     live_pc_badge_dir: '🖥️ AUDIO PC EN VIVO • Directo 1:1',
     live_pc_badge_dir_hz: '🖥️ AUDIO PC EN VIVO (1:1) • ~{hz} Hz',
     live_pc_eq_bridge: ' • 🎛️ ¡EQ de 10 bandas PipeWire y Modo de Afinación enlazados en vivo!',
-    live_pc_connected: '🖥️ Conectado en vivo a "{lbl}" ({sr} kHz {ch}) — Las 16 pantallas siguen en vivo YouTube, Spotify y todo el audio del PC (0% eco){eq}',
+    live_pc_connected: '🖥️ Conectado en vivo a "{lbl}" ({sr} kHz {ch}) — Las 8 pantallas siguen en vivo YouTube, Spotify y todo el audio del PC (0% eco){eq}',
     live_pc_wrong_dev: '⚠️ Conectado a "{lbl}" ({sr} kHz {ch}). Elige "432 Hz Studio — Live PC-Geluid" en el icono del navegador arriba a la izquierda.',
     live_pc_https_err: '⚠️ El audio PC en vivo solo funciona por https:// o localhost (no desde un archivo file://).',
     live_mic_badge: '🎤 Micrófono en vivo',
     live_mic_det: '🎤 Micrófono en vivo medido a ~{hz} Hz',
     live_tab_short: '🖥️ Audio Pestaña / PC en vivo',
-    live_tab_connected_eq: '🖥️ Conectado en vivo a "{lbl}" ({sr} kHz {ch}) — ¡Las 16 pantallas, el EQ de 10 bandas y el Enfoque Vocal están activos en vivo (0% eco)!',
-    live_tab_connected_mon: '🖥️ Conectado en vivo a "{lbl}" ({sr} kHz {ch}) — Las 16 pantallas se mueven en vivo (0% eco; comparte una pestaña en Chrome/Edge para EQ en vivo).',
+    live_tab_connected_eq: '🖥️ Conectado en vivo a "{lbl}" ({sr} kHz {ch}) — ¡Las 8 pantallas, el EQ de 10 bandas y el Enfoque Vocal están activos en vivo (0% eco)!',
+    live_tab_connected_mon: '🖥️ Conectado en vivo a "{lbl}" ({sr} kHz {ch}) — Las 8 pantallas se mueven en vivo (0% eco; comparte una pestaña en Chrome/Edge para EQ en vivo).',
     live_tab_no_audio: '⚠️ ¡No se compartió audio! Marca "Compartir audio de la pestaña" o "Audio del sistema" en la ventana y vuelve a intentarlo.',
     live_tab_firefox_tip: '⚠️ Este navegador no admite compartir audio de pestaña/PC. Usa Chrome, Edge, Brave o Vivaldi en Windows/Mac, o reproduce archivos locales.',
     live_tab_badge: '🖥️ AUDIO PESTAÑA / PC',
@@ -13767,8 +13304,7 @@ function updatePitchTunerHz(hz, immediate = false) {
     smoothedPitchHz = smoothedPitchHz * 0.65 + hz * 0.35;
   }
   if (typeof pushMelodyPitchSample === 'function') {
-    pushMelodyPitchSample(smoothedPitchHz, typeof isPanelVisible === 'function' ? isPanelVisible('studioPanelMelody') : true);
-  }
+    }
   if (typeof setLiveDetectedKeyHz === 'function') {
     setLiveDetectedKeyHz(smoothedPitchHz);
   }
@@ -15367,10 +14903,7 @@ function updateAllExtraVisualizers(tickNum) {
       : (liveInputKind === 'tab' ? T('live_tab_short') : T('src_mic'));
     const res = buildSpecAndVocalFromAnalyser(micAnalyser, micActualSampleRate);
     if (isPanelVisible('studioPanelSpec') || tickNum % 2 === 0) drawSpectrogramColumn(res.spec64);
-    if (isPanelVisible('studioPanelFormant') || tickNum % 6 === 1) drawFormantsFrame(res.smoothVocal, 120, 4000, res.hasSig);
-    updateRtaFromBins(res.bins, micActualSampleRate, isPanelVisible('studioPanelRta') || tickNum % 5 === 2);
     updateChromaFromBins(res.bins, micActualSampleRate, isPanelVisible('studioPanelChroma') || tickNum % 5 === 3);
-    updateTimbreFromBins(res.bins, micActualSampleRate, isPanelVisible('studioPanelTimbre') || tickNum % 6 === 2);
     if (tickNum % 2 === 0) updatePitchTunerFromAnalyser(micAnalyser, micActualSampleRate);
     const micTd = new Float32Array(Math.min(1024, micAnalyser.fftSize));
     micAnalyser.getFloatTimeDomainData(micTd);
@@ -15391,10 +14924,7 @@ function updateAllExtraVisualizers(tickNum) {
     const sr = window.synthAudioCtx.sampleRate || 48000;
     const res = buildSpecAndVocalFromAnalyser(window.synthAnalyser, sr);
     if (isPanelVisible('studioPanelSpec') || tickNum % 2 === 0) drawSpectrogramColumn(res.spec64);
-    if (isPanelVisible('studioPanelFormant') || tickNum % 6 === 1) drawFormantsFrame(res.smoothVocal, 120, 4000, res.hasSig);
-    updateRtaFromBins(res.bins, sr, isPanelVisible('studioPanelRta') || tickNum % 5 === 2);
     updateChromaFromBins(res.bins, sr, isPanelVisible('studioPanelChroma') || tickNum % 5 === 3);
-    updateTimbreFromBins(res.bins, sr, isPanelVisible('studioPanelTimbre') || tickNum % 6 === 2);
     const synTd = new Float32Array(Math.min(1024, window.synthAnalyser.fftSize));
     window.synthAnalyser.getFloatTimeDomainData(synTd);
     if (window.synthStereoL && window.synthStereoR) {
@@ -15418,11 +14948,7 @@ function updateAllExtraVisualizers(tickNum) {
     const f = activeRoute === 'convert' ? testOsc._baseFreq * activeRatio : testOsc._baseFreq;
     const spec64 = buildSynthSpec64ForFreq(f, [1.0]);
     drawSpectrogramColumn(spec64);
-    updateRtaFromSpec64(spec64, isPanelVisible('studioPanelRta') || tickNum % 5 === 2);
     updateChromaFromFreq(f, isPanelVisible('studioPanelChroma') || tickNum % 5 === 3);
-    updateTimbreFromSpec64(spec64, isPanelVisible('studioPanelTimbre') || tickNum % 6 === 2);
-    const v = buildVocalFromSpec64(spec64);
-    if (isPanelVisible('studioPanelFormant') || tickNum % 6 === 1) drawFormantsFrame(v.smoothVocal, 120, 4000, v.hasSig);
     const ph = (tickNum || 0) * 0.25;
     const monoArr = new Float32Array(64);
     for (let i = 0; i < 64; i++) monoArr[i] = 0.7 * Math.sin(ph + i * 0.28);
@@ -15441,11 +14967,8 @@ function updateAllExtraVisualizers(tickNum) {
       const sr = eqAudioCtx.sampleRate || 48000;
       const res = buildSpecAndVocalFromAnalyser(window.eqCymAnalyser, sr);
       if (isPanelVisible('studioPanelSpec') || tickNum % 2 === 0) drawSpectrogramColumn(res.spec64);
-      if (isPanelVisible('studioPanelFormant') || tickNum % 6 === 1) drawFormantsFrame(res.smoothVocal, 120, 4000, res.hasSig);
-      updateRtaFromBins(res.bins, sr, isPanelVisible('studioPanelRta') || tickNum % 5 === 2);
-      updateChromaFromBins(res.bins, sr, isPanelVisible('studioPanelChroma') || tickNum % 5 === 3);
-      updateTimbreFromBins(res.bins, sr, isPanelVisible('studioPanelTimbre') || tickNum % 6 === 2);
-      if (tickNum % 6 === 0) maybeFallbackLiveRawMeter(res.bins, sr, rateScale);
+          updateChromaFromBins(res.bins, sr, isPanelVisible('studioPanelChroma') || tickNum % 5 === 3);
+        if (tickNum % 6 === 0) maybeFallbackLiveRawMeter(res.bins, sr, rateScale);
       updateLiveOutputFluctuation(res.bins, sr);
       const anaTd = new Float32Array(Math.min(1024, window.eqCymAnalyser.fftSize));
       window.eqCymAnalyser.getFloatTimeDomainData(anaTd);
@@ -15465,10 +14988,7 @@ function updateAllExtraVisualizers(tickNum) {
       const live = computeLivePcmSpectrum(tr, curT, rateScale);
       if (live) {
         if (isPanelVisible('studioPanelSpec') || tickNum % 2 === 0) drawSpectrogramColumn(live.spec64);
-        if (isPanelVisible('studioPanelFormant') || tickNum % 6 === 1) drawFormantsFrame(live.smoothVocal, 120, 4000, live.hasSig);
-        updateRtaFromBins(live.bins, live.sr, isPanelVisible('studioPanelRta') || tickNum % 5 === 2);
         updateChromaFromBins(live.bins, live.sr, isPanelVisible('studioPanelChroma') || tickNum % 5 === 3);
-        updateTimbreFromBins(live.bins, live.sr, isPanelVisible('studioPanelTimbre') || tickNum % 6 === 2);
         if (isPanelVisible('studioPanelStereo') || tickNum % 5 === 4) drawStereoscopeFrame(live.bufL, live.bufR);
         updateVuAndDynamics(live.bufL, live.bufR, srcName, tickNum);
         if (tickNum % 3 === 0 && live.domFreq > 55 && live.domFreq < 1800) updatePitchTunerHz(live.domFreq);
@@ -15481,12 +15001,8 @@ function updateAllExtraVisualizers(tickNum) {
       const effFreq = sw.freq * rateScale;
       const spec64 = buildSynthSpec64ForFreq(effFreq, [1.0, 0.22, 0.08]);
       drawSpectrogramColumn(spec64);
-      updateRtaFromSpec64(spec64, isPanelVisible('studioPanelRta') || tickNum % 5 === 2);
-      updateChromaFromFreq(effFreq, isPanelVisible('studioPanelChroma') || tickNum % 5 === 3);
-      updateTimbreFromSpec64(spec64, isPanelVisible('studioPanelTimbre') || tickNum % 6 === 2);
-      const v = buildVocalFromSpec64(spec64);
-      if (isPanelVisible('studioPanelFormant') || tickNum % 6 === 1) drawFormantsFrame(v.smoothVocal, 120, 4000, v.hasSig);
-      const monoArr = new Float32Array(64);
+        updateChromaFromFreq(effFreq, isPanelVisible('studioPanelChroma') || tickNum % 5 === 3);
+        const monoArr = new Float32Array(64);
       for (let i = 0; i < 64; i++) monoArr[i] = 0.65 * Math.sin(curT * 8 + i * 0.35);
       if (isPanelVisible('studioPanelStereo') || tickNum % 5 === 4) drawStereoscopeFrame(monoArr, monoArr, 1.0);
       const swWave = buildSynthWaveSamples(effFreq, [1.0, 0.22, 0.08], curT * 3.0, 256);
@@ -15502,11 +15018,7 @@ function updateAllExtraVisualizers(tickNum) {
       }
       if (sl.spec64) {
         drawSpectrogramColumn(sl.spec64);
-        updateRtaFromSpec64(sl.spec64, isPanelVisible('studioPanelRta') || tickNum % 5 === 2);
         updateChromaFromSpec64(sl.spec64, isPanelVisible('studioPanelChroma') || tickNum % 5 === 3);
-        updateTimbreFromSpec64(sl.spec64, isPanelVisible('studioPanelTimbre') || tickNum % 6 === 2);
-        const v = buildVocalFromSpec64(sl.spec64);
-        if (isPanelVisible('studioPanelFormant') || tickNum % 6 === 1) drawFormantsFrame(v.smoothVocal, 120, 4000, v.hasSig);
       }
       if (sl.stereoL && sl.stereoR) {
         if (isPanelVisible('studioPanelStereo') || tickNum % 5 === 4) drawStereoscopeFrame(sl.stereoL, sl.stereoR, sl.corr);
@@ -15537,10 +15049,7 @@ function updateAllExtraVisualizers(tickNum) {
         spec64[k] = Math.max(0, Math.min(255, Math.round(((db + 64) / 64) * 255)));
       }
       drawSpectrogramColumn(spec64);
-      updateRtaFromSpec64(spec64, isPanelVisible('studioPanelRta') || tickNum % 5 === 2);
-      updateChromaFromSpec64(spec64, isPanelVisible('studioPanelChroma') || tickNum % 5 === 3);
-      const v = buildVocalFromSpec64(spec64);
-      if (isPanelVisible('studioPanelFormant') || tickNum % 6 === 1) drawFormantsFrame(v.smoothVocal, 120, 4000, v.hasSig);
+        updateChromaFromSpec64(spec64, isPanelVisible('studioPanelChroma') || tickNum % 5 === 3);
       const estF = Math.max(110, Math.min(1200, peakBin * binHz * rateScale));
       const hWave = buildSynthWaveSamples(estF, [1.0, 0.35, 0.18], (tickNum || 0) * 0.18, 256);
       updateVuAndDynamics(hWave, hWave, srcName, tickNum);
@@ -15585,7 +15094,6 @@ function updateAllExtraVisualizers(tickNum) {
     decPill.textContent = srcName ? T('spec_pill_live', { src: srcName }) : T('spec_pill_idle');
     decPill.classList.toggle('mic-live', Boolean(srcName));
   }
-  if (isPanelVisible('studioPanelKeys') || tickNum % 6 === 5) drawKeysCanvas();
 }
 
 function drawExtraVisualizersIdle() {
@@ -15616,18 +15124,10 @@ function drawExtraVisualizersIdle() {
   if (timPill) { timPill.textContent = T('spec_pill_idle'); timPill.classList.remove('mic-live'); }
   if (decPill) { decPill.textContent = T('spec_pill_idle'); decPill.classList.remove('mic-live'); }
   drawStereoscopeFrame(null, null);
-  drawFormantsFrame(null, 120, 4000, false);
   drawDigAnIdle();
   drawVuMetersIdle();
-  drawRtaIdle();
   drawChromaIdle();
-  drawDynTimelineCanvas();
   drawTrackOverviewCanvas();
-  drawLufsCanvas();
-  drawMelodyCanvas();
-  drawTimbreIdle();
-  drawKeysCanvas();
-  drawDecayCanvas();
 }
 
 function refreshExtraVisualsLabels() {
@@ -15704,21 +15204,7 @@ function updateVuAndDynamics(bufL, bufR, srcName, tickNum) {
 
   updateDynamicsUI(drActive ? drSmoothedDb : null);
 
-  // Voed ook live de Dynamiek-Tijdlijn en Studio LUFS / True-Peak meter (lichtgewicht)
-  const rmsDb = combRms > 1e-5 ? (20 * Math.log10(combRms)) : -72;
-  const peakDb = combPeak > 1e-5 ? (20 * Math.log10(combPeak)) : -72;
-  const dtDraw = isPanelVisible('studioPanelDynTime') || ((tickNum || 0) % 6 === 0);
-  const lufsDraw = isPanelVisible('studioPanelLufs') || ((tickNum || 0) % 6 === 3);
-  if (typeof pushDynTimelineSample === 'function') {
-    pushDynTimelineSample(rmsDb, peakDb, drActive ? drSmoothedDb : 0, combPeak >= 0.985, dtDraw);
-  }
-  if (typeof updateLufsAndTruePeak === 'function') {
-    updateLufsAndTruePeak(bufL, bufR || bufL, combRms, combPeak, lufsDraw);
-  }
-  if (typeof pushDecaySample === 'function') {
-    const decDraw = isPanelVisible('studioPanelDecay') || ((tickNum || 0) % 6 === 4);
-    pushDecaySample(rmsDb, decDraw);
-  }
+
 }
 
 function drawVuMetersIdle() {
@@ -18798,20 +18284,12 @@ const SCREEN_REGISTRY = {
   studioPanelCym:     { bodyId: 'bodyCym',     slotId: 'studioSlotCym',     titleKey: 'hub_full_cym' },
   studioPanelDigAn:   { bodyId: 'bodyDigAn',   slotId: 'studioSlotDigAn',   homeId: 'digAnHomeSlot', titleKey: 'digan_title' },
   studioPanelSpec:    { bodyId: 'bodySpec',    slotId: 'studioSlotSpec',    titleKey: 'hub_full_spec' },
-  studioPanelRta:     { bodyId: 'bodyRta',     slotId: 'studioSlotRta',     titleKey: 'hub_full_rta' },
-  studioPanelDynTime: { bodyId: 'bodyDynTime', slotId: 'studioSlotDynTime', titleKey: 'hub_full_dyntime' },
   studioPanelChroma:  { bodyId: 'bodyChroma',  slotId: 'studioSlotChroma',  titleKey: 'hub_full_chroma' },
   studioPanelWave:    { bodyId: 'bodyWave',    slotId: 'studioSlotWave',    titleKey: 'hub_full_wave' },
-  studioPanelLufs:    { bodyId: 'bodyLufs',    slotId: 'studioSlotLufs',    titleKey: 'hub_full_lufs' },
   studioPanelStereo:  { bodyId: 'bodyStereo',  slotId: 'studioSlotStereo',  titleKey: 'hub_full_stereo' },
-  studioPanelSynth:   { bodyId: 'bodySynth',   slotId: 'studioSlotSynth',   titleKey: 'hub_full_synth' },
-  studioPanelHarm:    { bodyId: 'bodyHarm',    slotId: 'studioSlotHarm',    titleKey: 'hub_full_harm' },
-  studioPanelFormant: { bodyId: 'bodyFormant', slotId: 'studioSlotFormant', titleKey: 'hub_full_formant' },
   studioPanelPitch:   { bodyId: 'bodyPitch',   slotId: 'studioSlotPitch',   titleKey: 'hub_full_pitch' },
-  studioPanelMelody:  { bodyId: 'bodyMelody',  slotId: 'studioSlotMelody',  titleKey: 'hub_full_melody' },
-  studioPanelTimbre:  { bodyId: 'bodyTimbre',  slotId: 'studioSlotTimbre',  titleKey: 'hub_full_timbre' },
-  studioPanelKeys:    { bodyId: 'bodyKeys',    slotId: 'studioSlotKeys',    titleKey: 'hub_full_keys' },
-  studioPanelDecay:   { bodyId: 'bodyDecay',   slotId: 'studioSlotDecay',   titleKey: 'hub_full_decay' }
+  studioPanelHarm:    { bodyId: 'bodyHarm',    slotId: 'studioSlotHarm',    titleKey: 'hub_full_harm' },
+  studioPanelSynth:   { bodyId: 'bodySynth',   slotId: 'studioSlotSynth',   titleKey: 'hub_full_synth' }
 };
 
 function moveDigAnToStudio() {
@@ -18940,7 +18418,7 @@ function openStudioOverlay(focusPanelId) {
   syncStudioTopbar();
   if (typeof ensureCymaticsLoopRunning === 'function') ensureCymaticsLoopRunning();
   if (typeof drawCymaticsFrame === 'function') drawCymaticsFrame(true);
-  if (focusPanelId && ['studioPanelDigAn', 'studioPanelRta', 'studioPanelDynTime', 'studioPanelChroma', 'studioPanelWave', 'studioPanelLufs', 'studioPanelFormant', 'studioPanelHarm', 'studioPanelPitch', 'studioPanelSynth', 'studioPanelMelody', 'studioPanelTimbre', 'studioPanelKeys', 'studioPanelDecay'].includes(focusPanelId)) {
+  if (focusPanelId && ['studioPanelDigAn', 'studioPanelChroma', 'studioPanelWave', 'studioPanelHarm', 'studioPanelPitch', 'studioPanelSynth'].includes(focusPanelId)) {
     const target = document.getElementById(focusPanelId);
     if (target) {
       setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
@@ -19029,18 +18507,10 @@ function mirrorCanvasToMini(srcId, dstId) {
 const MINI_MIRROR_PAIRS = [
   ['cymaticsCanvas', 'miniCymCanvas'],
   ['spectrogramCanvas', 'miniSpecCanvas'],
-  ['rtaCanvas', 'miniRtaCanvas'],
-  ['dynTimeCanvas', 'miniDynTimeCanvas'],
   ['chromaCanvas', 'miniChromaCanvas'],
   ['trackWaveCanvas', 'miniWaveCanvas'],
-  ['lufsCanvas', 'miniLufsCanvas'],
   ['stereoCanvas', 'miniStereoCanvas'],
-  ['formantCanvas', 'miniFormantCanvas'],
-  ['harmonicsCanvas', 'miniHarmCanvas'],
-  ['melodyCanvas', 'miniMelodyCanvas'],
-  ['timbreCanvas', 'miniTimbreCanvas'],
-  ['keysCanvas', 'miniKeysCanvas'],
-  ['decayCanvas', 'miniDecayCanvas']
+  ['harmonicsCanvas', 'miniHarmCanvas']
 ];
 let miniMirrorCursor = 0;
 
