@@ -3136,7 +3136,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.92</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.93</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -4324,7 +4324,7 @@ const I18N = {
     btn_test_432: '432 Hz Bron<br><small>(Blijft 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Bron<br><small>(Wordt 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Analog Audio Lab v10.92 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.93 • 100% Offline',
     footer_collab: '✨ Met zorg ontstaan in samenwerking met <strong>Antigravity AI</strong>, gekoppeld aan andere slimme AI-applicaties.',
     badge_measure: '🔍 STILLE METING VOOR START...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 10-BANDS EQ • 🛡️ v10.8',
@@ -4875,7 +4875,7 @@ const I18N = {
     btn_test_432: '432 Hz Source<br><small>(Stays 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Source<br><small>(Tuned to 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Analog Audio Lab v10.92 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.93 • 100% Offline',
     footer_collab: '✨ Crafted in collaboration with <strong>Antigravity AI</strong>, connected with other smart AI applications.',
     badge_measure: '🔍 SILENT ANALYSIS BEFORE PLAY...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 10-BAND EQ • 🛡️ v10.8',
@@ -5420,7 +5420,7 @@ const I18N = {
     btn_test_432: '432 Hz Quelle<br><small>(Bleibt 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Quelle<br><small>(Wird 432 Hz)</small>',
     btn_stop: '⏹ Stopp',
-    footer: '432 Hz Analog Audio Lab v10.92 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.93 • 100% Offline',
     footer_collab: '✨ Entstanden in Zusammenarbeit mit <strong>Antigravity AI</strong>, verbunden mit weiteren intelligenten KI-Anwendungen.',
     badge_measure: '🔍 STILLE HINTERGRUND-MESSUNG...',
     badge_direct_eq: '✅ DIREKT 1:1 + 🎚️ 10-BAND EQ • 🛡️ v10.8',
@@ -5965,7 +5965,7 @@ const I18N = {
     btn_test_432: 'Source 432 Hz<br><small>(Reste 1:1 432 Hz)</small>',
     btn_test_440: 'Source 440 Hz<br><small>(Accordé à 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Analog Audio Lab v10.92 • 100% Hors-ligne',
+    footer: '432 Hz Analog Audio Lab v10.93 • 100% Hors-ligne',
     footer_collab: '✨ Créé en collaboration avec <strong>Antigravity AI</strong>, associé à d’autres applications d’IA intelligentes.',
     badge_measure: '🔍 ANALYSE SILENCIEUSE...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ EQ 10 BANDES • 🛡️ v10.8',
@@ -6510,7 +6510,7 @@ const I18N = {
     btn_test_432: 'Fuente 432 Hz<br><small>(Sigue 1:1 432 Hz)</small>',
     btn_test_440: 'Fuente 440 Hz<br><small>(Pasa a 432 Hz)</small>',
     btn_stop: '⏹ Parar',
-    footer: '432 Hz Analog Audio Lab v10.92 • 100% Sin Conexión',
+    footer: '432 Hz Analog Audio Lab v10.93 • 100% Sin Conexión',
     footer_collab: '✨ Creado en colaboración con <strong>Antigravity AI</strong>, conectado con otras aplicaciones inteligentes de IA.',
     badge_measure: '🔍 ANÁLISIS SILENCIOSO...',
     badge_direct_eq: '✅ DIRECTO 1:1 + 🎚️ EQ 10 BANDAS • 🛡️ v10.8',
@@ -15742,6 +15742,7 @@ let vuPeakHoldL = 0;
 let vuPeakHoldR = 0;
 let drSmoothedDb = 0;
 let drActive = false;
+const drWindowHistory = []; // Rollend 3-seconden studio-venster: { t, rmsSq, peak }
 
 function computeBufStats(arr) {
   if (!arr || !arr.length) return { rms: 0, peak: 0 };
@@ -15765,17 +15766,37 @@ function dbToVuNorm(db) {
 function updateVuAndDynamics(bufL, bufR, srcName, tickNum) {
   const sL = computeBufStats(bufL);
   const sR = computeBufStats(bufR || bufL);
-  const combRms = Math.max(1e-5, 0.5 * (sL.rms + sR.rms));
+  const combRms = Math.max(1e-5, Math.sqrt(0.5 * (sL.rms * sL.rms + sR.rms * sR.rms)));
   const combPeak = Math.max(sL.peak, sR.peak);
-  if (combRms > 0.004 && combPeak > combRms) {
-    const crestDb = Math.max(1, Math.min(24, 20 * Math.log10(combPeak / combRms)));
-    drSmoothedDb = drActive ? (drSmoothedDb * 0.90 + crestDb * 0.10) : crestDb;
+  const nowMs = performance.now();
+
+  // Verwijder samples ouder dan 3,0 seconden (echt studio Short-Term / DR-venster)
+  while (drWindowHistory.length > 0 && (nowMs - drWindowHistory[0].t) > 3000) {
+    drWindowHistory.shift();
+  }
+
+  if (combRms > 0.002 && combPeak > combRms) {
+    drWindowHistory.push({ t: nowMs, rmsSq: combRms * combRms, peak: combPeak });
+
+    // Bereken 3-seconden RMS en robuuste piek (95e percentiel zodat 1 losse tik niet overdrijft,
+    // maar echte muzikale aanslagen vs. rustig uitklinken wél eerlijk worden gemeten!)
+    let sumRmsSq = 0;
+    const peaks = new Array(drWindowHistory.length);
+    for (let i = 0; i < drWindowHistory.length; i++) {
+      sumRmsSq += drWindowHistory[i].rmsSq;
+      peaks[i] = drWindowHistory[i].peak;
+    }
+    const winRms = Math.max(1e-5, Math.sqrt(sumRmsSq / drWindowHistory.length));
+    peaks.sort((a, b) => a - b);
+    const pIdx = Math.min(peaks.length - 1, Math.floor((peaks.length - 1) * 0.95));
+    const winPeak = Math.max(winRms, peaks[pIdx]);
+
+    const crestDb = Math.max(1, Math.min(24, 20 * Math.log10(winPeak / winRms)));
+    drSmoothedDb = drActive ? (drSmoothedDb * 0.88 + crestDb * 0.12) : crestDb;
     drActive = true;
   }
 
   updateDynamicsUI(drActive ? drSmoothedDb : null);
-
-
 }
 
 function drawVuMetersIdle() {
@@ -15786,6 +15807,7 @@ function drawVuMetersIdle() {
   vuPeakHoldL = 0;
   vuPeakHoldR = 0;
   drActive = false;
+  drWindowHistory.length = 0;
   const pill = document.getElementById('vuStatusPill');
   if (pill) {
     pill.textContent = T('vu_pill_idle');
@@ -15807,9 +15829,9 @@ function updateDynamicsUI(drDb) {
     return;
   }
   valEl.textContent = `${drDb.toFixed(1)} dB`;
-  const pct = Math.max(6, Math.min(100, ((drDb - 3) / 14) * 100));
+  const pct = Math.max(6, Math.min(100, ((drDb - 3) / 15) * 100));
   barEl.style.width = `${pct.toFixed(1)}%`;
-  if (drDb >= 11.0) {
+  if (drDb >= 11.5) {
     valEl.style.color = '#6ee7b7';
     descEl.textContent = T('dr_state_high');
   } else if (drDb >= 7.0) {
