@@ -2697,20 +2697,87 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 6px;
-      flex: 0 0 108px;
-      width: 108px;
+      flex: 0 0 116px;
+      width: 116px;
     }
     .digan-side-group {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
+    }
+    .digan-side-sep {
+      height: 1px;
+      background: rgba(51, 65, 85, 0.75);
+      margin: 2px 0;
     }
     .digan-side-controls .spec-mini-btn {
       width: 100%;
-      padding: 6px 8px;
-      font-size: 0.72rem;
+      padding: 5px 7px;
+      font-size: 0.71rem;
       text-align: center;
       white-space: nowrap;
+    }
+    .digan-side-controls .spec-mini-btn.digan-mode-btn.active {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(251, 191, 36, 0.78);
+      color: #fde68a;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.18);
+    }
+    .digan-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 7px;
+    }
+    .digan-metric-box {
+      background: rgba(11, 18, 32, 0.92);
+      border: 1px solid rgba(51, 65, 85, 0.85);
+      border-radius: 9px;
+      padding: 6px 8px;
+      transition: border-color 0.2s;
+    }
+    .digan-metric-box.is-active {
+      border-color: rgba(251, 191, 36, 0.5);
+    }
+    .digan-metric-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 0.69rem;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+    .digan-metric-val {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #94a3b8;
+    }
+    .digan-metric-box.is-active .digan-metric-val {
+      color: #fde68a;
+    }
+    .digan-metric-track {
+      height: 5px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .digan-metric-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.14s ease-out;
+    }
+    .digan-metric-fill.peak { background: linear-gradient(90deg, #38bdf8, #fbbf24); }
+    .digan-metric-fill.harm { background: linear-gradient(90deg, #f59e0b, #fb7185); }
+    .digan-metric-fill.high { background: linear-gradient(90deg, #818cf8, #34d399); }
+    @media (max-width: 580px) {
+      .digan-metrics-grid {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+      .digan-side-sep { display: none; }
     }
     .digan-canvas-col {
       flex: 1 1 auto;
@@ -2730,8 +2797,8 @@
     .studio-panel #digAnCanvas {
       width: 100%;
       flex: 1;
-      min-height: 240px;
-      max-height: 44vh;
+      min-height: 270px;
+      max-height: 50vh;
     }
     @media (max-width: 520px) {
       .digan-body-row {
@@ -3069,7 +3136,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.91</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.92</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -3181,22 +3248,50 @@
           <div id="bodyDigAn">
             <div class="digan-body-row">
               <div class="digan-side-controls">
+                <div class="digan-side-group" id="digAnModeGroup">
+                  <button type="button" class="spec-mini-btn digan-mode-btn active" data-dmode="overlay" onclick="setDigAnMode('overlay')" data-t="digan_mode_overlay">🔀 Voor / Na</button>
+                  <button type="button" class="spec-mini-btn digan-mode-btn" data-dmode="dac" onclick="setDigAnMode('dac')" data-t="digan_mode_dac">✨ Samples→Analoog</button>
+                </div>
+                <div class="digan-side-sep"></div>
                 <div class="digan-side-group" id="digAnZoomGroup">
                   <button type="button" class="spec-mini-btn" data-dzoom="wide" onclick="setDigAnZoom('wide')" data-t="digan_zoom_wide">Overzicht</button>
                   <button type="button" class="spec-mini-btn active" data-dzoom="med" onclick="setDigAnZoom('med')" data-t="digan_zoom_med">Ingezoomd</button>
-                  <button type="button" class="spec-mini-btn" data-dzoom="micro" onclick="setDigAnZoom('micro')" data-t="digan_zoom_micro">Micro-trapjes</button>
+                  <button type="button" class="spec-mini-btn" data-dzoom="micro" onclick="setDigAnZoom('micro')" data-t="digan_zoom_micro">Micro-samples</button>
                 </div>
                 <button type="button" id="digAnPauseBtn" class="spec-mini-btn" onclick="toggleDigAnPause()" data-t="spec_btn_pause">⏸ Pauze</button>
               </div>
               <div class="digan-canvas-col">
-                <canvas id="digAnCanvas" width="760" height="320"></canvas>
+                <canvas id="digAnCanvas" width="760" height="380"></canvas>
+              </div>
+            </div>
+            <div class="digan-metrics-grid" id="digAnMetricsGrid">
+              <div class="digan-metric-box" id="digAnMetPeakBox">
+                <div class="digan-metric-head">
+                  <span data-t="digan_met_peak">🟡 Piek-afronding</span>
+                  <span id="digAnMetPeakVal" class="digan-metric-val">1:1</span>
+                </div>
+                <div class="digan-metric-track"><div id="digAnMetPeakBar" class="digan-metric-fill peak"></div></div>
+              </div>
+              <div class="digan-metric-box" id="digAnMetHarmBox">
+                <div class="digan-metric-head">
+                  <span data-t="digan_met_harm">🔥 Warme boventonen</span>
+                  <span id="digAnMetHarmVal" class="digan-metric-val">0%</span>
+                </div>
+                <div class="digan-metric-track"><div id="digAnMetHarmBar" class="digan-metric-fill harm"></div></div>
+              </div>
+              <div class="digan-metric-box" id="digAnMetHighBox">
+                <div class="digan-metric-head">
+                  <span data-t="digan_met_high">🌙 Hoog-verzachting</span>
+                  <span id="digAnMetHighVal" class="digan-metric-val">0,0 dB</span>
+                </div>
+                <div class="digan-metric-track"><div id="digAnMetHighBar" class="digan-metric-fill high"></div></div>
               </div>
             </div>
             <div class="digan-legend-bar" style="margin-top:5px;">
-              <span class="digan-legend-item"><span class="digan-swatch-dig"></span><span data-t="digan_leg_top">Boven: Ingangssignaal (visueel als digitale PCM-trapjes)</span></span>
-              <span class="digan-legend-item"><span class="digan-swatch-an"></span><span data-t="digan_leg_bot">Onder: Uitgangssignaal (vloeiende analoge curve)</span></span>
+              <span class="digan-legend-item"><span class="digan-swatch-an"></span><span id="digAnLegTopTxt" data-t="digan_leg_top">Boven: Ruw (blauw) vs. Analoge Klankmotor (goud) over elkaar</span></span>
+              <span class="digan-legend-item"><span class="digan-swatch-dig"></span><span id="digAnLegBotTxt" data-t="digan_leg_bot">Onder: Alleen losse digitale blauwe puntjes (contrast)</span></span>
             </div>
-            <div class="digan-honest-note" data-t="digan_honest_note">ℹ️ De browser blijft digitaal tot de fysieke geluidschip (DAC) van je apparaat. Met de Analoge Klankmotor hieronder zie én hoor je het echte verschil tussen ruwe invoer en verwarmde uitvoer.</div>
+            <div class="digan-honest-note" id="digAnHonestNote" data-t="digan_honest_note">ℹ️ Onder zie je de losse digitale blauwe puntjes (tussen de puntjes zit geen geluid); boven zie je de vloeiende klankgolf én het echte verschil zodra je Buizen, Studio-band of het NOS Hoog-filter aanzet (uit = 1:1 identiek).</div>
           </div>
         </div>
         <div class="dr-meter-box" style="margin-top:7px;padding:6px 9px;">
@@ -3461,22 +3556,9 @@
             </div>
           </div>
 
-          <div class="hub-tile" id="hubTile_studioPanelWave">
-            <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_wave">4. 🎞 Totaal-Golfvorm van de hele track</span>
-            </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelWave', 1)">
-              <canvas id="miniWaveCanvas" width="220" height="92"></canvas>
-            </div>
-            <div class="hub-tile-actions">
-              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelWave" onclick="toggleInlineScreen('studioPanelWave', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
-              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelWave')" title="Groot scherm">⛶</button>
-            </div>
-          </div>
-
           <div class="hub-tile" id="hubTile_studioPanelStereo">
             <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_stereo">5. 📡 Stereoscoop / Fasescoop</span>
+              <span class="hub-tile-title" data-t="hub_full_stereo">4. 📡 Stereoscoop / Fasescoop</span>
             </div>
             <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelStereo', 1)">
               <canvas id="miniStereoCanvas" width="200" height="92"></canvas>
@@ -3489,7 +3571,7 @@
 
           <div class="hub-tile" id="hubTile_studioPanelPitch">
             <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_pitch">6. 🎤 Zang- &amp; Toonhoogtemeter (432 / 440 Hz)</span>
+              <span class="hub-tile-title" data-t="hub_full_pitch">5. 🎤 Zang- &amp; Toonhoogtemeter (432 / 440 Hz)</span>
             </div>
             <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelPitch', 1)">
               <div class="hub-mini-pitch">
@@ -3505,7 +3587,7 @@
 
           <div class="hub-tile" id="hubTile_studioPanelHarm">
             <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_harm">7. 🎼 Boventonen-Schermpje &amp; Zuivere WAV-Recorder</span>
+              <span class="hub-tile-title" data-t="hub_full_harm">6. 🎼 Boventonen-Schermpje &amp; Zuivere WAV-Recorder</span>
             </div>
             <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelHarm', 1)">
               <canvas id="miniHarmCanvas" width="220" height="92"></canvas>
@@ -3518,7 +3600,7 @@
 
           <div class="hub-tile" id="hubTile_studioPanelSynth">
             <div class="hub-tile-head">
-              <span class="hub-tile-title" data-t="hub_full_synth">8. 🎹 Interactieve Boventoon-Synthesizer (f1–8f)</span>
+              <span class="hub-tile-title" data-t="hub_full_synth">7. 🎹 Interactieve Boventoon-Synthesizer (f1–8f)</span>
             </div>
             <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelSynth', 1)">
               <div class="hub-mini-synth">
@@ -3532,6 +3614,19 @@
             <div class="hub-tile-actions">
               <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelSynth" onclick="toggleInlineScreen('studioPanelSynth', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
               <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelSynth')" title="Groot scherm">⛶</button>
+            </div>
+          </div>
+
+          <div class="hub-tile" id="hubTile_studioPanelWave">
+            <div class="hub-tile-head">
+              <span class="hub-tile-title" data-t="hub_full_wave">8. 🎞 Totaal-Golfvorm van de hele track (met afspeellijn)</span>
+            </div>
+            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelWave', 1)">
+              <canvas id="miniWaveCanvas" width="220" height="92"></canvas>
+            </div>
+            <div class="hub-tile-actions">
+              <button type="button" class="hub-tile-btn" data-expand-btn="studioPanelWave" onclick="toggleInlineScreen('studioPanelWave', 1)" data-t="hub_btn_expand">▾ Uitklappen</button>
+              <button type="button" class="hub-tile-btn fs-only" onclick="openSingleScreenFullscreen('studioPanelWave')" title="Groot scherm">⛶</button>
             </div>
           </div>
         </div>
@@ -3935,26 +4030,6 @@
       </section>
     </div>
 
-    <!-- SECTIE 1D: Totaal-Golfvorm van de hele track (volle breedte) -->
-    <section class="studio-panel" id="studioPanelWave" style="margin-top:12px;">
-      <div class="studio-panel-head">
-        <span class="studio-panel-title" data-t="wave_title">🎞 Totaal-Golfvorm van de hele track (met afspeellijn)</span>
-        <div class="studio-panel-head-right">
-          <span id="trackWavePill" class="harm-status-pill" data-t="wave_idle">Geen track</span>
-          <button type="button" class="studio-fs-btn" data-solo-for="studioPanelWave" onclick="toggleSoloPanel('studioPanelWave')" title="Groot scherm">⛶</button>
-        </div>
-      </div>
-      <div class="studio-panel-body" id="studioSlotWave">
-        <div id="bodyWave">
-          <canvas id="trackWaveCanvas" width="760" height="200"></canvas>
-          <div class="spec-toolbar">
-            <span id="trackWaveHint" style="font-size:0.74rem;color:#94a3b8;" data-t="wave_hint">Klik ergens op de golfvorm om direct naar dat moment te spoelen.</span>
-            <span id="trackWaveStats" style="font-size:0.75rem;color:#6ee7b7;font-weight:700;font-variant-numeric:tabular-nums;">—</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- SECTIE 2: Boventonen & WAV-Recorder + Interactieve Boventoon-Synthesizer -->
     <div class="studio-new-grid" style="margin-top:12px;">
       <section class="studio-panel" id="studioPanelHarm">
@@ -4117,6 +4192,26 @@
       </div>
     </section>
     </div>
+
+    <!-- SECTIE 3: Totaal-Golfvorm van de hele track (volle breedte, onderaan) -->
+    <section class="studio-panel" id="studioPanelWave" style="margin-top:12px;">
+      <div class="studio-panel-head">
+        <span class="studio-panel-title" data-t="wave_title">🎞 Totaal-Golfvorm van de hele track (met afspeellijn)</span>
+        <div class="studio-panel-head-right">
+          <span id="trackWavePill" class="harm-status-pill" data-t="wave_idle">Geen track</span>
+          <button type="button" class="studio-fs-btn" data-solo-for="studioPanelWave" onclick="toggleSoloPanel('studioPanelWave')" title="Groot scherm">⛶</button>
+        </div>
+      </div>
+      <div class="studio-panel-body" id="studioSlotWave">
+        <div id="bodyWave">
+          <canvas id="trackWaveCanvas" width="760" height="200"></canvas>
+          <div class="spec-toolbar">
+            <span id="trackWaveHint" style="font-size:0.74rem;color:#94a3b8;" data-t="wave_hint">Klik ergens op de golfvorm om direct naar dat moment te spoelen.</span>
+            <span id="trackWaveStats" style="font-size:0.75rem;color:#6ee7b7;font-weight:700;font-variant-numeric:tabular-nums;">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -4229,7 +4324,7 @@ const I18N = {
     btn_test_432: '432 Hz Bron<br><small>(Blijft 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Bron<br><small>(Wordt 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Analog Audio Lab v10.91 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.92 • 100% Offline',
     footer_collab: '✨ Met zorg ontstaan in samenwerking met <strong>Antigravity AI</strong>, gekoppeld aan andere slimme AI-applicaties.',
     badge_measure: '🔍 STILLE METING VOOR START...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 10-BANDS EQ • 🛡️ v10.8',
@@ -4382,21 +4477,33 @@ const I18N = {
     digan_title: '🌊 Digitaal vs. Analoog (Golfvorm)',
     digan_pill_idle: 'Klaar',
     digan_pill_live: '✨ Live • {src}',
-    digan_top_lbl: 'INGANG • Digitaal (PCM-trapjes)',
+    digan_mode_overlay: '🔀 Voor / Na',
+    digan_mode_dac: '✨ Samples→Analoog',
+    digan_top_lbl: 'VOOR / NA OVER ELKAAR • Ruw (blauw) vs. Analoog (goud)',
+    digan_dac_lbl: 'DAC-RECONSTRUCTIE • {sr} kHz losse samples → vloeiende analoge golf',
     digan_bot_lbl: 'UITGANG • Vloeiende golf (Analoog-stijl)',
-    digan_divider: '↓ Visuele weergave — vloeiende golf (tot fysieke DAC) ↓',
-    digan_divider_active: '↓ Analoge Klankmotor actief ({summary} • 4× OS) ↓',
-    digan_divider_eq: '↓ Live klankketen actief (10-Bands EQ • 4× OS) ↓',
+    digan_divider: '1:1 Identiek — zet de Analoge Klankmotor hieronder aan voor live verschil',
+    digan_divider_active: '🔥 Analoge Klankmotor actief ({summary} • 4× OS)',
+    digan_divider_eq: '🎚️ Live klankketen actief (10-Bands EQ)',
     digan_zoom_wide: 'Overzicht',
     digan_zoom_med: 'Ingezoomd',
-    digan_zoom_micro: 'Micro-trapjes',
+    digan_zoom_micro: 'Micro-samples',
     digan_clip_warn: '⚠ Harde piek (clip)',
-    digan_smooth_ok: '✨ Vloeiende weergave',
+    digan_smooth_ok: '1:1 Transparant (identiek)',
     digan_real_ok: '✨ Live voor/na-meting',
-    digan_idle_hint: 'Voorbeeldgolf — speel muziek of start microfoon/synthesizer',
-    digan_leg_top: 'Boven: Ingangssignaal (visueel als digitale PCM-trapjes)',
-    digan_leg_bot: 'Onder: Uitgangssignaal (vloeiende analoge curve)',
-    digan_honest_note: 'ℹ️ De browser blijft digitaal tot de fysieke geluidschip (DAC) van je apparaat. Met de Analoge Klankmotor hieronder zie én hoor je het echte verschil tussen ruwe invoer en verwarmde uitvoer.',
+    digan_dac_ok: '✨ {n} echte samples • Sinc-reconstructie',
+    digan_idle_hint: 'Voorbeeldgolf — draai aan de Analoge Klankmotor of speel muziek',
+    digan_leg_top: 'Boven: Ruw (blauw) vs. Analoge Klankmotor (goud) over elkaar',
+    digan_leg_bot: 'Onder: Alleen losse digitale blauwe puntjes (contrast)',
+    digan_leg_dac_top: 'Boven (goud): Vloeiend gevulde analoge klankgolf',
+    digan_leg_dac_bot: 'Onder (blauw): Alleen losse digitale puntjes (lege ruimte ertussen)',
+    digan_dots_lbl: 'DIGITAAL • Alleen losse blauwe puntjes (geen geluid tussen de puntjes)',
+    digan_dots_hint: 'Lege ruimte ertussen — contrast met de vloeiende golf boven',
+    digan_met_peak: '🟡 Piek-afronding',
+    digan_met_harm: '🔥 Warme boventonen',
+    digan_met_high: '🌙 Hoog-verzachting',
+    digan_honest_note: 'ℹ️ Onder zie je de losse digitale blauwe puntjes (tussen de puntjes zit geen geluid); boven zie je de vloeiende klankgolf én het echte verschil zodra je Buizen, Studio-band of het NOS Hoog-filter aanzet (uit = 1:1 identiek).',
+    digan_honest_dac: 'ℹ️ Onder zie je alleen de losse digitale blauwe puntjes: in een digitaal bestand zit tussen de puntjes geen geluid. Boven zie je hoe de DAC de ruimtes ertussen volledig vloeiend opvult tot doorlopende analoge klank.',
     an_title: '🔥 Analoge Klankmotor (Warmte • Filter • Crossfeed)',
     an_badge_off: 'Uit (1:1)',
     an_badge_bypass: '⏸ Bypass (Vergelijk)',
@@ -4457,9 +4564,9 @@ const I18N = {
     hub_full_rta: '3. 📊 Live Frequentiespectrum (31-Bands RTA-Analyzer)',
     hub_full_dyntime: '4. 📉 Luidheid- & Dynamiek-Tijdlijn (30–60 sec verloop)',
     hub_full_chroma: '3. 🧭 Harmonie- & Notenwiel (12-Tonen Cirkel / Chromagram)',
-    hub_full_wave: '4. 🎞 Totaal-Golfvorm van de hele track (met afspeellijn)',
+    hub_full_wave: '8. 🎞 Totaal-Golfvorm van de hele track (met afspeellijn)',
     hub_full_lufs: '7. 📏 Studio Luidheids- & True-Peak-Meter (LUFS)',
-    hub_full_stereo: '5. 📡 Stereoscoop / Fasescoop',
+    hub_full_stereo: '4. 📡 Stereoscoop / Fasescoop',
     rta_title: '📊 Live Frequentiespectrum (31-Bands RTA-Analyzer)',
     rta_peak_hold: 'Piek-streepjes',
     rta_ref_line: 'Balanslijn',
@@ -4480,10 +4587,10 @@ const I18N = {
     lufs_state_loud: '⚠ Erg luid / clipping-risico',
     lufs_state_good: '✨ Gezond studio-niveau',
     lufs_state_calm: '🍃 Rustig & open',
-    hub_full_synth: '8. 🎹 Interactieve Boventoon-Synthesizer (f1–8f)',
-    hub_full_harm: '7. 🎼 Boventonen-Schermpje & Zuivere WAV-Recorder',
+    hub_full_synth: '7. 🎹 Interactieve Boventoon-Synthesizer (f1–8f)',
+    hub_full_harm: '6. 🎼 Boventonen-Schermpje & Zuivere WAV-Recorder',
     hub_full_formant: '3. 🗣️ Zang-formanten F1–F3',
-    hub_full_pitch: '6. 🎤 Zang- & Toonhoogtemeter (432 / 440 Hz)',
+    hub_full_pitch: '5. 🎤 Zang- & Toonhoogtemeter (432 / 440 Hz)',
     hub_full_keys: '5. 🎹 Interactief 432 Hz Toetsenbord (Boventonen)',
     hub_full_decay: '6. 🛎️ Resonantie- & Uitsterf-Monitor (Zwevingen)',
     hub_full_melody: '7. 📈 Zang-Melodielijn & Vibrato-Monitor',
@@ -4768,7 +4875,7 @@ const I18N = {
     btn_test_432: '432 Hz Source<br><small>(Stays 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Source<br><small>(Tuned to 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Analog Audio Lab v10.91 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.92 • 100% Offline',
     footer_collab: '✨ Crafted in collaboration with <strong>Antigravity AI</strong>, connected with other smart AI applications.',
     badge_measure: '🔍 SILENT ANALYSIS BEFORE PLAY...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 10-BAND EQ • 🛡️ v10.8',
@@ -4921,21 +5028,33 @@ const I18N = {
     digan_title: '🌊 Digital vs. Analog (Waveform)',
     digan_pill_idle: 'Ready',
     digan_pill_live: '✨ Live • {src}',
-    digan_top_lbl: 'INPUT • Digital (PCM Steps)',
+    digan_mode_overlay: '🔀 Before / After',
+    digan_mode_dac: '✨ Samples→Analog',
+    digan_top_lbl: 'BEFORE / AFTER OVERLAY • Raw (blue) vs. Analog (gold)',
+    digan_dac_lbl: 'DAC RECONSTRUCTION • {sr} kHz discrete samples → smooth analog wave',
     digan_bot_lbl: 'OUTPUT • Smooth Wave (Analog-Style)',
-    digan_divider: '↓ Visual illustration — smooth wave (until hardware DAC) ↓',
-    digan_divider_active: '↓ Analog Sound Engine active ({summary} • 4× OS) ↓',
-    digan_divider_eq: '↓ Live audio chain active (10-Band EQ • 4× OS) ↓',
+    digan_divider: '1:1 Identical — enable the Analog Sound Engine below to see real shaping',
+    digan_divider_active: '🔥 Analog Sound Engine active ({summary} • 4× OS)',
+    digan_divider_eq: '🎚️ Live audio chain active (10-Band EQ)',
     digan_zoom_wide: 'Overview',
     digan_zoom_med: 'Zoomed',
-    digan_zoom_micro: 'Micro Steps',
+    digan_zoom_micro: 'Micro Samples',
     digan_clip_warn: '⚠ Hard peak (clip)',
-    digan_smooth_ok: '✨ Smooth display',
+    digan_smooth_ok: '1:1 Transparent (identical)',
     digan_real_ok: '✨ Live before/after',
-    digan_idle_hint: 'Preview wave — play music or start mic/synthesizer',
-    digan_leg_top: 'Top: Input signal (visualized as digital PCM steps)',
-    digan_leg_bot: 'Bottom: Output signal (smooth analog-style curve)',
-    digan_honest_note: 'ℹ️ Browser audio stays digital until your device\'s physical DAC chip. With the Analog Sound Engine below, you both see and hear the real difference between raw input and warmed output.',
+    digan_dac_ok: '✨ {n} real samples • Sinc reconstruction',
+    digan_idle_hint: 'Preview wave — adjust the Analog Sound Engine or play music',
+    digan_leg_top: 'Top: Raw (blue) vs. Analog Engine (gold) overlaid',
+    digan_leg_bot: 'Bottom: Discrete blue digital dots only (contrast)',
+    digan_leg_dac_top: 'Top (gold): Smoothly filled continuous analog sound wave',
+    digan_leg_dac_bot: 'Bottom (blue): Discrete digital dots only (empty space between)',
+    digan_dots_lbl: 'DIGITAL • Discrete blue dots only (no sound between the dots)',
+    digan_dots_hint: 'Empty space between — contrast with the smooth wave above',
+    digan_met_peak: '🟡 Peak Softening',
+    digan_met_harm: '🔥 Warm Harmonics',
+    digan_met_high: '🌙 High Softening',
+    digan_honest_note: 'ℹ️ Below are the discrete digital blue dots (no sound stored between dots); above is the smooth wave plus the live before/after difference when Tube, Tape, or NOS High Filter is active (off = 1:1 identical).',
+    digan_honest_dac: 'ℹ️ Below you see only the discrete digital blue dots: in a digital file there is no sound between the dots. Above you see how the DAC smoothly fills every gap into one continuous analog sound wave.',
     an_title: '🔥 Analog Sound Engine (Warmth • Filter • Crossfeed)',
     an_badge_off: 'Off (1:1)',
     an_badge_bypass: '⏸ Bypass (Compare)',
@@ -4996,9 +5115,9 @@ const I18N = {
     hub_full_rta: '3. 📊 Live Frequency Spectrum (31-Band RTA)',
     hub_full_dyntime: '4. 📉 Loudness & Dynamics Timeline (30–60s)',
     hub_full_chroma: '3. 🧭 Harmony & Note Wheel (12-Tone Chromagram)',
-    hub_full_wave: '4. 🎞 Full Track Waveform Overview (with playhead)',
+    hub_full_wave: '8. 🎞 Full Track Waveform Overview (with playhead)',
     hub_full_lufs: '7. 📏 Studio Loudness & True-Peak Meter (LUFS)',
-    hub_full_stereo: '5. 📡 Stereoscope / Phase Scope',
+    hub_full_stereo: '4. 📡 Stereoscope / Phase Scope',
     rta_title: '📊 Live Frequency Spectrum (31-Band RTA)',
     rta_peak_hold: 'Peak Hold',
     rta_ref_line: 'Balance Curve',
@@ -5019,10 +5138,10 @@ const I18N = {
     lufs_state_loud: '⚠ Very loud / clipping risk',
     lufs_state_good: '✨ Healthy studio level',
     lufs_state_calm: '🍃 Calm & open',
-    hub_full_synth: '8. 🎹 Interactive Harmonic Synthesizer (f1–8f)',
-    hub_full_harm: '7. 🎼 Harmonics Analyzer & Pure WAV Recorder',
+    hub_full_synth: '7. 🎹 Interactive Harmonic Synthesizer (f1–8f)',
+    hub_full_harm: '6. 🎼 Harmonics Analyzer & Pure WAV Recorder',
     hub_full_formant: '3. 🗣️ Vocal Formants F1–F3',
-    hub_full_pitch: '6. 🎤 Vocal & Pitch Tuner (432 / 440 Hz)',
+    hub_full_pitch: '5. 🎤 Vocal & Pitch Tuner (432 / 440 Hz)',
     hub_full_keys: '5. 🎹 Interactive 432 Hz Keyboard (Harmonics)',
     hub_full_decay: '6. 🛎️ Resonance & Decay Monitor (Beating)',
     hub_full_melody: '7. 📈 Vocal Pitch Contour & Vibrato Monitor',
@@ -5301,7 +5420,7 @@ const I18N = {
     btn_test_432: '432 Hz Quelle<br><small>(Bleibt 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Quelle<br><small>(Wird 432 Hz)</small>',
     btn_stop: '⏹ Stopp',
-    footer: '432 Hz Analog Audio Lab v10.91 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.92 • 100% Offline',
     footer_collab: '✨ Entstanden in Zusammenarbeit mit <strong>Antigravity AI</strong>, verbunden mit weiteren intelligenten KI-Anwendungen.',
     badge_measure: '🔍 STILLE HINTERGRUND-MESSUNG...',
     badge_direct_eq: '✅ DIREKT 1:1 + 🎚️ 10-BAND EQ • 🛡️ v10.8',
@@ -5454,21 +5573,33 @@ const I18N = {
     digan_title: '🌊 Digital vs. Analog (Wellenform)',
     digan_pill_idle: 'Bereit',
     digan_pill_live: '✨ Live • {src}',
-    digan_top_lbl: 'EINGANG • Digital (PCM-Treppen)',
+    digan_mode_overlay: '🔀 Vorher / Nachher',
+    digan_mode_dac: '✨ Samples→Analog',
+    digan_top_lbl: 'VORHER / NACHHER ÜBEREINANDER • Roh (blau) vs. Analog (gold)',
+    digan_dac_lbl: 'DAC-REKONSTRUKTION • {sr} kHz Einzelsamples → fließende Analogwelle',
     digan_bot_lbl: 'AUSGANG • Fließende Welle (Analog-Stil)',
-    digan_divider: '↓ Visuelle Darstellung — fließende Welle (bis Hardware-DAC) ↓',
-    digan_divider_active: '↓ Analog-Klang-Engine aktiv ({summary} • 4× OS) ↓',
-    digan_divider_eq: '↓ Live-Audiokette aktiv (10-Band-EQ • 4× OS) ↓',
+    digan_divider: '1:1 Identisch — aktiviere die Analog-Klang-Engine für den echten Unterschied',
+    digan_divider_active: '🔥 Analog-Klang-Engine aktiv ({summary} • 4× OS)',
+    digan_divider_eq: '🎚️ Live-Audiokette aktiv (10-Band-EQ)',
     digan_zoom_wide: 'Übersicht',
     digan_zoom_med: 'Gezoomt',
-    digan_zoom_micro: 'Mikro-Stufen',
+    digan_zoom_micro: 'Mikro-Samples',
     digan_clip_warn: '⚠ Harte Spitze (Clip)',
-    digan_smooth_ok: '✨ Fließende Ansicht',
+    digan_smooth_ok: '1:1 Transparent (identisch)',
     digan_real_ok: '✨ Live Vorher/Nachher',
-    digan_idle_hint: 'Beispielwelle — Musik abspielen oder Mikrofon/Synth starten',
-    digan_leg_top: 'Oben: Eingangssignal (visuell als digitale PCM-Treppen)',
-    digan_leg_bot: 'Unten: Ausgangssignal (fließende analoge Kurve)',
-    digan_honest_note: 'ℹ️ Browser-Audio bleibt bis zum physischen DAC-Chip deines Geräts digital. Mit der Analog-Klang-Engine darunter siehst und hörst du den echten Unterschied zwischen rohem Eingang und gewärmtem Ausgang.',
+    digan_dac_ok: '✨ {n} echte Samples • Sinc-Rekonstruktion',
+    digan_idle_hint: 'Beispielwelle — Analog-Engine verstellen oder Musik abspielen',
+    digan_leg_top: 'Oben: Roh (blau) vs. Analog-Engine (gold) übereinander',
+    digan_leg_bot: 'Unten: Nur lose blaue Digital-Punkte (Kontrast)',
+    digan_leg_dac_top: 'Oben (gold): Fließend gefüllte analoge Klangwelle',
+    digan_leg_dac_bot: 'Unten (blau): Nur lose Digital-Punkte (leerer Raum dazwischen)',
+    digan_dots_lbl: 'DIGITAL • Nur lose blaue Punkte (kein Klang zwischen den Punkten)',
+    digan_dots_hint: 'Leerer Raum dazwischen — Kontrast zur fließenden Welle oben',
+    digan_met_peak: '🟡 Spitzen-Rundung',
+    digan_met_harm: '🔥 Warme Obertöne',
+    digan_met_high: '🌙 Höhen-Sanftheit',
+    digan_honest_note: 'ℹ️ Unten siehst du die losen digitalen blauen Punkte (dazwischen ist kein Klang); oben die fließende Welle und den echten Unterschied bei Röhre, Band oder NOS-Filter (aus = 1:1 identisch).',
+    digan_honest_dac: 'ℹ️ Unten siehst du nur die losen blauen Digital-Punkte: In einer Digitaldatei gibt es zwischen den Punkten keinen Klang. Oben füllt der DAC die Zwischenräume nahtlos zu durchgehendem analogem Klang.',
     an_title: '🔥 Analog-Klang-Engine (Wärme • Filter • Crossfeed)',
     an_badge_off: 'Aus (1:1)',
     an_badge_bypass: '⏸ Bypass (Vergleich)',
@@ -5529,9 +5660,9 @@ const I18N = {
     hub_full_rta: '3. 📊 Live-Frequenzspektrum (31-Band RTA)',
     hub_full_dyntime: '4. 📉 Lautheits- & Dynamik-Zeitverlauf (30–60s)',
     hub_full_chroma: '3. 🧭 Harmonie- & Notenrad (12-Ton Chromagramm)',
-    hub_full_wave: '4. 🎞 Gesamt-Wellenform des Titels (mit Abspiellinie)',
+    hub_full_wave: '8. 🎞 Gesamt-Wellenform des Titels (mit Abspiellinie)',
     hub_full_lufs: '7. 📏 Studio-Lautheits- & True-Peak-Meter (LUFS)',
-    hub_full_stereo: '5. 📡 Stereoskop / Phasenskop',
+    hub_full_stereo: '4. 📡 Stereoskop / Phasenskop',
     rta_title: '📊 Live-Frequenzspektrum (31-Band RTA)',
     rta_peak_hold: 'Peak-Hold',
     rta_ref_line: 'Balancelinie',
@@ -5552,10 +5683,10 @@ const I18N = {
     lufs_state_loud: '⚠ Sehr laut / Clipping-Risiko',
     lufs_state_good: '✨ Gesundes Studio-Niveau',
     lufs_state_calm: '🍃 Ruhig & offen',
-    hub_full_synth: '8. 🎹 Interaktiver Oberton-Synthesizer (f1–8f)',
-    hub_full_harm: '7. 🎼 Oberton-Anzeige & Reiner WAV-Recorder',
+    hub_full_synth: '7. 🎹 Interaktiver Oberton-Synthesizer (f1–8f)',
+    hub_full_harm: '6. 🎼 Oberton-Anzeige & Reiner WAV-Recorder',
     hub_full_formant: '3. 🗣️ Gesangsformanten F1–F3',
-    hub_full_pitch: '6. 🎤 Gesangs- & Stimmgerät (432 / 440 Hz)',
+    hub_full_pitch: '5. 🎤 Gesangs- & Stimmgerät (432 / 440 Hz)',
     hub_full_keys: '5. 🎹 Interaktive 432 Hz Klaviatur (Obertöne)',
     hub_full_decay: '6. 🛎️ Resonanz- & Auskling-Monitor (Schwebung)',
     hub_full_melody: '7. 📈 Gesangs-Melodielinie & Vibrato-Monitor',
@@ -5834,7 +5965,7 @@ const I18N = {
     btn_test_432: 'Source 432 Hz<br><small>(Reste 1:1 432 Hz)</small>',
     btn_test_440: 'Source 440 Hz<br><small>(Accordé à 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Analog Audio Lab v10.91 • 100% Hors-ligne',
+    footer: '432 Hz Analog Audio Lab v10.92 • 100% Hors-ligne',
     footer_collab: '✨ Créé en collaboration avec <strong>Antigravity AI</strong>, associé à d’autres applications d’IA intelligentes.',
     badge_measure: '🔍 ANALYSE SILENCIEUSE...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ EQ 10 BANDES • 🛡️ v10.8',
@@ -5987,21 +6118,33 @@ const I18N = {
     digan_title: '🌊 Numérique vs. Analogique (Onde)',
     digan_pill_idle: 'Prêt',
     digan_pill_live: '✨ Direct • {src}',
-    digan_top_lbl: 'ENTRÉE • Numérique (Marches PCM)',
+    digan_mode_overlay: '🔀 Avant / Après',
+    digan_mode_dac: '✨ Samples→Analog.',
+    digan_top_lbl: 'SUPERPOSITION AVANT / APRÈS • Brut (bleu) vs. Analogique (or)',
+    digan_dac_lbl: 'RECONSTRUCTION DAC • {sr} kHz échantillons → onde analogique fluide',
     digan_bot_lbl: 'SORTIE • Onde fluide (Style analogique)',
-    digan_divider: '↓ Illustration visuelle — onde fluide (jusqu\'au DAC matériel) ↓',
-    digan_divider_active: '↓ Moteur Analogique actif ({summary} • 4× OS) ↓',
-    digan_divider_eq: '↓ Chaîne audio active (EQ 10 bandes • 4× OS) ↓',
+    digan_divider: '1:1 Identique — activez le Moteur Analogique ci-dessous pour voir l\'effet réel',
+    digan_divider_active: '🔥 Moteur Analogique actif ({summary} • 4× OS)',
+    digan_divider_eq: '🎚️ Chaîne audio active (EQ 10 bandes)',
     digan_zoom_wide: 'Vue large',
     digan_zoom_med: 'Zoomé',
-    digan_zoom_micro: 'Micro-marches',
+    digan_zoom_micro: 'Micro-samples',
     digan_clip_warn: '⚠ Pic dur (écrêtage)',
-    digan_smooth_ok: '✨ Vue fluide',
+    digan_smooth_ok: '1:1 Transparent (identique)',
     digan_real_ok: '✨ Avant/après réel',
-    digan_idle_hint: 'Onde d\'aperçu — lancez une piste ou le micro/synthé',
-    digan_leg_top: 'Haut : Signal d\'entrée (illustré en marches PCM)',
-    digan_leg_bot: 'Bas : Signal de sortie (courbe fluide de style analogique)',
-    digan_honest_note: 'ℹ️ L\'audio du navigateur reste numérique jusqu\'à la puce DAC physique de votre appareil. Avec le Moteur Analogique ci-dessous, vous voyez et entendez la vraie différence entre l\'entrée brute et la sortie réchauffée.',
+    digan_dac_ok: '✨ {n} vrais échantillons • Reconstruction Sinc',
+    digan_idle_hint: 'Onde d\'aperçu — réglez le Moteur Analogique ou lancez une piste',
+    digan_leg_top: 'Haut : Brut (bleu) vs. Moteur Analogique (or) superposés',
+    digan_leg_bot: 'Bas : Points numériques bleus isolés (contraste)',
+    digan_leg_dac_top: 'Haut (or) : Onde sonore analogique remplie avec fluidité',
+    digan_leg_dac_bot: 'Bas (bleu) : Points numériques isolés (espace vide entre eux)',
+    digan_dots_lbl: 'NUMÉRIQUE • Points bleus isolés (aucun son entre les points)',
+    digan_dots_hint: 'Espace vide entre eux — contraste avec l\'onde fluide au-dessus',
+    digan_met_peak: '🟡 Arrondi des pics',
+    digan_met_harm: '🔥 Harmoniques chaudes',
+    digan_met_high: '🌙 Douceur aigus',
+    digan_honest_note: 'ℹ️ En bas : les points numériques bleus isolés (aucun son entre eux) ; en haut : l\'onde fluide et la vraie différence avec Lampes, Bande ou Filtre NOS (éteint = 1:1 identique).',
+    digan_honest_dac: 'ℹ️ En bas, vous voyez uniquement les points numériques bleus : dans le fichier, il n\'y a rien entre eux. En haut, le DAC remplit tout l\'espace avec fluidité en un son analogique continu.',
     an_title: '🔥 Moteur Sonore Analogique (Chaleur • Filtre • Crossfeed)',
     an_badge_off: 'Désactivé (1:1)',
     an_badge_bypass: '⏸ Bypass (Comparer)',
@@ -6062,9 +6205,9 @@ const I18N = {
     hub_full_rta: '3. 📊 Spectre de Fréquences Live (RTA 31 bandes)',
     hub_full_dyntime: '4. 📉 Courbe Volume & Dynamique (30–60s)',
     hub_full_chroma: '3. 🧭 Roue des Notes & Harmonie (12 Tons)',
-    hub_full_wave: '4. 🎞 Forme d’onde complète de la piste',
+    hub_full_wave: '8. 🎞 Forme d’onde complète de la piste',
     hub_full_lufs: '7. 📏 Mesure Studio Loudness & True-Peak (LUFS)',
-    hub_full_stereo: '5. 📡 Stéréoscope / Phase',
+    hub_full_stereo: '4. 📡 Stéréoscope / Phase',
     rta_title: '📊 Spectre de Fréquences Live (RTA 31 bandes)',
     rta_peak_hold: 'Crêtes',
     rta_ref_line: 'Courbe cible',
@@ -6085,10 +6228,10 @@ const I18N = {
     lufs_state_loud: '⚠ Très fort / risque d’écrêtage',
     lufs_state_good: '✨ Niveau studio sain',
     lufs_state_calm: '🍃 Calme & ouvert',
-    hub_full_synth: '8. 🎹 Synthétiseur d’Harmoniques Interactif (f1–8f)',
-    hub_full_harm: '7. 🎼 Écran Harmoniques & Enregistreur WAV Pur',
+    hub_full_synth: '7. 🎹 Synthétiseur d’Harmoniques Interactif (f1–8f)',
+    hub_full_harm: '6. 🎼 Écran Harmoniques & Enregistreur WAV Pur',
     hub_full_formant: '3. 🗣️ Formants Vocaux F1–F3',
-    hub_full_pitch: '6. 🎤 Accordeur Vocal & Hauteur (432 / 440 Hz)',
+    hub_full_pitch: '5. 🎤 Accordeur Vocal & Hauteur (432 / 440 Hz)',
     hub_full_keys: '5. 🎹 Clavier Interactif 432 Hz (Harmoniques)',
     hub_full_decay: '6. 🛎️ Moniteur de Résonance & Déclin (Battements)',
     hub_full_melody: '7. 📈 Courbe Mélodique & Vibrato Vocal',
@@ -6367,7 +6510,7 @@ const I18N = {
     btn_test_432: 'Fuente 432 Hz<br><small>(Sigue 1:1 432 Hz)</small>',
     btn_test_440: 'Fuente 440 Hz<br><small>(Pasa a 432 Hz)</small>',
     btn_stop: '⏹ Parar',
-    footer: '432 Hz Analog Audio Lab v10.91 • 100% Sin Conexión',
+    footer: '432 Hz Analog Audio Lab v10.92 • 100% Sin Conexión',
     footer_collab: '✨ Creado en colaboración con <strong>Antigravity AI</strong>, conectado con otras aplicaciones inteligentes de IA.',
     badge_measure: '🔍 ANÁLISIS SILENCIOSO...',
     badge_direct_eq: '✅ DIRECTO 1:1 + 🎚️ EQ 10 BANDAS • 🛡️ v10.8',
@@ -6520,21 +6663,33 @@ const I18N = {
     digan_title: '🌊 Digital vs. Analógico (Onda)',
     digan_pill_idle: 'Listo',
     digan_pill_live: '✨ Vivo • {src}',
-    digan_top_lbl: 'ENTRADA • Digital (Escalones PCM)',
+    digan_mode_overlay: '🔀 Antes / Después',
+    digan_mode_dac: '✨ Muestras→Análogo',
+    digan_top_lbl: 'SUPERPOSICIÓN ANTES / DESPUÉS • Crudo (azul) vs. Analógico (oro)',
+    digan_dac_lbl: 'RECONSTRUCCIÓN DAC • {sr} kHz muestras → onda analógica fluida',
     digan_bot_lbl: 'SALIDA • Onda fluida (Estilo analógico)',
-    digan_divider: '↓ Ilustración visual — onda fluida (hasta el DAC físico) ↓',
-    digan_divider_active: '↓ Motor Analógico activo ({summary} • 4× OS) ↓',
-    digan_divider_eq: '↓ Cadena de audio activa (EQ 10 bandas • 4× OS) ↓',
+    digan_divider: '1:1 Idéntico — activa el Motor Analógico abajo para ver el cambio real',
+    digan_divider_active: '🔥 Motor Analógico activo ({summary} • 4× OS)',
+    digan_divider_eq: '🎚️ Cadena de audio activa (EQ 10 bandas)',
     digan_zoom_wide: 'General',
     digan_zoom_med: 'Zoom',
-    digan_zoom_micro: 'Micro-pasos',
+    digan_zoom_micro: 'Micro-muestras',
     digan_clip_warn: '⚠ Pico duro (clip)',
-    digan_smooth_ok: '✨ Vista fluida',
+    digan_smooth_ok: '1:1 Transparente (idéntico)',
     digan_real_ok: '✨ Antes/después real',
-    digan_idle_hint: 'Onda de muestra — reproduce música o activa micro/synth',
-    digan_leg_top: 'Arriba: Señal de entrada (ilustrada en escalones PCM)',
-    digan_leg_bot: 'Bajo: Señal de salida (curva fluida de estilo analógico)',
-    digan_honest_note: 'ℹ️ El audio del navegador permanece digital hasta el chip DAC físico de tu dispositivo. Con el Motor Analógico de abajo ves y escuchas la diferencia real entre la entrada cruda y la salida cálida.',
+    digan_dac_ok: '✨ {n} muestras reales • Reconstrucción Sinc',
+    digan_idle_hint: 'Onda de muestra — ajusta el Motor Analógico o reproduce música',
+    digan_leg_top: 'Arriba: Crudo (azul) vs. Motor Analógico (oro) superpuestos',
+    digan_leg_bot: 'Abajo: Solo puntos digitales azules sueltos (contraste)',
+    digan_leg_dac_top: 'Arriba (oro): Onda analógica continua y fluida',
+    digan_leg_dac_bot: 'Abajo (azul): Solo puntos digitales sueltos (espacio vacío entre ellos)',
+    digan_dots_lbl: 'DIGITAL • Solo puntos azules sueltos (sin sonido entre puntos)',
+    digan_dots_hint: 'Espacio vacío entre ellos — contraste con la onda fluida arriba',
+    digan_met_peak: '🟡 Suavizado picos',
+    digan_met_harm: '🔥 Armónicos cálidos',
+    digan_met_high: '🌙 Suavidad agudos',
+    digan_honest_note: 'ℹ️ Abajo ves los puntos digitales azules sueltos (no hay sonido entre ellos); arriba ves la onda fluida y la diferencia real al activar Válvulas, Cinta o Filtro NOS (apagado = 1:1 idéntico).',
+    digan_honest_dac: 'ℹ️ Abajo ves solo los puntos digitales azules sueltos: en el archivo no hay sonido entre ellos. Arriba ves cómo el DAC rellena suavemente cada espacio en una onda analógica continua.',
     an_title: '🔥 Motor de Sonido Analógico (Calidez • Filtro • Crossfeed)',
     an_badge_off: 'Desactivado (1:1)',
     an_badge_bypass: '⏸ Bypass (Comparar)',
@@ -6595,9 +6750,9 @@ const I18N = {
     hub_full_rta: '3. 📊 Espectro de Frecuencias (RTA 31 bandas)',
     hub_full_dyntime: '4. 📉 Línea Temporal de Volumen y Dinámica (30–60s)',
     hub_full_chroma: '3. 🧭 Rueda Armónica y de Notas (12 Tonos)',
-    hub_full_wave: '4. 🎞 Onda Completa de la Pista (con cursor)',
+    hub_full_wave: '8. 🎞 Onda Completa de la Pista (con cursor)',
     hub_full_lufs: '7. 📏 Medidor Studio Loudness y True-Peak (LUFS)',
-    hub_full_stereo: '5. 📡 Estereoscopio / Fase',
+    hub_full_stereo: '4. 📡 Estereoscopio / Fase',
     rta_title: '📊 Espectro de Frecuencias (RTA 31 bandas)',
     rta_peak_hold: 'Picos',
     rta_ref_line: 'Curva guía',
@@ -6618,10 +6773,10 @@ const I18N = {
     lufs_state_loud: '⚠ Muy fuerte / riesgo de recorte',
     lufs_state_good: '✨ Nivel de estudio saludable',
     lufs_state_calm: '🍃 Tranquilo y abierto',
-    hub_full_synth: '8. 🎹 Sintetizador Interactivo de Armónicos (f1–8f)',
-    hub_full_harm: '7. 🎼 Visor de Armónicos y Grabadora WAV Pura',
+    hub_full_synth: '7. 🎹 Sintetizador Interactivo de Armónicos (f1–8f)',
+    hub_full_harm: '6. 🎼 Visor de Armónicos y Grabadora WAV Pura',
     hub_full_formant: '3. 🗣️ Formantes Vocales F1–F3',
-    hub_full_pitch: '6. 🎤 Afinador Vocal y de Tono (432 / 440 Hz)',
+    hub_full_pitch: '5. 🎤 Afinador Vocal y de Tono (432 / 440 Hz)',
     hub_full_keys: '5. 🎹 Teclado Interactivo 432 Hz (Armónicos)',
     hub_full_decay: '6. 🛎️ Monitor de Resonancia y Caída (Batidos)',
     hub_full_melody: '7. 📈 Línea Melódica Vocal y Vibrato',
@@ -7438,6 +7593,7 @@ function syncAnalogEngineState() {
   saveAnalogSettings();
   updateAnalogEngineUI();
   updateUI(null, null, false);
+  if (typeof refreshDigAnAfterEngineChange === 'function') refreshDigAnAfterEngineChange();
 }
 
 function setAnalogEnabled(enabled) {
@@ -14155,35 +14311,307 @@ function buildSynthSpec64ForFreq(freqHz, harmWeights) {
 }
 
 // =========================================================================
-// 4B. DIGITAAL (TRAPJES BOVEN) VS. ANALOOG (VLOEIENDE GOLF ONDER) SCHERM
+// 4B. DIGITAAL VS. ANALOOG — VOOR/NA OVERLAY + DAC SINC-RECONSTRUCTIE + METERS
 // =========================================================================
+let digAnMode = 'overlay'; // 'overlay' (Voor/Na over elkaar) | 'dac' (Samples -> Analoog)
 let digAnZoom = 'med';
 let digAnPaused = false;
 let lastDigAnRaw = null;
 let lastDigAnAna = null;
 let lastDigAnIdle = true;
 let lastDigAnSrc = '';
+let lastDigAnClip = false;
+let lastDigAnRealCompare = false;
+let lastDigAnSr = 48000;
+
+let digAnLockedLag = null;
+let digAnFrameCounter = 0;
+let digAnSmoothRmsRatio = 1.0;
+let digAnMetPeakSmooth = 0;
+let digAnMetHarmSmooth = 0;
+let digAnMetHighSmooth = 0;
+let digAnFullRawBuf = null;
+let digAnFullAnaBuf = null;
+let digAnFftRawBuf = null;
+let digAnFftAnaBuf = null;
+
+function updateDigAnModeTexts() {
+  const topEl = document.getElementById('digAnLegTopTxt');
+  const botEl = document.getElementById('digAnLegBotTxt');
+  const noteEl = document.getElementById('digAnHonestNote');
+  if (digAnMode === 'dac') {
+    if (topEl) topEl.textContent = T('digan_leg_dac_top');
+    if (botEl) botEl.textContent = T('digan_leg_dac_bot');
+    if (noteEl) noteEl.textContent = T('digan_honest_dac');
+  } else {
+    if (topEl) topEl.textContent = T('digan_leg_top');
+    if (botEl) botEl.textContent = T('digan_leg_bot');
+    if (noteEl) noteEl.textContent = T('digan_honest_note');
+  }
+  document.querySelectorAll('#digAnModeGroup [data-dmode]').forEach((b) => {
+    b.classList.toggle('active', b.getAttribute('data-dmode') === digAnMode);
+  });
+}
+
+function setDigAnMode(mode) {
+  if (mode !== 'overlay' && mode !== 'dac') return;
+  digAnMode = mode;
+  digAnSmoothRaw = null;
+  digAnSmoothAna = null;
+  updateDigAnModeTexts();
+  const wasPaused = digAnPaused;
+  digAnPaused = false;
+  if (lastDigAnIdle || !lastDigAnRaw) {
+    drawDigAnIdle();
+  } else {
+    drawDigAnFrame(lastDigAnRaw, lastDigAnAna, false, lastDigAnSrc, lastDigAnClip, lastDigAnRealCompare, lastDigAnSr);
+  }
+  digAnPaused = wasPaused;
+}
 
 function setDigAnZoom(mode) {
   if (!['wide', 'med', 'micro'].includes(mode)) return;
   digAnZoom = mode;
+  digAnSmoothRaw = null;
+  digAnSmoothAna = null;
   document.querySelectorAll('#digAnZoomGroup [data-dzoom]').forEach((b) => {
     b.classList.toggle('active', b.getAttribute('data-dzoom') === mode);
   });
   const wasPaused = digAnPaused;
   digAnPaused = false;
-  if (lastDigAnRaw) {
-    drawDigAnFrame(lastDigAnRaw, lastDigAnAna, lastDigAnIdle, lastDigAnSrc);
-  } else {
+  if (lastDigAnIdle || !lastDigAnRaw) {
     drawDigAnIdle();
+  } else {
+    drawDigAnFrame(lastDigAnRaw, lastDigAnAna, false, lastDigAnSrc, lastDigAnClip, lastDigAnRealCompare, lastDigAnSr);
   }
   digAnPaused = wasPaused;
+}
+
+function refreshDigAnAfterEngineChange() {
+  digAnLockedLag = null;
+  const isAudioActive = Boolean((player && !player.paused && !player.ended) || micStream || testOsc || window.synthRunning);
+  if (!isAudioActive) {
+    const wasPaused = digAnPaused;
+    digAnPaused = false;
+    drawDigAnIdle();
+    digAnPaused = wasPaused;
+  }
 }
 
 function toggleDigAnPause() {
   digAnPaused = !digAnPaused;
   const btn = document.getElementById('digAnPauseBtn');
   if (btn) btn.textContent = digAnPaused ? T('spec_btn_resume') : T('spec_btn_pause');
+}
+
+function sincAt(arr, pos, radius) {
+  const n = arr.length;
+  if (!n) return 0;
+  const r = radius || 6;
+  const c = Math.floor(pos);
+  const frac = pos - c;
+  if (Math.abs(frac) < 1e-5) {
+    return arr[Math.max(0, Math.min(n - 1, c))];
+  }
+  let sum = 0;
+  let wSum = 0;
+  for (let m = -r + 1; m <= r; m++) {
+    const idx = Math.max(0, Math.min(n - 1, c + m));
+    const x = pos - (c + m);
+    const px = Math.PI * x;
+    const sinc = Math.abs(x) < 1e-6 ? 1.0 : Math.sin(px) / px;
+    const win = 0.5 * (1 + Math.cos((Math.PI * x) / r));
+    const w = sinc * win;
+    sum += arr[idx] * w;
+    wSum += w;
+  }
+  return wSum > 1e-6 ? (sum / wSum) : arr[Math.max(0, Math.min(n - 1, c))];
+}
+
+function readAnalyserRecentTail(analyser, isRaw, maxLen) {
+  if (!analyser) return null;
+  const fullN = analyser.fftSize || 2048;
+  let fullBuf = isRaw ? digAnFullRawBuf : digAnFullAnaBuf;
+  if (!fullBuf || fullBuf.length !== fullN) {
+    fullBuf = new Float32Array(fullN);
+    if (isRaw) digAnFullRawBuf = fullBuf;
+    else digAnFullAnaBuf = fullBuf;
+  }
+  analyser.getFloatTimeDomainData(fullBuf);
+  const take = Math.min(maxLen || 1536, fullN);
+  return fullBuf.subarray(fullN - take);
+}
+
+function measureLiveHighSofteningDb(rawAnalyser, anaAnalyser, sr) {
+  if (!rawAnalyser || !anaAnalyser || !sr) return null;
+  const nR = rawAnalyser.frequencyBinCount;
+  const nA = anaAnalyser.frequencyBinCount;
+  if (!digAnFftRawBuf || digAnFftRawBuf.length !== nR) digAnFftRawBuf = new Float32Array(nR);
+  if (!digAnFftAnaBuf || digAnFftAnaBuf.length !== nA) digAnFftAnaBuf = new Float32Array(nA);
+  rawAnalyser.getFloatFrequencyData(digAnFftRawBuf);
+  anaAnalyser.getFloatFrequencyData(digAnFftAnaBuf);
+
+  const avgBand = (arr, f0, f1) => {
+    const binHz = (sr * 0.5) / arr.length;
+    const b0 = Math.max(1, Math.floor(f0 / binHz));
+    const b1 = Math.min(arr.length - 1, Math.ceil(f1 / binHz));
+    let s = 0, c = 0;
+    for (let b = b0; b <= b1; b++) {
+      const v = arr[b];
+      if (isFinite(v) && v > -120) { s += v; c++; }
+    }
+    return c > 0 ? (s / c) : -100;
+  };
+
+  const rawMid = avgBand(digAnFftRawBuf, 500, 2600);
+  const rawHi = avgBand(digAnFftRawBuf, 9500, Math.min(18000, sr * 0.45));
+  const anaMid = avgBand(digAnFftAnaBuf, 500, 2600);
+  const anaHi = avgBand(digAnFftAnaBuf, 9500, Math.min(18000, sr * 0.45));
+  if (rawMid < -76 || rawHi < -82) return null;
+  const drop = (rawHi - rawMid) - (anaHi - anaMid);
+  return Math.max(0, Math.min(9.0, drop));
+}
+
+function buildAnalogPreviewPair(count) {
+  const n = count || 256;
+  const raw = new Float32Array(n);
+  const ana = new Float32Array(n);
+  const sr = 48000;
+  const f = 432;
+  const engineOn = isAnalogEngineAudible();
+  const useRoll = Boolean(engineOn && analogRollOff);
+  const useWarmth = Boolean(engineOn && analogWarmthMode !== 'off' && analogWarmthAmt > 0);
+  const curve = useWarmth ? buildAnalogWarmthCurve(analogWarmthMode, analogWarmthAmt, 2049) : null;
+  const hiScale = useRoll ? 0.34 : 1.0;
+
+  for (let i = 0; i < n; i++) {
+    const ph = (2 * Math.PI * f * i) / sr;
+    const body = 0.68 * Math.sin(ph) + 0.22 * Math.sin(ph * 2 + 0.35) + 0.14 * Math.sin(ph * 3 + 0.7);
+    // Fijn hoog-digitaal randje (~12,5 kHz) zodat het NOS Hoog-filter ook in de voorbeeldgolf eerlijk zichtbaar is
+    const shimmer = 0.085 * Math.sin((2 * Math.PI * 12400 * i) / sr);
+    const rv = Math.max(-0.98, Math.min(0.98, body + shimmer));
+    raw[i] = rv;
+
+    let av = body + shimmer * hiScale;
+    if (curve) {
+      const idxF = ((Math.max(-1, Math.min(1, av)) + 1) * 0.5) * (curve.length - 1);
+      const i0 = Math.floor(idxF);
+      const i1 = Math.min(curve.length - 1, i0 + 1);
+      const t = idxF - i0;
+      av = curve[i0] * (1 - t) + curve[i1] * t;
+    }
+    ana[i] = Math.max(-0.98, Math.min(0.98, av));
+  }
+  return { raw, ana, realCompare: engineOn };
+}
+
+function updateDigAnMetrics(peakDb, harmPct, highDb, isActive) {
+  const peakBox = document.getElementById('digAnMetPeakBox');
+  const harmBox = document.getElementById('digAnMetHarmBox');
+  const highBox = document.getElementById('digAnMetHighBox');
+  const peakVal = document.getElementById('digAnMetPeakVal');
+  const harmVal = document.getElementById('digAnMetHarmVal');
+  const highVal = document.getElementById('digAnMetHighVal');
+  const peakBar = document.getElementById('digAnMetPeakBar');
+  const harmBar = document.getElementById('digAnMetHarmBar');
+  const highBar = document.getElementById('digAnMetHighBar');
+
+  const p = isActive ? Math.max(0, peakDb || 0) : 0;
+  const h = isActive ? Math.max(0, harmPct || 0) : 0;
+  const hi = isActive ? Math.max(0, highDb || 0) : 0;
+
+  if (peakBox) peakBox.classList.toggle('is-active', p >= 0.06);
+  if (harmBox) harmBox.classList.toggle('is-active', h >= 0.15);
+  if (highBox) highBox.classList.toggle('is-active', hi >= 0.15);
+
+  if (peakVal) peakVal.textContent = p >= 0.06 ? `+${p.toFixed(1).replace('.', ',')} dB` : '1:1';
+  if (harmVal) {
+    if (h >= 0.15) {
+      const tag = isAnalogEngineAudible()
+        ? (analogWarmthMode === 'tube' ? ' (2e)' : (analogWarmthMode === 'tape' ? ' (3e)' : ''))
+        : '';
+      harmVal.textContent = `${h.toFixed(1).replace('.', ',')}%${tag}`;
+    } else {
+      harmVal.textContent = '0%';
+    }
+  }
+  if (highVal) highVal.textContent = hi >= 0.15 ? `-${hi.toFixed(1).replace('.', ',')} dB` : '0,0 dB';
+
+  if (peakBar) peakBar.style.width = `${Math.min(100, (p / 3.6) * 100).toFixed(1)}%`;
+  if (harmBar) harmBar.style.width = `${Math.min(100, (h / 22.0) * 100).toFixed(1)}%`;
+  if (highBar) highBar.style.width = `${Math.min(100, (hi / 6.5) * 100).toFixed(1)}%`;
+}
+
+function findBestSignalLag(raw, ana, rawStart, corrLen) {
+  const n = Math.min(raw.length, ana.length);
+  const len = Math.min(corrLen || 160, n - rawStart - 8);
+  if (len < 24) return { lag: 0, corr: 0 };
+
+  let eRaw = 0;
+  for (let i = 0; i < len; i++) {
+    const v = raw[rawStart + i];
+    eRaw += v * v;
+  }
+  if (eRaw < 1e-6) return { lag: digAnLockedLag || 0, corr: 0 };
+
+  const minLag = Math.max(-140, -rawStart + 2);
+  const maxLag = Math.min(460, n - rawStart - len - 2);
+  if (maxLag <= minLag) return { lag: 0, corr: 0 };
+
+  const evalLag = (d) => {
+    const s = rawStart + d;
+    let dot = 0, eAna = 0;
+    for (let i = 0; i < len; i += 2) {
+      const r = raw[rawStart + i];
+      const a = ana[s + i];
+      dot += r * a;
+      eAna += a * a;
+    }
+    return eAna > 1e-7 ? (dot / Math.sqrt((eRaw * 0.5) * eAna)) : -1;
+  };
+
+  let bestD = 0;
+  let bestC = -2;
+  const doFull = (digAnLockedLag === null) || (digAnFrameCounter % 15 === 0);
+  if (doFull) {
+    for (let d = minLag; d <= maxLag; d += 4) {
+      const c = evalLag(d);
+      if (c > bestC) { bestC = c; bestD = d; }
+    }
+  } else {
+    const center = Math.round(digAnLockedLag);
+    const lo = Math.max(minLag, center - 16);
+    const hi = Math.min(maxLag, center + 16);
+    for (let d = lo; d <= hi; d += 2) {
+      const c = evalLag(d);
+      if (c > bestC) { bestC = c; bestD = d; }
+    }
+  }
+
+  // Fijn-afstemming op 1 sample + parabolische sub-sample verfijning
+  const fLo = Math.max(minLag, bestD - 4);
+  const fHi = Math.min(maxLag, bestD + 4);
+  for (let d = fLo; d <= fHi; d++) {
+    const c = evalLag(d);
+    if (c > bestC) { bestC = c; bestD = d; }
+  }
+  let exactLag = bestD;
+  if (bestD > minLag && bestD < maxLag) {
+    const cP = evalLag(bestD - 1);
+    const cN = evalLag(bestD + 1);
+    const den = cP - 2 * bestC + cN;
+    if (Math.abs(den) > 1e-6) {
+      exactLag = bestD + Math.max(-0.5, Math.min(0.5, 0.5 * (cP - cN) / den));
+    }
+  }
+  if (bestC > 0.65) {
+    if (digAnLockedLag === null || Math.abs(exactLag - digAnLockedLag) > 6) {
+      digAnLockedLag = exactLag;
+    } else {
+      digAnLockedLag = digAnLockedLag * 0.8 + exactLag * 0.2;
+    }
+  }
+  return { lag: exactLag, corr: bestC };
 }
 
 function buildSynthWaveSamples(freqHz, weights, phaseOffset, count) {
@@ -14441,83 +14869,94 @@ function maybeFallbackLiveRawMeter(binsDb, sr, rateScale) {
   }
 }
 
+let digAnLiveHighDropDb = null;
+
 function updateDigAnFastFrame(tsMs) {
   if (digAnPaused) return;
   const daPill = document.getElementById('digAnPill');
   const daMainPill = document.getElementById('digAnMainPill');
   let srcName = '';
+  digAnFrameCounter++;
 
   if (micAnalyser && micStream) {
     srcName = liveInputKind === 'pc'
       ? T('live_pc_short')
       : (liveInputKind === 'tab' ? T('live_tab_short') : T('src_mic'));
-    const len = Math.min(1024, micAnalyser.fftSize);
-    if (digAnTmpAna.length !== len) digAnTmpAna = new Float32Array(len);
-    micAnalyser.getFloatTimeDomainData(digAnTmpAna);
+    const sr = micActualSampleRate || (micAudioCtx ? micAudioCtx.sampleRate : 48000);
+    const anaTail = readAnalyserRecentTail(micAnalyser, false, 1536);
     if (liveInputKind === 'tab' && tabAudioPassThrough && window.tabRawAnalyser && (isAnalogEngineAudible() || eqEnabled)) {
-      const rLen = Math.min(1024, window.tabRawAnalyser.fftSize);
-      if (digAnTmpRaw.length !== rLen) digAnTmpRaw = new Float32Array(rLen);
-      window.tabRawAnalyser.getFloatTimeDomainData(digAnTmpRaw);
+      const rawTail = readAnalyserRecentTail(window.tabRawAnalyser, true, 1536);
       let rawClipPeak = 0;
-      for (let i = 0; i < rLen; i++) {
-        const av = Math.abs(digAnTmpRaw[i]);
+      for (let i = 0; i < rawTail.length; i++) {
+        const av = Math.abs(rawTail[i]);
         if (av > rawClipPeak) rawClipPeak = av;
       }
-      drawDigAnFrame(digAnTmpRaw, digAnTmpAna, false, srcName, rawClipPeak >= 0.96, true);
+      if (digAnFrameCounter % 4 === 0) {
+        const measuredHi = measureLiveHighSofteningDb(window.tabRawAnalyser, micAnalyser, sr);
+        if (measuredHi !== null) digAnLiveHighDropDb = measuredHi;
+      }
+      drawDigAnFrame(rawTail, anaTail, false, srcName, rawClipPeak >= 0.96, true, sr);
     } else {
-      drawDigAnFrame(digAnTmpAna, digAnTmpAna, false, srcName, false, false);
+      digAnLiveHighDropDb = null;
+      drawDigAnFrame(anaTail, anaTail, false, srcName, false, false, sr);
     }
   } else if (window.synthRunning && window.synthAnalyser && window.synthAudioCtx) {
     srcName = T('src_synth');
-    const len = Math.min(1024, window.synthAnalyser.fftSize);
-    if (digAnTmpRaw.length !== len) digAnTmpRaw = new Float32Array(len);
-    window.synthAnalyser.getFloatTimeDomainData(digAnTmpRaw);
-    drawDigAnFrame(digAnTmpRaw, digAnTmpRaw, false, srcName, false, false);
+    const sr = window.synthAudioCtx.sampleRate || 48000;
+    const rawTail = readAnalyserRecentTail(window.synthAnalyser, true, 1024);
+    digAnLiveHighDropDb = null;
+    drawDigAnFrame(rawTail, rawTail, false, srcName, false, false, sr);
   } else if (testOsc && testOsc._baseFreq) {
     srcName = T('src_test');
     const f = activeRoute === 'convert' ? testOsc._baseFreq * activeRatio : testOsc._baseFreq;
     const testWave = buildSynthWaveSamples(f, [1.0], (tsMs || 0) * 0.006, 256);
-    drawDigAnFrame(testWave, testWave, false, srcName, false, false);
+    digAnLiveHighDropDb = null;
+    drawDigAnFrame(testWave, testWave, false, srcName, false, false, 48000);
   } else if (player && !player.paused && !player.ended) {
     srcName = T('src_track');
     const tr = currentTrackIndex >= 0 ? playlist[currentTrackIndex] : null;
     const rateScale = activeRoute === 'convert' ? activeRatio : 1.0;
 
     if (window.eqCymAnalyser && eqAudioCtx) {
-      const len = Math.min(1024, window.eqCymAnalyser.fftSize);
-      if (digAnTmpAna.length !== len) digAnTmpAna = new Float32Array(len);
-      window.eqCymAnalyser.getFloatTimeDomainData(digAnTmpAna);
+      const sr = eqAudioCtx.sampleRate || 48000;
+      const anaTail = readAnalyserRecentTail(window.eqCymAnalyser, false, 1536);
+      let rawTail = null;
       let rawClipPeak = 0;
-      let hasRaw = false;
       if (window.eqRawAnalyser) {
-        const rLen = Math.min(1024, window.eqRawAnalyser.fftSize);
-        if (digAnTmpRaw.length !== rLen) digAnTmpRaw = new Float32Array(rLen);
-        window.eqRawAnalyser.getFloatTimeDomainData(digAnTmpRaw);
-        hasRaw = true;
-        for (let i = 0; i < rLen; i++) {
-          const av = Math.abs(digAnTmpRaw[i]);
+        rawTail = readAnalyserRecentTail(window.eqRawAnalyser, true, 1536);
+        for (let i = 0; i < rawTail.length; i++) {
+          const av = Math.abs(rawTail[i]);
           if (av > rawClipPeak) rawClipPeak = av;
         }
       }
-      // Bij actieve Analoge Klankmotor of EQ vergelijken we ECHT de ruwe invoer (boven) met de verwerkte uitvoer (onder)!
-      const realCompare = Boolean(hasRaw && (isAnalogEngineAudible() || eqEnabled));
-      drawDigAnFrame(realCompare ? digAnTmpRaw : digAnTmpAna, digAnTmpAna, false, srcName, rawClipPeak >= 0.96, realCompare);
+      // Bij actieve Analoge Klankmotor of EQ vergelijken we ECHT de ruwe invoer met de verwerkte uitvoer!
+      const realCompare = Boolean(rawTail && (isAnalogEngineAudible() || eqEnabled));
+      if (realCompare && digAnFrameCounter % 4 === 0) {
+        const measuredHi = measureLiveHighSofteningDb(window.eqRawAnalyser, window.eqCymAnalyser, sr);
+        if (measuredHi !== null) digAnLiveHighDropDb = measuredHi;
+      } else if (!realCompare) {
+        digAnLiveHighDropDb = null;
+      }
+      drawDigAnFrame(realCompare ? rawTail : anaTail, anaTail, false, srcName, rawClipPeak >= 0.96, realCompare, sr);
     } else if (tr && tr._livePcm && tr._livePcm.L) {
       const curT = (isFinite(player.currentTime) ? player.currentTime : 0) * (usingPatchedWavSrc ? usingPatchedWavRatio : 1.0);
       if (readLivePcmSamplesAt(tr, curT)) {
-        drawDigAnFrame(livePcmMono, livePcmMono, false, srcName);
+        digAnLiveHighDropDb = null;
+        drawDigAnFrame(livePcmMono, livePcmMono, false, srcName, false, false, tr._livePcm.sr || 48000);
       }
     } else if (tr && tr.demoId === 'chladniSweep') {
       const curT = (isFinite(player.currentTime) ? player.currentTime : 0) * (usingPatchedWavSrc ? usingPatchedWavRatio : 1.0);
       const sw = chladniSweepStateAt(curT);
       const effFreq = sw.freq * rateScale;
       const swWave = buildSynthWaveSamples(effFreq, [1.0, 0.22, 0.08], curT * 3.5, 256);
-      drawDigAnFrame(swWave, swWave, false, srcName);
+      digAnLiveHighDropDb = null;
+      drawDigAnFrame(swWave, swWave, false, srcName, false, false, 48000);
     } else if (tr && tr.cymTimeline && tr.cymTimeline.length > 0) {
       const curT = (isFinite(player.currentTime) ? player.currentTime : 0) * (usingPatchedWavSrc ? usingPatchedWavRatio : 1.0);
       if (digAnTmpRaw.length !== 256) digAnTmpRaw = new Float32Array(256);
       const w = buildSmoothTimelineWave(tr.cymTimeline, curT, rateScale, tsMs);
-      drawDigAnFrame(w, w, false, srcName);
+      digAnLiveHighDropDb = null;
+      drawDigAnFrame(w, w, false, srcName, false, false, 48000);
     } else if (lastTrackHarmData && lastTrackHarmData.power) {
       const pArr = lastTrackHarmData.power;
       const sr = lastTrackHarmData.sampleRate || 48000;
@@ -14526,7 +14965,8 @@ function updateDigAnFastFrame(tsMs) {
       for (let i = 1; i < pArr.length; i++) { if (pArr[i] > maxP) { maxP = pArr[i]; peakBin = i; } }
       const estF = Math.max(110, Math.min(1200, peakBin * binHz * rateScale));
       const hWave = buildSynthWaveSamples(estF, [1.0, 0.35, 0.18], (tsMs || 0) * 0.004, 256);
-      drawDigAnFrame(hWave, hWave, false, srcName);
+      digAnLiveHighDropDb = null;
+      drawDigAnFrame(hWave, hWave, false, srcName, false, false, sr);
     }
   }
   const txt = srcName ? T('digan_pill_live', { src: srcName }) : T('digan_pill_idle');
@@ -14534,13 +14974,13 @@ function updateDigAnFastFrame(tsMs) {
   if (daMainPill) { daMainPill.textContent = txt; daMainPill.classList.toggle('mic-live', Boolean(srcName)); }
 }
 
-function findRisingTrigger(buf, winN) {
-  let pos = 0;
-  const maxTrig = Math.max(0, buf.length - winN - 3);
-  if (maxTrig > 4) {
+function findRisingTrigger(buf, winN, startIdx, endIdx) {
+  const s0 = Math.max(1, startIdx || 1);
+  const maxTrig = Math.max(s0, Math.min(endIdx || Math.floor(buf.length * 0.55), buf.length - winN - 3));
+  let pos = s0;
+  if (maxTrig > s0 + 2) {
     let bestSlope = -1;
-    const scanLim = Math.min(maxTrig, Math.floor(buf.length * 0.55));
-    for (let i = 1; i < scanLim; i++) {
+    for (let i = s0; i < maxTrig; i++) {
       const a = buf[i - 1], b = buf[i];
       if (a <= 0 && b > 0) {
         const slope = b - a;
@@ -14556,59 +14996,79 @@ function findRisingTrigger(buf, winN) {
   return pos;
 }
 
-function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName, forceClipWarn, isRealCompare) {
+function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName, forceClipWarn, isRealCompare, sampleRateHz) {
   if (digAnPaused) return;
   const cv = document.getElementById('digAnCanvas');
   if (!cv) return;
   const ctx = cv.getContext('2d');
   if (!ctx) return;
 
+  const sr = sampleRateHz || lastDigAnSr || 48000;
   const raw = (rawSamples && rawSamples.length >= 16)
     ? rawSamples
-    : buildSynthWaveSamples(432, [1.0, 0.28, 0.12], 0, 256);
+    : buildAnalogPreviewPair(256).raw;
   const ana = (analogSamples && analogSamples.length >= 16) ? analogSamples : raw;
-  const realCmp = Boolean(isRealCompare && !isIdle);
+  const realCmp = Boolean(isRealCompare);
 
   lastDigAnRaw = raw;
   lastDigAnAna = ana;
   lastDigAnIdle = Boolean(isIdle);
   lastDigAnSrc = srcName || '';
+  lastDigAnClip = Boolean(forceClipWarn);
+  lastDigAnRealCompare = realCmp;
+  lastDigAnSr = sr;
 
   const W = cv.width;
   const H = cv.height;
-  const padL = 14;
-  const padR = 14;
+  const padL = 16;
+  const padR = 16;
   const plotW = W - padL - padR;
 
-  const topY0 = 0;
-  const topH = 146;
-  const topMid = 82;
-  const ampH = 46;
+  const headH = 26;
+  const divY = Math.round(H * 0.60);
+  const divH = 24;
+  const plotTop = headH + 6;
+  const plotBot = divY - 6;
+  const midY = (plotTop + plotBot) * 0.5;
+  const ampH = (plotBot - plotTop) * 0.42;
 
-  const divY = 146;
-  const divH = 28;
+  const botY0 = divY + divH;
+  const botHeadH = 22;
+  const botTop = botY0 + botHeadH + 4;
+  const botBot = H - 8;
+  const botMid = (botTop + botBot) * 0.5;
+  const botAmp = (botBot - botTop) * 0.42;
 
-  const botY0 = 174;
-  const botH = H - botY0;
-  const botMid = botY0 + 78;
-
-  // Zoom-instelling: zichtbare bronsamples en aantal duidelijke digitale trapjes
-  const cfg = digAnZoom === 'micro'
-    ? { win: 56, steps: 16 }
-    : digAnZoom === 'wide'
-      ? { win: 200, steps: 46 }
-      : { win: 112, steps: 26 };
+  // Zoom-instelling: zichtbare echte samples in Overlay vs. DAC-reconstructie
+  const winCfg = digAnMode === 'dac'
+    ? (digAnZoom === 'micro' ? 18 : (digAnZoom === 'wide' ? 72 : 36))
+    : (digAnZoom === 'micro' ? 56 : (digAnZoom === 'wide' ? 210 : 112));
 
   const srcLen = Math.min(raw.length, ana.length);
-  const winN = Math.min(cfg.win, Math.max(16, srcLen - 2));
-  const stepCount = Math.min(cfg.steps, Math.max(12, winN));
+  const winN = Math.min(winCfg, Math.max(12, srcLen - 4));
 
-  // Stabiele sub-sample stijgende nuldoorgang (eigen trigger op ruwe invoer en verwerkte uitvoer zodat
-  // beide golven netjes op elkaar aansluiten ondanks de ~6 ms limiter-lookahead!)
-  const triggerRaw = findRisingTrigger(raw, winN);
-  const triggerAna = realCmp ? findRisingTrigger(ana, winN) : triggerRaw;
+  // Fase-uitlijning tussen ruwe invoer en verwerkte uitvoer (compenseert exact de ~6 ms limiter-lookahead!)
+  let triggerRaw = 0;
+  let triggerAna = 0;
+  let alignedCorr = 1.0;
 
-  // Extractie op exact sub-sample rooster + vloeiende temporele demping (geen geflikker!)
+  if (realCmp && !isIdle && srcLen >= winN + 520) {
+    const startSearch = 200;
+    const endSearch = Math.min(srcLen - winN - 460, Math.floor(srcLen * 0.55));
+    triggerRaw = findRisingTrigger(raw, winN, startSearch, endSearch);
+    const lagRes = findBestSignalLag(raw, ana, Math.floor(triggerRaw), Math.max(140, winN));
+    alignedCorr = lagRes.corr;
+    if (lagRes.corr > 0.52) {
+      triggerAna = Math.max(0, Math.min(srcLen - winN - 2, triggerRaw + lagRes.lag));
+    } else {
+      triggerAna = findRisingTrigger(ana, winN, startSearch, endSearch);
+    }
+  } else {
+    triggerRaw = findRisingTrigger(raw, winN);
+    triggerAna = triggerRaw;
+  }
+
+  // Extractie op exact sub-sample rooster + vloeiende temporele demping (geen geflikker)
   if (!digAnSmoothRaw || digAnSmoothRaw.length !== winN) {
     digAnSmoothRaw = new Float32Array(winN);
     digAnSmoothAna = new Float32Array(winN);
@@ -14617,7 +15077,7 @@ function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName, forceClipWar
       digAnSmoothAna[i] = sampleLinear(ana, triggerAna + i);
     }
   } else {
-    const blend = isIdle ? 1.0 : 0.42;
+    const blend = isIdle ? 1.0 : 0.40;
     const keep = 1.0 - blend;
     for (let i = 0; i < winN; i++) {
       digAnSmoothRaw[i] = digAnSmoothRaw[i] * keep + sampleLinear(raw, triggerRaw + i) * blend;
@@ -14625,136 +15085,353 @@ function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName, forceClipWar
     }
   }
 
-  // Aparte, gevoelige vloeiende auto-gain voor Digitaal (boven) en Analoog (onder)
-  // zodat ook bij laag speler-volume of zachte passages alle analoge fluctuaties helder zichtbaar blijven!
-  let peakRaw = 0;
-  let peakAna = 0;
+  // Echte RMS- en piekberekening over het uitgelijnde venster
+  let peakRaw = 0, peakAna = 0, sumSqRaw = 0, sumSqAna = 0;
   for (let i = 0; i < winN; i++) {
-    const ar = Math.abs(digAnSmoothRaw[i]);
-    const aa = Math.abs(digAnSmoothAna[i]);
+    const rv = digAnSmoothRaw[i];
+    const av = digAnSmoothAna[i];
+    const ar = Math.abs(rv);
+    const aa = Math.abs(av);
     if (ar > peakRaw) peakRaw = ar;
     if (aa > peakAna) peakAna = aa;
+    sumSqRaw += rv * rv;
+    sumSqAna += av * av;
   }
-  const targetGainRaw = peakRaw > 0.0015 ? Math.min(18.0, 0.84 / peakRaw) : 1.0;
-  const targetGainAna = peakAna > 0.0015 ? Math.min(28.0, 0.86 / peakAna) : 1.0;
-  digAnSmoothGainRaw = isIdle ? targetGainRaw : (digAnSmoothGainRaw * 0.86 + targetGainRaw * 0.14);
-  digAnSmoothGainAna = isIdle ? targetGainAna : (digAnSmoothGainAna * 0.86 + targetGainAna * 0.14);
+  const rmsRaw = Math.sqrt(sumSqRaw / winN);
+  const rmsAna = Math.sqrt(sumSqAna / winN);
+
+  // Gedeelde schaal: ana wordt RMS-gekalibreerd op raw zodat volume/headroom verdwijnt,
+  // terwijl echte piek-afronding & analoge vormverandering 100% eerlijk zichtbaar worden!
+  const targetGainRaw = peakRaw > 0.0015 ? Math.min(20.0, 0.84 / peakRaw) : 1.0;
+  digAnSmoothGainRaw = isIdle ? targetGainRaw : (digAnSmoothGainRaw * 0.85 + targetGainRaw * 0.15);
   const gainRaw = digAnSmoothGainRaw;
-  const gainAna = digAnSmoothGainAna;
+
+  let rmsMatch = 1.0;
+  if (realCmp && rmsAna > 1e-5 && rmsRaw > 1e-5) {
+    const rawRatio = Math.max(0.25, Math.min(4.0, rmsRaw / rmsAna));
+    digAnSmoothRmsRatio = isIdle ? rawRatio : (digAnSmoothRmsRatio * 0.82 + rawRatio * 0.18);
+    rmsMatch = digAnSmoothRmsRatio;
+  } else {
+    digAnSmoothRmsRatio = 1.0;
+  }
+  const gainAna = gainRaw * rmsMatch;
   const hasClip = !isIdle && (Boolean(forceClipWarn) || peakRaw >= 0.94);
 
-  // 1. Achtergronden (koel digitaal boven, warm analoog onder)
-  const gTop = ctx.createLinearGradient(0, topY0, 0, topY0 + topH);
-  gTop.addColorStop(0, '#040b18');
-  gTop.addColorStop(1, '#081529');
-  ctx.fillStyle = gTop;
-  ctx.fillRect(0, topY0, W, topH);
+  // Echte voor/na-meetwaarden berekenen voor de 3 live balkjes
+  if (realCmp && rmsRaw > 0.002 && rmsAna > 0.002 && (isIdle || alignedCorr > 0.55)) {
+    const crestRawDb = 20 * Math.log10(Math.max(1.0, peakRaw / rmsRaw));
+    const crestAnaDb = 20 * Math.log10(Math.max(1.0, peakAna / rmsAna));
+    const instPeakSoft = Math.max(0, Math.min(4.0, crestRawDb - crestAnaDb));
+
+    let diffSq = 0;
+    for (let i = 0; i < winN; i++) {
+      const d = (digAnSmoothAna[i] * rmsMatch) - digAnSmoothRaw[i];
+      diffSq += d * d;
+    }
+    const instHarmPct = Math.min(25, (Math.sqrt(diffSq / winN) / rmsRaw) * 100);
+
+    let instHighDb = 0;
+    if (!isIdle && digAnLiveHighDropDb !== null) {
+      instHighDb = digAnLiveHighDropDb;
+    } else if (isAnalogEngineAudible() && analogRollOff) {
+      instHighDb = 2.8;
+    }
+
+    const alpha = isIdle ? 1.0 : 0.22;
+    digAnMetPeakSmooth = digAnMetPeakSmooth * (1 - alpha) + instPeakSoft * alpha;
+    digAnMetHarmSmooth = digAnMetHarmSmooth * (1 - alpha) + instHarmPct * alpha;
+    digAnMetHighSmooth = digAnMetHighSmooth * (1 - alpha) + instHighDb * alpha;
+    updateDigAnMetrics(digAnMetPeakSmooth, digAnMetHarmSmooth, digAnMetHighSmooth, true);
+  } else {
+    const alpha = isIdle ? 1.0 : 0.28;
+    digAnMetPeakSmooth *= (1 - alpha);
+    digAnMetHarmSmooth *= (1 - alpha);
+    digAnMetHighSmooth *= (1 - alpha);
+    updateDigAnMetrics(0, 0, 0, false);
+  }
+
+  // 1. Achtergronden: Boven warm analoog/vergelijk, Midden statusbalk, Onder puur digitaal contrast-scherm
+  const topGrad = ctx.createLinearGradient(0, 0, 0, divY);
+  topGrad.addColorStop(0, '#070d19');
+  topGrad.addColorStop(0.55, '#0c1320');
+  topGrad.addColorStop(1, '#161108');
+  ctx.fillStyle = topGrad;
+  ctx.fillRect(0, 0, W, divY);
+
+  ctx.fillStyle = 'rgba(11, 18, 32, 0.92)';
+  ctx.fillRect(0, 0, W, headH);
 
   ctx.fillStyle = '#0b1220';
   ctx.fillRect(0, divY, W, divH);
 
-  const gBot = ctx.createLinearGradient(0, botY0, 0, H);
-  gBot.addColorStop(0, '#120d05');
-  gBot.addColorStop(1, '#1b1207');
-  ctx.fillStyle = gBot;
-  ctx.fillRect(0, botY0, W, botH);
+  const botGrad = ctx.createLinearGradient(0, botY0, 0, H);
+  botGrad.addColorStop(0, '#030812');
+  botGrad.addColorStop(1, '#061124');
+  ctx.fillStyle = botGrad;
+  ctx.fillRect(0, botY0, W, H - botY0);
 
-  // 2. Raster boven (digitaal) — exact uitgelijnd op de sample-punten k / (stepCount - 1)
-  ctx.save();
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.11)';
+  ctx.strokeStyle = 'rgba(51, 65, 85, 0.72)';
   ctx.lineWidth = 1;
-  const stepSpan = plotW / Math.max(1, stepCount - 1);
-  const halfStep = stepSpan * 0.5;
-  for (let k = 0; k < stepCount; k++) {
-    const x = padL + k * stepSpan;
+  ctx.beginPath();
+  ctx.moveTo(0, headH + 0.5);
+  ctx.lineTo(W, headH + 0.5);
+  ctx.moveTo(0, divY + 0.5);
+  ctx.lineTo(W, divY + 0.5);
+  ctx.moveTo(0, botY0 + 0.5);
+  ctx.lineTo(W, botY0 + 0.5);
+  ctx.stroke();
+
+  // 2. Oscilloscoop-raster boven + nullijn onder
+  ctx.save();
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+  ctx.lineWidth = 1;
+  for (let g = 1; g < 8; g++) {
+    const gx = padL + (plotW * g) / 8;
     ctx.beginPath();
-    ctx.moveTo(x, topY0 + 26);
-    ctx.lineTo(x, topY0 + topH - 6);
+    ctx.moveTo(gx, plotTop);
+    ctx.lineTo(gx, plotBot);
     ctx.stroke();
   }
-  ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.20)';
   ctx.setLineDash([4, 4]);
-  [topMid - ampH, topMid, topMid + ampH].forEach((yy, idx) => {
+  [midY - ampH, midY + ampH].forEach((yy) => {
     ctx.beginPath();
     ctx.moveTo(padL, yy);
     ctx.lineTo(padL + plotW, yy);
     ctx.stroke();
-    if (idx === 1) ctx.setLineDash([]);
   });
+  ctx.setLineDash([]);
+  ctx.strokeStyle = 'rgba(251, 191, 36, 0.28)';
+  ctx.beginPath();
+  ctx.moveTo(padL, midY);
+  ctx.lineTo(padL + plotW, midY);
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+  ctx.setLineDash([3, 5]);
+  ctx.beginPath();
+  ctx.moveTo(padL, botMid);
+  ctx.lineTo(padL + plotW, botMid);
+  ctx.stroke();
   ctx.setLineDash([]);
   ctx.restore();
 
-  // 3. BOVENIN: Digitale weergave (trapjes gecentreerd op exact dezelfde x-positie als de analoge curve!)
-  const digVals = new Float32Array(stepCount);
-  for (let k = 0; k < stepCount; k++) {
-    const pos = (k / Math.max(1, stepCount - 1)) * (winN - 1);
-    let v = sampleLinear(digAnSmoothRaw, pos) * gainRaw;
-    if (v > 1.0) v = 1.0;
-    if (v < -1.0) v = -1.0;
-    digVals[k] = v;
+  // Genormaliseerde arrays voor weergave
+  const rawNorm = new Float32Array(winN);
+  const anaNorm = new Float32Array(winN);
+  for (let i = 0; i < winN; i++) {
+    rawNorm[i] = Math.max(-1.05, Math.min(1.05, digAnSmoothRaw[i] * gainRaw));
+    anaNorm[i] = Math.max(-1.05, Math.min(1.05, digAnSmoothAna[i] * gainAna));
   }
 
-  // Blok-vulling naar de 0-lijn (exact gecentreerd op elke sample-positie)
-  ctx.save();
-  for (let k = 0; k < stepCount; k++) {
-    const xc = padL + k * stepSpan;
-    const x0 = Math.max(padL, xc - halfStep);
-    const x1 = Math.min(padL + plotW, xc + halfStep);
-    const yk = topMid - digVals[k] * ampH;
-    const isClipStep = hasClip && Math.abs(digVals[k]) >= 0.94;
-    ctx.fillStyle = isClipStep ? 'rgba(251, 113, 133, 0.26)' : 'rgba(56, 189, 248, 0.15)';
-    const topBar = Math.min(yk, topMid);
-    const barH = Math.abs(yk - topMid);
-    ctx.fillRect(x0, topBar, Math.max(1, x1 - x0 - 0.5), barH);
+  const curvePts = 320;
+  const xs = new Float32Array(curvePts);
+  const yRaw = new Float32Array(curvePts);
+  const yAna = new Float32Array(curvePts);
+
+  for (let p = 0; p < curvePts; p++) {
+    const u = p / (curvePts - 1);
+    const pos = u * (winN - 1);
+    const vr = Math.max(-1.05, Math.min(1.05, sincAt(rawNorm, pos, 5)));
+    const va = Math.max(-1.05, Math.min(1.05, sincAt(anaNorm, pos, 5)));
+    xs[p] = padL + u * plotW;
+    yRaw[p] = midY - vr * ampH;
+    yAna[p] = midY - va * ampH;
   }
 
-  // Scherpe getrapte lijn (horizontaal over elk sample-vak -> loodrecht verticaal -> horizontaal)
-  ctx.beginPath();
-  for (let k = 0; k < stepCount; k++) {
-    const xc = padL + k * stepSpan;
-    const x0 = Math.max(padL, xc - halfStep);
-    const x1 = Math.min(padL + plotW, xc + halfStep);
-    const yk = topMid - digVals[k] * ampH;
-    if (k === 0) ctx.moveTo(x0, yk);
-    else ctx.lineTo(x0, yk);
-    ctx.lineTo(x1, yk);
-  }
-  ctx.strokeStyle = '#38bdf8';
-  ctx.lineWidth = 2.4;
-  ctx.lineJoin = 'miter';
-  ctx.stroke();
+  if (digAnMode === 'dac') {
+    // =====================================================================
+    // MODUS B BOVEN: VLOEIEND GEVULDE ANALOGE KLANKGOLF (Sinc-reconstructie)
+    // =====================================================================
+    const sampleSrc = realCmp ? anaNorm : rawNorm;
+    const curveY = realCmp ? yAna : yRaw;
 
-  // Sample-stippen op exact xc = kaarsrecht boven hetzelfde punt op de analoge curve eronder!
-  for (let k = 0; k < stepCount; k++) {
-    const xc = padL + k * stepSpan;
-    const yk = topMid - digVals[k] * ampH;
-    const isClipStep = hasClip && Math.abs(digVals[k]) >= 0.94;
-    ctx.fillStyle = isClipStep ? '#fb7185' : '#e0f2fe';
+    ctx.save();
+    // 1. Zachte warme gouden vulling onder de doorlopende analoge golf
     ctx.beginPath();
-    ctx.arc(xc, yk, digAnZoom === 'wide' ? 2.1 : 2.8, 0, Math.PI * 2);
+    ctx.moveTo(xs[0], midY);
+    for (let p = 0; p < curvePts; p++) ctx.lineTo(xs[p], curveY[p]);
+    ctx.lineTo(xs[curvePts - 1], midY);
+    ctx.closePath();
+    const dacFill = ctx.createLinearGradient(0, midY - ampH, 0, midY + ampH);
+    dacFill.addColorStop(0, 'rgba(251, 191, 36, 0.25)');
+    dacFill.addColorStop(0.5, 'rgba(245, 158, 11, 0.04)');
+    dacFill.addColorStop(1, 'rgba(251, 191, 36, 0.25)');
+    ctx.fillStyle = dacFill;
+    ctx.fill();
+
+    // 2. Subtiele verticale uitlijn-streepjes op micro-zoom om de positie van de puntjes eronder te tonen
+    const stepPx = plotW / Math.max(1, winN - 1);
+    if (digAnZoom === 'micro') {
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+      ctx.setLineDash([2, 4]);
+      ctx.lineWidth = 1;
+      for (let k = 0; k < winN; k++) {
+        const xk = padL + k * stepPx;
+        ctx.beginPath();
+        ctx.moveTo(xk, plotTop);
+        ctx.lineTo(xk, plotBot);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+    }
+
+    // 3. Vloeiende, ononderbroken analoge klankgolf (alle ruimte tussen de stippen vloeiend gevuld!)
+    ctx.beginPath();
+    for (let p = 0; p < curvePts; p++) {
+      if (p === 0) ctx.moveTo(xs[p], curveY[p]);
+      else ctx.lineTo(xs[p], curveY[p]);
+    }
+    ctx.strokeStyle = 'rgba(245, 158, 11, 0.36)';
+    ctx.lineWidth = 7.5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 2.8;
+    ctx.stroke();
+
+    ctx.strokeStyle = '#fef3c7';
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+
+    // 4. Heel subtiele ankerpuntjes op de vloeiende gouden lijn zodat je ziet waar de puntjes eronder raken
+    const anchorR = digAnZoom === 'micro' ? 2.6 : 1.8;
+    for (let k = 0; k < winN; k++) {
+      const xk = padL + k * stepPx;
+      const yk = midY - sampleSrc[k] * ampH;
+      ctx.fillStyle = 'rgba(125, 211, 252, 0.72)';
+      ctx.beginPath();
+      ctx.arc(xk, yk, anchorR, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  } else {
+    // =====================================================================
+    // MODUS A BOVEN: VOOR / NA OVER ELKAAR (Ruw digitaal vs. Analoge uitgang)
+    // =====================================================================
+    ctx.save();
+
+    if (realCmp) {
+      ctx.beginPath();
+      ctx.moveTo(xs[0], yRaw[0]);
+      for (let p = 1; p < curvePts; p++) ctx.lineTo(xs[p], yRaw[p]);
+      for (let p = curvePts - 1; p >= 0; p--) ctx.lineTo(xs[p], yAna[p]);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.28)';
+      ctx.fill();
+    }
+
+    ctx.beginPath();
+    ctx.moveTo(xs[0], midY);
+    for (let p = 0; p < curvePts; p++) ctx.lineTo(xs[p], yAna[p]);
+    ctx.lineTo(xs[curvePts - 1], midY);
+    ctx.closePath();
+    const fillGrad = ctx.createLinearGradient(0, midY - ampH, 0, midY + ampH);
+    fillGrad.addColorStop(0, realCmp ? 'rgba(251, 191, 36, 0.16)' : 'rgba(56, 189, 248, 0.12)');
+    fillGrad.addColorStop(0.5, 'rgba(15, 23, 42, 0.02)');
+    fillGrad.addColorStop(1, realCmp ? 'rgba(251, 191, 36, 0.16)' : 'rgba(56, 189, 248, 0.12)');
+    ctx.fillStyle = fillGrad;
+    ctx.fill();
+
+    ctx.beginPath();
+    for (let p = 0; p < curvePts; p++) {
+      if (p === 0) ctx.moveTo(xs[p], yAna[p]);
+      else ctx.lineTo(xs[p], yAna[p]);
+    }
+    ctx.strokeStyle = realCmp ? 'rgba(245, 158, 11, 0.34)' : 'rgba(245, 158, 11, 0.20)';
+    ctx.lineWidth = 6.5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+
+    ctx.strokeStyle = '#fef3c7';
+    ctx.lineWidth = 1.0;
+    ctx.stroke();
+
+    ctx.beginPath();
+    for (let p = 0; p < curvePts; p++) {
+      if (p === 0) ctx.moveTo(xs[p], yRaw[p]);
+      else ctx.lineTo(xs[p], yRaw[p]);
+    }
+    ctx.strokeStyle = realCmp ? 'rgba(56, 189, 248, 0.90)' : 'rgba(56, 189, 248, 0.72)';
+    ctx.lineWidth = realCmp ? 1.75 : 1.5;
+    if (!realCmp) ctx.setLineDash([6, 5]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  }
+
+  // =====================================================================
+  // ONDERSTE CONTRAST-SCHERM: ALLEEN DE LOSSE DIGITALE BLAUWE PUNTJES
+  // (Geen verbindingslijn, geen blokjes — de lege ruimte ertussen is duidelijk!)
+  // =====================================================================
+  ctx.save();
+  const dotStride = digAnMode === 'dac'
+    ? 1
+    : (digAnZoom === 'micro' ? 2 : (digAnZoom === 'med' ? 3 : 5));
+  const dotR = digAnMode === 'dac'
+    ? (digAnZoom === 'micro' ? 4.4 : (digAnZoom === 'med' ? 3.5 : 2.5))
+    : (digAnZoom === 'micro' ? 3.6 : (digAnZoom === 'med' ? 3.0 : 2.5));
+  const stepPxBot = plotW / Math.max(1, winN - 1);
+
+  for (let k = 0; k < winN; k += dotStride) {
+    const xk = padL + k * stepPxBot;
+    const vDot = rawNorm[k];
+    const yk = botMid - vDot * botAmp;
+    const isClipDot = hasClip && Math.abs(vDot) >= 0.94;
+
+    ctx.fillStyle = isClipDot ? 'rgba(251, 113, 133, 0.30)' : 'rgba(56, 189, 248, 0.28)';
+    ctx.beginPath();
+    ctx.arc(xk, yk, dotR * 2.0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = isClipDot ? '#fb7185' : '#38bdf8';
+    ctx.beginPath();
+    ctx.arc(xk, yk, dotR, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#f0f9ff';
+    ctx.beginPath();
+    ctx.arc(xk, yk, dotR * 0.45, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.restore();
 
-  // 4. Middenbalk (scheiding Digitaal -> Analoog)
+  // 5. Kop-, midden- en onderlabels
   ctx.save();
-  const divGrad = ctx.createLinearGradient(0, divY, W, divY);
-  divGrad.addColorStop(0, 'rgba(56, 189, 248, 0.25)');
-  divGrad.addColorStop(0.5, 'rgba(251, 191, 36, 0.45)');
-  divGrad.addColorStop(1, 'rgba(56, 189, 248, 0.25)');
-  ctx.strokeStyle = divGrad;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(0, divY + 0.5);
-  ctx.lineTo(W, divY + 0.5);
-  ctx.moveTo(0, botY0 - 0.5);
-  ctx.lineTo(W, botY0 - 0.5);
-  ctx.stroke();
-
-  ctx.font = '700 11.5px system-ui, -apple-system, sans-serif';
-  ctx.fillStyle = isAnalogEngineAudible() ? '#fde68a' : '#cbd5e1';
-  ctx.textAlign = 'center';
+  ctx.font = '700 11.2px system-ui, -apple-system, sans-serif';
   ctx.textBaseline = 'middle';
+
+  const srKhz = (sr / 1000).toFixed(sr % 1000 === 0 ? 0 : 1);
+  const routeTag = activeRoute === 'convert' ? '432 Hz' : (activeRoute === 'direct' ? '1:1' : 'Smart DAC');
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#fcd34d';
+  const topTitle = digAnMode === 'dac'
+    ? T('digan_dac_lbl', { sr: srKhz })
+    : `${T('digan_top_lbl')} • ${routeTag}`;
+  ctx.fillText(topTitle, padL, headH * 0.5);
+
+  ctx.textAlign = 'right';
+  if (hasClip) {
+    ctx.fillStyle = '#fb7185';
+    ctx.fillText(T('digan_clip_warn'), W - padR, headH * 0.5);
+  } else if (digAnMode === 'dac') {
+    ctx.fillStyle = '#86efac';
+    ctx.fillText(T('digan_dac_ok', { n: winN }), W - padR, headH * 0.5);
+  } else {
+    ctx.fillStyle = realCmp ? '#fde68a' : '#94a3b8';
+    ctx.fillText(isIdle ? T('digan_idle_hint') : (realCmp ? T('digan_real_ok') : T('digan_smooth_ok')), W - padR, headH * 0.5);
+  }
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = isAnalogEngineAudible() ? '#fde68a' : '#cbd5e1';
   let dividerText = T('digan_divider');
   if (isAnalogEngineAudible()) {
     dividerText = T('digan_divider_active', { summary: getAnalogActiveSummary() });
@@ -14762,129 +15439,22 @@ function drawDigAnFrame(rawSamples, analogSamples, isIdle, srcName, forceClipWar
     dividerText = T('digan_divider_eq');
   }
   ctx.fillText(dividerText, W * 0.5, divY + divH * 0.5);
-  ctx.restore();
 
-  // 5. Raster onder (warm analoog)
-  ctx.save();
-  ctx.strokeStyle = 'rgba(251, 191, 36, 0.09)';
-  ctx.lineWidth = 1;
-  for (let g = 1; g < 8; g++) {
-    const gx = padL + (plotW * g) / 8;
-    ctx.beginPath();
-    ctx.moveTo(gx, botY0 + 26);
-    ctx.lineTo(gx, H - 8);
-    ctx.stroke();
-  }
-  ctx.strokeStyle = 'rgba(251, 191, 36, 0.24)';
-  ctx.beginPath();
-  ctx.moveTo(padL, botMid);
-  ctx.lineTo(padL + plotW, botMid);
-  ctx.stroke();
-  ctx.restore();
-
-  // 6. ONDERIN: Uitgangsgolfvorm (echte gemeten uitgang wanneer Analoge Klankmotor/EQ actief is,
-  // anders vloeiende visuele weergave van de golfvorm)
-  const anaWin = new Float32Array(winN);
-  for (let i = 0; i < winN; i++) {
-    const rawA = (digAnSmoothAna[i] || 0) * gainAna;
-    anaWin[i] = realCmp ? Math.max(-1, Math.min(1, rawA)) : softAnalogShape(rawA);
-  }
-  const smoothAna = new Float32Array(winN);
-  for (let i = 0; i < winN; i++) {
-    if (realCmp) {
-      smoothAna[i] = anaWin[i];
-    } else {
-      const p = anaWin[Math.max(0, i - 1)];
-      const c = anaWin[i];
-      const n = anaWin[Math.min(winN - 1, i + 1)];
-      smoothAna[i] = 0.22 * p + 0.56 * c + 0.22 * n;
-    }
-  }
-
-  const curvePts = 260;
-  const xs = new Float32Array(curvePts);
-  const ys = new Float32Array(curvePts);
-  for (let p = 0; p < curvePts; p++) {
-    const u = p / (curvePts - 1);
-    const pos = u * (winN - 1);
-    const val = Math.max(-1, Math.min(1, catmullRomAt(smoothAna, pos)));
-    xs[p] = padL + u * plotW;
-    ys[p] = botMid - val * ampH;
-  }
-
-  // Warme gouden vulling onder de analoge curve
-  ctx.save();
-  ctx.beginPath();
-  ctx.moveTo(xs[0], botMid);
-  for (let p = 0; p < curvePts; p++) ctx.lineTo(xs[p], ys[p]);
-  ctx.lineTo(xs[curvePts - 1], botMid);
-  ctx.closePath();
-  const fillGrad = ctx.createLinearGradient(0, botMid - ampH, 0, botMid + ampH);
-  fillGrad.addColorStop(0, 'rgba(251, 191, 36, 0.28)');
-  fillGrad.addColorStop(0.5, 'rgba(245, 158, 11, 0.06)');
-  fillGrad.addColorStop(1, 'rgba(251, 191, 36, 0.28)');
-  ctx.fillStyle = fillGrad;
-  ctx.fill();
-
-  // Zachte warme buizengloed
-  ctx.beginPath();
-  for (let p = 0; p < curvePts; p++) {
-    if (p === 0) ctx.moveTo(xs[p], ys[p]);
-    else ctx.lineTo(xs[p], ys[p]);
-  }
-  ctx.strokeStyle = 'rgba(245, 158, 11, 0.32)';
-  ctx.lineWidth = 6.5;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  ctx.stroke();
-
-  // Hoofdlijn warm goud
-  ctx.strokeStyle = '#fbbf24';
-  ctx.lineWidth = 2.6;
-  ctx.stroke();
-
-  // Heldere warme kernlijn
-  ctx.strokeStyle = '#fef3c7';
-  ctx.lineWidth = 1.05;
-  ctx.stroke();
-  ctx.restore();
-
-  // 7. Labels boven en onder
-  ctx.save();
-  ctx.font = '700 11.5px system-ui, -apple-system, sans-serif';
-  ctx.textBaseline = 'top';
-
-  // Boven links: DIGITAAL label
+  ctx.font = '700 10.8px system-ui, -apple-system, sans-serif';
   ctx.textAlign = 'left';
   ctx.fillStyle = '#7dd3fc';
-  ctx.fillText(T('digan_top_lbl'), padL, topY0 + 8);
+  ctx.fillText(T('digan_dots_lbl'), padL, botY0 + botHeadH * 0.5 + 1);
 
-  // Boven rechts: clipping-waarschuwing of aantal stappen
   ctx.textAlign = 'right';
-  if (hasClip) {
-    ctx.fillStyle = '#fb7185';
-    ctx.fillText(T('digan_clip_warn'), W - padR, topY0 + 8);
-  } else {
-    ctx.fillStyle = '#94a3b8';
-    ctx.fillText(`${stepCount} PCM steps`, W - padR, topY0 + 8);
-  }
-
-  // Onder links: ANALOOG label
-  ctx.textAlign = 'left';
-  ctx.fillStyle = '#fcd34d';
-  const routeTag = activeRoute === 'convert' ? '432 Hz' : (activeRoute === 'direct' ? '1:1' : 'Smart DAC');
-  ctx.fillText(`${T('digan_bot_lbl')} • ${routeTag}`, padL, botY0 + 8);
-
-  // Onder rechts: echte voor/na-meting of vloeiende weergave / idle-hint
-  ctx.textAlign = 'right';
-  ctx.fillStyle = isIdle ? '#94a3b8' : (realCmp ? '#fde68a' : '#86efac');
-  ctx.fillText(isIdle ? T('digan_idle_hint') : (realCmp ? T('digan_real_ok') : T('digan_smooth_ok')), W - padR, botY0 + 8);
+  ctx.fillStyle = '#64748b';
+  ctx.fillText(T('digan_dots_hint'), W - padR, botY0 + botHeadH * 0.5 + 1);
   ctx.restore();
 }
 
 function drawDigAnIdle() {
-  const demoWave = buildSynthWaveSamples(432, [1.0, 0.28, 0.12], 0, 256);
-  drawDigAnFrame(demoWave, demoWave, true, '');
+  updateDigAnModeTexts();
+  const prev = buildAnalogPreviewPair(256);
+  drawDigAnFrame(prev.raw, prev.ana, true, '', false, prev.realCompare, 48000);
 }
 
 function updateAllExtraVisualizers(tickNum) {
@@ -15137,6 +15707,7 @@ function refreshExtraVisualsLabels() {
   if (pBtn) pBtn.textContent = specPaused ? T('spec_btn_resume') : T('spec_btn_pause');
   const daBtn = document.getElementById('digAnPauseBtn');
   if (daBtn) daBtn.textContent = digAnPaused ? T('spec_btn_resume') : T('spec_btn_pause');
+  updateDigAnModeTexts();
   refreshSynthStatusUI();
   updateSynthHarmLabels();
   drawSpectrogramAxis();
@@ -15157,7 +15728,7 @@ function refreshExtraVisualsLabels() {
   else if (lastDigAnRaw) {
     const wasPaused = digAnPaused;
     digAnPaused = false;
-    drawDigAnFrame(lastDigAnRaw, lastDigAnAna, lastDigAnIdle, lastDigAnSrc);
+    drawDigAnFrame(lastDigAnRaw, lastDigAnAna, lastDigAnIdle, lastDigAnSrc, lastDigAnClip, lastDigAnRealCompare, lastDigAnSr);
     digAnPaused = wasPaused;
   }
 }
@@ -18389,9 +18960,9 @@ function toggleInlineScreen(panelId, groupNum) {
   if (typeof ensureCymaticsLoopRunning === 'function') ensureCymaticsLoopRunning();
   if (panelId === 'studioPanelCym' && typeof drawCymaticsFrame === 'function') drawCymaticsFrame(true);
   if (panelId === 'studioPanelDigAn') {
-    if (lastDigAnRaw) {
+    if (lastDigAnRaw && !lastDigAnIdle) {
       const wp = digAnPaused; digAnPaused = false;
-      drawDigAnFrame(lastDigAnRaw, lastDigAnAna, lastDigAnIdle, lastDigAnSrc);
+      drawDigAnFrame(lastDigAnRaw, lastDigAnAna, false, lastDigAnSrc, lastDigAnClip, lastDigAnRealCompare, lastDigAnSr);
       digAnPaused = wp;
     } else drawDigAnIdle();
   }
