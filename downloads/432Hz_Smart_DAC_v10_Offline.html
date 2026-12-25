@@ -3136,7 +3136,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.93</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.94</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -3294,20 +3294,6 @@
             <div class="digan-honest-note" id="digAnHonestNote" data-t="digan_honest_note">ℹ️ Onder zie je de losse digitale blauwe puntjes (tussen de puntjes zit geen geluid); boven zie je de vloeiende klankgolf én het echte verschil zodra je Buizen, Studio-band of het NOS Hoog-filter aanzet (uit = 1:1 identiek).</div>
           </div>
         </div>
-        <div class="dr-meter-box" style="margin-top:7px;padding:6px 9px;">
-          <div class="dr-meter-head">
-            <span data-t="dr_label">📈 Dynamiek (Ademruimte / Crest)</span>
-            <span id="drValueLabel" class="dr-meter-val">— dB</span>
-          </div>
-          <div class="dr-bar-track">
-            <div id="drBarFill" class="dr-bar-fill" style="width:0%;"></div>
-          </div>
-          <div class="dr-scale-row">
-            <span data-t="dr_low">Plat (&lt;7 dB)</span>
-            <span id="drDescLabel" data-t="dr_idle">Speel muziek voor live meting</span>
-            <span data-t="dr_high">Levend (14+ dB)</span>
-          </div>
-        </div>
       </div>
 
       <!-- 1B. ANALOGE KLANKMOTOR (BUIZEN / STUDIO-BAND + ZACHT HOOG-FILTER + KOPTELEFOON CROSSFEED) -->
@@ -3360,6 +3346,21 @@
         </div>
 
         <div id="analogEngineHint" class="analog-engine-hint" style="margin-top:8px;" data-t="an_hint_off">Kies Buizen, Studio-band, Hoog-filter of Crossfeed om het verschil direct te horen.</div>
+
+        <div class="dr-meter-box" style="margin-top:9px;padding:7px 10px;">
+          <div class="dr-meter-head">
+            <span data-t="dr_label">📈 Dynamiek (Ademruimte / Crest)</span>
+            <span id="drValueLabel" class="dr-meter-val">— dB</span>
+          </div>
+          <div class="dr-bar-track">
+            <div id="drBarFill" class="dr-bar-fill" style="width:0%;"></div>
+          </div>
+          <div class="dr-scale-row">
+            <span data-t="dr_low">Plat (&lt;7 dB)</span>
+            <span id="drDescLabel" data-t="dr_idle">Speel muziek voor live meting</span>
+            <span data-t="dr_high">Levend (14+ dB)</span>
+          </div>
+        </div>
       </div>
 
       <!-- 2. DIRECTE A/B-SCHAKELAAR (ORIGINEEL 440 Hz <-> 432 Hz) -->
@@ -4324,7 +4325,7 @@ const I18N = {
     btn_test_432: '432 Hz Bron<br><small>(Blijft 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Bron<br><small>(Wordt 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Analog Audio Lab v10.93 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.94 • 100% Offline',
     footer_collab: '✨ Met zorg ontstaan in samenwerking met <strong>Antigravity AI</strong>, gekoppeld aan andere slimme AI-applicaties.',
     badge_measure: '🔍 STILLE METING VOOR START...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 10-BANDS EQ • 🛡️ v10.8',
@@ -4875,7 +4876,7 @@ const I18N = {
     btn_test_432: '432 Hz Source<br><small>(Stays 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Source<br><small>(Tuned to 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Analog Audio Lab v10.93 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.94 • 100% Offline',
     footer_collab: '✨ Crafted in collaboration with <strong>Antigravity AI</strong>, connected with other smart AI applications.',
     badge_measure: '🔍 SILENT ANALYSIS BEFORE PLAY...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 10-BAND EQ • 🛡️ v10.8',
@@ -5420,7 +5421,7 @@ const I18N = {
     btn_test_432: '432 Hz Quelle<br><small>(Bleibt 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Quelle<br><small>(Wird 432 Hz)</small>',
     btn_stop: '⏹ Stopp',
-    footer: '432 Hz Analog Audio Lab v10.93 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.94 • 100% Offline',
     footer_collab: '✨ Entstanden in Zusammenarbeit mit <strong>Antigravity AI</strong>, verbunden mit weiteren intelligenten KI-Anwendungen.',
     badge_measure: '🔍 STILLE HINTERGRUND-MESSUNG...',
     badge_direct_eq: '✅ DIREKT 1:1 + 🎚️ 10-BAND EQ • 🛡️ v10.8',
@@ -5965,7 +5966,7 @@ const I18N = {
     btn_test_432: 'Source 432 Hz<br><small>(Reste 1:1 432 Hz)</small>',
     btn_test_440: 'Source 440 Hz<br><small>(Accordé à 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Analog Audio Lab v10.93 • 100% Hors-ligne',
+    footer: '432 Hz Analog Audio Lab v10.94 • 100% Hors-ligne',
     footer_collab: '✨ Créé en collaboration avec <strong>Antigravity AI</strong>, associé à d’autres applications d’IA intelligentes.',
     badge_measure: '🔍 ANALYSE SILENCIEUSE...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ EQ 10 BANDES • 🛡️ v10.8',
@@ -6510,7 +6511,7 @@ const I18N = {
     btn_test_432: 'Fuente 432 Hz<br><small>(Sigue 1:1 432 Hz)</small>',
     btn_test_440: 'Fuente 440 Hz<br><small>(Pasa a 432 Hz)</small>',
     btn_stop: '⏹ Parar',
-    footer: '432 Hz Analog Audio Lab v10.93 • 100% Sin Conexión',
+    footer: '432 Hz Analog Audio Lab v10.94 • 100% Sin Conexión',
     footer_collab: '✨ Creado en colaboración con <strong>Antigravity AI</strong>, conectado con otras aplicaciones inteligentes de IA.',
     badge_measure: '🔍 ANÁLISIS SILENCIOSO...',
     badge_direct_eq: '✅ DIRECTO 1:1 + 🎚️ EQ 10 BANDAS • 🛡️ v10.8',
