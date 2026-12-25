@@ -1,7 +1,7 @@
 {
   "name": "432 Hz Analog Audio Lab",
   "short_name": "432 Hz Audio Lab",
-  "description": "Offline 432 Hz Analog Audio Lab with automatic 440/432 Hz detection, Analog Sound Engine (Tube/Tape with 4x oversampling, NOS High Filter, Crossfeed), Chladni cymatics, live Digital vs. Analog waveform, analog VU meters, instant A/B switch, 432 Hz WAV export, harmonics analyzer, pure WAV recorder, synthesizer, vocal tools, and 10-band equalizer",
+  "description": "Offline 432 Hz Analog Audio Lab with automatic 440/432 Hz detection, Analog Sound Engine (Tube/Tape, NOS High Filter, Crossfeed), Acoustic Room, Ear Comfort, Binaural Rest/Focus Layer (3-40 Hz), Nature Mixer, Headphone/Speaker Test, Custom Presets, Sleep Timer, Chladni Cymatics, Digital vs. Analog waveform, 432 Hz WAV export, 24-bit WAV recorder, synthesizer, and 10-band equalizer",
   "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",

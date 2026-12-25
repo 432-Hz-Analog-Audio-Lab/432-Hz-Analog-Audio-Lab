@@ -426,6 +426,68 @@ a:hover {
   line-height: 1.5;
 }
 
+.freq-ref-box {
+  margin-top: 22px;
+  padding: 20px 20px 18px 20px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.08) 0%, rgba(15, 23, 42, 0.92) 60%, rgba(59, 130, 246, 0.08) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+}
+
+.freq-ref-box h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.12rem;
+  color: #6ee7b7;
+}
+
+.freq-ref-box > p {
+  margin: 0 0 14px 0;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.freq-ref-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.freq-ref-col {
+  background: rgba(11, 18, 32, 0.82);
+  border: 1px solid rgba(51, 65, 85, 0.85);
+  border-radius: 13px;
+  padding: 14px 16px;
+}
+
+.freq-ref-col h4 {
+  margin: 0 0 10px 0;
+  font-size: 0.95rem;
+  color: #fde68a;
+}
+
+.freq-ref-col ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+}
+
+.freq-ref-col ul li {
+  margin-bottom: 6px;
+  line-height: 1.45;
+}
+
+.freq-ref-tip {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  color: #dbeafe;
+  font-size: 0.85rem;
+  line-height: 1.48;
+}
+
 .factor9-card {
   background: linear-gradient(145deg, rgba(35, 27, 16, 0.92) 0%, rgba(15, 23, 42, 0.95) 100%);
   border: 1.5px solid rgba(245, 190, 75, 0.52);
