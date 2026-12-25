@@ -3399,6 +3399,237 @@
       .room-sliders-grid { grid-template-columns: 1fr; }
       .upreset-grid { grid-template-columns: 1fr; }
     }
+
+    /* Kolom 2 Uitbreidingen: Natuur- & Sfeer-Mixer, Koptelefoon/Speaker-Test & Frequentiegids */
+    .nature-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .nature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .nature-track-box {
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid #1e293b;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .nature-track-box:hover {
+      border-color: #334155;
+    }
+    .nature-track-box.is-active {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .nature-track-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+    .nature-track-head strong {
+      font-size: 0.72rem;
+      color: #6ee7b7;
+      font-variant-numeric: tabular-nums;
+    }
+    .hptest-ch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .hptest-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      padding: 7px 4px;
+      min-width: 0;
+      flex: none;
+      border-radius: 9px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .hptest-btn:hover {
+      border-color: #64748b;
+      background: #162235;
+    }
+    .hptest-btn.active {
+      background: rgba(59, 130, 246, 0.22);
+      border-color: rgba(96, 165, 250, 0.82);
+      color: #bfdbfe;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.18);
+    }
+    .hptest-btn.is-phase.active {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(251, 191, 36, 0.8);
+      color: #fde68a;
+    }
+    .hptest-sweep-box {
+      margin-top: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid #1e293b;
+    }
+    .hptest-sweep-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .hptest-hz-big {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      font-variant-numeric: tabular-nums;
+      min-width: 92px;
+      text-align: right;
+    }
+    .hptest-anchor-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .hptest-anchor-row .spec-mini-btn {
+      padding: 3px 7px;
+      font-size: 0.69rem;
+    }
+    .fguide-tabs {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .fguide-tab {
+      flex: 1;
+      padding: 7px 8px;
+      border-radius: 9px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #94a3b8;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .fguide-tab.active {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.75);
+      color: #6ee7b7;
+    }
+    .fguide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .fguide-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid #1e293b;
+      background: rgba(15, 23, 42, 0.72);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .fguide-item:hover {
+      border-color: #334155;
+    }
+    .fguide-item.is-active {
+      border-color: rgba(52, 211, 153, 0.72);
+      background: rgba(16, 185, 129, 0.11);
+    }
+    .fguide-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+      flex: 1;
+    }
+    .fguide-head-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .fguide-hz-tag {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #93c5fd;
+      font-variant-numeric: tabular-nums;
+    }
+    .fguide-hz-tag.is-warm {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+    }
+    .fguide-desc {
+      font-size: 0.68rem;
+      color: #94a3b8;
+      line-height: 1.3;
+    }
+    .fguide-act-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .fguide-play-btn {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .fguide-play-btn:hover {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: rgba(52, 211, 153, 0.85);
+    }
+    .fguide-play-btn.is-amber {
+      border-color: rgba(251, 191, 36, 0.5);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+    }
+    .fguide-play-btn.is-amber:hover {
+      background: rgba(245, 158, 11, 0.26);
+    }
+    @media (max-width: 520px) {
+      .nature-grid { grid-template-columns: 1fr; }
+      .hptest-ch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     .sleep-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3546,7 +3777,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.96</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.97</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -3797,7 +4028,82 @@
         <div id="abStatusHint" class="subtitle" style="margin:6px 0 0;font-size:0.74rem;" data-t="ab_hint">Schakel zonder onderbreking heen en weer om met eigen oren te vergelijken.</div>
       </div>
 
-      <!-- 3. BINAURALE RUST- & FOCUSLAAG (OPTIE 1) -->
+      <!-- 3A. AKOESTISCHE LUISTERRUIMTE (OPTIE 3) -->
+      <div class="card" id="roomSpaceCard">
+        <div class="harm-header" style="margin-bottom:2px;">
+          <div class="section-title" style="margin-bottom:0;" data-t="room_title">🏛️ Akoestische Luisterruimte</div>
+          <span id="roomActivePill" class="harm-status-pill" data-t="room_off">Uit (Droog)</span>
+        </div>
+        <div class="room-grid" id="roomPresetGrid">
+          <button type="button" class="room-btn is-off active" data-rmode="off" onclick="setRoomMode('off')">
+            <span data-t="room_off">Uit (Droog)</span>
+            <small data-t="room_off_sub">1:1 direct</small>
+          </button>
+          <button type="button" class="room-btn" data-rmode="living" onclick="setRoomMode('living')">
+            <span data-t="room_living">🛋️ Huiskamer</span>
+            <small data-t="room_living_sub">Warm &amp; intiem</small>
+          </button>
+          <button type="button" class="room-btn" data-rmode="studio" onclick="setRoomMode('studio')">
+            <span data-t="room_studio">🎙️ Studio</span>
+            <small data-t="room_studio_sub">Strak &amp; zuiver</small>
+          </button>
+          <button type="button" class="room-btn" data-rmode="hall" onclick="setRoomMode('hall')">
+            <span data-t="room_hall">🪵 Houten Zaal</span>
+            <small data-t="room_hall_sub">Concert-warmte</small>
+          </button>
+          <button type="button" class="room-btn" data-rmode="cathedral" onclick="setRoomMode('cathedral')">
+            <span data-t="room_cath">⛪ Kathedraal</span>
+            <small data-t="room_cath_sub">Groot &amp; open</small>
+          </button>
+        </div>
+        <div class="room-sliders-grid">
+          <div class="fine-slider-box is-dimmed" id="roomMixBox" data-wheel-box="1">
+            <div class="fine-slider-head">
+              <span data-t="room_mix_lbl">🌫️ Ruimte-sterkte</span>
+              <strong id="roomMixVal" class="is-blue">22%</strong>
+            </div>
+            <input type="range" id="roomMixSlider" class="seek-slider" min="0" max="50" step="0.5" value="22" data-wheel-step="0.5" data-wheel-shift="2.5" oninput="setRoomMixPct(this.value)" />
+          </div>
+          <div class="fine-slider-box" id="roomWidthBox" data-wheel-box="1">
+            <div class="fine-slider-head">
+              <span data-t="room_width_lbl">↔️ Stereo-breedte</span>
+              <strong id="roomWidthVal" class="is-blue">100%</strong>
+            </div>
+            <input type="range" id="roomWidthSlider" class="seek-slider" min="50" max="150" step="1" value="100" data-wheel-step="1" data-wheel-shift="5" oninput="setRoomStereoWidth(this.value)" ondblclick="setRoomStereoWidth(100)" />
+          </div>
+        </div>
+        <div id="roomHint" class="subtitle" style="margin:6px 0 0;font-size:0.72rem;" data-t="room_hint">Geeft je muziek een natuurlijke akoestische ruimte zonder kunstmatige echo.</div>
+      </div>
+
+      <!-- 3B. GEHOORCOMFORT & ZACHT-LUISTEREN (OPTIE 4) -->
+      <div class="card" id="earComfortCard">
+        <div class="harm-header" style="margin-bottom:2px;">
+          <div class="section-title" style="margin-bottom:0;" data-t="comf_title">👂 Gehoorcomfort &amp; Zacht-Luisteren</div>
+          <span id="comfortActivePill" class="harm-status-pill" data-t="comf_off">Uit</span>
+        </div>
+        <div class="analog-toggles-grid" style="margin-top:8px;">
+          <button type="button" id="comfortLoudnessBtn" class="analog-toggle-btn" onclick="toggleComfortLoudness()">
+            <span data-t="comf_loud_title">🌙 Zacht-luisteren (Loudness)</span>
+            <small data-t="comf_loud_sub">Houdt muziek vol &amp; warm bij laag volume</small>
+          </button>
+          <button type="button" id="comfortLimiterBtn" class="analog-toggle-btn" onclick="toggleComfortLimiter()">
+            <span data-t="comf_lim_title">🛡️ Oorbescherming (Limiter)</span>
+            <small data-t="comf_lim_sub">Temt plotselinge harde geluidspieken</small>
+          </button>
+        </div>
+        <div class="fine-slider-box" data-wheel-box="1">
+          <div class="fine-slider-head">
+            <span>
+              <span data-t="comf_bal_lbl">⚖️ Links / Rechts Balans</span>
+              <button type="button" class="bal-reset-btn" onclick="setComfortBalance(0)" data-t="comf_bal_center">Midden</button>
+            </span>
+            <strong id="comfortBalVal">0% (Midden)</strong>
+          </div>
+          <input type="range" id="comfortBalSlider" class="seek-slider" min="-100" max="100" step="1" value="0" data-wheel-step="1" data-wheel-shift="5" oninput="setComfortBalance(this.value)" ondblclick="setComfortBalance(0)" />
+        </div>
+      </div>
+
+      <!-- 3C. BINAURALE RUST- & FOCUSLAAG (OPTIE 1) -->
       <div class="card" id="binauralCard">
         <div class="harm-header" style="margin-bottom:2px;">
           <div class="section-title" style="margin-bottom:0;" data-t="bin_title">🧠 Binaurale Rust- &amp; Focuslaag</div>
@@ -3866,81 +4172,6 @@
           <button type="button" class="spec-mini-btn" data-bcar="432" onclick="setBinauralCarrier(432)">432 Hz</button>
         </div>
         <div id="binHint" class="subtitle" style="margin:6px 0 0;font-size:0.72rem;" data-t="bin_hint">🎧 Gebruik een koptelefoon. Werkt zachtjes onder je muziek én zelfstandig (fadet mee met de Slaaptimer).</div>
-      </div>
-
-      <!-- 3B. AKOESTISCHE LUISTERRUIMTE (OPTIE 3) -->
-      <div class="card" id="roomSpaceCard">
-        <div class="harm-header" style="margin-bottom:2px;">
-          <div class="section-title" style="margin-bottom:0;" data-t="room_title">🏛️ Akoestische Luisterruimte</div>
-          <span id="roomActivePill" class="harm-status-pill" data-t="room_off">Uit (Droog)</span>
-        </div>
-        <div class="room-grid" id="roomPresetGrid">
-          <button type="button" class="room-btn is-off active" data-rmode="off" onclick="setRoomMode('off')">
-            <span data-t="room_off">Uit (Droog)</span>
-            <small data-t="room_off_sub">1:1 direct</small>
-          </button>
-          <button type="button" class="room-btn" data-rmode="living" onclick="setRoomMode('living')">
-            <span data-t="room_living">🛋️ Huiskamer</span>
-            <small data-t="room_living_sub">Warm &amp; intiem</small>
-          </button>
-          <button type="button" class="room-btn" data-rmode="studio" onclick="setRoomMode('studio')">
-            <span data-t="room_studio">🎙️ Studio</span>
-            <small data-t="room_studio_sub">Strak &amp; zuiver</small>
-          </button>
-          <button type="button" class="room-btn" data-rmode="hall" onclick="setRoomMode('hall')">
-            <span data-t="room_hall">🪵 Houten Zaal</span>
-            <small data-t="room_hall_sub">Concert-warmte</small>
-          </button>
-          <button type="button" class="room-btn" data-rmode="cathedral" onclick="setRoomMode('cathedral')">
-            <span data-t="room_cath">⛪ Kathedraal</span>
-            <small data-t="room_cath_sub">Groot &amp; open</small>
-          </button>
-        </div>
-        <div class="room-sliders-grid">
-          <div class="fine-slider-box is-dimmed" id="roomMixBox" data-wheel-box="1">
-            <div class="fine-slider-head">
-              <span data-t="room_mix_lbl">🌫️ Ruimte-sterkte</span>
-              <strong id="roomMixVal" class="is-blue">22%</strong>
-            </div>
-            <input type="range" id="roomMixSlider" class="seek-slider" min="0" max="50" step="0.5" value="22" data-wheel-step="0.5" data-wheel-shift="2.5" oninput="setRoomMixPct(this.value)" />
-          </div>
-          <div class="fine-slider-box" id="roomWidthBox" data-wheel-box="1">
-            <div class="fine-slider-head">
-              <span data-t="room_width_lbl">↔️ Stereo-breedte</span>
-              <strong id="roomWidthVal" class="is-blue">100%</strong>
-            </div>
-            <input type="range" id="roomWidthSlider" class="seek-slider" min="50" max="150" step="1" value="100" data-wheel-step="1" data-wheel-shift="5" oninput="setRoomStereoWidth(this.value)" ondblclick="setRoomStereoWidth(100)" />
-          </div>
-        </div>
-        <div id="roomHint" class="subtitle" style="margin:6px 0 0;font-size:0.72rem;" data-t="room_hint">Geeft je muziek een natuurlijke akoestische ruimte zonder kunstmatige echo.</div>
-      </div>
-
-      <!-- 3C. GEHOORCOMFORT & ZACHT-LUISTEREN (OPTIE 4) -->
-      <div class="card" id="earComfortCard">
-        <div class="harm-header" style="margin-bottom:2px;">
-          <div class="section-title" style="margin-bottom:0;" data-t="comf_title">👂 Gehoorcomfort &amp; Zacht-Luisteren</div>
-          <span id="comfortActivePill" class="harm-status-pill" data-t="comf_off">Uit</span>
-        </div>
-        <div class="analog-toggles-grid" style="margin-top:8px;">
-          <button type="button" id="comfortLoudnessBtn" class="analog-toggle-btn" onclick="toggleComfortLoudness()">
-            <span data-t="comf_loud_title">🌙 Zacht-luisteren (Loudness)</span>
-            <small data-t="comf_loud_sub">Houdt muziek vol &amp; warm bij laag volume</small>
-          </button>
-          <button type="button" id="comfortLimiterBtn" class="analog-toggle-btn" onclick="toggleComfortLimiter()">
-            <span data-t="comf_lim_title">🛡️ Oorbescherming (Limiter)</span>
-            <small data-t="comf_lim_sub">Temt plotselinge harde geluidspieken</small>
-          </button>
-        </div>
-        <div class="fine-slider-box" data-wheel-box="1">
-          <div class="fine-slider-head">
-            <span>
-              <span data-t="comf_bal_lbl">⚖️ Links / Rechts Balans</span>
-              <button type="button" class="bal-reset-btn" onclick="setComfortBalance(0)" data-t="comf_bal_center">Midden</button>
-            </span>
-            <strong id="comfortBalVal">0% (Midden)</strong>
-          </div>
-          <input type="range" id="comfortBalSlider" class="seek-slider" min="-100" max="100" step="1" value="0" data-wheel-step="1" data-wheel-shift="5" oninput="setComfortBalance(this.value)" ondblclick="setComfortBalance(0)" />
-        </div>
       </div>
 
       <!-- 3D. MIJN EIGEN PRESETS (OPTIE 6) -->
@@ -4313,6 +4544,145 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- KOLOM 2 — THEMA 2: NATUUR- & SFEER-MIXER (100% OFFLINE) -->
+      <div class="card" id="natureMixerCard">
+        <div class="harm-header" style="margin-bottom:2px;">
+          <div class="section-title" style="margin-bottom:0;" data-t="nat_title">🌧️ Natuur- &amp; Sfeer-Mixer</div>
+          <span id="natureActivePill" class="harm-status-pill" data-t="nat_off">Uit</span>
+        </div>
+        <div class="nature-preset-row" id="naturePresetRow">
+          <button type="button" class="spec-mini-btn active" data-npre="off" onclick="applyNaturePreset('off')" data-t="nat_pre_off">⏹ Alles Uit</button>
+          <button type="button" class="spec-mini-btn" data-npre="rainy" onclick="applyNaturePreset('rainy')" data-t="nat_pre_rainy">🌧️ Regenavond</button>
+          <button type="button" class="spec-mini-btn" data-npre="beach" onclick="applyNaturePreset('beach')" data-t="nat_pre_beach">🌊 Strandrust</button>
+          <button type="button" class="spec-mini-btn" data-npre="cozy" onclick="applyNaturePreset('cozy')" data-t="nat_pre_cozy">🔥 Knus Haardvuur</button>
+          <button type="button" class="spec-mini-btn" data-npre="deep" onclick="applyNaturePreset('deep')" data-t="nat_pre_deep">🟤 Diepe Focus</button>
+        </div>
+
+        <div class="nature-grid">
+          <div class="nature-track-box" id="natBox_rain" data-wheel-box="1">
+            <div class="nature-track-head">
+              <span data-t="nat_rain">🌧️ Zachte regen</span>
+              <strong id="natVal_rain">0%</strong>
+            </div>
+            <input type="range" id="natSl_rain" class="seek-slider" min="0" max="100" step="1" value="0" data-wheel-step="1" data-wheel-shift="5" oninput="setNatureTrackLevel('rain', this.value)" />
+          </div>
+          <div class="nature-track-box" id="natBox_ocean" data-wheel-box="1">
+            <div class="nature-track-head">
+              <span data-t="nat_ocean">🌊 Rustige oceaan</span>
+              <strong id="natVal_ocean">0%</strong>
+            </div>
+            <input type="range" id="natSl_ocean" class="seek-slider" min="0" max="100" step="1" value="0" data-wheel-step="1" data-wheel-shift="5" oninput="setNatureTrackLevel('ocean', this.value)" />
+          </div>
+          <div class="nature-track-box" id="natBox_fire" data-wheel-box="1">
+            <div class="nature-track-head">
+              <span data-t="nat_fire">🔥 Warm haardvuur</span>
+              <strong id="natVal_fire">0%</strong>
+            </div>
+            <input type="range" id="natSl_fire" class="seek-slider" min="0" max="100" step="1" value="0" data-wheel-step="1" data-wheel-shift="5" oninput="setNatureTrackLevel('fire', this.value)" />
+          </div>
+          <div class="nature-track-box" id="natBox_brown" data-wheel-box="1">
+            <div class="nature-track-head">
+              <span data-t="nat_brown">🟤 Bruine ruis</span>
+              <strong id="natVal_brown">0%</strong>
+            </div>
+            <input type="range" id="natSl_brown" class="seek-slider" min="0" max="100" step="1" value="0" data-wheel-step="1" data-wheel-shift="5" oninput="setNatureTrackLevel('brown', this.value)" />
+          </div>
+          <div class="nature-track-box" id="natBox_pink" data-wheel-box="1">
+            <div class="nature-track-head">
+              <span data-t="nat_pink">🌸 Roze ruis</span>
+              <strong id="natVal_pink">0%</strong>
+            </div>
+            <input type="range" id="natSl_pink" class="seek-slider" min="0" max="100" step="1" value="0" data-wheel-step="1" data-wheel-shift="5" oninput="setNatureTrackLevel('pink', this.value)" />
+          </div>
+          <div class="nature-track-box" id="natBox_wind" data-wheel-box="1">
+            <div class="nature-track-head">
+              <span data-t="nat_wind">🍃 Zachte wind</span>
+              <strong id="natVal_wind">0%</strong>
+            </div>
+            <input type="range" id="natSl_wind" class="seek-slider" min="0" max="100" step="1" value="0" data-wheel-step="1" data-wheel-shift="5" oninput="setNatureTrackLevel('wind', this.value)" />
+          </div>
+        </div>
+
+        <div class="fine-slider-box" data-wheel-box="1">
+          <div class="fine-slider-head">
+            <span data-t="nat_master_lbl">🔊 Sfeer-volume (totaal)</span>
+            <strong id="natMasterVal" class="is-warm">45%</strong>
+          </div>
+          <input type="range" id="natMasterSlider" class="seek-slider" min="0" max="100" step="1" value="45" data-wheel-step="1" data-wheel-shift="5" oninput="setNatureMasterPct(this.value)" />
+        </div>
+        <div class="subtitle" style="margin:6px 0 0;font-size:0.71rem;" data-t="nat_hint">100% offline live opgewekt. Meng vrij onder je muziek of los, en fadet automatisch mee met de Slaaptimer.</div>
+      </div>
+
+      <!-- KOLOM 2 — THEMA 3: KOPTELEFOON- & SPEAKER-TEST -->
+      <div class="card" id="audioTestCard">
+        <div class="harm-header" style="margin-bottom:2px;">
+          <div class="section-title" style="margin-bottom:0;" data-t="hpt_title">🎧 Koptelefoon- &amp; Speaker-Test</div>
+          <span id="hpTestActivePill" class="harm-status-pill" data-t="hpt_off">Uit</span>
+        </div>
+
+        <div class="hptest-ch-grid" id="hpTestChGrid">
+          <button type="button" class="hptest-btn active" data-hpmode="off" onclick="stopHpTest()">
+            <span>⏹</span>
+            <small data-t="hpt_stop">Stop</small>
+          </button>
+          <button type="button" class="hptest-btn" data-hpmode="left" onclick="startHpChannelTest('left')">
+            <span>⬅️</span>
+            <small data-t="hpt_left">Links</small>
+          </button>
+          <button type="button" class="hptest-btn" data-hpmode="center" onclick="startHpChannelTest('center')">
+            <span>↔️</span>
+            <small data-t="hpt_inphase">In fase</small>
+          </button>
+          <button type="button" class="hptest-btn" data-hpmode="right" onclick="startHpChannelTest('right')">
+            <span>➡️</span>
+            <small data-t="hpt_right">Rechts</small>
+          </button>
+          <button type="button" class="hptest-btn is-phase" data-hpmode="outphase" onclick="startHpChannelTest('outphase')">
+            <span>🔀</span>
+            <small data-t="hpt_outphase">Uit fase</small>
+          </button>
+        </div>
+
+        <div class="hptest-sweep-box" data-wheel-box="1">
+          <div class="hptest-sweep-top">
+            <button type="button" id="hpSweepBtn" class="primary" style="padding:7px 11px;font-size:0.77rem;flex:1;min-width:170px;" onclick="toggleHpSweep()" data-t="hpt_sweep_start">▶ Rustige Sweep (20 Hz – 18 kHz)</button>
+            <span id="hpTestHzReadout" class="hptest-hz-big">432 Hz</span>
+          </div>
+          <input type="range" id="hpFreqLogSlider" class="seek-slider" min="0" max="1000" step="1" value="452" data-wheel-step="2" data-wheel-shift="15" oninput="onHpFreqSliderInput(this.value)" />
+          <div class="hptest-anchor-row">
+            <button type="button" class="spec-mini-btn" onclick="playHpManualFreq(40)">40 Hz Sub</button>
+            <button type="button" class="spec-mini-btn" onclick="playHpManualFreq(100)">100 Hz Bas</button>
+            <button type="button" class="spec-mini-btn" onclick="playHpManualFreq(432)">432 Hz</button>
+            <button type="button" class="spec-mini-btn" onclick="playHpManualFreq(2000)">2 kHz</button>
+            <button type="button" class="spec-mini-btn" onclick="playHpManualFreq(8000)">8 kHz</button>
+            <button type="button" class="spec-mini-btn" onclick="playHpManualFreq(14000)">14 kHz</button>
+          </div>
+        </div>
+
+        <div class="fine-slider-box" data-wheel-box="1">
+          <div class="fine-slider-head">
+            <span data-t="hpt_vol_lbl">🛡️ Veilig test-volume (oorvriendelijk begrensd)</span>
+            <strong id="hpTestVolVal" class="is-blue">18%</strong>
+          </div>
+          <input type="range" id="hpTestVolSlider" class="seek-slider" min="5" max="50" step="1" value="18" data-wheel-step="1" data-wheel-shift="5" oninput="setHpTestVolume(this.value)" />
+        </div>
+        <div id="hpTestHint" class="subtitle" style="margin:6px 0 0;font-size:0.71rem;" data-t="hpt_hint">Test Links/Rechts, Fase (In fase = strak in het midden; Uit fase = ruimtelijk/hol) en het bereik van je oren &amp; koptelefoon.</div>
+      </div>
+
+      <!-- KOLOM 2 — THEMA 6: INTERACTIEVE FREQUENTIE- & HERSENGOLFGIDS -->
+      <div class="card" id="freqGuideCard">
+        <div class="harm-header" style="margin-bottom:2px;">
+          <div class="section-title" style="margin-bottom:0;" data-t="fg_title">📖 Interactieve Frequentie- &amp; Hersengolfgids</div>
+          <span id="fgStatusPill" class="harm-status-pill" data-t="fg_pill_ready">Klik &amp; luister</span>
+        </div>
+        <div class="fguide-tabs" role="tablist">
+          <button type="button" id="fgTabBrain" class="fguide-tab active" onclick="setFreqGuideTab('brain')" data-t="fg_tab_brain">🧠 Hersengolven (Binaural)</button>
+          <button type="button" id="fgTab432" class="fguide-tab" onclick="setFreqGuideTab('oct432')" data-t="fg_tab_432">🎵 432 Hz Octaaf-Reeks</button>
+        </div>
+        <div id="freqGuideList" class="fguide-list"></div>
+        <div class="subtitle" style="margin:6px 0 0;font-size:0.71rem;" data-t="fg_hint">Klik op ▶ om direct te schakelen op je Binaurale laag of een zachte 432-octaaftoon (2,5 sec) te horen.</div>
       </div>
     </div>
   </div>
@@ -5229,6 +5599,70 @@ const I18N = {
     up_msg_renamed: '✏️ Hernoemd naar "{name}"',
     up_msg_deleted: '🗑️ Preset gewist',
     up_msg_pure: '💎 Alles teruggezet naar puur 1:1',
+    nat_title: '🌧️ Natuur- & Sfeer-Mixer',
+    nat_off: 'Uit',
+    nat_active_cnt: '🌧️ {n} actief',
+    nat_pre_off: '⏹ Alles Uit',
+    nat_pre_rainy: '🌧️ Regenavond',
+    nat_pre_beach: '🌊 Strandrust',
+    nat_pre_cozy: '🔥 Knus Haardvuur',
+    nat_pre_deep: '🟤 Diepe Focus',
+    nat_rain: '🌧️ Zachte regen',
+    nat_ocean: '🌊 Rustige oceaan',
+    nat_fire: '🔥 Warm haardvuur',
+    nat_brown: '🟤 Bruine ruis',
+    nat_pink: '🌸 Roze ruis',
+    nat_wind: '🍃 Zachte wind',
+    nat_master_lbl: '🔊 Sfeer-volume (totaal)',
+    nat_hint: '100% offline live opgewekt. Meng vrij onder je muziek of los, en fadet automatisch mee met de Slaaptimer.',
+    hpt_title: '🎧 Koptelefoon- & Speaker-Test',
+    hpt_off: 'Uit',
+    hpt_stop: 'Stop',
+    hpt_left: 'Links',
+    hpt_inphase: 'In fase',
+    hpt_right: 'Rechts',
+    hpt_outphase: 'Uit fase',
+    hpt_sweep_start: '▶ Rustige Sweep (20 Hz – 18 kHz)',
+    hpt_sweep_stop: '⏹ Stop Sweep',
+    hpt_vol_lbl: '🛡️ Veilig test-volume (oorvriendelijk begrensd)',
+    hpt_hint: 'Test Links/Rechts, Fase (In fase = strak in het midden; Uit fase = ruimtelijk/hol) en het bereik van je oren & koptelefoon.',
+    fg_title: '📖 Interactieve Frequentie- & Hersengolfgids',
+    fg_pill_ready: 'Klik & luister',
+    fg_tab_brain: '🧠 Hersengolven (Binaural)',
+    fg_tab_432: '🎵 432 Hz Octaaf-Reeks',
+    fg_hint: 'Klik op ▶ om direct te schakelen op je Binaurale laag of een zachte 432-octaaftoon (2,5 sec) te horen.',
+    fg_btn_stop: '⏹ Uit',
+    fg_btn_hear: '▶ Hoor',
+    fg_btn_carrier: '🎵 Drager',
+    fg_btn_carrier_tip: 'Stel in als binaurale draaggolf',
+    fg_b_delta_t: 'Delta — Diepe slaap',
+    fg_b_delta_d: 'Hoort bij diepe, herstellende slaap en rust voor het lichaam.',
+    fg_b_child_t: 'Kinder-Theta (jonge kinderen)',
+    fg_b_child_d: 'Natuurlijke wakkere leer-, taal- en opnamestand van peuters & kleuters.',
+    fg_b_theta_t: 'Theta — Diepe rust & herstel',
+    fg_b_theta_d: 'Meest onderbouwd voor stress-, angst- en pijnverlichting en meditatie.',
+    fg_b_schum_t: 'Schumann-resonantie',
+    fg_b_schum_d: 'Natuurlijke aardefrequentie precies op de grens van Theta en Alfa.',
+    fg_b_alpha_t: 'Alfa — Ontspannen alertheid',
+    fg_b_alpha_d: 'Rustig hoofd zonder slaperigheid; fijn voor kalme focus overdag.',
+    fg_b_beta_t: 'Beta — Actieve concentratie',
+    fg_b_beta_d: 'Helder, wakker en gericht denken bij werk of studie.',
+    fg_b_o27_t: '432-Octaaf (laag-gamma)',
+    fg_b_o27_d: 'Exacte 432-deling (432 ÷ 16 = 27 Hz): energiek en harmonisch.',
+    fg_b_gamma_t: 'Gamma — Scherpe focus',
+    fg_b_gamma_d: 'Onderzocht voor werkgeheugen, mentale helderheid en hersengezondheid.',
+    fg_o_27_t: 'Sub-octaaf (432 ÷ 16)',
+    fg_o_27_d: 'Diepste voelbare bas-octaaf van 432 Hz (best hoorbaar op koptelefoon/sub).',
+    fg_o_54_t: 'Diepe bas (432 ÷ 8)',
+    fg_o_54_d: 'Warme, volle lage grondtoon (lage A1 in 432 Hz stemming).',
+    fg_o_108_t: 'Warme grondtoon (432 ÷ 4)',
+    fg_o_108_d: 'Kalme, aardende basistoon (A2) — ook fijn als lage draaggolf.',
+    fg_o_216_t: 'Ideale draaggolf (432 ÷ 2)',
+    fg_o_216_d: 'Zachte, warme midden-bas (A3) — optimaal bereik voor binaural beats.',
+    fg_o_432_t: 'Natuurstemming A4 (referentie)',
+    fg_o_432_d: 'De bekende warme concerttoon A4 = 432 Hz.',
+    fg_o_864_t: 'Helder boven-octaaf (432 × 2)',
+    fg_o_864_d: 'Luchtige, heldere boventoon (A5) als zuivere referentie.',
     slp_title: '🌙 Slaaptimer (Zachte Fade-out)',
     slp_off: 'Uit',
     slp_track: '🎵 Einde track',
@@ -5863,6 +6297,70 @@ const I18N = {
     up_msg_renamed: '✏️ Renamed to "{name}"',
     up_msg_deleted: '🗑️ Preset cleared',
     up_msg_pure: '💎 Everything reset to pure 1:1',
+    nat_title: '🌧️ Nature & Ambience Mixer',
+    nat_off: 'Off',
+    nat_active_cnt: '🌧️ {n} active',
+    nat_pre_off: '⏹ All Off',
+    nat_pre_rainy: '🌧️ Rainy Evening',
+    nat_pre_beach: '🌊 Ocean Calm',
+    nat_pre_cozy: '🔥 Cozy Fireplace',
+    nat_pre_deep: '🟤 Deep Focus',
+    nat_rain: '🌧️ Soft rain',
+    nat_ocean: '🌊 Gentle ocean',
+    nat_fire: '🔥 Warm fireplace',
+    nat_brown: '🟤 Brown noise',
+    nat_pink: '🌸 Pink noise',
+    nat_wind: '🍃 Soft breeze',
+    nat_master_lbl: '🔊 Ambience volume (master)',
+    nat_hint: '100% offline live synthesis. Blend freely under your music or solo — automatically fades with Sleep Timer.',
+    hpt_title: '🎧 Headphone & Speaker Test',
+    hpt_off: 'Off',
+    hpt_stop: 'Stop',
+    hpt_left: 'Left',
+    hpt_inphase: 'In Phase',
+    hpt_right: 'Right',
+    hpt_outphase: 'Out Phase',
+    hpt_sweep_start: '▶ Gentle Sweep (20 Hz – 18 kHz)',
+    hpt_sweep_stop: '⏹ Stop Sweep',
+    hpt_vol_lbl: '🛡️ Safe test volume (ear-friendly limit)',
+    hpt_hint: 'Check Left/Right channels, Phase (In Phase = tight center; Out of Phase = wide/hollow) and your ear/headphone frequency reach.',
+    fg_title: '📖 Interactive Frequency & Brainwave Guide',
+    fg_pill_ready: 'Click & listen',
+    fg_tab_brain: '🧠 Brainwaves (Binaural)',
+    fg_tab_432: '🎵 432 Hz Octave Series',
+    fg_hint: 'Click ▶ to activate directly on your Binaural layer or preview a gentle 2.5s 432-octave tone.',
+    fg_btn_stop: '⏹ Off',
+    fg_btn_hear: '▶ Hear',
+    fg_btn_carrier: '🎵 Carrier',
+    fg_btn_carrier_tip: 'Set as binaural carrier frequency',
+    fg_b_delta_t: 'Delta — Deep sleep',
+    fg_b_delta_d: 'Linked to deep restorative sleep and physical recovery.',
+    fg_b_child_t: 'Child Theta (young children)',
+    fg_b_child_d: 'Natural awake learning, language & absorption rhythm in toddlers & preschoolers.',
+    fg_b_theta_t: 'Theta — Deep rest & relief',
+    fg_b_theta_d: 'Most supported band for stress, anxiety & pain relief and meditation.',
+    fg_b_schum_t: 'Schumann Resonance',
+    fg_b_schum_d: 'Earth’s natural electromagnetic mode right at the Theta/Alpha border.',
+    fg_b_alpha_t: 'Alpha — Relaxed alertness',
+    fg_b_alpha_d: 'Calm mind without drowsiness; ideal for relaxed daytime focus.',
+    fg_b_beta_t: 'Beta — Active concentration',
+    fg_b_beta_d: 'Clear, alert thinking for active work or study.',
+    fg_b_o27_t: '432-Octave (low gamma)',
+    fg_b_o27_d: 'Exact 432 harmonic division (432 ÷ 16 = 27 Hz): energetic & aligned.',
+    fg_b_gamma_t: 'Gamma — Peak clarity',
+    fg_b_gamma_d: 'Researched for working memory, sharp focus and brain health.',
+    fg_o_27_t: 'Sub-octave (432 ÷ 16)',
+    fg_o_27_d: 'Deepest audible bass octave of 432 Hz (best heard on headphones/sub).',
+    fg_o_54_t: 'Deep bass (432 ÷ 8)',
+    fg_o_54_d: 'Warm, rich low fundamental (low A1 in 432 Hz tuning).',
+    fg_o_108_t: 'Warm root (432 ÷ 4)',
+    fg_o_108_d: 'Grounding low tone (A2) — also great as a warm binaural carrier.',
+    fg_o_216_t: 'Ideal carrier (432 ÷ 2)',
+    fg_o_216_d: 'Soft warm mid-bass (A3) — sweet spot for binaural perception.',
+    fg_o_432_t: 'Natural tuning A4 (reference)',
+    fg_o_432_d: 'The well-known warm concert reference A4 = 432 Hz.',
+    fg_o_864_t: 'Bright upper octave (432 × 2)',
+    fg_o_864_d: 'Airy, clear upper harmonic (A5) as a pure reference tone.',
     slp_title: '🌙 Sleep Timer (Gentle Fade-out)',
     slp_off: 'Off',
     slp_track: '🎵 End of track',
@@ -6491,6 +6989,70 @@ const I18N = {
     up_msg_renamed: '✏️ Umbenannt in „{name}“',
     up_msg_deleted: '🗑️ Preset gelöscht',
     up_msg_pure: '💎 Alles auf Pur 1:1 zurückgesetzt',
+    nat_title: '🌧️ Natur- & Klangwelten-Mixer',
+    nat_off: 'Aus',
+    nat_active_cnt: '🌧️ {n} aktiv',
+    nat_pre_off: '⏹ Alles Aus',
+    nat_pre_rainy: '🌧️ Regenabend',
+    nat_pre_beach: '🌊 Strandruhe',
+    nat_pre_cozy: '🔥 Kaminfeuer',
+    nat_pre_deep: '🟤 Tiefer Fokus',
+    nat_rain: '🌧️ Sanfter Regen',
+    nat_ocean: '🌊 Ruhiges Meer',
+    nat_fire: '🔥 Warmes Kaminfeuer',
+    nat_brown: '🟤 Braunes Rauschen',
+    nat_pink: '🌸 Rosa Rauschen',
+    nat_wind: '🍃 Sanfter Wind',
+    nat_master_lbl: '🔊 Atmosphäre-Lautstärke',
+    nat_hint: '100% offline live erzeugt. Frei unter Musik oder solo mischbar — blendet mit dem Einschlaf-Timer aus.',
+    hpt_title: '🎧 Kopfhörer- & Lautsprecher-Test',
+    hpt_off: 'Aus',
+    hpt_stop: 'Stopp',
+    hpt_left: 'Links',
+    hpt_inphase: 'In Phase',
+    hpt_right: 'Rechts',
+    hpt_outphase: 'Gegenphase',
+    hpt_sweep_start: '▶ Sanfter Sweep (20 Hz – 18 kHz)',
+    hpt_sweep_stop: '⏹ Sweep stoppen',
+    hpt_vol_lbl: '🛡️ Sichere Test-Lautstärke (ohrschonend)',
+    hpt_hint: 'Prüfe Links/Rechts, Phase (In Phase = präzise Mitte; Gegenphase = breit/hohl) und den Frequenzbereich.',
+    fg_title: '📖 Interaktiver Frequenz- & Gehirnwellen-Guide',
+    fg_pill_ready: 'Klick & hör',
+    fg_tab_brain: '🧠 Gehirnwellen (Binaural)',
+    fg_tab_432: '🎵 432 Hz Oktav-Reihe',
+    fg_hint: 'Klicke ▶ zum direkten Aktivieren der Binaural-Schicht oder für einen sanften 2,5s 432-Oktavton.',
+    fg_btn_stop: '⏹ Aus',
+    fg_btn_hear: '▶ Hören',
+    fg_btn_carrier: '🎵 Träger',
+    fg_btn_carrier_tip: 'Als binaurale Trägerfrequenz setzen',
+    fg_b_delta_t: 'Delta — Tiefschlaf',
+    fg_b_delta_d: 'Verbunden mit tiefem, erholsamem Schlaf und körperlicher Regeneration.',
+    fg_b_child_t: 'Kinder-Theta (Kleinkinder)',
+    fg_b_child_d: 'Natürlicher wacher Lern-, Sprach- und Aufnahmezustand junger Kinder.',
+    fg_b_theta_t: 'Theta — Tiefe Ruhe & Entlastung',
+    fg_b_theta_d: 'Am besten belegt für Stress-, Angst- und Schmerzlinderung sowie Meditation.',
+    fg_b_schum_t: 'Schumann-Resonanz',
+    fg_b_schum_d: 'Natürliche Erdfrequenz genau an der Grenze zwischen Theta und Alpha.',
+    fg_b_alpha_t: 'Alpha — Entspannte Wachheit',
+    fg_b_alpha_d: 'Ruhiger Geist ohne Müdigkeit; ideal für entspannten Fokus am Tag.',
+    fg_b_beta_t: 'Beta — Aktive Konzentration',
+    fg_b_beta_d: 'Klares, waches Denken bei Arbeit oder Studium.',
+    fg_b_o27_t: '432-Oktave (Nieder-Gamma)',
+    fg_b_o27_d: 'Exakte 432-Teilung (432 ÷ 16 = 27 Hz): belebend & harmonisch.',
+    fg_b_gamma_t: 'Gamma — Höchste Klarheit',
+    fg_b_gamma_d: 'Erforscht für Arbeitsgedächtnis, scharfen Fokus und Gehirngesundheit.',
+    fg_o_27_t: 'Sub-Oktave (432 ÷ 16)',
+    fg_o_27_d: 'Tiefste spürbare Bass-Oktave von 432 Hz (am besten mit Kopfhörer/Sub).',
+    fg_o_54_t: 'Tiefer Bass (432 ÷ 8)',
+    fg_o_54_d: 'Warmer, voller Grundton (tiefes A1 in 432 Hz Stimmung).',
+    fg_o_108_t: 'Warmer Grundton (432 ÷ 4)',
+    fg_o_108_d: 'Erdender Ton (A2) — auch ideal als ruhige Trägerfrequenz.',
+    fg_o_216_t: 'Idealer Träger (432 ÷ 2)',
+    fg_o_216_d: 'Weicher, warmer Mittelbass (A3) — optimal für Binaural Beats.',
+    fg_o_432_t: 'Naturstimmung A4 (Referenz)',
+    fg_o_432_d: 'Der bekannte warme Kammerton A4 = 432 Hz.',
+    fg_o_864_t: 'Helle Ober-Oktave (432 × 2)',
+    fg_o_864_d: 'Luftiger, klarer Oberton (A5) als reine Referenz.',
     slp_title: '🌙 Einschlaf-Timer (Sanftes Ausblenden)',
     slp_off: 'Aus',
     slp_track: '🎵 Titelende',
@@ -7119,6 +7681,70 @@ const I18N = {
     up_msg_renamed: '✏️ Renommé en « {name} »',
     up_msg_deleted: '🗑️ Préréglage effacé',
     up_msg_pure: '💎 Tout réinitialisé en pur 1:1',
+    nat_title: '🌧️ Mixeur Nature & Ambiances',
+    nat_off: 'Arrêt',
+    nat_active_cnt: '🌧️ {n} actif(s)',
+    nat_pre_off: '⏹ Tout Arrêter',
+    nat_pre_rainy: '🌧️ Soirée Pluvieuse',
+    nat_pre_beach: '🌊 Bord de Mer',
+    nat_pre_cozy: '🔥 Feu de Cheminée',
+    nat_pre_deep: '🟤 Focus Profond',
+    nat_rain: '🌧️ Pluie douce',
+    nat_ocean: '🌊 Océan calme',
+    nat_fire: '🔥 Feu crépitant',
+    nat_brown: '🟤 Bruit brun',
+    nat_pink: '🌸 Bruit rose',
+    nat_wind: '🍃 Brise douce',
+    nat_master_lbl: '🔊 Volume ambiance (global)',
+    nat_hint: '100% hors-ligne généré en direct. Mixez sous votre musique ou seul (suit le Minuteur).',
+    hpt_title: '🎧 Test Casque & Enceintes',
+    hpt_off: 'Arrêt',
+    hpt_stop: 'Stop',
+    hpt_left: 'Gauche',
+    hpt_inphase: 'En phase',
+    hpt_right: 'Droite',
+    hpt_outphase: 'Hors phase',
+    hpt_sweep_start: '▶ Balayage Doux (20 Hz – 18 kHz)',
+    hpt_sweep_stop: '⏹ Arrêter Balayage',
+    hpt_vol_lbl: '🛡️ Volume de test sécurisé (doux pour les oreilles)',
+    hpt_hint: 'Vérifiez Gauche/Droite, la Phase (En phase = centre précis ; Hors phase = large/creux) et la portée de votre casque.',
+    fg_title: '📖 Guide Interactif Fréquences & Ondes Cérébrales',
+    fg_pill_ready: 'Cliquer & écouter',
+    fg_tab_brain: '🧠 Ondes Cérébrales (Binaural)',
+    fg_tab_432: '🎵 Octaves de 432 Hz',
+    fg_hint: 'Cliquez ▶ pour activer sur la couche Binaurale ou écouter une note octave 432 douce (2,5 s).',
+    fg_btn_stop: '⏹ Off',
+    fg_btn_hear: '▶ Écouter',
+    fg_btn_carrier: '🎵 Porteuse',
+    fg_btn_carrier_tip: 'Définir comme fréquence porteuse binaurale',
+    fg_b_delta_t: 'Delta — Sommeil profond',
+    fg_b_delta_d: 'Associé au sommeil profond réparateur et au repos physique.',
+    fg_b_child_t: 'Thêta Enfant (jeunes enfants)',
+    fg_b_child_d: 'État naturel éveillé d’apprentissage et de langage chez les tout-petits.',
+    fg_b_theta_t: 'Thêta — Calme profond',
+    fg_b_theta_d: 'Le mieux documenté pour réduire stress, anxiété, douleur et méditer.',
+    fg_b_schum_t: 'Résonance de Schumann',
+    fg_b_schum_d: 'Mode électromagnétique naturel de la Terre à la frontière Thêta/Alpha.',
+    fg_b_alpha_t: 'Alpha — Calme éveillé',
+    fg_b_alpha_d: 'Esprit apaisé sans somnolence ; idéal pour une concentration sereine.',
+    fg_b_beta_t: 'Bêta — Concentration active',
+    fg_b_beta_d: 'Pensée vive et alerte pour le travail ou l’étude.',
+    fg_b_o27_t: 'Octave 432 (bas-gamma)',
+    fg_b_o27_d: 'Division exacte de 432 (432 ÷ 16 = 27 Hz) : tonique et harmonique.',
+    fg_b_gamma_t: 'Gamma — Clarté mentale',
+    fg_b_gamma_d: 'Étudié pour la mémoire de travail, la focalisation et la santé cérébrale.',
+    fg_o_27_t: 'Sous-octave (432 ÷ 16)',
+    fg_o_27_d: 'Octave de basse la plus profonde de 432 Hz (idéale au casque/caisson).',
+    fg_o_54_t: 'Basse profonde (432 ÷ 8)',
+    fg_o_54_d: 'Fondamentale grave et chaleureuse (La1 en accordage 432 Hz).',
+    fg_o_108_t: 'Tonique chaude (432 ÷ 4)',
+    fg_o_108_d: 'Note posée (La2) — très agréable aussi comme porteuse basse.',
+    fg_o_216_t: 'Porteuse idéale (432 ÷ 2)',
+    fg_o_216_d: 'Médium-grave doux (La3) — zone optimale pour les battements binauraux.',
+    fg_o_432_t: 'Accordage naturel La4',
+    fg_o_432_d: 'La célèbre référence chaleureuse La4 = 432 Hz.',
+    fg_o_864_t: 'Octave supérieure (432 × 2)',
+    fg_o_864_d: 'Harmonique claire et aérienne (La5) comme repère pur.',
     slp_title: '🌙 Minuteur Sommeil (Fondu Doux)',
     slp_off: 'Arrêt',
     slp_track: '🎵 Fin piste',
@@ -7747,6 +8373,70 @@ const I18N = {
     up_msg_renamed: '✏️ Renombrado a "{name}"',
     up_msg_deleted: '🗑️ Preset borrado',
     up_msg_pure: '💎 Todo restaurado a puro 1:1',
+    nat_title: '🌧️ Mezclador Naturaleza y Ambiente',
+    nat_off: 'Apagado',
+    nat_active_cnt: '🌧️ {n} activo(s)',
+    nat_pre_off: '⏹ Todo Off',
+    nat_pre_rainy: '🌧️ Noche de Lluvia',
+    nat_pre_beach: '🌊 Calma Marina',
+    nat_pre_cozy: '🔥 Chimenea',
+    nat_pre_deep: '🟤 Enfoque Profundo',
+    nat_rain: '🌧️ Lluvia suave',
+    nat_ocean: '🌊 Océano tranquilo',
+    nat_fire: '🔥 Chimenea cálida',
+    nat_brown: '🟤 Ruido marrón',
+    nat_pink: '🌸 Ruido rosa',
+    nat_wind: '🍃 Brisa suave',
+    nat_master_lbl: '🔊 Volumen ambiente (general)',
+    nat_hint: '100% offline generado en vivo. Mezcla bajo tu música o solo — se atenúa con el Temporizador.',
+    hpt_title: '🎧 Prueba de Auriculares y Altavoces',
+    hpt_off: 'Apagado',
+    hpt_stop: 'Parar',
+    hpt_left: 'Izq.',
+    hpt_inphase: 'En fase',
+    hpt_right: 'Der.',
+    hpt_outphase: 'Desfase',
+    hpt_sweep_start: '▶ Barrido Suave (20 Hz – 18 kHz)',
+    hpt_sweep_stop: '⏹ Parar Barrido',
+    hpt_vol_lbl: '🛡️ Volumen seguro (protección auditiva)',
+    hpt_hint: 'Comprueba Izquierda/Derecha, Fase (En fase = centro firme; Desfase = abierto/hueco) y el alcance de tus auriculares.',
+    fg_title: '📖 Guía Interactiva de Frecuencias y Ondas',
+    fg_pill_ready: 'Pulsa y escucha',
+    fg_tab_brain: '🧠 Ondas Cerebrales (Binaural)',
+    fg_tab_432: '🎵 Octavas de 432 Hz',
+    fg_hint: 'Pulsa ▶ para activar al instante en la capa Binaural o escuchar una nota octava 432 suave (2,5 s).',
+    fg_btn_stop: '⏹ Off',
+    fg_btn_hear: '▶ Oír',
+    fg_btn_carrier: '🎵 Portadora',
+    fg_btn_carrier_tip: 'Usar como frecuencia portadora binaural',
+    fg_b_delta_t: 'Delta — Sueño profundo',
+    fg_b_delta_d: 'Asociado al sueño profundo reparador y descanso físico.',
+    fg_b_child_t: 'Theta Infantil (niños pequeños)',
+    fg_b_child_d: 'Estado despierto natural de aprendizaje y lenguaje en niños pequeños.',
+    fg_b_theta_t: 'Theta — Calma profunda',
+    fg_b_theta_d: 'Con mayor respaldo para reducir estrés, ansiedad, dolor y meditar.',
+    fg_b_schum_t: 'Resonancia Schumann',
+    fg_b_schum_d: 'Frecuencia natural de la Tierra justo entre Theta y Alfa.',
+    fg_b_alpha_t: 'Alfa — Calma despierta',
+    fg_b_alpha_d: 'Mente serena sin sueño; ideal para concentrarse con tranquilidad.',
+    fg_b_beta_t: 'Beta — Concentración activa',
+    fg_b_beta_d: 'Pensamiento claro y alerta para trabajar o estudiar.',
+    fg_b_o27_t: 'Octava 432 (gamma bajo)',
+    fg_b_o27_d: 'División exacta de 432 (432 ÷ 16 = 27 Hz): armónica y vital.',
+    fg_b_gamma_t: 'Gamma — Claridad mental',
+    fg_b_gamma_d: 'Estudiado para memoria de trabajo, enfoque agudo y salud cerebral.',
+    fg_o_27_t: 'Sub-octava (432 ÷ 16)',
+    fg_o_27_d: 'Octava grave más profunda de 432 Hz (mejor con auriculares/subwoofer).',
+    fg_o_54_t: 'Grave profundo (432 ÷ 8)',
+    fg_o_54_d: 'Fundamental cálida y llena (La1 en afinación 432 Hz).',
+    fg_o_108_t: 'Base cálida (432 ÷ 4)',
+    fg_o_108_d: 'Tono firme y sereno (La2) — también genial como portadora baja.',
+    fg_o_216_t: 'Portadora ideal (432 ÷ 2)',
+    fg_o_216_d: 'Medio-grave suave (La3) — zona óptima para ritmos binaurales.',
+    fg_o_432_t: 'Afinación natural La4',
+    fg_o_432_d: 'La conocida referencia cálida La4 = 432 Hz.',
+    fg_o_864_t: 'Octava superior (432 × 2)',
+    fg_o_864_d: 'Armónico claro y luminoso (La5) como referencia pura.',
     slp_title: '🌙 Temporizador (Apagado Suave)',
     slp_off: 'Apagado',
     slp_track: '🎵 Fin pista',
@@ -8332,6 +9022,9 @@ function applyEffectiveVolume() {
   }
   if (typeof applyBinauralAudioNow === 'function' && binauralBeatHz > 0.005) {
     applyBinauralAudioNow();
+  }
+  if (typeof applyNatureAudioNow === 'function' && typeof hasNatureActive === 'function' && hasNatureActive()) {
+    applyNatureAudioNow();
   }
 }
 
@@ -17508,6 +18201,7 @@ function setBinauralBeatHz(val) {
   if (binauralBeatHz < 0.01) binauralBeatHz = 0;
   applyBinauralAudioNow();
   updateBinauralUI();
+  if (typeof renderFreqGuideUI === 'function') renderFreqGuideUI();
   updateSignalPathUI();
 }
 
@@ -17983,6 +18677,738 @@ function syncListeningProfileUI() {
   updateRoomUI();
   updateComfortUI();
   renderUserPresetsUI();
+  if (typeof updateNatureUI === 'function') updateNatureUI();
+  if (typeof updateHpTestUI === 'function') updateHpTestUI();
+  if (typeof renderFreqGuideUI === 'function') renderFreqGuideUI();
+}
+
+// =========================================================================
+// 7C. KOLOM 2 — NATUUR- & SFEER-MIXER, KOPTELEFOON/SPEAKER-TEST & FREQUENTIEGIDS
+// =========================================================================
+
+// --- 1. NATUUR- & SFEER-MIXER (100% offline live Web Audio soundscapes) ---
+const NATURE_TRACKS = ['rain', 'ocean', 'fire', 'brown', 'pink', 'wind'];
+const NATURE_PRESETS = {
+  off:   { rain: 0,  ocean: 0,  fire: 0,  brown: 0,  pink: 0,  wind: 0  },
+  rainy: { rain: 62, ocean: 0,  fire: 24, brown: 18, pink: 0,  wind: 16 },
+  beach: { rain: 0,  ocean: 70, fire: 0,  brown: 12, pink: 0,  wind: 24 },
+  cozy:  { rain: 28, ocean: 0,  fire: 72, brown: 15, pink: 0,  wind: 0  },
+  deep:  { rain: 0,  ocean: 0,  fire: 0,  brown: 60, pink: 28, wind: 0  }
+};
+let natureLevels = { rain: 0, ocean: 0, fire: 0, brown: 0, pink: 0, wind: 0 };
+let natureMasterPct = 45;
+let natureAudioCtx = null;
+let natureMasterGain = null;
+let natureTrackGains = {};
+let natureStopNodes = [];
+let natureStopTimer = null;
+
+function hasNatureActive() {
+  return natureMasterPct > 0 && NATURE_TRACKS.some((k) => (natureLevels[k] || 0) > 0);
+}
+
+function buildNatureNoiseBuffer(ctx, kind) {
+  const sr = ctx.sampleRate || 48000;
+  const dur = kind === 'fire' ? 6.0 : 5.0;
+  const len = Math.floor(sr * dur);
+  const buf = ctx.createBuffer(2, len, sr);
+  for (let ch = 0; ch < 2; ch++) {
+    const out = buf.getChannelData(ch);
+    let seed = (ch === 0 ? 4242 : 9191) + kind.charCodeAt(0) * 131;
+    const rand = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return (seed / 4294967296) * 2 - 1;
+    };
+    if (kind === 'brown') {
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const w = rand();
+        last = (last + 0.022 * w) / 1.022;
+        out[i] = Math.max(-1, Math.min(1, last * 3.4));
+      }
+    } else if (kind === 'pink') {
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < len; i++) {
+        const w = rand();
+        b0 = 0.99886 * b0 + w * 0.0555179;
+        b1 = 0.99332 * b1 + w * 0.0750759;
+        b2 = 0.96900 * b2 + w * 0.1538520;
+        b3 = 0.86650 * b3 + w * 0.3104856;
+        b4 = 0.55000 * b4 + w * 0.5329522;
+        b5 = -0.7616 * b5 - w * 0.0168980;
+        out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.042;
+        b6 = w * 0.115926;
+      }
+    } else if (kind === 'fire') {
+      // Warme haardgloed + zachte, natuurlijke knisper-tikjes
+      let glow = 0, crackleEnv = 0, crackleTone = 0;
+      for (let i = 0; i < len; i++) {
+        const w = rand();
+        glow = glow * 0.985 + w * 0.055;
+        if (Math.abs(rand()) > 0.99915) {
+          crackleEnv = 0.25 + Math.abs(rand()) * 0.55;
+        }
+        crackleTone = crackleTone * 0.55 + w * 0.45;
+        const crackle = crackleTone * crackleEnv;
+        crackleEnv *= 0.988;
+        out[i] = Math.max(-0.95, Math.min(0.95, glow * 2.1 + crackle * 0.55));
+      }
+    } else {
+      // Zachte roze-witte basis voor regen, oceaan en wind
+      let lp = 0;
+      for (let i = 0; i < len; i++) {
+        const w = rand();
+        lp = lp * 0.65 + w * 0.35;
+        out[i] = lp * 0.6;
+      }
+    }
+    // Naadloze crossfade aan begin/eind (2048 samples) zodat de loop 100% klikvrij is
+    const xf = Math.min(2048, Math.floor(len * 0.05));
+    for (let i = 0; i < xf; i++) {
+      const a = i / xf;
+      out[i] = out[i] * a + out[len - xf + i] * (1 - a);
+    }
+  }
+  return buf;
+}
+
+function stopNatureEngine(immediate = false) {
+  if (natureStopTimer) { clearTimeout(natureStopTimer); natureStopTimer = null; }
+  if (!natureAudioCtx) return;
+  const ctxRef = natureAudioCtx;
+  const masterRef = natureMasterGain;
+  const nodesRef = natureStopNodes.slice();
+  natureAudioCtx = null;
+  natureMasterGain = null;
+  natureTrackGains = {};
+  natureStopNodes = [];
+
+  const cleanup = () => {
+    nodesRef.forEach((n) => {
+      try { if (typeof n.stop === 'function') n.stop(); } catch (e) {}
+      try { if (typeof n.disconnect === 'function') n.disconnect(); } catch (e) {}
+    });
+    try { if (masterRef) masterRef.disconnect(); } catch (e) {}
+    try { if (ctxRef) ctxRef.close(); } catch (e) {}
+  };
+
+  if (immediate || !masterRef) {
+    cleanup();
+  } else {
+    try {
+      const now = ctxRef.currentTime;
+      masterRef.gain.cancelScheduledValues(now);
+      masterRef.gain.setValueAtTime(masterRef.gain.value, now);
+      masterRef.gain.linearRampToValueAtTime(0.0001, now + 0.09);
+    } catch (e) {}
+    natureStopTimer = setTimeout(() => { natureStopTimer = null; cleanup(); }, 115);
+  }
+}
+
+function ensureNatureAudioEngine() {
+  if (natureAudioCtx) return;
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AudioContextClass({ latencyHint: 'playback' });
+  const master = ctx.createGain();
+  master.gain.value = 0.0001;
+  master.connect(ctx.destination);
+
+  const gains = {};
+  const toStop = [];
+
+  const makeLoopSrc = (kind) => {
+    const src = ctx.createBufferSource();
+    src.buffer = buildNatureNoiseBuffer(ctx, kind);
+    src.loop = true;
+    src.start();
+    toStop.push(src);
+    return src;
+  };
+
+  // 1. Zachte regen
+  {
+    const src = makeLoopSrc('rain');
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 340;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 4600;
+    const g = ctx.createGain(); g.gain.value = 0;
+    src.connect(hp); hp.connect(lp); lp.connect(g); g.connect(master);
+    gains.rain = g;
+  }
+  // 2. Rustige oceaan (traag golvend filter + volume-LFO)
+  {
+    const src = makeLoopSrc('pink');
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520; lp.Q.value = 0.8;
+    const waveGain = ctx.createGain(); waveGain.gain.value = 0.65;
+    const lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 0.115; // ~8.7s per golf
+    const lfoAmp = ctx.createGain(); lfoAmp.gain.value = 0.34;
+    const lfoFreq = ctx.createGain(); lfoFreq.gain.value = 360;
+    lfo.connect(lfoAmp); lfoAmp.connect(waveGain.gain);
+    lfo.connect(lfoFreq); lfoFreq.connect(lp.frequency);
+    lfo.start();
+    toStop.push(lfo);
+    const g = ctx.createGain(); g.gain.value = 0;
+    src.connect(lp); lp.connect(waveGain); waveGain.connect(g); g.connect(master);
+    gains.ocean = g;
+  }
+  // 3. Warm haardvuur
+  {
+    const src = makeLoopSrc('fire');
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2800;
+    const g = ctx.createGain(); g.gain.value = 0;
+    src.connect(lp); lp.connect(g); g.connect(master);
+    gains.fire = g;
+  }
+  // 4. Bruine ruis
+  {
+    const src = makeLoopSrc('brown');
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 620;
+    const g = ctx.createGain(); g.gain.value = 0;
+    src.connect(lp); lp.connect(g); g.connect(master);
+    gains.brown = g;
+  }
+  // 5. Roze ruis
+  {
+    const src = makeLoopSrc('pink');
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5800;
+    const g = ctx.createGain(); g.gain.value = 0;
+    src.connect(lp); lp.connect(g); g.connect(master);
+    gains.pink = g;
+  }
+  // 6. Zachte wind (zacht ademende bandpass-sweep)
+  {
+    const src = makeLoopSrc('wind');
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 360; bp.Q.value = 2.4;
+    const lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 0.085;
+    const lfoF = ctx.createGain(); lfoF.gain.value = 145;
+    lfo.connect(lfoF); lfoF.connect(bp.frequency);
+    lfo.start();
+    toStop.push(lfo);
+    const g = ctx.createGain(); g.gain.value = 0;
+    src.connect(bp); bp.connect(g); g.connect(master);
+    gains.wind = g;
+  }
+
+  natureAudioCtx = ctx;
+  natureMasterGain = master;
+  natureTrackGains = gains;
+  natureStopNodes = toStop;
+}
+
+function applyNatureAudioNow() {
+  if (!hasNatureActive()) {
+    stopNatureEngine(false);
+    return;
+  }
+  if (natureStopTimer) { clearTimeout(natureStopTimer); natureStopTimer = null; }
+  try {
+    ensureNatureAudioEngine();
+    if (natureAudioCtx.state === 'suspended') natureAudioCtx.resume().catch(() => {});
+    const now = natureAudioCtx.currentTime;
+    const scales = { rain: 0.42, ocean: 0.65, fire: 0.58, brown: 0.44, pink: 0.48, wind: 0.62 };
+    NATURE_TRACKS.forEach((k) => {
+      const g = natureTrackGains[k];
+      if (!g) return;
+      const lvl = Math.max(0, Math.min(100, Number(natureLevels[k]) || 0)) / 100;
+      g.gain.setTargetAtTime(lvl * (scales[k] || 0.5), now, 0.05);
+    });
+    const mLin = (natureMasterPct / 100) * 0.55 * Math.max(0, Math.min(1, sleepFadeMult));
+    natureMasterGain.gain.setTargetAtTime(Math.max(0.0001, mLin), now, 0.05);
+  } catch (e) {}
+}
+
+function updateNatureUI() {
+  const pill = document.getElementById('natureActivePill');
+  let activeCount = 0;
+  NATURE_TRACKS.forEach((k) => {
+    const v = Math.round(natureLevels[k] || 0);
+    if (v > 0) activeCount++;
+    const sl = document.getElementById(`natSl_${k}`);
+    const valEl = document.getElementById(`natVal_${k}`);
+    const box = document.getElementById(`natBox_${k}`);
+    if (sl) sl.value = String(v);
+    if (valEl) valEl.textContent = `${v}%`;
+    if (box) box.classList.toggle('is-active', v > 0);
+  });
+  const mSl = document.getElementById('natMasterSlider');
+  const mVal = document.getElementById('natMasterVal');
+  if (mSl) mSl.value = String(Math.round(natureMasterPct));
+  if (mVal) mVal.textContent = `${Math.round(natureMasterPct)}%`;
+
+  if (pill) {
+    const isOn = hasNatureActive();
+    pill.textContent = isOn ? T('nat_active_cnt', { n: activeCount }) : T('nat_off');
+    pill.classList.toggle('mic-live', isOn);
+  }
+
+  let matchedPre = '';
+  for (const [pk, pObj] of Object.entries(NATURE_PRESETS)) {
+    if (NATURE_TRACKS.every((k) => Math.abs((natureLevels[k] || 0) - pObj[k]) <= 1)) {
+      matchedPre = pk;
+      break;
+    }
+  }
+  document.querySelectorAll('#naturePresetRow [data-npre]').forEach((b) => {
+    b.classList.toggle('active', b.getAttribute('data-npre') === matchedPre);
+  });
+}
+
+function setNatureTrackLevel(key, val) {
+  if (!NATURE_TRACKS.includes(key)) return;
+  natureLevels[key] = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
+  applyNatureAudioNow();
+  updateNatureUI();
+}
+
+function setNatureMasterPct(val) {
+  natureMasterPct = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
+  applyNatureAudioNow();
+  updateNatureUI();
+}
+
+function applyNaturePreset(key) {
+  const pre = NATURE_PRESETS[key];
+  if (!pre) return;
+  NATURE_TRACKS.forEach((k) => { natureLevels[k] = pre[k]; });
+  if (key !== 'off' && natureMasterPct < 10) natureMasterPct = 45;
+  applyNatureAudioNow();
+  updateNatureUI();
+}
+
+// --- 2. KOPTELEFOON- & SPEAKER-TEST (Kanaal, Fase & Veilige Sweep 20 Hz - 18 kHz) ---
+let hpTestMode = 'off'; // 'off' | 'left' | 'center' | 'right' | 'outphase' | 'manual' | 'sweep'
+let hpTestVolPct = 18;
+let hpTestFreqHz = 432;
+let hpTestAudioCtx = null;
+let hpTestNodes = [];
+let hpTestGain = null;
+let hpTestOsc = null;
+let hpSweepRaf = null;
+let hpSweepStartMs = 0;
+const HP_SWEEP_MIN_HZ = 20;
+const HP_SWEEP_MAX_HZ = 18000;
+const HP_SWEEP_DUR_MS = 18000;
+
+function hpSliderPosToHz(pos) {
+  const t = Math.max(0, Math.min(1, Number(pos) / 1000));
+  return HP_SWEEP_MIN_HZ * Math.pow(HP_SWEEP_MAX_HZ / HP_SWEEP_MIN_HZ, t);
+}
+
+function hpHzToSliderPos(hz) {
+  const clamped = Math.max(HP_SWEEP_MIN_HZ, Math.min(HP_SWEEP_MAX_HZ, Number(hz) || 432));
+  return Math.round((Math.log(clamped / HP_SWEEP_MIN_HZ) / Math.log(HP_SWEEP_MAX_HZ / HP_SWEEP_MIN_HZ)) * 1000);
+}
+
+function formatHpTestHz(hz) {
+  if (hz >= 1000) return `${(hz / 1000).toFixed(2)} kHz`;
+  return `${Math.round(hz)} Hz`;
+}
+
+// Zachte gehoor-compensatie zodat hoge tonen (>3 kHz) nooit scherp/pijnlijk prikken
+function hpSafeToneGain(hz, volPct) {
+  const base = (Math.max(5, Math.min(50, volPct)) / 100) * 0.42;
+  let earCurve = 1.0;
+  if (hz > 2500) {
+    earCurve = Math.max(0.28, 1.0 - Math.log2(hz / 2500) * 0.24);
+  } else if (hz < 60) {
+    earCurve = 1.15;
+  }
+  return Math.min(0.28, base * earCurve);
+}
+
+function stopHpTest(keepModeDisplay = false) {
+  if (hpSweepRaf) { cancelAnimationFrame(hpSweepRaf); hpSweepRaf = null; }
+  const ctxRef = hpTestAudioCtx;
+  const gRef = hpTestGain;
+  const nRef = hpTestNodes.slice();
+  hpTestAudioCtx = null;
+  hpTestGain = null;
+  hpTestOsc = null;
+  hpTestNodes = [];
+  if (!keepModeDisplay) hpTestMode = 'off';
+
+  const cleanup = () => {
+    nRef.forEach((n) => {
+      try { if (typeof n.stop === 'function') n.stop(); } catch (e) {}
+      try { if (typeof n.disconnect === 'function') n.disconnect(); } catch (e) {}
+    });
+    try { if (gRef) gRef.disconnect(); } catch (e) {}
+    try { if (ctxRef) ctxRef.close(); } catch (e) {}
+  };
+  if (gRef && ctxRef) {
+    try {
+      const now = ctxRef.currentTime;
+      gRef.gain.cancelScheduledValues(now);
+      gRef.gain.setValueAtTime(gRef.gain.value, now);
+      gRef.gain.linearRampToValueAtTime(0.0001, now + 0.04);
+      setTimeout(cleanup, 60);
+    } catch (e) { cleanup(); }
+  } else {
+    cleanup();
+  }
+  updateHpTestUI();
+}
+
+function startHpChannelTest(mode) {
+  if (hpTestMode === mode) { stopHpTest(); return; }
+  stopHpTest(true);
+  hpTestMode = mode;
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioContextClass({ latencyHint: 'interactive' });
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+    // Zachte pulserende roze ruis + subtiele 432 Hz ankertoon: ideaal om L/R én fase duidelijk te horen!
+    const src = ctx.createBufferSource();
+    src.buffer = buildNatureNoiseBuffer(ctx, 'pink');
+    src.loop = true;
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 680;
+    bp.Q.value = 0.65;
+
+    const tone = ctx.createOscillator();
+    tone.type = 'sine';
+    tone.frequency.value = 432;
+    const toneG = ctx.createGain();
+    toneG.gain.value = 0.16;
+
+    const sum = ctx.createGain();
+    sum.gain.value = 1.0;
+    src.connect(bp); bp.connect(sum);
+    tone.connect(toneG); toneG.connect(sum);
+
+    // Zachte ritmische adem-puls (1 Hz) zodat het prettig luistert
+    const pulse = ctx.createGain();
+    pulse.gain.value = 0.72;
+    const lfo = ctx.createOscillator();
+    lfo.type = 'sine';
+    lfo.frequency.value = 1.1;
+    const lfoG = ctx.createGain();
+    lfoG.gain.value = 0.25;
+    lfo.connect(lfoG); lfoG.connect(pulse.gain);
+
+    const gL = ctx.createGain();
+    const gR = ctx.createGain();
+    gL.gain.value = (mode === 'right') ? 0.0 : 1.0;
+    gR.gain.value = (mode === 'left') ? 0.0 : (mode === 'outphase' ? -1.0 : 1.0);
+
+    const merger = ctx.createChannelMerger(2);
+    const master = ctx.createGain();
+    const targetVol = (hpTestVolPct / 100) * 0.45;
+    master.gain.setValueAtTime(0.0001, ctx.currentTime);
+    master.gain.linearRampToValueAtTime(targetVol, ctx.currentTime + 0.05);
+
+    sum.connect(pulse);
+    pulse.connect(gL);
+    pulse.connect(gR);
+    gL.connect(merger, 0, 0);
+    gR.connect(merger, 0, 1);
+    merger.connect(master);
+    master.connect(ctx.destination);
+
+    src.start();
+    tone.start();
+    lfo.start();
+
+    hpTestAudioCtx = ctx;
+    hpTestGain = master;
+    hpTestNodes = [src, tone, lfo, bp, toneG, sum, pulse, lfoG, gL, gR, merger];
+  } catch (e) {}
+  updateHpTestUI();
+}
+
+function ensureHpSineTone(startHz) {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AudioContextClass({ latencyHint: 'interactive' });
+  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+  const osc = ctx.createOscillator();
+  osc.type = 'sine';
+  osc.frequency.value = startHz;
+  const master = ctx.createGain();
+  master.gain.setValueAtTime(0.0001, ctx.currentTime);
+  master.gain.linearRampToValueAtTime(hpSafeToneGain(startHz, hpTestVolPct), ctx.currentTime + 0.05);
+  osc.connect(master);
+  master.connect(ctx.destination);
+  osc.start();
+  hpTestAudioCtx = ctx;
+  hpTestOsc = osc;
+  hpTestGain = master;
+  hpTestNodes = [osc];
+}
+
+function playHpManualFreq(hz) {
+  const clamped = Math.max(HP_SWEEP_MIN_HZ, Math.min(HP_SWEEP_MAX_HZ, Number(hz) || 432));
+  hpTestFreqHz = clamped;
+  if (hpTestMode === 'manual' && hpTestAudioCtx && hpTestOsc && hpTestGain) {
+    const now = hpTestAudioCtx.currentTime;
+    hpTestOsc.frequency.setTargetAtTime(clamped, now, 0.02);
+    hpTestGain.gain.setTargetAtTime(hpSafeToneGain(clamped, hpTestVolPct), now, 0.03);
+    updateHpTestUI();
+    return;
+  }
+  stopHpTest(true);
+  hpTestMode = 'manual';
+  try { ensureHpSineTone(clamped); } catch (e) {}
+  updateHpTestUI();
+}
+
+function onHpFreqSliderInput(pos) {
+  const hz = hpSliderPosToHz(pos);
+  hpTestFreqHz = hz;
+  if (hpTestMode === 'manual' || hpTestMode === 'sweep') {
+    if (hpSweepRaf) { cancelAnimationFrame(hpSweepRaf); hpSweepRaf = null; }
+    hpTestMode = 'manual';
+    if (hpTestAudioCtx && hpTestOsc && hpTestGain) {
+      const now = hpTestAudioCtx.currentTime;
+      hpTestOsc.frequency.setTargetAtTime(hz, now, 0.02);
+      hpTestGain.gain.setTargetAtTime(hpSafeToneGain(hz, hpTestVolPct), now, 0.03);
+    } else {
+      playHpManualFreq(hz);
+      return;
+    }
+  }
+  updateHpTestUI();
+}
+
+function toggleHpSweep() {
+  if (hpTestMode === 'sweep') { stopHpTest(); return; }
+  stopHpTest(true);
+  hpTestMode = 'sweep';
+  hpTestFreqHz = HP_SWEEP_MIN_HZ;
+  try {
+    ensureHpSineTone(HP_SWEEP_MIN_HZ);
+    hpSweepStartMs = performance.now();
+    const tick = () => {
+      if (hpTestMode !== 'sweep' || !hpTestAudioCtx || !hpTestOsc || !hpTestGain) return;
+      const elapsed = performance.now() - hpSweepStartMs;
+      const t = Math.min(1, elapsed / HP_SWEEP_DUR_MS);
+      const curHz = HP_SWEEP_MIN_HZ * Math.pow(HP_SWEEP_MAX_HZ / HP_SWEEP_MIN_HZ, t);
+      hpTestFreqHz = curHz;
+      const now = hpTestAudioCtx.currentTime;
+      hpTestOsc.frequency.setTargetAtTime(curHz, now, 0.015);
+      hpTestGain.gain.setTargetAtTime(hpSafeToneGain(curHz, hpTestVolPct), now, 0.02);
+      updateHpTestUI();
+      if (t >= 1) {
+        stopHpTest();
+        return;
+      }
+      hpSweepRaf = requestAnimationFrame(tick);
+    };
+    hpSweepRaf = requestAnimationFrame(tick);
+  } catch (e) {}
+  updateHpTestUI();
+}
+
+function setHpTestVolume(val) {
+  hpTestVolPct = Math.max(5, Math.min(50, Math.round(Number(val) || 18)));
+  if (hpTestAudioCtx && hpTestGain) {
+    const now = hpTestAudioCtx.currentTime;
+    const g = (hpTestMode === 'manual' || hpTestMode === 'sweep')
+      ? hpSafeToneGain(hpTestFreqHz, hpTestVolPct)
+      : (hpTestVolPct / 100) * 0.45;
+    hpTestGain.gain.setTargetAtTime(g, now, 0.03);
+  }
+  updateHpTestUI();
+}
+
+function updateHpTestUI() {
+  const pill = document.getElementById('hpTestActivePill');
+  const hzEl = document.getElementById('hpTestHzReadout');
+  const sl = document.getElementById('hpFreqLogSlider');
+  const sweepBtn = document.getElementById('hpSweepBtn');
+  const volSl = document.getElementById('hpTestVolSlider');
+  const volVal = document.getElementById('hpTestVolVal');
+
+  document.querySelectorAll('#hpTestChGrid [data-hpmode]').forEach((b) => {
+    const m = b.getAttribute('data-hpmode');
+    const isAct = (m === 'off' && hpTestMode === 'off') || (m === hpTestMode);
+    b.classList.toggle('active', isAct);
+  });
+
+  if (hzEl) hzEl.textContent = formatHpTestHz(hpTestFreqHz);
+  if (sl) sl.value = String(hpHzToSliderPos(hpTestFreqHz));
+  if (volSl) volSl.value = String(hpTestVolPct);
+  if (volVal) volVal.textContent = `${hpTestVolPct}%`;
+  if (sweepBtn) {
+    sweepBtn.textContent = hpTestMode === 'sweep' ? T('hpt_sweep_stop') : T('hpt_sweep_start');
+  }
+  if (pill) {
+    const isOn = hpTestMode !== 'off';
+    const labels = {
+      off: T('hpt_off'),
+      left: `⬅️ ${T('hpt_left')}`,
+      center: `↔️ ${T('hpt_inphase')}`,
+      right: `➡️ ${T('hpt_right')}`,
+      outphase: `🔀 ${T('hpt_outphase')}`,
+      manual: `🎵 ${formatHpTestHz(hpTestFreqHz)}`,
+      sweep: `📈 ${formatHpTestHz(hpTestFreqHz)}`
+    };
+    pill.textContent = labels[hpTestMode] || T('hpt_off');
+    pill.classList.toggle('mic-live', isOn);
+  }
+}
+
+// --- 3. INTERACTIEVE FREQUENTIE- & HERSENGOLFGIDS ---
+let freqGuideTab = 'brain'; // 'brain' | 'oct432'
+let fgPreviewTimer = null;
+let fgPreviewCtx = null;
+
+const FREQ_GUIDE_BRAIN = [
+  { hz: 3,    nameKey: 'fg_b_delta_t',  descKey: 'fg_b_delta_d',  tag: '3 Hz' },
+  { hz: 5.5,  nameKey: 'fg_b_child_t',  descKey: 'fg_b_child_d',  tag: '4–7 Hz (5.5)' },
+  { hz: 6,    nameKey: 'fg_b_theta_t',  descKey: 'fg_b_theta_d',  tag: '6 Hz' },
+  { hz: 7.83, nameKey: 'fg_b_schum_t',  descKey: 'fg_b_schum_d',  tag: '7.83 Hz' },
+  { hz: 10,   nameKey: 'fg_b_alpha_t',  descKey: 'fg_b_alpha_d',  tag: '10 Hz' },
+  { hz: 15,   nameKey: 'fg_b_beta_t',   descKey: 'fg_b_beta_d',   tag: '15 Hz' },
+  { hz: 27,   nameKey: 'fg_b_o27_t',    descKey: 'fg_b_o27_d',    tag: '27 Hz' },
+  { hz: 40,   nameKey: 'fg_b_gamma_t',  descKey: 'fg_b_gamma_d',  tag: '40 Hz' }
+];
+
+const FREQ_GUIDE_OCT432 = [
+  { hz: 27,  nameKey: 'fg_o_27_t',  descKey: 'fg_o_27_d',  canCarrier: false },
+  { hz: 54,  nameKey: 'fg_o_54_t',  descKey: 'fg_o_54_d',  canCarrier: false },
+  { hz: 108, nameKey: 'fg_o_108_t', descKey: 'fg_o_108_d', canCarrier: true  },
+  { hz: 216, nameKey: 'fg_o_216_t', descKey: 'fg_o_216_d', canCarrier: true  },
+  { hz: 432, nameKey: 'fg_o_432_t', descKey: 'fg_o_432_d', canCarrier: true  },
+  { hz: 864, nameKey: 'fg_o_864_t', descKey: 'fg_o_864_d', canCarrier: false }
+];
+
+function setFreqGuideTab(tab) {
+  freqGuideTab = (tab === 'oct432') ? 'oct432' : 'brain';
+  renderFreqGuideUI();
+}
+
+function activateGuideBinaural(hz) {
+  if (Math.abs(binauralBeatHz - hz) < 0.02) {
+    setBinauralBeatHz(0);
+  } else {
+    setBinauralBeatHz(hz);
+  }
+  renderFreqGuideUI();
+}
+
+function playGuideOctaveTone(hz) {
+  if (fgPreviewTimer) { clearTimeout(fgPreviewTimer); fgPreviewTimer = null; }
+  if (fgPreviewCtx) { try { fgPreviewCtx.close(); } catch (e) {} fgPreviewCtx = null; }
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioContextClass({ latencyHint: 'interactive' });
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.value = hz;
+    const g = ctx.createGain();
+    const now = ctx.currentTime;
+    const amp = hz <= 54 ? 0.24 : (hz >= 864 ? 0.11 : 0.16);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(amp, now + 0.12);
+    g.gain.setValueAtTime(amp, now + 1.85);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 2.55);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 2.6);
+    fgPreviewCtx = ctx;
+
+    const pill = document.getElementById('fgStatusPill');
+    if (pill) { pill.textContent = `🎵 ${hz} Hz`; pill.classList.add('mic-live'); }
+    fgPreviewTimer = setTimeout(() => {
+      try { if (fgPreviewCtx === ctx) { ctx.close(); fgPreviewCtx = null; } } catch (e) {}
+      if (pill) { pill.textContent = T('fg_pill_ready'); pill.classList.remove('mic-live'); }
+    }, 2650);
+  } catch (e) {}
+}
+
+function renderFreqGuideUI() {
+  const list = document.getElementById('freqGuideList');
+  const tabB = document.getElementById('fgTabBrain');
+  const tab4 = document.getElementById('fgTab432');
+  if (tabB) tabB.classList.toggle('active', freqGuideTab === 'brain');
+  if (tab4) tab4.classList.toggle('active', freqGuideTab === 'oct432');
+  if (!list) return;
+  list.innerHTML = '';
+
+  if (freqGuideTab === 'brain') {
+    FREQ_GUIDE_BRAIN.forEach((item) => {
+      const isAct = binauralBeatHz > 0.005 && Math.abs(binauralBeatHz - item.hz) < 0.02;
+      const row = document.createElement('div');
+      row.className = 'fguide-item' + (isAct ? ' is-active' : '');
+
+      const info = document.createElement('div');
+      info.className = 'fguide-info';
+      const head = document.createElement('div');
+      head.className = 'fguide-head-line';
+      const tag = document.createElement('span');
+      tag.className = 'fguide-hz-tag';
+      tag.textContent = item.tag;
+      const title = document.createElement('span');
+      title.textContent = T(item.nameKey);
+      head.appendChild(tag);
+      head.appendChild(title);
+      const desc = document.createElement('div');
+      desc.className = 'fguide-desc';
+      desc.textContent = T(item.descKey);
+      info.appendChild(head);
+      info.appendChild(desc);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fguide-play-btn';
+      btn.textContent = isAct ? T('fg_btn_stop') : `▶ ${item.hz} Hz`;
+      btn.onclick = () => activateGuideBinaural(item.hz);
+
+      row.appendChild(info);
+      row.appendChild(btn);
+      list.appendChild(row);
+    });
+  } else {
+    FREQ_GUIDE_OCT432.forEach((item) => {
+      const isCarrier = item.canCarrier && binauralCarrierHz === item.hz;
+      const row = document.createElement('div');
+      row.className = 'fguide-item' + (isCarrier ? ' is-active' : '');
+
+      const info = document.createElement('div');
+      info.className = 'fguide-info';
+      const head = document.createElement('div');
+      head.className = 'fguide-head-line';
+      const tag = document.createElement('span');
+      tag.className = 'fguide-hz-tag is-warm';
+      tag.textContent = `${item.hz} Hz`;
+      const title = document.createElement('span');
+      title.textContent = T(item.nameKey);
+      head.appendChild(tag);
+      head.appendChild(title);
+      const desc = document.createElement('div');
+      desc.className = 'fguide-desc';
+      desc.textContent = T(item.descKey);
+      info.appendChild(head);
+      info.appendChild(desc);
+
+      const grp = document.createElement('div');
+      grp.className = 'fguide-act-group';
+
+      const playBtn = document.createElement('button');
+      playBtn.type = 'button';
+      playBtn.className = 'fguide-play-btn';
+      playBtn.textContent = T('fg_btn_hear');
+      playBtn.onclick = () => playGuideOctaveTone(item.hz);
+      grp.appendChild(playBtn);
+
+      if (item.canCarrier) {
+        const carBtn = document.createElement('button');
+        carBtn.type = 'button';
+        carBtn.className = 'fguide-play-btn is-amber';
+        carBtn.textContent = isCarrier ? '✓' : T('fg_btn_carrier');
+        carBtn.title = T('fg_btn_carrier_tip');
+        carBtn.onclick = () => { setBinauralCarrier(item.hz); renderFreqGuideUI(); };
+        grp.appendChild(carBtn);
+      }
+
+      row.appendChild(info);
+      row.appendChild(grp);
+      list.appendChild(row);
+    });
+  }
 }
 
 // Herstel opgeslagen instellingen voor Binaural (draaggolf/mix), Ruimte, Comfort en Mijn Presets
@@ -18069,6 +19495,7 @@ function finishSleepTimerPlayback() {
   sleepTimerFinishedFlag = true;
   try { if (player && !player.paused) player.pause(); } catch (e) {}
   try { if (binauralBeatHz > 0.005) setBinauralBeatHz(0); } catch (e) {}
+  try { if (typeof applyNaturePreset === 'function' && typeof hasNatureActive === 'function' && hasNatureActive()) applyNaturePreset('off'); } catch (e) {}
   try { if (typeof window.synthRunning !== 'undefined' && window.synthRunning && typeof toggleHarmonicSynth === 'function') toggleHarmonicSynth(); } catch (e) {}
   try { if (typeof intRunning !== 'undefined' && intRunning && typeof toggleIntonationChord === 'function') toggleIntonationChord(); } catch (e) {}
   setTimeout(() => {
