@@ -3071,6 +3071,144 @@
       .analog-mode-grid { grid-template-columns: 1fr; }
       .analog-toggles-grid { grid-template-columns: 1fr; }
     }
+
+    /* 1-Klik Luisterprofielen, Slaaptimer & Live Signaalpad (Kolom 1) */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .profile-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1px;
+      padding: 8px 10px;
+      min-width: 0;
+      flex: none;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .profile-btn small {
+      font-size: 0.67rem;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+    .profile-btn:hover {
+      border-color: #64748b;
+      background: #162235;
+    }
+    .profile-btn.active {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(251, 191, 36, 0.75);
+      color: #fde68a;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.16);
+    }
+    .profile-btn.active small {
+      color: #fcd34d;
+    }
+    .profile-btn.is-pure.active {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.78);
+      color: #6ee7b7;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.16);
+    }
+    .profile-btn.is-pure.active small {
+      color: #a7f3d0;
+    }
+    .profile-btn.span-2 {
+      grid-column: 1 / -1;
+    }
+    .sleep-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .sleep-btn {
+      flex: none;
+      min-width: 0;
+      padding: 7px 6px;
+      border-radius: 9px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sleep-btn:hover {
+      border-color: #64748b;
+      background: #162235;
+    }
+    .sleep-btn.active {
+      background: rgba(129, 140, 248, 0.22);
+      border-color: rgba(165, 180, 252, 0.78);
+      color: #e0e7ff;
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+    }
+    .sleep-btn.is-off.active {
+      background: rgba(51, 65, 85, 0.45);
+      border-color: #64748b;
+      color: #e2e8f0;
+      box-shadow: none;
+    }
+    .signal-path-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 8px 9px;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .sp-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #64748b;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .sp-node.is-on {
+      border-color: rgba(52, 211, 153, 0.65);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+    .sp-node.is-warm {
+      border-color: rgba(251, 191, 36, 0.68);
+      background: rgba(245, 158, 11, 0.17);
+      color: #fde68a;
+    }
+    .sp-node.is-blue {
+      border-color: rgba(96, 165, 250, 0.68);
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+    }
+    .sp-arrow {
+      color: #475569;
+      font-size: 0.74rem;
+      font-weight: 800;
+      user-select: none;
+    }
     .studio-panel #pitchTunerBox {
       margin: 0;
       height: 100%;
@@ -3136,7 +3274,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.94</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.95</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -3385,6 +3523,74 @@
           <span data-t="ab_pure_opt">Bij A ook Analoge Klankmotor &amp; EQ tijdelijk uit (puur origineel vergelijken)</span>
         </label>
         <div id="abStatusHint" class="subtitle" style="margin:6px 0 0;font-size:0.74rem;" data-t="ab_hint">Schakel zonder onderbreking heen en weer om met eigen oren te vergelijken.</div>
+      </div>
+
+      <!-- 3. KLANKSFEER / LUISTERPROFIELEN IN 1 KLIK -->
+      <div class="card" id="profileCard">
+        <div class="harm-header" style="margin-bottom:2px;">
+          <div class="section-title" style="margin-bottom:0;" data-t="prof_title">🎛️ Klanksfeer (1-klik Profielen)</div>
+          <span id="profileActivePill" class="harm-status-pill" data-t="prof_pure">💎 Puur 1:1</span>
+        </div>
+        <div class="profile-grid" id="profileGrid">
+          <button type="button" class="profile-btn is-pure active" data-prof="pure" onclick="applyListeningProfile('pure')">
+            <span data-t="prof_pure">💎 Puur 1:1</span>
+            <small data-t="prof_pure_sub">100% transparant</small>
+          </button>
+          <button type="button" class="profile-btn" data-prof="tube" onclick="applyListeningProfile('tube')">
+            <span data-t="prof_tube">🔥 Warm Buizen</span>
+            <small data-t="prof_tube_sub">Vinyl • NOS Hoog-filter</small>
+          </button>
+          <button type="button" class="profile-btn" data-prof="tape" onclick="applyListeningProfile('tape')">
+            <span data-t="prof_tape">📼 Studio-band</span>
+            <small data-t="prof_tape_sub">Vloeiende tape-warmte</small>
+          </button>
+          <button type="button" class="profile-btn" data-prof="headphone" onclick="applyListeningProfile('headphone')">
+            <span data-t="prof_hp">🎧 Natuurlijk Koptelefoon</span>
+            <small data-t="prof_hp_sub">Buizen • Crossfeed • NOS</small>
+          </button>
+          <button type="button" class="profile-btn span-2" data-prof="night" onclick="applyListeningProfile('night')">
+            <span data-t="prof_night">🌙 Avond / Diepe Rust</span>
+            <small data-t="prof_night_sub">Zacht hoog • rustige warmte • slaap-EQ</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. SLAAPTIMER MET ZACHTE ANALOGE FADE-OUT -->
+      <div class="card" id="sleepTimerCard">
+        <div class="harm-header" style="margin-bottom:2px;">
+          <div class="section-title" style="margin-bottom:0;" data-t="slp_title">🌙 Slaaptimer (Zachte Fade-out)</div>
+          <span id="sleepTimerPill" class="harm-status-pill" data-t="slp_off">Uit</span>
+        </div>
+        <div class="sleep-grid" id="sleepTimerGrid">
+          <button type="button" class="sleep-btn is-off active" data-slp="off" onclick="setSleepTimer('off')" data-t="slp_off">Uit</button>
+          <button type="button" class="sleep-btn" data-slp="15" onclick="setSleepTimer(15)">15 min</button>
+          <button type="button" class="sleep-btn" data-slp="30" onclick="setSleepTimer(30)">30 min</button>
+          <button type="button" class="sleep-btn" data-slp="45" onclick="setSleepTimer(45)">45 min</button>
+          <button type="button" class="sleep-btn" data-slp="60" onclick="setSleepTimer(60)">60 min</button>
+          <button type="button" class="sleep-btn" data-slp="track" onclick="setSleepTimer('track')" data-t="slp_track">🎵 Einde track</button>
+        </div>
+        <div id="sleepTimerHint" class="subtitle" style="margin:6px 0 0;font-size:0.73rem;" data-t="slp_hint">Laat de muziek in de laatste 30 sec heel langzaam en vloeiend wegzakken.</div>
+      </div>
+
+      <!-- 5. LIVE SIGNAALPAD -->
+      <div class="card" id="signalPathCard" style="padding:13px 15px;">
+        <div class="harm-header" style="margin-bottom:0;">
+          <div class="section-title" style="margin-bottom:0;" data-t="sp_title">🔗 Live Signaalpad</div>
+          <span id="signalPathModePill" class="harm-status-pill" data-t="sp_hw">1:1 Hardware</span>
+        </div>
+        <div class="signal-path-flow" id="signalPathFlow">
+          <span id="spSrc" class="sp-node is-blue">🎵 Bron</span>
+          <span class="sp-arrow">→</span>
+          <span id="spTune" class="sp-node is-on">✅ 1:1</span>
+          <span class="sp-arrow">→</span>
+          <span id="spWarmth" class="sp-node">⚪ Warmte Uit</span>
+          <span class="sp-arrow">→</span>
+          <span id="spNos" class="sp-node">NOS Uit</span>
+          <span class="sp-arrow">→</span>
+          <span id="spEq" class="sp-node">EQ Uit</span>
+          <span class="sp-arrow">→</span>
+          <span id="spOut" class="sp-node is-on">🔊 Uitgang</span>
+        </div>
       </div>
 
     </div>
@@ -4325,7 +4531,7 @@ const I18N = {
     btn_test_432: '432 Hz Bron<br><small>(Blijft 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Bron<br><small>(Wordt 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Analog Audio Lab v10.94 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.95 • 100% Offline',
     footer_collab: '✨ Met zorg ontstaan in samenwerking met <strong>Antigravity AI</strong>, gekoppeld aan andere slimme AI-applicaties.',
     badge_measure: '🔍 STILLE METING VOOR START...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 10-BANDS EQ • 🛡️ v10.8',
@@ -4555,6 +4761,39 @@ const I18N = {
     ab_btn_b_sub: 'Warm & afgestemd',
     ab_btn_flip: '⚡ Direct wisselen A ↔ B (hoor het verschil)',
     ab_hint: 'Schakel zonder onderbreking heen en weer om met eigen oren te vergelijken.',
+    prof_title: '🎛️ Klanksfeer (1-klik Profielen)',
+    prof_pure: '💎 Puur 1:1',
+    prof_pure_sub: '100% transparant',
+    prof_tube: '🔥 Warm Buizen',
+    prof_tube_sub: 'Vinyl • NOS Hoog-filter',
+    prof_tape: '📼 Studio-band',
+    prof_tape_sub: 'Vloeiende tape-warmte',
+    prof_hp: '🎧 Natuurlijk Koptelefoon',
+    prof_hp_sub: 'Buizen • Crossfeed • NOS',
+    prof_night: '🌙 Avond / Diepe Rust',
+    prof_night_sub: 'Zacht hoog • rustige warmte • slaap-EQ',
+    prof_custom: '🎛️ Aangepast',
+    slp_title: '🌙 Slaaptimer (Zachte Fade-out)',
+    slp_off: 'Uit',
+    slp_track: '🎵 Einde track',
+    slp_hint: 'Laat de muziek in de laatste 30 sec heel langzaam en vloeiend wegzakken.',
+    slp_active_min: 'Slaaptimer actief: nog {time} (zachte 30s fade-out aan het eind).',
+    slp_fading: '🌅 Zachte analoge fade-out bezig... ({sec}s)',
+    slp_active_track: 'Stopt rustig zodra het huidige nummer is afgelopen.',
+    slp_done: '🌙 Slaaptimer voltooid — muziek rustig gestopt. Druk op Afspelen om weer te luisteren.',
+    sp_title: '🔗 Live Signaalpad',
+    sp_hw: '1:1 Hardware',
+    sp_engine: '🔥 Analoge Motor',
+    sp_src_idle: '🎵 Bron',
+    sp_tune_432: '🔄 432 Hz',
+    sp_tune_11: '✅ Direct 1:1',
+    sp_warm_off: '⚪ Warmte Uit',
+    sp_nos_on: '🌙 NOS Hoog',
+    sp_nos_off: 'NOS Uit',
+    sp_cf_on: '🎧 Crossfeed',
+    sp_eq_on: '🎚️ EQ Aan',
+    sp_eq_off: 'EQ Uit',
+    sp_out_live: '🔊 Uitgang',
     ab_pure_opt: 'Bij A ook Analoge Klankmotor & EQ tijdelijk uit (puur origineel vergelijken)',
     hub_g1_title: '🖥️ Live Schermen (8)',
     hub_g2_title: '🎛️ Live Schermen — Zang, Boventonen & Synth (9–16)',
@@ -4876,7 +5115,7 @@ const I18N = {
     btn_test_432: '432 Hz Source<br><small>(Stays 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Source<br><small>(Tuned to 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Analog Audio Lab v10.94 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.95 • 100% Offline',
     footer_collab: '✨ Crafted in collaboration with <strong>Antigravity AI</strong>, connected with other smart AI applications.',
     badge_measure: '🔍 SILENT ANALYSIS BEFORE PLAY...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 10-BAND EQ • 🛡️ v10.8',
@@ -5106,6 +5345,39 @@ const I18N = {
     ab_btn_b_sub: 'Warm & tuned',
     ab_btn_flip: '⚡ Flip A ↔ B instantly (hear the difference)',
     ab_hint: 'Switch back and forth seamlessly to compare with your own ears.',
+    prof_title: '🎛️ Sound Atmosphere (1-Click Profiles)',
+    prof_pure: '💎 Pure 1:1',
+    prof_pure_sub: '100% transparent',
+    prof_tube: '🔥 Warm Tube',
+    prof_tube_sub: 'Vinyl • NOS High Filter',
+    prof_tape: '📼 Studio Tape',
+    prof_tape_sub: 'Smooth tape warmth',
+    prof_hp: '🎧 Natural Headphones',
+    prof_hp_sub: 'Tube • Crossfeed • NOS',
+    prof_night: '🌙 Evening / Deep Rest',
+    prof_night_sub: 'Gentle highs • soft warmth • sleep EQ',
+    prof_custom: '🎛️ Custom',
+    slp_title: '🌙 Sleep Timer (Gentle Fade-out)',
+    slp_off: 'Off',
+    slp_track: '🎵 End of track',
+    slp_hint: 'Gently fades the music down over the final 30 seconds for effortless rest.',
+    slp_active_min: 'Sleep timer active: {time} left (smooth 30s fade-out at the end).',
+    slp_fading: '🌅 Gentle analog fade-out... ({sec}s)',
+    slp_active_track: 'Will stop peacefully as soon as the current track finishes.',
+    slp_done: '🌙 Sleep timer finished — playback gently stopped. Press Play anytime to resume.',
+    sp_title: '🔗 Live Signal Path',
+    sp_hw: '1:1 Hardware',
+    sp_engine: '🔥 Analog Engine',
+    sp_src_idle: '🎵 Source',
+    sp_tune_432: '🔄 432 Hz',
+    sp_tune_11: '✅ Direct 1:1',
+    sp_warm_off: '⚪ Warmth Off',
+    sp_nos_on: '🌙 NOS High',
+    sp_nos_off: 'NOS Off',
+    sp_cf_on: '🎧 Crossfeed',
+    sp_eq_on: '🎚️ EQ On',
+    sp_eq_off: 'EQ Off',
+    sp_out_live: '🔊 Output',
     ab_pure_opt: 'Also bypass Analog Engine & EQ on A (compare against pure original)',
     hub_g1_title: '🖥️ Live Screens (8)',
     hub_g2_title: '🎛️ Live Screens — Voice, Harmonics & Synth (9–16)',
@@ -5421,7 +5693,7 @@ const I18N = {
     btn_test_432: '432 Hz Quelle<br><small>(Bleibt 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Quelle<br><small>(Wird 432 Hz)</small>',
     btn_stop: '⏹ Stopp',
-    footer: '432 Hz Analog Audio Lab v10.94 • 100% Offline',
+    footer: '432 Hz Analog Audio Lab v10.95 • 100% Offline',
     footer_collab: '✨ Entstanden in Zusammenarbeit mit <strong>Antigravity AI</strong>, verbunden mit weiteren intelligenten KI-Anwendungen.',
     badge_measure: '🔍 STILLE HINTERGRUND-MESSUNG...',
     badge_direct_eq: '✅ DIREKT 1:1 + 🎚️ 10-BAND EQ • 🛡️ v10.8',
@@ -5651,6 +5923,39 @@ const I18N = {
     ab_btn_b_sub: 'Warm & gestimmt',
     ab_btn_flip: '⚡ Direkt umschalten A ↔ B (Unterschied hören)',
     ab_hint: 'Schalte nahtlos hin und her, um direkt mit eigenen Ohren zu vergleichen.',
+    prof_title: '🎛️ Klangatmosphäre (1-Klick-Profile)',
+    prof_pure: '💎 Pur 1:1',
+    prof_pure_sub: '100% transparent',
+    prof_tube: '🔥 Warme Röhre',
+    prof_tube_sub: 'Vinyl • NOS Höhenfilter',
+    prof_tape: '📼 Studio-Band',
+    prof_tape_sub: 'Geschmeidige Bandwärme',
+    prof_hp: '🎧 Natürlich Kopfhörer',
+    prof_hp_sub: 'Röhre • Crossfeed • NOS',
+    prof_night: '🌙 Abend / Tiefe Ruhe',
+    prof_night_sub: 'Sanfte Höhen • weiche Wärme • Schlaf-EQ',
+    prof_custom: '🎛️ Individuell',
+    slp_title: '🌙 Einschlaf-Timer (Sanftes Ausblenden)',
+    slp_off: 'Aus',
+    slp_track: '🎵 Titelende',
+    slp_hint: 'Blendet die Musik in den letzten 30 Sek. ganz sanft und fließend aus.',
+    slp_active_min: 'Timer aktiv: noch {time} (sanftes 30s Ausblenden am Ende).',
+    slp_fading: '🌅 Sanftes analoges Ausblenden... ({sec}s)',
+    slp_active_track: 'Stoppt ruhig, sobald der aktuelle Titel zu Ende ist.',
+    slp_done: '🌙 Timer beendet — Musik sanft gestoppt. Drücke Start zum Weiterhören.',
+    sp_title: '🔗 Live-Signalweg',
+    sp_hw: '1:1 Hardware',
+    sp_engine: '🔥 Analog-Engine',
+    sp_src_idle: '🎵 Quelle',
+    sp_tune_432: '🔄 432 Hz',
+    sp_tune_11: '✅ Direkt 1:1',
+    sp_warm_off: '⚪ Wärme Aus',
+    sp_nos_on: '🌙 NOS Höhen',
+    sp_nos_off: 'NOS Aus',
+    sp_cf_on: '🎧 Crossfeed',
+    sp_eq_on: '🎚️ EQ Ein',
+    sp_eq_off: 'EQ Aus',
+    sp_out_live: '🔊 Ausgang',
     ab_pure_opt: 'Bei A auch Analog-Engine & EQ kurz umgehen (reiner Original-Vergleich)',
     hub_g1_title: '🖥️ Live-Ansichten (8)',
     hub_g2_title: '🎛️ Live-Ansichten — Stimme, Obertöne & Synth (9–16)',
@@ -5966,7 +6271,7 @@ const I18N = {
     btn_test_432: 'Source 432 Hz<br><small>(Reste 1:1 432 Hz)</small>',
     btn_test_440: 'Source 440 Hz<br><small>(Accordé à 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Analog Audio Lab v10.94 • 100% Hors-ligne',
+    footer: '432 Hz Analog Audio Lab v10.95 • 100% Hors-ligne',
     footer_collab: '✨ Créé en collaboration avec <strong>Antigravity AI</strong>, associé à d’autres applications d’IA intelligentes.',
     badge_measure: '🔍 ANALYSE SILENCIEUSE...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ EQ 10 BANDES • 🛡️ v10.8',
@@ -6196,6 +6501,39 @@ const I18N = {
     ab_btn_b_sub: 'Chaleureux & accordé',
     ab_btn_flip: '⚡ Basculer A ↔ B en direct (écouter l’écart)',
     ab_hint: 'Basculez sans coupure pour comparer instantanément à l’oreille.',
+    prof_title: '🎛️ Ambiance Sonore (Profils 1-Clic)',
+    prof_pure: '💎 Pur 1:1',
+    prof_pure_sub: '100% transparent',
+    prof_tube: '🔥 Lampes Chaudes',
+    prof_tube_sub: 'Vinyle • Filtre NOS',
+    prof_tape: '📼 Bande Studio',
+    prof_tape_sub: 'Chaleur bande fluide',
+    prof_hp: '🎧 Casque Naturel',
+    prof_hp_sub: 'Lampes • Crossfeed • NOS',
+    prof_night: '🌙 Soir / Repos Profond',
+    prof_night_sub: 'Aigus doux • chaleur calme • EQ sommeil',
+    prof_custom: '🎛️ Personnalisé',
+    slp_title: '🌙 Minuteur Sommeil (Fondu Doux)',
+    slp_off: 'Arrêt',
+    slp_track: '🎵 Fin piste',
+    slp_hint: 'Diminue tout doucement le volume durant les 30 dernières secondes.',
+    slp_active_min: 'Minuteur actif : {time} restant (fondu doux de 30s à la fin).',
+    slp_fading: '🌅 Fondu analogique en cours... ({sec}s)',
+    slp_active_track: 'S’arrêtera doucement dès la fin de la piste actuelle.',
+    slp_done: '🌙 Minuteur terminé — musique arrêtée en douceur. Appuyez sur Lecture pour reprendre.',
+    sp_title: '🔗 Chaîne de Signal Live',
+    sp_hw: '1:1 Matériel',
+    sp_engine: '🔥 Moteur Analog.',
+    sp_src_idle: '🎵 Source',
+    sp_tune_432: '🔄 432 Hz',
+    sp_tune_11: '✅ Direct 1:1',
+    sp_warm_off: '⚪ Chaleur Off',
+    sp_nos_on: '🌙 Filtre NOS',
+    sp_nos_off: 'NOS Off',
+    sp_cf_on: '🎧 Crossfeed',
+    sp_eq_on: '🎚️ EQ Actif',
+    sp_eq_off: 'EQ Off',
+    sp_out_live: '🔊 Sortie',
     ab_pure_opt: 'Sur A, contourner aussi le Moteur Analogique & EQ (comparaison pure)',
     hub_g1_title: '🖥️ Écrans Live (8)',
     hub_g2_title: '🎛️ Écrans Live — Voix, Harmoniques & Synthé (9–16)',
@@ -6511,7 +6849,7 @@ const I18N = {
     btn_test_432: 'Fuente 432 Hz<br><small>(Sigue 1:1 432 Hz)</small>',
     btn_test_440: 'Fuente 440 Hz<br><small>(Pasa a 432 Hz)</small>',
     btn_stop: '⏹ Parar',
-    footer: '432 Hz Analog Audio Lab v10.94 • 100% Sin Conexión',
+    footer: '432 Hz Analog Audio Lab v10.95 • 100% Sin Conexión',
     footer_collab: '✨ Creado en colaboración con <strong>Antigravity AI</strong>, conectado con otras aplicaciones inteligentes de IA.',
     badge_measure: '🔍 ANÁLISIS SILENCIOSO...',
     badge_direct_eq: '✅ DIRECTO 1:1 + 🎚️ EQ 10 BANDAS • 🛡️ v10.8',
@@ -6741,6 +7079,39 @@ const I18N = {
     ab_btn_b_sub: 'Cálido y afinado',
     ab_btn_flip: '⚡ Alternar A ↔ B al instante (escucha el cambio)',
     ab_hint: 'Cambia sin cortes entre original y 432 Hz para comparar con tus propios oídos.',
+    prof_title: '🎛️ Atmósfera Sonora (Perfiles 1-Clic)',
+    prof_pure: '💎 Puro 1:1',
+    prof_pure_sub: '100% transparente',
+    prof_tube: '🔥 Válvulas Cálidas',
+    prof_tube_sub: 'Vinilo • Filtro NOS',
+    prof_tape: '📼 Cinta Estudio',
+    prof_tape_sub: 'Calidez de cinta fluida',
+    prof_hp: '🎧 Auriculares Natural',
+    prof_hp_sub: 'Válvulas • Crossfeed • NOS',
+    prof_night: '🌙 Noche / Descanso Profundo',
+    prof_night_sub: 'Agudos suaves • calidez • EQ sueño',
+    prof_custom: '🎛️ Personalizado',
+    slp_title: '🌙 Temporizador (Apagado Suave)',
+    slp_off: 'Apagado',
+    slp_track: '🎵 Fin pista',
+    slp_hint: 'Atenúa la música de forma muy suave durante los últimos 30 segundos.',
+    slp_active_min: 'Temporizador activo: quedan {time} (apagado suave de 30s al final).',
+    slp_fading: '🌅 Atenuación analógica suave... ({sec}s)',
+    slp_active_track: 'Se detendrá suavemente al terminar la pista actual.',
+    slp_done: '🌙 Temporizador finalizado — música detenida con suavidad. Pulsa Reproducir para seguir.',
+    sp_title: '🔗 Ruta de Señal en Vivo',
+    sp_hw: '1:1 Hardware',
+    sp_engine: '🔥 Motor Analógico',
+    sp_src_idle: '🎵 Fuente',
+    sp_tune_432: '🔄 432 Hz',
+    sp_tune_11: '✅ Directo 1:1',
+    sp_warm_off: '⚪ Calidez Off',
+    sp_nos_on: '🌙 Filtro NOS',
+    sp_nos_off: 'NOS Off',
+    sp_cf_on: '🎧 Crossfeed',
+    sp_eq_on: '🎚️ EQ Activo',
+    sp_eq_off: 'EQ Off',
+    sp_out_live: '🔊 Salida',
     ab_pure_opt: 'En A omitir también Motor Analógico y EQ (comparar con original puro)',
     hub_g1_title: '🖥️ Pantallas en Vivo (8)',
     hub_g2_title: '🎛️ Pantallas en Vivo — Voz, Armónicos y Synth (9–16)',
@@ -7247,8 +7618,10 @@ function updateVolumeVisual(pct) {
   }
 }
 
+let sleepFadeMult = 1.0;
+
 function applyEffectiveVolume() {
-  const lin = appVolumePct / 100.0;
+  const lin = (appVolumePct / 100.0) * Math.max(0, Math.min(1, sleepFadeMult));
   if (eqConnectedToCurrentPlayer && eqMaster && eqAudioCtx) {
     try { player.volume = 1.0; } catch (e) {}
     eqMaster.gain.setTargetAtTime(lin, eqAudioCtx.currentTime, 0.02);
@@ -8086,6 +8459,8 @@ function updateUI(title, reason, measuring) {
   if (title && stTitle) stTitle.textContent = title;
   const stReason = document.getElementById('statusReason');
   if (reason && stReason) stReason.textContent = reason;
+  if (typeof syncListeningProfileUI === 'function') syncListeningProfileUI();
+  if (typeof updateSignalPathUI === 'function') updateSignalPathUI();
 }
 
 async function applyRoute(route, reasonText, preservePlayback = true, ratioOverride = null) {
@@ -10112,18 +10487,28 @@ function syncDurationAndSeek() {
 function bindPlayerEvents(el) {
   el.addEventListener('play', () => {
     if (el !== player) return;
+    if (sleepFadeMult < 0.99 && sleepTimerMode === 'off') {
+      sleepFadeMult = 1.0;
+      applyEffectiveVolume();
+    }
     playPauseBtn.textContent = T('btn_pause');
     applyPlayerRate(activeRoute);
     ensureEqReady(true);
+    if (typeof updateSignalPathUI === 'function') updateSignalPathUI();
   });
   el.addEventListener('pause', () => {
     if (el !== player) return;
     playPauseBtn.textContent = T('btn_play');
     muteEqForPause();
     if (typeof resetLiveOutputFluctuationToAnchor === 'function') resetLiveOutputFluctuationToAnchor();
+    if (typeof updateSignalPathUI === 'function') updateSignalPathUI();
   });
   el.addEventListener('ended', () => {
     if (el !== player) return;
+    if (typeof sleepTimerMode !== 'undefined' && sleepTimerMode === 'track') {
+      stopSleepTimerAtTrackEnd();
+      return;
+    }
     if (repeatMode === 0) {
       player.currentTime = 0;
       player.play().catch(() => {});
@@ -15709,6 +16094,9 @@ function refreshExtraVisualsLabels() {
   const daBtn = document.getElementById('digAnPauseBtn');
   if (daBtn) daBtn.textContent = digAnPaused ? T('spec_btn_resume') : T('spec_btn_pause');
   updateDigAnModeTexts();
+  if (typeof syncListeningProfileUI === 'function') syncListeningProfileUI();
+  if (typeof updateSleepTimerUI === 'function') updateSleepTimerUI();
+  if (typeof updateSignalPathUI === 'function') updateSignalPathUI();
   refreshSynthStatusUI();
   updateSynthHarmLabels();
   drawSpectrogramAxis();
@@ -15993,6 +16381,282 @@ function drawVuMetersCanvas(valL, valR, peakL, peakR) {
   drawSingleVuDial(ctx, pad, pad, dialW, dialH, valL, 'L', peakL);
   drawSingleVuDial(ctx, pad + dialW + gap, pad, dialW, dialH, valR, 'R', peakR);
 }
+
+// =========================================================================
+// 7B. 1-KLIK LUISTERPROFIELEN, SLAAPTIMER (ZACHTE FADE-OUT) & LIVE SIGNAALPAD
+// =========================================================================
+const LISTENING_PROFILES = {
+  pure:      { key: 'prof_pure',  anOn: false, mode: 'off',  amt: 55, roll: false, cf: false, eqOn: false, eqPre: 'flat'  },
+  tube:      { key: 'prof_tube',  anOn: true,  mode: 'tube', amt: 60, roll: true,  cf: false, eqOn: false, eqPre: 'flat'  },
+  tape:      { key: 'prof_tape',  anOn: true,  mode: 'tape', amt: 58, roll: false, cf: false, eqOn: false, eqPre: 'flat'  },
+  headphone: { key: 'prof_hp',    anOn: true,  mode: 'tube', amt: 42, roll: true,  cf: true,  eqOn: false, eqPre: 'flat'  },
+  night:     { key: 'prof_night', anOn: true,  mode: 'tube', amt: 45, roll: true,  cf: false, eqOn: true,  eqPre: 'sleep' }
+};
+
+function detectActiveListeningProfile() {
+  const anAud = Boolean(analogEnabled && hasAnalogEngineConfigured());
+  if (!anAud && !eqEnabled) return 'pure';
+  for (const [k, p] of Object.entries(LISTENING_PROFILES)) {
+    if (k === 'pure') continue;
+    const matchAn = anAud === p.anOn
+      && analogWarmthMode === p.mode
+      && Math.abs((analogWarmthAmt || 0) - p.amt) <= 2
+      && Boolean(analogRollOff) === p.roll
+      && Boolean(analogCrossfeed) === p.cf;
+    const matchEq = Boolean(eqEnabled) === p.eqOn && (!p.eqOn || eqPreset === p.eqPre);
+    if (matchAn && matchEq) return k;
+  }
+  return 'custom';
+}
+
+function syncListeningProfileUI() {
+  const activeKey = detectActiveListeningProfile();
+  document.querySelectorAll('#profileGrid [data-prof]').forEach((b) => {
+    b.classList.toggle('active', b.getAttribute('data-prof') === activeKey);
+  });
+  const pill = document.getElementById('profileActivePill');
+  if (pill) {
+    const prof = LISTENING_PROFILES[activeKey];
+    pill.textContent = prof ? T(prof.key) : T('prof_custom');
+  }
+}
+
+function applyListeningProfile(profileKey) {
+  const p = LISTENING_PROFILES[profileKey];
+  if (!p) return;
+  analogEnabled = p.anOn;
+  analogWarmthMode = p.mode;
+  analogWarmthAmt = p.amt;
+  analogRollOff = p.roll;
+  analogCrossfeed = p.cf;
+  analogBypass = false;
+
+  if (p.eqOn) {
+    applyEqPreset(p.eqPre);
+    if (!eqEnabled) setEqEnabled(true);
+  } else {
+    if (eqEnabled) setEqEnabled(false);
+    eqPreset = 'flat';
+    if (EQ_PRESETS && EQ_PRESETS.flat) eqGains = EQ_PRESETS.flat.gains.slice();
+    saveEqSettings();
+    updateEqUI();
+  }
+  syncAnalogEngineState();
+  syncListeningProfileUI();
+  updateSignalPathUI();
+}
+
+// --- Slaaptimer met zachte 30-seconden analoge cosinus fade-out ---
+let sleepTimerMode = 'off'; // 'off' | 'track' | 'timed'
+let sleepTimerMins = 0;
+let sleepTimerEndMs = 0;
+let sleepTimerInterval = null;
+let sleepTimerFinishedFlag = false;
+
+function formatSleepCountdown(ms) {
+  const totalSec = Math.max(0, Math.ceil(ms / 1000));
+  const m = Math.floor(totalSec / 60);
+  const s = totalSec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function updateSleepTimerUI() {
+  const pill = document.getElementById('sleepTimerPill');
+  const hint = document.getElementById('sleepTimerHint');
+  const activeAttr = sleepTimerMode === 'timed' ? String(sleepTimerMins) : sleepTimerMode;
+  document.querySelectorAll('#sleepTimerGrid [data-slp]').forEach((b) => {
+    b.classList.toggle('active', b.getAttribute('data-slp') === activeAttr);
+  });
+  if (sleepTimerMode === 'timed') {
+    const remMs = Math.max(0, sleepTimerEndMs - Date.now());
+    const remSec = Math.ceil(remMs / 1000);
+    const fmt = formatSleepCountdown(remMs);
+    if (pill) {
+      pill.textContent = remSec <= 30 ? `🌅 ${remSec}s` : `🌙 ${fmt}`;
+      pill.classList.add('mic-live');
+    }
+    if (hint) {
+      hint.textContent = remSec <= 30
+        ? T('slp_fading', { sec: remSec })
+        : T('slp_active_min', { time: fmt });
+    }
+  } else if (sleepTimerMode === 'track') {
+    if (pill) { pill.textContent = T('slp_track'); pill.classList.add('mic-live'); }
+    if (hint) hint.textContent = T('slp_active_track');
+  } else {
+    if (pill) { pill.textContent = T('slp_off'); pill.classList.remove('mic-live'); }
+    if (hint) hint.textContent = sleepTimerFinishedFlag ? T('slp_done') : T('slp_hint');
+  }
+}
+
+function finishSleepTimerPlayback() {
+  if (sleepTimerInterval) { clearInterval(sleepTimerInterval); sleepTimerInterval = null; }
+  sleepTimerMode = 'off';
+  sleepTimerMins = 0;
+  sleepTimerEndMs = 0;
+  sleepTimerFinishedFlag = true;
+  try { if (player && !player.paused) player.pause(); } catch (e) {}
+  try { if (typeof window.synthRunning !== 'undefined' && window.synthRunning && typeof toggleHarmonicSynth === 'function') toggleHarmonicSynth(); } catch (e) {}
+  try { if (typeof intRunning !== 'undefined' && intRunning && typeof toggleIntonationChord === 'function') toggleIntonationChord(); } catch (e) {}
+  setTimeout(() => {
+    if (!player || player.paused) {
+      sleepFadeMult = 1.0;
+      applyEffectiveVolume();
+    }
+  }, 180);
+  updateSleepTimerUI();
+  updateSignalPathUI();
+}
+
+function stopSleepTimerAtTrackEnd() {
+  sleepTimerMode = 'off';
+  sleepTimerMins = 0;
+  sleepTimerFinishedFlag = true;
+  muteEqForPause();
+  updateSleepTimerUI();
+  updateSignalPathUI();
+}
+
+function setSleepTimer(choice) {
+  if (sleepTimerInterval) { clearInterval(sleepTimerInterval); sleepTimerInterval = null; }
+  sleepTimerFinishedFlag = false;
+  sleepFadeMult = 1.0;
+  applyEffectiveVolume();
+
+  if (choice === 'off' || choice === 0) {
+    sleepTimerMode = 'off';
+    sleepTimerMins = 0;
+    sleepTimerEndMs = 0;
+    updateSleepTimerUI();
+    return;
+  }
+  if (choice === 'track') {
+    sleepTimerMode = 'track';
+    sleepTimerMins = 0;
+    sleepTimerEndMs = 0;
+    updateSleepTimerUI();
+    return;
+  }
+  const mins = Math.max(1, Math.min(180, Number(choice) || 30));
+  sleepTimerMode = 'timed';
+  sleepTimerMins = mins;
+  sleepTimerEndMs = Date.now() + mins * 60000;
+  sleepTimerInterval = setInterval(() => {
+    const remMs = sleepTimerEndMs - Date.now();
+    if (remMs <= 0) {
+      sleepFadeMult = 0.0;
+      applyEffectiveVolume();
+      finishSleepTimerPlayback();
+      return;
+    }
+    const fadeWindowMs = 30000;
+    if (remMs <= fadeWindowMs) {
+      const progress = 1 - (remMs / fadeWindowMs);
+      sleepFadeMult = 0.5 * (1 + Math.cos(Math.PI * progress));
+      applyEffectiveVolume();
+    } else if (sleepFadeMult < 1.0) {
+      sleepFadeMult = 1.0;
+      applyEffectiveVolume();
+    }
+    updateSleepTimerUI();
+  }, 400);
+  updateSleepTimerUI();
+}
+
+// --- Live Signaalpad (overzichtelijke schakels) ---
+function updateSignalPathUI() {
+  const modePill = document.getElementById('signalPathModePill');
+  const spSrc = document.getElementById('spSrc');
+  const spTune = document.getElementById('spTune');
+  const spWarmth = document.getElementById('spWarmth');
+  const spNos = document.getElementById('spNos');
+  const spEq = document.getElementById('spEq');
+  const spOut = document.getElementById('spOut');
+  if (!spSrc || !spTune || !spWarmth || !spNos || !spEq || !spOut) return;
+
+  const isPlaying = Boolean((player && !player.paused && !player.ended) || (typeof micStream !== 'undefined' && micStream) || (typeof window.synthRunning !== 'undefined' && window.synthRunning));
+  const anAud = isAnalogEngineAudible();
+
+  if (typeof micStream !== 'undefined' && micStream) {
+    spSrc.textContent = liveInputKind === 'pc' ? `🖥️ ${T('live_pc_short')}` : (liveInputKind === 'tab' ? `🖥️ ${T('live_tab_short')}` : `🎙️ ${T('src_mic')}`);
+    spSrc.className = 'sp-node is-blue';
+  } else if (typeof window.synthRunning !== 'undefined' && window.synthRunning) {
+    spSrc.textContent = `🎹 ${Math.round(window.synthBaseFreq || 432)} Hz`;
+    spSrc.className = 'sp-node is-blue';
+  } else if (typeof lastRawMeterRes !== 'undefined' && lastRawMeterRes && !lastRawMeterRes.silent && isFinite(lastRawMeterRes.estA4)) {
+    spSrc.textContent = `🎵 ${lastRawMeterRes.estA4.toFixed(1)} Hz`;
+    spSrc.className = 'sp-node is-blue';
+  } else {
+    spSrc.textContent = T('sp_src_idle');
+    spSrc.className = isPlaying ? 'sp-node is-blue' : 'sp-node';
+  }
+
+  if (activeRoute === 'convert') {
+    spTune.textContent = T('sp_tune_432');
+    spTune.className = 'sp-node is-blue';
+  } else {
+    spTune.textContent = T('sp_tune_11');
+    spTune.className = 'sp-node is-on';
+  }
+
+  if (anAud && analogWarmthMode === 'tube' && analogWarmthAmt > 0) {
+    spWarmth.textContent = `🔥 ${T('an_status_tube')} ${analogWarmthAmt}%`;
+    spWarmth.className = 'sp-node is-warm';
+  } else if (anAud && analogWarmthMode === 'tape' && analogWarmthAmt > 0) {
+    spWarmth.textContent = `📼 ${T('an_status_tape')} ${analogWarmthAmt}%`;
+    spWarmth.className = 'sp-node is-warm';
+  } else {
+    spWarmth.textContent = T('sp_warm_off');
+    spWarmth.className = 'sp-node';
+  }
+
+  const hasRoll = Boolean(anAud && analogRollOff);
+  const hasCf = Boolean(anAud && analogCrossfeed);
+  if (hasRoll && hasCf) {
+    spNos.textContent = `${T('sp_nos_on')} + 🎧`;
+    spNos.className = 'sp-node is-warm';
+  } else if (hasRoll) {
+    spNos.textContent = T('sp_nos_on');
+    spNos.className = 'sp-node is-warm';
+  } else if (hasCf) {
+    spNos.textContent = T('sp_cf_on');
+    spNos.className = 'sp-node is-warm';
+  } else {
+    spNos.textContent = T('sp_nos_off');
+    spNos.className = 'sp-node';
+  }
+
+  if (eqEnabled) {
+    const preName = (EQ_PRESETS && EQ_PRESETS[eqPreset]) ? T(EQ_PRESETS[eqPreset].key) : '';
+    spEq.textContent = preName && eqPreset !== 'flat' ? `🎚️ EQ (${preName})` : T('sp_eq_on');
+    spEq.className = 'sp-node is-on';
+  } else {
+    spEq.textContent = T('sp_eq_off');
+    spEq.className = 'sp-node';
+  }
+
+  spOut.textContent = T('sp_out_live');
+  spOut.className = isPlaying ? 'sp-node is-on' : 'sp-node';
+
+  if (modePill) {
+    if (anAud) {
+      modePill.textContent = T('sp_engine');
+      modePill.classList.add('mic-live');
+    } else if (eqEnabled) {
+      modePill.textContent = T('sp_eq_on');
+      modePill.classList.add('mic-live');
+    } else {
+      modePill.textContent = T('sp_hw');
+      modePill.classList.remove('mic-live');
+    }
+  }
+}
+
+setTimeout(() => {
+  syncListeningProfileUI();
+  updateSleepTimerUI();
+  updateSignalPathUI();
+}, 120);
 
 // =========================================================================
 // 7. DIRECTE A/B-SCHAKELAAR (ORIGINEEL 440 Hz <-> 432 Hz + ANALOGE KLANKMOTOR)
