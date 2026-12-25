@@ -3072,60 +3072,332 @@
       .analog-toggles-grid { grid-template-columns: 1fr; }
     }
 
-    /* 1-Klik Luisterprofielen, Slaaptimer & Live Signaalpad (Kolom 1) */
-    .profile-grid {
+    /* Binaurale Laag, Akoestische Ruimte, Gehoorcomfort, Mijn Presets, Slaaptimer & Live Signaalpad (Kolom 1) */
+    .bin-btn-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
       margin-top: 8px;
     }
-    .profile-btn {
+    .bin-choice-btn {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
+      justify-content: center;
       gap: 1px;
-      padding: 8px 10px;
+      padding: 7px 4px;
       min-width: 0;
       flex: none;
-      border-radius: 10px;
+      border-radius: 9px;
       border: 1px solid #334155;
       background: #0f172a;
       color: #e2e8f0;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-align: left;
+      font-size: 0.77rem;
+      font-weight: 800;
+      text-align: center;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .profile-btn small {
-      font-size: 0.67rem;
+    .bin-choice-btn small {
+      font-size: 0.63rem;
       font-weight: 500;
       color: #94a3b8;
+      line-height: 1.15;
     }
-    .profile-btn:hover {
+    .bin-choice-btn:hover {
       border-color: #64748b;
       background: #162235;
     }
-    .profile-btn.active {
-      background: rgba(245, 158, 11, 0.18);
-      border-color: rgba(251, 191, 36, 0.75);
-      color: #fde68a;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.16);
-    }
-    .profile-btn.active small {
-      color: #fcd34d;
-    }
-    .profile-btn.is-pure.active {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: rgba(52, 211, 153, 0.78);
+    .bin-choice-btn.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.8);
       color: #6ee7b7;
-      box-shadow: 0 0 10px rgba(16, 185, 129, 0.16);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.18);
     }
-    .profile-btn.is-pure.active small {
+    .bin-choice-btn.active small {
       color: #a7f3d0;
     }
-    .profile-btn.span-2 {
-      grid-column: 1 / -1;
+    .bin-choice-btn.is-off.active {
+      background: rgba(51, 65, 85, 0.45);
+      border-color: #64748b;
+      color: #e2e8f0;
+      box-shadow: none;
+    }
+    .bin-choice-btn.is-off.active small {
+      color: #cbd5e1;
+    }
+    .fine-slider-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid #1e293b;
+      transition: border-color 0.16s ease, opacity 0.18s ease;
+    }
+    .fine-slider-box:hover {
+      border-color: #334155;
+    }
+    .fine-slider-box.is-dimmed {
+      opacity: 0.55;
+    }
+    .fine-slider-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+    .fine-slider-head strong {
+      color: #6ee7b7;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .fine-slider-head strong.is-warm {
+      color: #fcd34d;
+    }
+    .fine-slider-head strong.is-blue {
+      color: #93c5fd;
+    }
+    .fine-wheel-hint {
+      font-size: 0.66rem;
+      color: #64748b;
+      margin-top: 3px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .bin-carrier-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+    .bin-carrier-row .spec-mini-btn {
+      padding: 4px 8px;
+      font-size: 0.7rem;
+    }
+    .room-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .room-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      padding: 7px 6px;
+      min-width: 0;
+      flex: none;
+      border-radius: 9px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .room-btn small {
+      font-size: 0.63rem;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+    .room-btn:hover {
+      border-color: #64748b;
+      background: #162235;
+    }
+    .room-btn.active {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: rgba(96, 165, 250, 0.8);
+      color: #bfdbfe;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.16);
+    }
+    .room-btn.active small {
+      color: #93c5fd;
+    }
+    .room-btn.is-off.active {
+      background: rgba(51, 65, 85, 0.45);
+      border-color: #64748b;
+      color: #e2e8f0;
+      box-shadow: none;
+    }
+    .room-sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .room-sliders-grid .fine-slider-box {
+      margin-top: 0;
+    }
+    .bal-reset-btn {
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 0.66rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    .bal-reset-btn:hover {
+      border-color: #64748b;
+      color: #f8fafc;
+    }
+    .upreset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .upreset-slot {
+      display: flex;
+      flex-direction: column;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      overflow: hidden;
+      transition: all 0.15s ease;
+    }
+    .upreset-slot.is-filled {
+      border-color: rgba(251, 191, 36, 0.42);
+    }
+    .upreset-slot.is-active {
+      border-color: rgba(52, 211, 153, 0.82);
+      background: rgba(16, 185, 129, 0.1);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.16);
+    }
+    .upreset-main-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 8px 9px 6px;
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      font-size: 0.77rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .upreset-main-btn:hover {
+      background: rgba(148, 163, 184, 0.08);
+    }
+    .upreset-slot.is-active .upreset-main-btn {
+      color: #6ee7b7;
+    }
+    .upreset-slot-sub {
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: #94a3b8;
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    .upreset-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 6px 6px;
+      border-top: 1px solid rgba(51, 65, 85, 0.55);
+      background: rgba(2, 6, 23, 0.35);
+    }
+    .upreset-act-btn {
+      flex: 1;
+      padding: 3px 5px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #162235;
+      color: #cbd5e1;
+      font-size: 0.66rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      min-width: 0;
+    }
+    .upreset-act-btn:hover {
+      border-color: #64748b;
+      background: #1e293b;
+      color: #f8fafc;
+    }
+    .upreset-act-btn.save-btn {
+      flex: 2;
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .upreset-act-btn.save-btn:hover {
+      border-color: rgba(251, 191, 36, 0.8);
+      background: rgba(245, 158, 11, 0.22);
+    }
+    .upreset-act-btn.del-btn:hover {
+      border-color: rgba(248, 113, 113, 0.7);
+      color: #fecaca;
+    }
+    .upreset-rename-row {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: #0b1220;
+      border: 1px solid #334155;
+    }
+    .upreset-rename-row.is-open {
+      display: flex;
+    }
+    .upreset-rename-input {
+      flex: 1;
+      min-width: 0;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.76rem;
+    }
+    .upreset-feedback {
+      font-size: 0.72rem;
+      color: #6ee7b7;
+      margin-top: 6px;
+      min-height: 1em;
+    }
+    .upreset-pure-btn {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .upreset-pure-btn:hover {
+      background: rgba(16, 185, 129, 0.26);
+      border-color: rgba(52, 211, 153, 0.85);
+    }
+    @media (max-width: 520px) {
+      .bin-btn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .room-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .room-sliders-grid { grid-template-columns: 1fr; }
+      .upreset-grid { grid-template-columns: 1fr; }
     }
     .sleep-grid {
       display: grid;
@@ -3274,7 +3546,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.95</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.96</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -3525,34 +3797,166 @@
         <div id="abStatusHint" class="subtitle" style="margin:6px 0 0;font-size:0.74rem;" data-t="ab_hint">Schakel zonder onderbreking heen en weer om met eigen oren te vergelijken.</div>
       </div>
 
-      <!-- 3. KLANKSFEER / LUISTERPROFIELEN IN 1 KLIK -->
-      <div class="card" id="profileCard">
+      <!-- 3. BINAURALE RUST- & FOCUSLAAG (OPTIE 1) -->
+      <div class="card" id="binauralCard">
         <div class="harm-header" style="margin-bottom:2px;">
-          <div class="section-title" style="margin-bottom:0;" data-t="prof_title">🎛️ Klanksfeer (1-klik Profielen)</div>
-          <span id="profileActivePill" class="harm-status-pill" data-t="prof_pure">💎 Puur 1:1</span>
+          <div class="section-title" style="margin-bottom:0;" data-t="bin_title">🧠 Binaurale Rust- &amp; Focuslaag</div>
+          <span id="binauralActivePill" class="harm-status-pill" data-t="bin_off">Uit</span>
         </div>
-        <div class="profile-grid" id="profileGrid">
-          <button type="button" class="profile-btn is-pure active" data-prof="pure" onclick="applyListeningProfile('pure')">
-            <span data-t="prof_pure">💎 Puur 1:1</span>
-            <small data-t="prof_pure_sub">100% transparant</small>
+        <div class="bin-btn-grid" id="binauralPresetGrid">
+          <button type="button" class="bin-choice-btn is-off active" data-bfreq="0" onclick="setBinauralBeatHz(0)">
+            <span data-t="bin_off">Uit</span>
+            <small data-t="bin_off_sub">0 Hz</small>
           </button>
-          <button type="button" class="profile-btn" data-prof="tube" onclick="applyListeningProfile('tube')">
-            <span data-t="prof_tube">🔥 Warm Buizen</span>
-            <small data-t="prof_tube_sub">Vinyl • NOS Hoog-filter</small>
+          <button type="button" class="bin-choice-btn" data-bfreq="3" onclick="setBinauralBeatHz(3)">
+            <span>3 Hz</span>
+            <small data-t="bin_sub_3">Delta • Slaap</small>
           </button>
-          <button type="button" class="profile-btn" data-prof="tape" onclick="applyListeningProfile('tape')">
-            <span data-t="prof_tape">📼 Studio-band</span>
-            <small data-t="prof_tape_sub">Vloeiende tape-warmte</small>
+          <button type="button" class="bin-choice-btn" data-bfreq="6" onclick="setBinauralBeatHz(6)">
+            <span>6 Hz</span>
+            <small data-t="bin_sub_6">Theta • Rust</small>
           </button>
-          <button type="button" class="profile-btn" data-prof="headphone" onclick="applyListeningProfile('headphone')">
-            <span data-t="prof_hp">🎧 Natuurlijk Koptelefoon</span>
-            <small data-t="prof_hp_sub">Buizen • Crossfeed • NOS</small>
+          <button type="button" class="bin-choice-btn" data-bfreq="7.83" onclick="setBinauralBeatHz(7.83)">
+            <span>7.83 Hz</span>
+            <small data-t="bin_sub_783">Schumann</small>
           </button>
-          <button type="button" class="profile-btn span-2" data-prof="night" onclick="applyListeningProfile('night')">
-            <span data-t="prof_night">🌙 Avond / Diepe Rust</span>
-            <small data-t="prof_night_sub">Zacht hoog • rustige warmte • slaap-EQ</small>
+          <button type="button" class="bin-choice-btn" data-bfreq="10" onclick="setBinauralBeatHz(10)">
+            <span>10 Hz</span>
+            <small data-t="bin_sub_10">Alfa • Balans</small>
+          </button>
+          <button type="button" class="bin-choice-btn" data-bfreq="15" onclick="setBinauralBeatHz(15)">
+            <span>15 Hz</span>
+            <small data-t="bin_sub_15">Beta • Alert</small>
+          </button>
+          <button type="button" class="bin-choice-btn" data-bfreq="27" onclick="setBinauralBeatHz(27)">
+            <span>27 Hz</span>
+            <small data-t="bin_sub_27">432-Octaaf</small>
+          </button>
+          <button type="button" class="bin-choice-btn" data-bfreq="40" onclick="setBinauralBeatHz(40)">
+            <span>40 Hz</span>
+            <small data-t="bin_sub_40">Gamma • Focus</small>
           </button>
         </div>
+
+        <div class="fine-slider-box" data-wheel-box="1">
+          <div class="fine-slider-head">
+            <span data-t="bin_freq_lbl">🎚️ Fijn-afstelling frequentie (L/R verschil)</span>
+            <strong id="binFreqReadout">0.00 Hz (Uit)</strong>
+          </div>
+          <input type="range" id="binFreqSlider" class="seek-slider" min="0" max="45" step="0.01" value="0" data-wheel-step="0.05" data-wheel-shift="0.5" data-wheel-alt="0.01" oninput="setBinauralBeatHz(this.value)" />
+          <div class="fine-wheel-hint">
+            <span data-t="bin_wheel_hint">🖱️ Muiswiel: ±0,05 Hz • Alt: ±0,01 Hz • Shift: ±0,5 Hz</span>
+            <span id="binEarReadout">L: — / R: —</span>
+          </div>
+        </div>
+
+        <div class="fine-slider-box" id="binMixBox" data-wheel-box="1">
+          <div class="fine-slider-head">
+            <span data-t="bin_mix_lbl">🔊 Zachte mix onder muziek (of los)</span>
+            <strong id="binMixReadout" class="is-warm">12%</strong>
+          </div>
+          <input type="range" id="binMixSlider" class="seek-slider" min="0" max="40" step="0.5" value="12" data-wheel-step="0.5" data-wheel-shift="2" data-wheel-alt="0.25" oninput="setBinauralMixPct(this.value)" />
+        </div>
+
+        <div class="bin-carrier-row" id="binCarrierRow">
+          <span data-t="bin_carrier_lbl">🎵 Draaggolf:</span>
+          <button type="button" class="spec-mini-btn" data-bcar="108" onclick="setBinauralCarrier(108)">108 Hz</button>
+          <button type="button" class="spec-mini-btn active" data-bcar="216" onclick="setBinauralCarrier(216)">216 Hz</button>
+          <button type="button" class="spec-mini-btn" data-bcar="324" onclick="setBinauralCarrier(324)">324 Hz</button>
+          <button type="button" class="spec-mini-btn" data-bcar="432" onclick="setBinauralCarrier(432)">432 Hz</button>
+        </div>
+        <div id="binHint" class="subtitle" style="margin:6px 0 0;font-size:0.72rem;" data-t="bin_hint">🎧 Gebruik een koptelefoon. Werkt zachtjes onder je muziek én zelfstandig (fadet mee met de Slaaptimer).</div>
+      </div>
+
+      <!-- 3B. AKOESTISCHE LUISTERRUIMTE (OPTIE 3) -->
+      <div class="card" id="roomSpaceCard">
+        <div class="harm-header" style="margin-bottom:2px;">
+          <div class="section-title" style="margin-bottom:0;" data-t="room_title">🏛️ Akoestische Luisterruimte</div>
+          <span id="roomActivePill" class="harm-status-pill" data-t="room_off">Uit (Droog)</span>
+        </div>
+        <div class="room-grid" id="roomPresetGrid">
+          <button type="button" class="room-btn is-off active" data-rmode="off" onclick="setRoomMode('off')">
+            <span data-t="room_off">Uit (Droog)</span>
+            <small data-t="room_off_sub">1:1 direct</small>
+          </button>
+          <button type="button" class="room-btn" data-rmode="living" onclick="setRoomMode('living')">
+            <span data-t="room_living">🛋️ Huiskamer</span>
+            <small data-t="room_living_sub">Warm &amp; intiem</small>
+          </button>
+          <button type="button" class="room-btn" data-rmode="studio" onclick="setRoomMode('studio')">
+            <span data-t="room_studio">🎙️ Studio</span>
+            <small data-t="room_studio_sub">Strak &amp; zuiver</small>
+          </button>
+          <button type="button" class="room-btn" data-rmode="hall" onclick="setRoomMode('hall')">
+            <span data-t="room_hall">🪵 Houten Zaal</span>
+            <small data-t="room_hall_sub">Concert-warmte</small>
+          </button>
+          <button type="button" class="room-btn" data-rmode="cathedral" onclick="setRoomMode('cathedral')">
+            <span data-t="room_cath">⛪ Kathedraal</span>
+            <small data-t="room_cath_sub">Groot &amp; open</small>
+          </button>
+        </div>
+        <div class="room-sliders-grid">
+          <div class="fine-slider-box is-dimmed" id="roomMixBox" data-wheel-box="1">
+            <div class="fine-slider-head">
+              <span data-t="room_mix_lbl">🌫️ Ruimte-sterkte</span>
+              <strong id="roomMixVal" class="is-blue">22%</strong>
+            </div>
+            <input type="range" id="roomMixSlider" class="seek-slider" min="0" max="50" step="0.5" value="22" data-wheel-step="0.5" data-wheel-shift="2.5" oninput="setRoomMixPct(this.value)" />
+          </div>
+          <div class="fine-slider-box" id="roomWidthBox" data-wheel-box="1">
+            <div class="fine-slider-head">
+              <span data-t="room_width_lbl">↔️ Stereo-breedte</span>
+              <strong id="roomWidthVal" class="is-blue">100%</strong>
+            </div>
+            <input type="range" id="roomWidthSlider" class="seek-slider" min="50" max="150" step="1" value="100" data-wheel-step="1" data-wheel-shift="5" oninput="setRoomStereoWidth(this.value)" ondblclick="setRoomStereoWidth(100)" />
+          </div>
+        </div>
+        <div id="roomHint" class="subtitle" style="margin:6px 0 0;font-size:0.72rem;" data-t="room_hint">Geeft je muziek een natuurlijke akoestische ruimte zonder kunstmatige echo.</div>
+      </div>
+
+      <!-- 3C. GEHOORCOMFORT & ZACHT-LUISTEREN (OPTIE 4) -->
+      <div class="card" id="earComfortCard">
+        <div class="harm-header" style="margin-bottom:2px;">
+          <div class="section-title" style="margin-bottom:0;" data-t="comf_title">👂 Gehoorcomfort &amp; Zacht-Luisteren</div>
+          <span id="comfortActivePill" class="harm-status-pill" data-t="comf_off">Uit</span>
+        </div>
+        <div class="analog-toggles-grid" style="margin-top:8px;">
+          <button type="button" id="comfortLoudnessBtn" class="analog-toggle-btn" onclick="toggleComfortLoudness()">
+            <span data-t="comf_loud_title">🌙 Zacht-luisteren (Loudness)</span>
+            <small data-t="comf_loud_sub">Houdt muziek vol &amp; warm bij laag volume</small>
+          </button>
+          <button type="button" id="comfortLimiterBtn" class="analog-toggle-btn" onclick="toggleComfortLimiter()">
+            <span data-t="comf_lim_title">🛡️ Oorbescherming (Limiter)</span>
+            <small data-t="comf_lim_sub">Temt plotselinge harde geluidspieken</small>
+          </button>
+        </div>
+        <div class="fine-slider-box" data-wheel-box="1">
+          <div class="fine-slider-head">
+            <span>
+              <span data-t="comf_bal_lbl">⚖️ Links / Rechts Balans</span>
+              <button type="button" class="bal-reset-btn" onclick="setComfortBalance(0)" data-t="comf_bal_center">Midden</button>
+            </span>
+            <strong id="comfortBalVal">0% (Midden)</strong>
+          </div>
+          <input type="range" id="comfortBalSlider" class="seek-slider" min="-100" max="100" step="1" value="0" data-wheel-step="1" data-wheel-shift="5" oninput="setComfortBalance(this.value)" ondblclick="setComfortBalance(0)" />
+        </div>
+      </div>
+
+      <!-- 3D. MIJN EIGEN PRESETS (OPTIE 6) -->
+      <div class="card" id="userPresetsCard">
+        <div class="harm-header" style="margin-bottom:2px;">
+          <div class="section-title" style="margin-bottom:0;" data-t="up_title">💾 Mijn Eigen Presets</div>
+          <button type="button" class="upreset-pure-btn" onclick="resetAllAudioPure()" data-t="up_pure_btn">💎 Alles 1:1</button>
+        </div>
+        <div class="upreset-grid" id="userPresetsGrid"></div>
+        <div class="upreset-rename-row" id="upRenameRow">
+          <input type="text" id="upRenameInput" class="upreset-rename-input" maxlength="28" onkeydown="if(event.key==='Enter')confirmRenameUserPreset();if(event.key==='Escape')cancelRenameUserPreset();" />
+          <button type="button" class="mini-btn primary" onclick="confirmRenameUserPreset()" data-t="up_save_name">OK</button>
+          <button type="button" class="mini-btn" onclick="cancelRenameUserPreset()" data-t="btn_pl_cancel">Annuleer</button>
+        </div>
+        <div id="upFeedback" class="upreset-feedback"></div>
+        <div class="subtitle" style="margin:4px 0 0;font-size:0.71rem;" data-t="up_hint">Slaat jouw combinatie van Analoge Klankmotor, EQ, Binaural, Ruimte &amp; Gehoorcomfort lokaal op in 1 klik.</div>
       </div>
 
       <!-- 4. SLAAPTIMER MET ZACHTE ANALOGE FADE-OUT -->
@@ -3587,7 +3991,13 @@
           <span class="sp-arrow">→</span>
           <span id="spNos" class="sp-node">NOS Uit</span>
           <span class="sp-arrow">→</span>
+          <span id="spRoom" class="sp-node">🏛️ Droog</span>
+          <span class="sp-arrow">→</span>
+          <span id="spComfort" class="sp-node">👂 Normaal</span>
+          <span class="sp-arrow">→</span>
           <span id="spEq" class="sp-node">EQ Uit</span>
+          <span class="sp-arrow">→</span>
+          <span id="spBinaural" class="sp-node">🧠 Uit</span>
           <span class="sp-arrow">→</span>
           <span id="spOut" class="sp-node is-on">🔊 Uitgang</span>
         </div>
@@ -4761,18 +5171,64 @@ const I18N = {
     ab_btn_b_sub: 'Warm & afgestemd',
     ab_btn_flip: '⚡ Direct wisselen A ↔ B (hoor het verschil)',
     ab_hint: 'Schakel zonder onderbreking heen en weer om met eigen oren te vergelijken.',
-    prof_title: '🎛️ Klanksfeer (1-klik Profielen)',
-    prof_pure: '💎 Puur 1:1',
-    prof_pure_sub: '100% transparant',
-    prof_tube: '🔥 Warm Buizen',
-    prof_tube_sub: 'Vinyl • NOS Hoog-filter',
-    prof_tape: '📼 Studio-band',
-    prof_tape_sub: 'Vloeiende tape-warmte',
-    prof_hp: '🎧 Natuurlijk Koptelefoon',
-    prof_hp_sub: 'Buizen • Crossfeed • NOS',
-    prof_night: '🌙 Avond / Diepe Rust',
-    prof_night_sub: 'Zacht hoog • rustige warmte • slaap-EQ',
-    prof_custom: '🎛️ Aangepast',
+    bin_title: '🧠 Binaurale Rust- & Focuslaag',
+    bin_off: 'Uit',
+    bin_off_sub: '0 Hz',
+    bin_sub_3: 'Delta • Slaap',
+    bin_sub_6: 'Theta • Rust',
+    bin_sub_783: 'Schumann',
+    bin_sub_10: 'Alfa • Balans',
+    bin_sub_15: 'Beta • Alert',
+    bin_sub_27: '432-Octaaf',
+    bin_sub_40: 'Gamma • Focus',
+    bin_band_delta: 'Delta (Diepe rust)',
+    bin_band_theta: 'Theta (Ontspanning)',
+    bin_band_alpha: 'Alfa (Kalme focus)',
+    bin_band_beta: 'Beta (Alert)',
+    bin_band_gamma: 'Gamma (Scherpte)',
+    bin_freq_lbl: '🎚️ Fijn-afstelling frequentie (L/R verschil)',
+    bin_wheel_hint: '🖱️ Muiswiel: ±0,05 Hz • Alt: ±0,01 Hz • Shift: ±0,5 Hz',
+    bin_mix_lbl: '🔊 Zachte mix onder muziek (of los)',
+    bin_carrier_lbl: '🎵 Draaggolf:',
+    bin_hint: '🎧 Gebruik een koptelefoon. Werkt zachtjes onder je muziek én zelfstandig (fadet mee met de Slaaptimer).',
+    room_title: '🏛️ Akoestische Luisterruimte',
+    room_off: 'Uit (Droog)',
+    room_off_sub: '1:1 direct',
+    room_living: '🛋️ Huiskamer',
+    room_living_sub: 'Warm & intiem',
+    room_studio: '🎙️ Studio',
+    room_studio_sub: 'Strak & zuiver',
+    room_hall: '🪵 Houten Zaal',
+    room_hall_sub: 'Concert-warmte',
+    room_cath: '⛪ Kathedraal',
+    room_cath_sub: 'Groot & open',
+    room_mix_lbl: '🌫️ Ruimte-sterkte',
+    room_width_lbl: '↔️ Stereo-breedte',
+    room_hint: 'Geeft je muziek een natuurlijke akoestische ruimte zonder kunstmatige echo.',
+    comf_title: '👂 Gehoorcomfort & Zacht-Luisteren',
+    comf_off: 'Uit',
+    comf_loud_title: '🌙 Zacht-luisteren (Loudness)',
+    comf_loud_sub: 'Houdt muziek vol & warm bij laag volume',
+    comf_lim_title: '🛡️ Oorbescherming (Limiter)',
+    comf_lim_sub: 'Temt plotselinge harde geluidspieken',
+    comf_bal_lbl: '⚖️ Links / Rechts Balans',
+    comf_bal_center: 'Midden',
+    up_title: '💾 Mijn Eigen Presets',
+    up_pure_btn: '💎 Alles 1:1',
+    up_save_name: 'OK',
+    up_hint: 'Slaat jouw combinatie van Analoge Klankmotor, EQ, Binaural, Ruimte & Gehoorcomfort lokaal op in 1 klik.',
+    up_empty_sub: 'Leeg — klik om op te slaan',
+    up_pure_summary: '💎 Puur 1:1',
+    up_slot_default: 'Preset {n}',
+    up_btn_save: '💾 Opslaan',
+    up_btn_rename: 'Naam wijzigen',
+    up_btn_del: 'Wissen',
+    up_rename_ph: 'Geef preset een naam...',
+    up_msg_saved: '💾 Opgeslagen in "{name}"',
+    up_msg_loaded: '✅ Geladen: "{name}"',
+    up_msg_renamed: '✏️ Hernoemd naar "{name}"',
+    up_msg_deleted: '🗑️ Preset gewist',
+    up_msg_pure: '💎 Alles teruggezet naar puur 1:1',
     slp_title: '🌙 Slaaptimer (Zachte Fade-out)',
     slp_off: 'Uit',
     slp_track: '🎵 Einde track',
@@ -4784,6 +5240,7 @@ const I18N = {
     sp_title: '🔗 Live Signaalpad',
     sp_hw: '1:1 Hardware',
     sp_engine: '🔥 Analoge Motor',
+    sp_dsp_active: '🎛️ Klankmotor Aan',
     sp_src_idle: '🎵 Bron',
     sp_tune_432: '🔄 432 Hz',
     sp_tune_11: '✅ Direct 1:1',
@@ -4791,8 +5248,11 @@ const I18N = {
     sp_nos_on: '🌙 NOS Hoog',
     sp_nos_off: 'NOS Uit',
     sp_cf_on: '🎧 Crossfeed',
+    sp_room_off: '🏛️ Droog',
+    sp_comf_off: '👂 Normaal',
     sp_eq_on: '🎚️ EQ Aan',
     sp_eq_off: 'EQ Uit',
+    sp_bin_off: '🧠 Uit',
     sp_out_live: '🔊 Uitgang',
     ab_pure_opt: 'Bij A ook Analoge Klankmotor & EQ tijdelijk uit (puur origineel vergelijken)',
     hub_g1_title: '🖥️ Live Schermen (8)',
@@ -5345,18 +5805,64 @@ const I18N = {
     ab_btn_b_sub: 'Warm & tuned',
     ab_btn_flip: '⚡ Flip A ↔ B instantly (hear the difference)',
     ab_hint: 'Switch back and forth seamlessly to compare with your own ears.',
-    prof_title: '🎛️ Sound Atmosphere (1-Click Profiles)',
-    prof_pure: '💎 Pure 1:1',
-    prof_pure_sub: '100% transparent',
-    prof_tube: '🔥 Warm Tube',
-    prof_tube_sub: 'Vinyl • NOS High Filter',
-    prof_tape: '📼 Studio Tape',
-    prof_tape_sub: 'Smooth tape warmth',
-    prof_hp: '🎧 Natural Headphones',
-    prof_hp_sub: 'Tube • Crossfeed • NOS',
-    prof_night: '🌙 Evening / Deep Rest',
-    prof_night_sub: 'Gentle highs • soft warmth • sleep EQ',
-    prof_custom: '🎛️ Custom',
+    bin_title: '🧠 Binaural Rest & Focus Layer',
+    bin_off: 'Off',
+    bin_off_sub: '0 Hz',
+    bin_sub_3: 'Delta • Sleep',
+    bin_sub_6: 'Theta • Rest',
+    bin_sub_783: 'Schumann',
+    bin_sub_10: 'Alpha • Calm',
+    bin_sub_15: 'Beta • Alert',
+    bin_sub_27: '432-Octave',
+    bin_sub_40: 'Gamma • Focus',
+    bin_band_delta: 'Delta (Deep sleep)',
+    bin_band_theta: 'Theta (Deep rest)',
+    bin_band_alpha: 'Alpha (Calm focus)',
+    bin_band_beta: 'Beta (Alert)',
+    bin_band_gamma: 'Gamma (Clarity)',
+    bin_freq_lbl: '🎚️ Fine-tune frequency (L/R difference)',
+    bin_wheel_hint: '🖱️ Mouse wheel: ±0.05 Hz • Alt: ±0.01 Hz • Shift: ±0.5 Hz',
+    bin_mix_lbl: '🔊 Gentle mix under music (or solo)',
+    bin_carrier_lbl: '🎵 Carrier:',
+    bin_hint: '🎧 Use headphones. Blends softly under your music or plays standalone (fades with Sleep Timer).',
+    room_title: '🏛️ Acoustic Listening Room',
+    room_off: 'Off (Dry)',
+    room_off_sub: '1:1 direct',
+    room_living: '🛋️ Living Room',
+    room_living_sub: 'Warm & intimate',
+    room_studio: '🎙️ Studio',
+    room_studio_sub: 'Tight & pure',
+    room_hall: '🪵 Wood Hall',
+    room_hall_sub: 'Concert warmth',
+    room_cath: '⛪ Cathedral',
+    room_cath_sub: 'Vast & open',
+    room_mix_lbl: '🌫️ Room amount',
+    room_width_lbl: '↔️ Stereo width',
+    room_hint: 'Places your music in a natural acoustic room without artificial echo.',
+    comf_title: '👂 Ear Comfort & Quiet Listening',
+    comf_off: 'Off',
+    comf_loud_title: '🌙 Quiet Listening (Loudness)',
+    comf_loud_sub: 'Keeps music full & warm at low volume',
+    comf_lim_title: '🛡️ Ear Protection (Limiter)',
+    comf_lim_sub: 'Softly catches sudden loud peaks',
+    comf_bal_lbl: '⚖️ Left / Right Balance',
+    comf_bal_center: 'Center',
+    up_title: '💾 My Custom Presets',
+    up_pure_btn: '💎 All 1:1',
+    up_save_name: 'OK',
+    up_hint: 'Saves your combination of Analog Engine, EQ, Binaural, Room & Ear Comfort locally in 1 click.',
+    up_empty_sub: 'Empty — click to save',
+    up_pure_summary: '💎 Pure 1:1',
+    up_slot_default: 'Preset {n}',
+    up_btn_save: '💾 Save',
+    up_btn_rename: 'Rename',
+    up_btn_del: 'Delete',
+    up_rename_ph: 'Name this preset...',
+    up_msg_saved: '💾 Saved to "{name}"',
+    up_msg_loaded: '✅ Loaded: "{name}"',
+    up_msg_renamed: '✏️ Renamed to "{name}"',
+    up_msg_deleted: '🗑️ Preset cleared',
+    up_msg_pure: '💎 Everything reset to pure 1:1',
     slp_title: '🌙 Sleep Timer (Gentle Fade-out)',
     slp_off: 'Off',
     slp_track: '🎵 End of track',
@@ -5368,6 +5874,7 @@ const I18N = {
     sp_title: '🔗 Live Signal Path',
     sp_hw: '1:1 Hardware',
     sp_engine: '🔥 Analog Engine',
+    sp_dsp_active: '🎛️ Sound Engine On',
     sp_src_idle: '🎵 Source',
     sp_tune_432: '🔄 432 Hz',
     sp_tune_11: '✅ Direct 1:1',
@@ -5375,8 +5882,11 @@ const I18N = {
     sp_nos_on: '🌙 NOS High',
     sp_nos_off: 'NOS Off',
     sp_cf_on: '🎧 Crossfeed',
+    sp_room_off: '🏛️ Dry',
+    sp_comf_off: '👂 Normal',
     sp_eq_on: '🎚️ EQ On',
     sp_eq_off: 'EQ Off',
+    sp_bin_off: '🧠 Off',
     sp_out_live: '🔊 Output',
     ab_pure_opt: 'Also bypass Analog Engine & EQ on A (compare against pure original)',
     hub_g1_title: '🖥️ Live Screens (8)',
@@ -5923,18 +6433,64 @@ const I18N = {
     ab_btn_b_sub: 'Warm & gestimmt',
     ab_btn_flip: '⚡ Direkt umschalten A ↔ B (Unterschied hören)',
     ab_hint: 'Schalte nahtlos hin und her, um direkt mit eigenen Ohren zu vergleichen.',
-    prof_title: '🎛️ Klangatmosphäre (1-Klick-Profile)',
-    prof_pure: '💎 Pur 1:1',
-    prof_pure_sub: '100% transparent',
-    prof_tube: '🔥 Warme Röhre',
-    prof_tube_sub: 'Vinyl • NOS Höhenfilter',
-    prof_tape: '📼 Studio-Band',
-    prof_tape_sub: 'Geschmeidige Bandwärme',
-    prof_hp: '🎧 Natürlich Kopfhörer',
-    prof_hp_sub: 'Röhre • Crossfeed • NOS',
-    prof_night: '🌙 Abend / Tiefe Ruhe',
-    prof_night_sub: 'Sanfte Höhen • weiche Wärme • Schlaf-EQ',
-    prof_custom: '🎛️ Individuell',
+    bin_title: '🧠 Binaurale Ruhe- & Fokusschicht',
+    bin_off: 'Aus',
+    bin_off_sub: '0 Hz',
+    bin_sub_3: 'Delta • Schlaf',
+    bin_sub_6: 'Theta • Ruhe',
+    bin_sub_783: 'Schumann',
+    bin_sub_10: 'Alpha • Balance',
+    bin_sub_15: 'Beta • Wach',
+    bin_sub_27: '432-Oktave',
+    bin_sub_40: 'Gamma • Fokus',
+    bin_band_delta: 'Delta (Tiefschlaf)',
+    bin_band_theta: 'Theta (Entspannung)',
+    bin_band_alpha: 'Alpha (Ruhiger Fokus)',
+    bin_band_beta: 'Beta (Wach)',
+    bin_band_gamma: 'Gamma (Klarheit)',
+    bin_freq_lbl: '🎚️ Feineinstellung Frequenz (L/R Differenz)',
+    bin_wheel_hint: '🖱️ Mausrad: ±0,05 Hz • Alt: ±0,01 Hz • Shift: ±0,5 Hz',
+    bin_mix_lbl: '🔊 Sanfter Mix unter Musik (oder solo)',
+    bin_carrier_lbl: '🎵 Träger:',
+    bin_hint: '🎧 Kopfhörer verwenden. Klingt sanft unter deiner Musik oder solo (blendet mit Timer aus).',
+    room_title: '🏛️ Akustischer Hörraum',
+    room_off: 'Aus (Trocken)',
+    room_off_sub: '1:1 direkt',
+    room_living: '🛋️ Wohnzimmer',
+    room_living_sub: 'Warm & intim',
+    room_studio: '🎙️ Studio',
+    room_studio_sub: 'Klar & präzise',
+    room_hall: '🪵 Holzsaal',
+    room_hall_sub: 'Konzertwärme',
+    room_cath: '⛪ Kathedrale',
+    room_cath_sub: 'Groß & offen',
+    room_mix_lbl: '🌫️ Raumanteil',
+    room_width_lbl: '↔️ Stereobreite',
+    room_hint: 'Verleiht deiner Musik eine natürliche Raumakustik ohne künstliches Echo.',
+    comf_title: '👂 Hörkomfort & Leisehören',
+    comf_off: 'Aus',
+    comf_loud_title: '🌙 Leisehören (Loudness)',
+    comf_loud_sub: 'Hält Musik bei kleiner Lautstärke voll & warm',
+    comf_lim_title: '🛡️ Gehörschutz (Limiter)',
+    comf_lim_sub: 'Fängt plötzliche laute Spitzen sanft ab',
+    comf_bal_lbl: '⚖️ Links / Rechts Balance',
+    comf_bal_center: 'Mitte',
+    up_title: '💾 Meine Eigenen Presets',
+    up_pure_btn: '💎 Alles 1:1',
+    up_save_name: 'OK',
+    up_hint: 'Speichert deine Kombination aus Analog-Engine, EQ, Binaural, Raum & Komfort lokal mit 1 Klick.',
+    up_empty_sub: 'Leer — zum Speichern klicken',
+    up_pure_summary: '💎 Pur 1:1',
+    up_slot_default: 'Preset {n}',
+    up_btn_save: '💾 Speichern',
+    up_btn_rename: 'Umbenennen',
+    up_btn_del: 'Löschen',
+    up_rename_ph: 'Preset benennen...',
+    up_msg_saved: '💾 Gespeichert in „{name}“',
+    up_msg_loaded: '✅ Geladen: „{name}“',
+    up_msg_renamed: '✏️ Umbenannt in „{name}“',
+    up_msg_deleted: '🗑️ Preset gelöscht',
+    up_msg_pure: '💎 Alles auf Pur 1:1 zurückgesetzt',
     slp_title: '🌙 Einschlaf-Timer (Sanftes Ausblenden)',
     slp_off: 'Aus',
     slp_track: '🎵 Titelende',
@@ -5946,6 +6502,7 @@ const I18N = {
     sp_title: '🔗 Live-Signalweg',
     sp_hw: '1:1 Hardware',
     sp_engine: '🔥 Analog-Engine',
+    sp_dsp_active: '🎛️ Klangmotor Ein',
     sp_src_idle: '🎵 Quelle',
     sp_tune_432: '🔄 432 Hz',
     sp_tune_11: '✅ Direkt 1:1',
@@ -5953,8 +6510,11 @@ const I18N = {
     sp_nos_on: '🌙 NOS Höhen',
     sp_nos_off: 'NOS Aus',
     sp_cf_on: '🎧 Crossfeed',
+    sp_room_off: '🏛️ Trocken',
+    sp_comf_off: '👂 Normal',
     sp_eq_on: '🎚️ EQ Ein',
     sp_eq_off: 'EQ Aus',
+    sp_bin_off: '🧠 Aus',
     sp_out_live: '🔊 Ausgang',
     ab_pure_opt: 'Bei A auch Analog-Engine & EQ kurz umgehen (reiner Original-Vergleich)',
     hub_g1_title: '🖥️ Live-Ansichten (8)',
@@ -6501,18 +7061,64 @@ const I18N = {
     ab_btn_b_sub: 'Chaleureux & accordé',
     ab_btn_flip: '⚡ Basculer A ↔ B en direct (écouter l’écart)',
     ab_hint: 'Basculez sans coupure pour comparer instantanément à l’oreille.',
-    prof_title: '🎛️ Ambiance Sonore (Profils 1-Clic)',
-    prof_pure: '💎 Pur 1:1',
-    prof_pure_sub: '100% transparent',
-    prof_tube: '🔥 Lampes Chaudes',
-    prof_tube_sub: 'Vinyle • Filtre NOS',
-    prof_tape: '📼 Bande Studio',
-    prof_tape_sub: 'Chaleur bande fluide',
-    prof_hp: '🎧 Casque Naturel',
-    prof_hp_sub: 'Lampes • Crossfeed • NOS',
-    prof_night: '🌙 Soir / Repos Profond',
-    prof_night_sub: 'Aigus doux • chaleur calme • EQ sommeil',
-    prof_custom: '🎛️ Personnalisé',
+    bin_title: '🧠 Couche Binaurale Repos & Focus',
+    bin_off: 'Arrêt',
+    bin_off_sub: '0 Hz',
+    bin_sub_3: 'Delta • Sommeil',
+    bin_sub_6: 'Thêta • Calme',
+    bin_sub_783: 'Schumann',
+    bin_sub_10: 'Alpha • Équilibre',
+    bin_sub_15: 'Bêta • Éveil',
+    bin_sub_27: 'Octave 432',
+    bin_sub_40: 'Gamma • Focus',
+    bin_band_delta: 'Delta (Sommeil)',
+    bin_band_theta: 'Thêta (Détente)',
+    bin_band_alpha: 'Alpha (Calme actif)',
+    bin_band_beta: 'Bêta (Éveil)',
+    bin_band_gamma: 'Gamma (Clarté)',
+    bin_freq_lbl: '🎚️ Réglage fin fréquence (écart G/D)',
+    bin_wheel_hint: '🖱️ Molette : ±0,05 Hz • Alt : ±0,01 Hz • Shift : ±0,5 Hz',
+    bin_mix_lbl: '🔊 Mix doux sous la musique (ou seul)',
+    bin_carrier_lbl: '🎵 Porteuse :',
+    bin_hint: '🎧 Casque requis. Se mêle doucement à la musique ou seul (suit le Minuteur).',
+    room_title: '🏛️ Espace Acoustique',
+    room_off: 'Arrêt (Sec)',
+    room_off_sub: '1:1 direct',
+    room_living: '🛋️ Salon',
+    room_living_sub: 'Chaud & intime',
+    room_studio: '🎙️ Studio',
+    room_studio_sub: 'Net & pur',
+    room_hall: '🪵 Salle Bois',
+    room_hall_sub: 'Chaleur concert',
+    room_cath: '⛪ Cathédrale',
+    room_cath_sub: 'Ample & ouvert',
+    room_mix_lbl: '🌫️ Intensité salle',
+    room_width_lbl: '↔️ Largeur stéréo',
+    room_hint: 'Offre un espace acoustique naturel à votre musique sans écho artificiel.',
+    comf_title: '👂 Confort Auditif & Écoute Douce',
+    comf_off: 'Arrêt',
+    comf_loud_title: '🌙 Écoute Douce (Loudness)',
+    comf_loud_sub: 'Garde un son riche à faible volume',
+    comf_lim_title: '🛡️ Protection (Limiteur)',
+    comf_lim_sub: 'Adoucit les pics sonores soudains',
+    comf_bal_lbl: '⚖️ Balance Gauche / Droite',
+    comf_bal_center: 'Centre',
+    up_title: '💾 Mes Préréglages',
+    up_pure_btn: '💎 Tout 1:1',
+    up_save_name: 'OK',
+    up_hint: 'Enregistre localement votre combinaison Moteur Analogique, EQ, Binaural, Salle & Confort en 1 clic.',
+    up_empty_sub: 'Vide — cliquer pour sauver',
+    up_pure_summary: '💎 Pur 1:1',
+    up_slot_default: 'Preset {n}',
+    up_btn_save: '💾 Sauver',
+    up_btn_rename: 'Renommer',
+    up_btn_del: 'Effacer',
+    up_rename_ph: 'Nom du préréglage...',
+    up_msg_saved: '💾 Enregistré dans « {name} »',
+    up_msg_loaded: '✅ Chargé : « {name} »',
+    up_msg_renamed: '✏️ Renommé en « {name} »',
+    up_msg_deleted: '🗑️ Préréglage effacé',
+    up_msg_pure: '💎 Tout réinitialisé en pur 1:1',
     slp_title: '🌙 Minuteur Sommeil (Fondu Doux)',
     slp_off: 'Arrêt',
     slp_track: '🎵 Fin piste',
@@ -6524,6 +7130,7 @@ const I18N = {
     sp_title: '🔗 Chaîne de Signal Live',
     sp_hw: '1:1 Matériel',
     sp_engine: '🔥 Moteur Analog.',
+    sp_dsp_active: '🎛️ Moteur Actif',
     sp_src_idle: '🎵 Source',
     sp_tune_432: '🔄 432 Hz',
     sp_tune_11: '✅ Direct 1:1',
@@ -6531,8 +7138,11 @@ const I18N = {
     sp_nos_on: '🌙 Filtre NOS',
     sp_nos_off: 'NOS Off',
     sp_cf_on: '🎧 Crossfeed',
+    sp_room_off: '🏛️ Sec',
+    sp_comf_off: '👂 Normal',
     sp_eq_on: '🎚️ EQ Actif',
     sp_eq_off: 'EQ Off',
+    sp_bin_off: '🧠 Off',
     sp_out_live: '🔊 Sortie',
     ab_pure_opt: 'Sur A, contourner aussi le Moteur Analogique & EQ (comparaison pure)',
     hub_g1_title: '🖥️ Écrans Live (8)',
@@ -7079,18 +7689,64 @@ const I18N = {
     ab_btn_b_sub: 'Cálido y afinado',
     ab_btn_flip: '⚡ Alternar A ↔ B al instante (escucha el cambio)',
     ab_hint: 'Cambia sin cortes entre original y 432 Hz para comparar con tus propios oídos.',
-    prof_title: '🎛️ Atmósfera Sonora (Perfiles 1-Clic)',
-    prof_pure: '💎 Puro 1:1',
-    prof_pure_sub: '100% transparente',
-    prof_tube: '🔥 Válvulas Cálidas',
-    prof_tube_sub: 'Vinilo • Filtro NOS',
-    prof_tape: '📼 Cinta Estudio',
-    prof_tape_sub: 'Calidez de cinta fluida',
-    prof_hp: '🎧 Auriculares Natural',
-    prof_hp_sub: 'Válvulas • Crossfeed • NOS',
-    prof_night: '🌙 Noche / Descanso Profundo',
-    prof_night_sub: 'Agudos suaves • calidez • EQ sueño',
-    prof_custom: '🎛️ Personalizado',
+    bin_title: '🧠 Capa Binaural Descanso y Enfoque',
+    bin_off: 'Apagado',
+    bin_off_sub: '0 Hz',
+    bin_sub_3: 'Delta • Sueño',
+    bin_sub_6: 'Theta • Calma',
+    bin_sub_783: 'Schumann',
+    bin_sub_10: 'Alfa • Equilibrio',
+    bin_sub_15: 'Beta • Alerta',
+    bin_sub_27: 'Octava 432',
+    bin_sub_40: 'Gamma • Enfoque',
+    bin_band_delta: 'Delta (Sueño)',
+    bin_band_theta: 'Theta (Relajación)',
+    bin_band_alpha: 'Alfa (Calma activa)',
+    bin_band_beta: 'Beta (Alerta)',
+    bin_band_gamma: 'Gamma (Claridad)',
+    bin_freq_lbl: '🎚️ Ajuste fino de frecuencia (diferencia I/D)',
+    bin_wheel_hint: '🖱️ Rueda: ±0,05 Hz • Alt: ±0,01 Hz • Shift: ±0,5 Hz',
+    bin_mix_lbl: '🔊 Mezcla suave bajo la música (o solo)',
+    bin_carrier_lbl: '🎵 Portadora:',
+    bin_hint: '🎧 Usa auriculares. Suena suavemente bajo la música o solo (se atenúa con el Temporizador).',
+    room_title: '🏛️ Sala Acústica de Escucha',
+    room_off: 'Apagado (Seco)',
+    room_off_sub: '1:1 directo',
+    room_living: '🛋️ Salón',
+    room_living_sub: 'Cálido e íntimo',
+    room_studio: '🎙️ Estudio',
+    room_studio_sub: 'Preciso y puro',
+    room_hall: '🪵 Sala Madera',
+    room_hall_sub: 'Calidez concierto',
+    room_cath: '⛪ Catedral',
+    room_cath_sub: 'Amplio y abierto',
+    room_mix_lbl: '🌫️ Nivel de sala',
+    room_width_lbl: '↔️ Amplitud estéreo',
+    room_hint: 'Sitúa tu música en una sala acústica natural sin eco artificial.',
+    comf_title: '👂 Confort Auditivo y Escucha Suave',
+    comf_off: 'Apagado',
+    comf_loud_title: '🌙 Escucha Suave (Loudness)',
+    comf_loud_sub: 'Mantiene el sonido lleno a bajo volumen',
+    comf_lim_title: '🛡️ Protección (Limitador)',
+    comf_lim_sub: 'Suaviza picos fuertes repentinos',
+    comf_bal_lbl: '⚖️ Balance Izquierda / Derecha',
+    comf_bal_center: 'Centro',
+    up_title: '💾 Mis Presets Propios',
+    up_pure_btn: '💎 Todo 1:1',
+    up_save_name: 'OK',
+    up_hint: 'Guarda localmente tu combinación de Motor Analógico, EQ, Binaural, Sala y Confort en 1 clic.',
+    up_empty_sub: 'Vacío — pulsa para guardar',
+    up_pure_summary: '💎 Puro 1:1',
+    up_slot_default: 'Preset {n}',
+    up_btn_save: '💾 Guardar',
+    up_btn_rename: 'Renombrar',
+    up_btn_del: 'Borrar',
+    up_rename_ph: 'Nombre del preset...',
+    up_msg_saved: '💾 Guardado en "{name}"',
+    up_msg_loaded: '✅ Cargado: "{name}"',
+    up_msg_renamed: '✏️ Renombrado a "{name}"',
+    up_msg_deleted: '🗑️ Preset borrado',
+    up_msg_pure: '💎 Todo restaurado a puro 1:1',
     slp_title: '🌙 Temporizador (Apagado Suave)',
     slp_off: 'Apagado',
     slp_track: '🎵 Fin pista',
@@ -7102,6 +7758,7 @@ const I18N = {
     sp_title: '🔗 Ruta de Señal en Vivo',
     sp_hw: '1:1 Hardware',
     sp_engine: '🔥 Motor Analógico',
+    sp_dsp_active: '🎛️ Motor Activo',
     sp_src_idle: '🎵 Fuente',
     sp_tune_432: '🔄 432 Hz',
     sp_tune_11: '✅ Directo 1:1',
@@ -7109,8 +7766,11 @@ const I18N = {
     sp_nos_on: '🌙 Filtro NOS',
     sp_nos_off: 'NOS Off',
     sp_cf_on: '🎧 Crossfeed',
+    sp_room_off: '🏛️ Seco',
+    sp_comf_off: '👂 Normal',
     sp_eq_on: '🎚️ EQ Activo',
     sp_eq_off: 'EQ Off',
+    sp_bin_off: '🧠 Off',
     sp_out_live: '🔊 Salida',
     ab_pure_opt: 'En A omitir también Motor Analógico y EQ (comparar con original puro)',
     hub_g1_title: '🖥️ Pantallas en Vivo (8)',
@@ -7367,6 +8027,10 @@ const HARDWARE_HEADROOM_GAIN = 0.80;   // -1.94 dB on <audio> (EQ Off)
 const VOL_STORAGE_KEY = 'smart_dac_432_vol_v10';
 const EQ_STORAGE_KEY = 'smart_dac_432_eq_v1';
 const ANALOG_STORAGE_KEY = 'smart_dac_432_analog_v1';
+const BINAURAL_STORAGE_KEY = 'smart_dac_432_binaural_v1';
+const ROOM_STORAGE_KEY = 'smart_dac_432_room_v1';
+const COMFORT_STORAGE_KEY = 'smart_dac_432_comfort_v1';
+const USER_PRESETS_STORAGE_KEY = 'smart_dac_432_user_presets_v1';
 
 let userMode = 'auto';
 let activeRoute = 'direct';
@@ -7438,6 +8102,8 @@ let eqHeadroom = null;
 let eqPreamp = null;
 let eqFilters = [];
 let eqAnalogStage = null;
+let eqRoomStage = null;
+let eqComfortStage = null;
 let eqLimiter = null;
 let eqShaper = null;
 let eqMaster = null;
@@ -7455,6 +8121,33 @@ let analogBypass = false;
 let abCurrentSide = 'B';
 let abEqBypassed = false;
 let abMutedAnalogByA = false;
+let abRoomComfortBypassed = false;
+
+// Optie 1: Binaurale Rust- & Focuslaag (zelfstandige Web Audio engine, werkt onder muziek én los)
+let binauralBeatHz = 0;
+let binauralCarrierHz = 216;
+let binauralMixPct = 12;
+let binauralAudioCtx = null;
+let binauralOscL = null;
+let binauralOscR = null;
+let binauralMasterGain = null;
+let binauralStopTimer = null;
+
+// Optie 3: Akoestische Luisterruimte (Convolver + Mid/Side Stereo-breedte voor muziekspeler)
+let roomMode = 'off'; // 'off' | 'living' | 'studio' | 'hall' | 'cathedral'
+let roomMixPct = 22;
+let roomStereoWidthPct = 100;
+
+// Optie 4: Gehoorcomfort & Zacht-Luisteren (Loudness, Piek-begrenzer, L/R Balans)
+let comfortLoudness = false;
+let comfortLimiter = false;
+let comfortBalancePct = 0;
+
+// Optie 6: Mijn Eigen Presets (4 slots in localStorage)
+let userPresets = [null, null, null, null];
+let activeUserPresetIdx = -1;
+let renamingUserPresetIdx = -1;
+let userPresetFeedbackTimer = null;
 
 let playlist = [];
 let currentTrackIndex = -1;
@@ -7630,6 +8323,15 @@ function applyEffectiveVolume() {
   }
   if (typeof tabEqNodes !== 'undefined' && tabEqNodes && tabEqNodes.master && micAudioCtx) {
     try { tabEqNodes.master.gain.setTargetAtTime(lin, micAudioCtx.currentTime, 0.02); } catch (e) {}
+  }
+  if (eqComfortStage && eqAudioCtx && typeof applyComfortStageTo === 'function') {
+    applyComfortStageTo(eqComfortStage, eqLimiter, eqAudioCtx);
+  }
+  if (typeof tabEqNodes !== 'undefined' && tabEqNodes && tabEqNodes.comfortStage && micAudioCtx && typeof applyComfortStageTo === 'function') {
+    applyComfortStageTo(tabEqNodes.comfortStage, tabEqNodes.limiter, micAudioCtx);
+  }
+  if (typeof applyBinauralAudioNow === 'function' && binauralBeatHz > 0.005) {
+    applyBinauralAudioNow();
   }
 }
 
@@ -7837,9 +8539,235 @@ function isAnalogEngineAudible() {
   return Boolean(!analogBypass && hasAnalogEngineActive());
 }
 
+function hasRoomEngineActive() {
+  return Boolean((roomMode !== 'off' && roomMixPct > 0.1) || Math.abs(roomStereoWidthPct - 100) >= 1);
+}
+
+function hasComfortEngineActive() {
+  return Boolean(comfortLoudness || comfortLimiter || Math.abs(comfortBalancePct) >= 1);
+}
+
 function needsWebAudioEngine() {
   const vb = (typeof vocalBalance !== 'undefined') ? vocalBalance : 0;
-  return Boolean(eqEnabled || hasAnalogEngineActive() || vb !== 0);
+  return Boolean(eqEnabled || hasAnalogEngineActive() || hasRoomEngineActive() || hasComfortEngineActive() || vb !== 0);
+}
+
+function buildRoomImpulseResponse(ctx, mode) {
+  if (!ctx._roomIrCache) ctx._roomIrCache = {};
+  if (ctx._roomIrCache[mode]) return ctx._roomIrCache[mode];
+  const cfg = mode === 'cathedral'
+    ? { dur: 3.15, decay: 2.35, damp: 0.78, preDelay: 0.024 }
+    : mode === 'hall'
+      ? { dur: 1.65, decay: 2.9, damp: 0.72, preDelay: 0.015 }
+      : mode === 'studio'
+        ? { dur: 0.78, decay: 3.6, damp: 0.64, preDelay: 0.008 }
+        : { dur: 0.44, decay: 4.1, damp: 0.76, preDelay: 0.005 }; // living
+  const sr = ctx.sampleRate || 48000;
+  const len = Math.max(1024, Math.floor(sr * cfg.dur));
+  const preSamples = Math.min(len - 1, Math.floor(sr * cfg.preDelay));
+  const buf = ctx.createBuffer(2, len, sr);
+  for (let ch = 0; ch < 2; ch++) {
+    const data = buf.getChannelData(ch);
+    let lp = 0;
+    let seed = (ch === 0 ? 1337 : 7331) + mode.length * 97;
+    const rand = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return (seed / 4294967296) * 2 - 1;
+    };
+    for (let i = preSamples; i < len; i++) {
+      const t = (i - preSamples) / Math.max(1, len - preSamples);
+      const env = Math.pow(1 - t, cfg.decay);
+      const n = rand() * env;
+      lp = lp * cfg.damp + n * (1 - cfg.damp);
+      data[i] = lp * 0.75;
+    }
+  }
+  ctx._roomIrCache[mode] = buf;
+  return buf;
+}
+
+function createRoomStage(ctx) {
+  const input = ctx.createGain();
+  input.gain.value = 1.0;
+
+  const dryGain = ctx.createGain();
+  dryGain.gain.value = 1.0;
+
+  const convolver = ctx.createConvolver();
+  const wetLP = ctx.createBiquadFilter();
+  wetLP.type = 'lowpass';
+  wetLP.frequency.value = 4800;
+  wetLP.Q.value = 0.707;
+  const wetGain = ctx.createGain();
+  wetGain.gain.value = 0.0;
+
+  const sumBus = ctx.createGain();
+  sumBus.gain.value = 1.0;
+
+  // Mid/Side Stereo-breedte (100% = bit-exact transparant)
+  const wSplit = ctx.createChannelSplitter(2);
+  const wMerge = ctx.createChannelMerger(2);
+  const lToM = ctx.createGain(); lToM.gain.value = 0.5;
+  const rToM = ctx.createGain(); rToM.gain.value = 0.5;
+  const lToS = ctx.createGain(); lToS.gain.value = 0.5;
+  const rToS = ctx.createGain(); rToS.gain.value = -0.5;
+  const mBus = ctx.createGain();
+  const sBus = ctx.createGain();
+  const mGain = ctx.createGain(); mGain.gain.value = 1.0;
+  const sGain = ctx.createGain(); sGain.gain.value = 1.0;
+  const sInv = ctx.createGain(); sInv.gain.value = -1.0;
+  const wOutL = ctx.createGain();
+  const wOutR = ctx.createGain();
+
+  input.connect(dryGain);
+  dryGain.connect(sumBus);
+  input.connect(convolver);
+  convolver.connect(wetLP);
+  wetLP.connect(wetGain);
+  wetGain.connect(sumBus);
+
+  sumBus.connect(wSplit);
+  wSplit.connect(lToM, 0); wSplit.connect(rToM, 1);
+  wSplit.connect(lToS, 0); wSplit.connect(rToS, 1);
+  lToM.connect(mBus); rToM.connect(mBus);
+  lToS.connect(sBus); rToS.connect(sBus);
+  mBus.connect(mGain);
+  sBus.connect(sGain);
+  mGain.connect(wOutL); mGain.connect(wOutR);
+  sGain.connect(wOutL);
+  sGain.connect(sInv); sInv.connect(wOutR);
+  wOutL.connect(wMerge, 0, 0);
+  wOutR.connect(wMerge, 0, 1);
+
+  return {
+    input,
+    output: wMerge,
+    dryGain,
+    convolver,
+    wetLP,
+    wetGain,
+    mGain,
+    sGain,
+    lastMode: 'off',
+    all: [input, dryGain, convolver, wetLP, wetGain, sumBus, wSplit, wMerge, lToM, rToM, lToS, rToS, mBus, sBus, mGain, sGain, sInv, wOutL, wOutR]
+  };
+}
+
+function applyRoomStageTo(stage, ctx, instant = false) {
+  if (!stage || !ctx) return;
+  const now = ctx.currentTime;
+  const bypassed = Boolean(!instant && abRoomComfortBypassed);
+  const effMode = bypassed ? 'off' : roomMode;
+  const effMix = bypassed ? 0 : Math.max(0, Math.min(50, Number(roomMixPct) || 0));
+  const effWidth = bypassed ? 100 : Math.max(50, Math.min(150, Number(roomStereoWidthPct) || 100));
+  const setP = (param, val) => {
+    if (instant) param.value = val;
+    else param.setTargetAtTime(val, now, 0.035);
+  };
+
+  if (effMode === 'off' || effMix <= 0.05) {
+    setP(stage.wetGain.gain, 0.0);
+    setP(stage.dryGain.gain, 1.0);
+  } else {
+    if (stage.lastMode !== effMode) {
+      try {
+        stage.convolver.buffer = buildRoomImpulseResponse(ctx, effMode);
+        stage.lastMode = effMode;
+      } catch (e) {}
+    }
+    const modeScale = effMode === 'cathedral' ? 1.05 : effMode === 'hall' ? 0.95 : effMode === 'studio' ? 0.85 : 0.9;
+    const lpHz = effMode === 'cathedral' ? 3800 : effMode === 'hall' ? 4800 : effMode === 'studio' ? 6200 : 4200;
+    const wet = (effMix / 100) * modeScale;
+    setP(stage.wetLP.frequency, lpHz);
+    setP(stage.wetGain.gain, wet);
+    setP(stage.dryGain.gain, Math.max(0.75, 1.0 - wet * 0.28));
+  }
+
+  const sideMult = effWidth / 100;
+  const midMult = effWidth > 100 ? Math.max(0.88, 1.0 - (sideMult - 1.0) * 0.16) : 1.0;
+  setP(stage.mGain.gain, midMult);
+  setP(stage.sGain.gain, sideMult);
+}
+
+function createComfortStage(ctx) {
+  const input = ctx.createGain();
+  input.gain.value = 1.0;
+
+  const lowShelf = ctx.createBiquadFilter();
+  lowShelf.type = 'lowshelf';
+  lowShelf.frequency.value = 95;
+  lowShelf.gain.value = 0.0;
+
+  const highShelf = ctx.createBiquadFilter();
+  highShelf.type = 'highshelf';
+  highShelf.frequency.value = 10500;
+  highShelf.gain.value = 0.0;
+
+  const trimGain = ctx.createGain();
+  trimGain.gain.value = 1.0;
+
+  let panner = null;
+  let output = trimGain;
+  const all = [input, lowShelf, highShelf, trimGain];
+  input.connect(lowShelf);
+  lowShelf.connect(highShelf);
+  highShelf.connect(trimGain);
+
+  if (typeof ctx.createStereoPanner === 'function') {
+    panner = ctx.createStereoPanner();
+    panner.pan.value = 0.0;
+    trimGain.connect(panner);
+    output = panner;
+    all.push(panner);
+  }
+
+  return { input, output, lowShelf, highShelf, trimGain, panner, all };
+}
+
+function applyComfortStageTo(stage, limiterNode, ctx, instant = false) {
+  if (!stage || !ctx) return;
+  const now = ctx.currentTime;
+  const bypassed = Boolean(!instant && abRoomComfortBypassed);
+  const effLoud = Boolean(!bypassed && comfortLoudness);
+  const effLim = Boolean(!bypassed && comfortLimiter);
+  const effBal = bypassed ? 0 : Math.max(-100, Math.min(100, Number(comfortBalancePct) || 0));
+  const setP = (param, val) => {
+    if (instant) param.value = val;
+    else param.setTargetAtTime(val, now, 0.03);
+  };
+
+  if (effLoud) {
+    // Fletcher-Munson zacht-luisteren: sterker bij laag volume, vloeiend milder bij hoog volume
+    const volRatio = Math.max(0, Math.min(1, (85 - appVolumePct) / 70));
+    const factor = 0.2 + 0.8 * volRatio;
+    setP(stage.lowShelf.gain, 5.4 * factor);
+    setP(stage.highShelf.gain, 2.3 * factor);
+    setP(stage.trimGain.gain, Math.pow(10, (-1.6 * factor) / 20));
+  } else {
+    setP(stage.lowShelf.gain, 0.0);
+    setP(stage.highShelf.gain, 0.0);
+    setP(stage.trimGain.gain, 1.0);
+  }
+
+  if (stage.panner) {
+    setP(stage.panner.pan, effBal / 100);
+  }
+
+  if (limiterNode) {
+    if (effLim) {
+      setP(limiterNode.threshold, -10.0);
+      setP(limiterNode.knee, 18);
+      setP(limiterNode.ratio, 6);
+      setP(limiterNode.attack, 0.002);
+      setP(limiterNode.release, 0.22);
+    } else {
+      setP(limiterNode.threshold, -2.0);
+      setP(limiterNode.knee, 8);
+      setP(limiterNode.ratio, 8);
+      setP(limiterNode.attack, 0.002);
+      setP(limiterNode.release, 0.16);
+    }
+  }
 }
 
 function applyAnalogStageTo(stage, ctx, instant = false) {
@@ -10714,6 +11642,8 @@ function ensureEqReady(startingPlay = false) {
       });
 
       eqAnalogStage = createAnalogStage(eqAudioCtx);
+      eqRoomStage = createRoomStage(eqAudioCtx);
+      eqComfortStage = createComfortStage(eqAudioCtx);
 
       eqLimiter = eqAudioCtx.createDynamicsCompressor();
       eqLimiter.threshold.value = -2.0;
@@ -10796,7 +11726,9 @@ function ensureEqReady(startingPlay = false) {
       let node = eqPreamp;
       for (const f of eqFilters) { node.connect(f); node = f; }
       node.connect(eqAnalogStage.input);
-      eqAnalogStage.output.connect(eqLimiter);
+      eqAnalogStage.output.connect(eqRoomStage.input);
+      eqRoomStage.output.connect(eqComfortStage.input);
+      eqComfortStage.output.connect(eqLimiter);
       eqLimiter.connect(eqShaper);
       eqShaper.connect(window.msNodes.split);
       window.msNodes.merge.connect(eqMaster);
@@ -10813,6 +11745,8 @@ function ensureEqReady(startingPlay = false) {
     }
     applyEqFilterValues();
     if (eqAnalogStage && eqAudioCtx) applyAnalogStageTo(eqAnalogStage, eqAudioCtx);
+    if (eqRoomStage && eqAudioCtx) applyRoomStageTo(eqRoomStage, eqAudioCtx);
+    if (eqComfortStage && eqAudioCtx) applyComfortStageTo(eqComfortStage, eqLimiter, eqAudioCtx);
     if (typeof applyVocalMidSideNow === 'function') applyVocalMidSideNow();
     applyEffectiveVolume();
     if (isPlayingNow) {
@@ -10837,10 +11771,21 @@ function disconnectEqForHardwareBypass() {
     window.msNodes.all.forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} });
   }
   window.msNodes = null;
+  if (eqAnalogStage && eqAudioCtx) {
+    // disconnect analog
+  }
   if (eqAnalogStage && eqAnalogStage.all) {
     eqAnalogStage.all.forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} });
   }
   eqAnalogStage = null;
+  if (eqRoomStage && eqRoomStage.all) {
+    eqRoomStage.all.forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} });
+  }
+  eqRoomStage = null;
+  if (eqComfortStage && eqComfortStage.all) {
+    eqComfortStage.all.forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} });
+  }
+  eqComfortStage = null;
   [eqSource, eqHeadroom, eqPreamp, eqLimiter, eqShaper, eqMaster, eqPlayGate, window.eqRawAnalyser, window.eqCymAnalyser, window.eqStereoSplitter, window.eqStereoL, window.eqStereoR].forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} });
   window.eqRawAnalyser = null;
   window.eqCymAnalyser = null;
@@ -11005,13 +11950,13 @@ for (let i = 0; i < EQ_BAND_CONFIG.length; i++) {
 }
 
 // Universele muiswiel-bediening in hele kleine, fijne stapjes voor ALLE <input type="range"> schuiven
-// (slepen = snel grof instellen, muiswiel = uiterst precies fijn-afstellen; Shift + muiswiel = 5x sneller)
+// (slepen = snel grof instellen, muiswiel = uiterst precies fijn-afstellen; Alt = micro-stap, Shift = sneller)
 document.addEventListener('wheel', (ev) => {
   if (!ev.deltaY || !ev.target || !(ev.target instanceof Element)) return;
   let slider = ev.target.closest('input[type="range"]');
   if (!slider) {
-    const harmCol = ev.target.closest('.synth-harm-col');
-    if (harmCol) slider = harmCol.querySelector('input[type="range"]');
+    const box = ev.target.closest('[data-wheel-box], .analog-slider-box, .synth-harm-col');
+    if (box) slider = box.querySelector('input[type="range"]');
   }
   if (!slider || slider.disabled) return;
   ev.preventDefault();
@@ -11019,20 +11964,30 @@ document.addEventListener('wheel', (ev) => {
   const dir = ev.deltaY < 0 ? 1 : -1;
   const min = slider.min !== '' ? Number(slider.min) : 0;
   const max = slider.max !== '' ? Number(slider.max) : 100;
-  const baseStep = (slider.step && slider.step !== 'any' && Number(slider.step) > 0) ? Number(slider.step) : 1;
+  const attrStep = Number(slider.dataset.wheelStep || 0);
+  const attrShift = Number(slider.dataset.wheelShift || 0);
+  const attrAlt = Number(slider.dataset.wheelAlt || 0);
+  const baseStep = attrStep > 0
+    ? attrStep
+    : ((slider.step && slider.step !== 'any' && Number(slider.step) > 0) ? Number(slider.step) : 1);
   const cur = Number(slider.value);
   if (!isFinite(min) || !isFinite(max) || !isFinite(cur) || max <= min) return;
 
   let deltaStep = baseStep;
   if (slider.id === 'seekBar') {
     deltaStep = ev.shiftKey ? 5 : 1;
+  } else if (ev.altKey && attrAlt > 0) {
+    deltaStep = attrAlt;
   } else if (ev.shiftKey) {
-    deltaStep = baseStep * 5;
+    deltaStep = attrShift > 0 ? attrShift : baseStep * 5;
   }
 
   const rawNext = Math.max(min, Math.min(max, cur + dir * deltaStep));
-  const stepStr = String(baseStep);
-  const decimals = stepStr.includes('.') ? stepStr.split('.')[1].length : 0;
+  const stepStr = String(deltaStep);
+  const htmlStepStr = String(slider.step || '');
+  const d1 = stepStr.includes('.') ? stepStr.split('.')[1].length : 0;
+  const d2 = htmlStepStr.includes('.') ? htmlStepStr.split('.')[1].length : 0;
+  const decimals = Math.max(d1, d2);
   const nextVal = Number(rawNext.toFixed(decimals));
   if (nextVal === cur) return;
 
@@ -12044,6 +12999,8 @@ async function startLiveTabAudio() {
         return flt;
       });
       const analogStage = createAnalogStage(micAudioCtx);
+      const roomStage = createRoomStage(micAudioCtx);
+      const comfortStage = createComfortStage(micAudioCtx);
       const limiter = micAudioCtx.createDynamicsCompressor();
       limiter.threshold.value = -2.0;
       limiter.knee.value = 8;
@@ -12100,7 +13057,9 @@ async function startLiveTabAudio() {
       let node = preamp;
       for (const flt of filters) { node.connect(flt); node = flt; }
       node.connect(analogStage.input);
-      analogStage.output.connect(limiter);
+      analogStage.output.connect(roomStage.input);
+      roomStage.output.connect(comfortStage.input);
+      comfortStage.output.connect(limiter);
       limiter.connect(shaper);
       shaper.connect(split);
       // Pre-fader naar alle 16 live schermen (los van volumeknop) en naar speakers via master!
@@ -12112,12 +13071,14 @@ async function startLiveTabAudio() {
       master.connect(micAudioCtx.destination);
 
       tabEqNodes = {
-        headroom, preamp, filters, analogStage, limiter, shaper, master,
+        headroom, preamp, filters, analogStage, roomStage, comfortStage, limiter, shaper, master,
         ms: { midGain, sideGain, bassGain },
-        all: [tabRawAnalyser, headroom, preamp, ...filters, ...analogStage.all, limiter, shaper, split, merge, lToMid, rToMid, lToSide, rToSide, midBus, sideBus, midGain, sideGain, bassLP, bassGain, sideInv, outL, outR, master]
+        all: [tabRawAnalyser, headroom, preamp, ...filters, ...analogStage.all, ...roomStage.all, ...comfortStage.all, limiter, shaper, split, merge, lToMid, rToMid, lToSide, rToSide, midBus, sideBus, midGain, sideGain, bassLP, bassGain, sideInv, outL, outR, master]
       };
       applyTabEqNow();
       applyAnalogStageTo(analogStage, micAudioCtx);
+      applyRoomStageTo(roomStage, micAudioCtx);
+      applyComfortStageTo(comfortStage, limiter, micAudioCtx);
       if (typeof applyVocalMidSideNow === 'function') applyVocalMidSideNow();
     } else {
       // Monitor-only (0% echo bij systeemgeluid delen waar Windows/Mac het origineel al afspeelt)
@@ -16383,68 +17344,679 @@ function drawVuMetersCanvas(valL, valR, peakL, peakR) {
 }
 
 // =========================================================================
-// 7B. 1-KLIK LUISTERPROFIELEN, SLAAPTIMER (ZACHTE FADE-OUT) & LIVE SIGNAALPAD
+// 7B. BINAURALE LAAG, AKOESTISCHE RUIMTE, GEHOORCOMFORT, MIJN PRESETS, SLAAPTIMER & SIGNAALPAD
 // =========================================================================
-const LISTENING_PROFILES = {
-  pure:      { key: 'prof_pure',  anOn: false, mode: 'off',  amt: 55, roll: false, cf: false, eqOn: false, eqPre: 'flat'  },
-  tube:      { key: 'prof_tube',  anOn: true,  mode: 'tube', amt: 60, roll: true,  cf: false, eqOn: false, eqPre: 'flat'  },
-  tape:      { key: 'prof_tape',  anOn: true,  mode: 'tape', amt: 58, roll: false, cf: false, eqOn: false, eqPre: 'flat'  },
-  headphone: { key: 'prof_hp',    anOn: true,  mode: 'tube', amt: 42, roll: true,  cf: true,  eqOn: false, eqPre: 'flat'  },
-  night:     { key: 'prof_night', anOn: true,  mode: 'tube', amt: 45, roll: true,  cf: false, eqOn: true,  eqPre: 'sleep' }
-};
 
-function detectActiveListeningProfile() {
-  const anAud = Boolean(analogEnabled && hasAnalogEngineConfigured());
-  if (!anAud && !eqEnabled) return 'pure';
-  for (const [k, p] of Object.entries(LISTENING_PROFILES)) {
-    if (k === 'pure') continue;
-    const matchAn = anAud === p.anOn
-      && analogWarmthMode === p.mode
-      && Math.abs((analogWarmthAmt || 0) - p.amt) <= 2
-      && Boolean(analogRollOff) === p.roll
-      && Boolean(analogCrossfeed) === p.cf;
-    const matchEq = Boolean(eqEnabled) === p.eqOn && (!p.eqOn || eqPreset === p.eqPre);
-    if (matchAn && matchEq) return k;
-  }
-  return 'custom';
+// --- OPTIE 1: BINAURALE RUST- & FOCUSLAAG (Zelfstandige Web Audio Engine) ---
+const BINAURAL_PRESET_FREQS = [0, 3, 6, 7.83, 10, 15, 27, 40];
+
+function saveBinauralSettings() {
+  try {
+    localStorage.setItem(BINAURAL_STORAGE_KEY, JSON.stringify({
+      carrier: binauralCarrierHz,
+      mix: binauralMixPct
+    }));
+  } catch (e) {}
 }
 
-function syncListeningProfileUI() {
-  const activeKey = detectActiveListeningProfile();
-  document.querySelectorAll('#profileGrid [data-prof]').forEach((b) => {
-    b.classList.toggle('active', b.getAttribute('data-prof') === activeKey);
-  });
-  const pill = document.getElementById('profileActivePill');
-  if (pill) {
-    const prof = LISTENING_PROFILES[activeKey];
-    pill.textContent = prof ? T(prof.key) : T('prof_custom');
-  }
+function getBinauralBandLabel(hz) {
+  if (hz <= 0.005) return T('bin_off');
+  if (Math.abs(hz - 7.83) < 0.06) return T('bin_sub_783');
+  if (Math.abs(hz - 27) < 0.08) return T('bin_sub_27');
+  if (hz < 4) return T('bin_band_delta');
+  if (hz < 8) return T('bin_band_theta');
+  if (hz < 13) return T('bin_band_alpha');
+  if (hz < 30) return T('bin_band_beta');
+  return T('bin_band_gamma');
 }
 
-function applyListeningProfile(profileKey) {
-  const p = LISTENING_PROFILES[profileKey];
-  if (!p) return;
-  analogEnabled = p.anOn;
-  analogWarmthMode = p.mode;
-  analogWarmthAmt = p.amt;
-  analogRollOff = p.roll;
-  analogCrossfeed = p.cf;
-  analogBypass = false;
+function stopBinauralEngine(immediate = false) {
+  if (binauralStopTimer) { clearTimeout(binauralStopTimer); binauralStopTimer = null; }
+  if (!binauralAudioCtx) return;
+  const ctxRef = binauralAudioCtx;
+  const gainRef = binauralMasterGain;
+  const oscLRef = binauralOscL;
+  const oscRRef = binauralOscR;
+  binauralAudioCtx = null;
+  binauralMasterGain = null;
+  binauralOscL = null;
+  binauralOscR = null;
 
-  if (p.eqOn) {
-    applyEqPreset(p.eqPre);
-    if (!eqEnabled) setEqEnabled(true);
+  const cleanup = () => {
+    try { if (oscLRef) { oscLRef.stop(); oscLRef.disconnect(); } } catch (e) {}
+    try { if (oscRRef) { oscRRef.stop(); oscRRef.disconnect(); } } catch (e) {}
+    try { if (gainRef) gainRef.disconnect(); } catch (e) {}
+    try { if (ctxRef) ctxRef.close(); } catch (e) {}
+  };
+
+  if (immediate || !gainRef) {
+    cleanup();
   } else {
-    if (eqEnabled) setEqEnabled(false);
-    eqPreset = 'flat';
-    if (EQ_PRESETS && EQ_PRESETS.flat) eqGains = EQ_PRESETS.flat.gains.slice();
+    try {
+      const now = ctxRef.currentTime;
+      gainRef.gain.cancelScheduledValues(now);
+      gainRef.gain.setValueAtTime(gainRef.gain.value, now);
+      gainRef.gain.linearRampToValueAtTime(0.0001, now + 0.075);
+    } catch (e) {}
+    binauralStopTimer = setTimeout(() => {
+      binauralStopTimer = null;
+      cleanup();
+    }, 95);
+  }
+}
+
+function applyBinauralAudioNow() {
+  const active = binauralBeatHz > 0.005 && binauralMixPct > 0.05;
+  if (!active) {
+    stopBinauralEngine(false);
+    return;
+  }
+  if (binauralStopTimer) { clearTimeout(binauralStopTimer); binauralStopTimer = null; }
+
+  try {
+    if (!binauralAudioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioContextClass({ latencyHint: 'playback' });
+      const oscL = ctx.createOscillator();
+      const oscR = ctx.createOscillator();
+      oscL.type = 'sine';
+      oscR.type = 'sine';
+
+      // ChannelMerger(2) garandeert 100% strikte links/rechts-scheiding zonder overspraak
+      const merger = ctx.createChannelMerger(2);
+      const gain = ctx.createGain();
+      gain.gain.value = 0.0001;
+
+      oscL.connect(merger, 0, 0);
+      oscR.connect(merger, 0, 1);
+      merger.connect(gain);
+      gain.connect(ctx.destination);
+
+      oscL.start();
+      oscR.start();
+
+      binauralAudioCtx = ctx;
+      binauralOscL = oscL;
+      binauralOscR = oscR;
+      binauralMasterGain = gain;
+    }
+
+    if (binauralAudioCtx.state === 'suspended') {
+      binauralAudioCtx.resume().catch(() => {});
+    }
+
+    const now = binauralAudioCtx.currentTime;
+    const fL = Math.max(40, binauralCarrierHz - binauralBeatHz / 2);
+    const fR = Math.min(2000, binauralCarrierHz + binauralBeatHz / 2);
+    const targetGain = Math.max(0.0001, (binauralMixPct / 100) * 0.34 * Math.max(0, Math.min(1, sleepFadeMult)));
+
+    binauralOscL.frequency.setTargetAtTime(fL, now, 0.035);
+    binauralOscR.frequency.setTargetAtTime(fR, now, 0.035);
+    binauralMasterGain.gain.setTargetAtTime(targetGain, now, 0.045);
+  } catch (e) {}
+}
+
+function updateBinauralUI() {
+  const pill = document.getElementById('binauralActivePill');
+  const sl = document.getElementById('binFreqSlider');
+  const ro = document.getElementById('binFreqReadout');
+  const earRo = document.getElementById('binEarReadout');
+  const mixSl = document.getElementById('binMixSlider');
+  const mixRo = document.getElementById('binMixReadout');
+  const mixBox = document.getElementById('binMixBox');
+
+  const isOn = binauralBeatHz > 0.005;
+  const hzFmt = isOn ? (Number.isInteger(binauralBeatHz) ? `${binauralBeatHz.toFixed(1)}` : `${binauralBeatHz.toFixed(2)}`) : '0.00';
+
+  if (sl && Math.abs(Number(sl.value) - binauralBeatHz) > 0.004) sl.value = String(Number(binauralBeatHz.toFixed(2)));
+  if (ro) {
+    ro.textContent = isOn
+      ? `${hzFmt} Hz • ${getBinauralBandLabel(binauralBeatHz)}`
+      : `0.00 Hz (${T('bin_off')})`;
+  }
+  if (earRo) {
+    if (isOn) {
+      const fL = (binauralCarrierHz - binauralBeatHz / 2).toFixed(2);
+      const fR = (binauralCarrierHz + binauralBeatHz / 2).toFixed(2);
+      earRo.textContent = `L: ${fL} Hz / R: ${fR} Hz`;
+    } else {
+      earRo.textContent = 'L: — / R: —';
+    }
+  }
+  if (mixSl) mixSl.value = String(binauralMixPct);
+  if (mixRo) mixRo.textContent = `${Number(binauralMixPct).toFixed(binauralMixPct % 1 === 0 ? 0 : 1)}%`;
+  if (mixBox) mixBox.classList.toggle('is-dimmed', !isOn);
+
+  if (pill) {
+    pill.textContent = isOn ? `🧠 ${hzFmt} Hz` : T('bin_off');
+    pill.classList.toggle('mic-live', isOn);
+  }
+
+  document.querySelectorAll('#binauralPresetGrid [data-bfreq]').forEach((b) => {
+    const v = Number(b.getAttribute('data-bfreq'));
+    b.classList.toggle('active', Math.abs(v - binauralBeatHz) < 0.015);
+  });
+  document.querySelectorAll('#binCarrierRow [data-bcar]').forEach((b) => {
+    b.classList.toggle('active', Number(b.getAttribute('data-bcar')) === binauralCarrierHz);
+  });
+}
+
+function setBinauralBeatHz(val) {
+  const num = Number(val);
+  if (!isFinite(num)) return;
+  binauralBeatHz = Math.max(0, Math.min(45, Math.round(num * 100) / 100));
+  if (binauralBeatHz < 0.01) binauralBeatHz = 0;
+  applyBinauralAudioNow();
+  updateBinauralUI();
+  updateSignalPathUI();
+}
+
+function setBinauralMixPct(val) {
+  const num = Number(val);
+  if (!isFinite(num)) return;
+  binauralMixPct = Math.max(0, Math.min(40, Math.round(num * 4) / 4));
+  saveBinauralSettings();
+  applyBinauralAudioNow();
+  updateBinauralUI();
+}
+
+function setBinauralCarrier(hz) {
+  const num = Number(hz);
+  if (!isFinite(num) || num < 80 || num > 880) return;
+  binauralCarrierHz = Math.round(num);
+  saveBinauralSettings();
+  applyBinauralAudioNow();
+  updateBinauralUI();
+}
+
+// --- OPTIE 3: AKOESTISCHE LUISTERRUIMTE ---
+function saveRoomSettings() {
+  try {
+    localStorage.setItem(ROOM_STORAGE_KEY, JSON.stringify({
+      mode: roomMode,
+      mix: roomMixPct,
+      width: roomStereoWidthPct
+    }));
+  } catch (e) {}
+}
+
+function updateRoomUI() {
+  const pill = document.getElementById('roomActivePill');
+  const mixSl = document.getElementById('roomMixSlider');
+  const mixVal = document.getElementById('roomMixVal');
+  const mixBox = document.getElementById('roomMixBox');
+  const wSl = document.getElementById('roomWidthSlider');
+  const wVal = document.getElementById('roomWidthVal');
+
+  document.querySelectorAll('#roomPresetGrid [data-rmode]').forEach((b) => {
+    b.classList.toggle('active', b.getAttribute('data-rmode') === roomMode);
+  });
+  if (mixSl) mixSl.value = String(roomMixPct);
+  if (mixVal) mixVal.textContent = `${Number(roomMixPct).toFixed(roomMixPct % 1 === 0 ? 0 : 1)}%`;
+  if (mixBox) mixBox.classList.toggle('is-dimmed', roomMode === 'off');
+  if (wSl) wSl.value = String(roomStereoWidthPct);
+  if (wVal) wVal.textContent = `${Math.round(roomStereoWidthPct)}%`;
+
+  if (pill) {
+    const modeKeys = { off: 'room_off', living: 'room_living', studio: 'room_studio', hall: 'room_hall', cathedral: 'room_cath' };
+    const isActive = hasRoomEngineActive();
+    if (roomMode !== 'off' && roomMixPct > 0.1) {
+      pill.textContent = `${T(modeKeys[roomMode] || 'room_off')} • ${Math.round(roomMixPct)}%`;
+    } else if (Math.abs(roomStereoWidthPct - 100) >= 1) {
+      pill.textContent = `↔️ ${Math.round(roomStereoWidthPct)}%`;
+    } else {
+      pill.textContent = T('room_off');
+    }
+    pill.classList.toggle('mic-live', isActive);
+  }
+}
+
+function syncRoomEngineState() {
+  const isLiveExt = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && (liveInputKind === 'pc' || liveInputKind === 'tab'));
+  if (!isLiveExt) {
+    if (needsWebAudioEngine()) {
+      ensureEqReady();
+      if (eqRoomStage && eqAudioCtx) applyRoomStageTo(eqRoomStage, eqAudioCtx);
+    } else {
+      disconnectEqForHardwareBypass();
+    }
+  }
+  if (typeof tabEqNodes !== 'undefined' && tabEqNodes && tabEqNodes.roomStage && micAudioCtx) {
+    applyRoomStageTo(tabEqNodes.roomStage, micAudioCtx);
+  }
+  saveRoomSettings();
+  updateRoomUI();
+  updateSignalPathUI();
+}
+
+function setRoomMode(mode) {
+  if (!['off', 'living', 'studio', 'hall', 'cathedral'].includes(mode)) return;
+  roomMode = mode;
+  if (mode !== 'off' && roomMixPct < 1) roomMixPct = 22;
+  syncRoomEngineState();
+}
+
+function setRoomMixPct(val) {
+  const num = Number(val);
+  if (!isFinite(num)) return;
+  roomMixPct = Math.max(0, Math.min(50, Math.round(num * 2) / 2));
+  syncRoomEngineState();
+}
+
+function setRoomStereoWidth(val) {
+  const num = Number(val);
+  if (!isFinite(num)) return;
+  roomStereoWidthPct = Math.max(50, Math.min(150, Math.round(num)));
+  syncRoomEngineState();
+}
+
+// --- OPTIE 4: GEHOORCOMFORT & ZACHT-LUISTEREN ---
+function saveComfortSettings() {
+  try {
+    localStorage.setItem(COMFORT_STORAGE_KEY, JSON.stringify({
+      loudness: comfortLoudness,
+      limiter: comfortLimiter,
+      balance: comfortBalancePct
+    }));
+  } catch (e) {}
+}
+
+function formatBalanceText(val) {
+  const v = Math.round(val);
+  if (v === 0) return `0% (${T('comf_bal_center')})`;
+  return v < 0 ? `L ${Math.abs(v)}%` : `R ${v}%`;
+}
+
+function updateComfortUI() {
+  const pill = document.getElementById('comfortActivePill');
+  const loudBtn = document.getElementById('comfortLoudnessBtn');
+  const limBtn = document.getElementById('comfortLimiterBtn');
+  const balSl = document.getElementById('comfortBalSlider');
+  const balVal = document.getElementById('comfortBalVal');
+
+  if (loudBtn) loudBtn.classList.toggle('is-on', comfortLoudness);
+  if (limBtn) limBtn.classList.toggle('is-on', comfortLimiter);
+  if (balSl) balSl.value = String(comfortBalancePct);
+  if (balVal) balVal.textContent = formatBalanceText(comfortBalancePct);
+
+  if (pill) {
+    const parts = [];
+    if (comfortLoudness) parts.push('🌙');
+    if (comfortLimiter) parts.push('🛡️');
+    if (Math.abs(comfortBalancePct) >= 1) parts.push(comfortBalancePct < 0 ? `L${Math.abs(comfortBalancePct)}` : `R${comfortBalancePct}`);
+    const isActive = parts.length > 0;
+    pill.textContent = isActive ? parts.join(' ') : T('comf_off');
+    pill.classList.toggle('mic-live', isActive);
+  }
+}
+
+function syncComfortEngineState() {
+  const isLiveExt = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && (liveInputKind === 'pc' || liveInputKind === 'tab'));
+  if (!isLiveExt) {
+    if (needsWebAudioEngine()) {
+      ensureEqReady();
+      if (eqComfortStage && eqAudioCtx) applyComfortStageTo(eqComfortStage, eqLimiter, eqAudioCtx);
+    } else {
+      disconnectEqForHardwareBypass();
+    }
+  }
+  if (typeof tabEqNodes !== 'undefined' && tabEqNodes && tabEqNodes.comfortStage && micAudioCtx) {
+    applyComfortStageTo(tabEqNodes.comfortStage, tabEqNodes.limiter, micAudioCtx);
+  }
+  saveComfortSettings();
+  updateComfortUI();
+  updateSignalPathUI();
+}
+
+function toggleComfortLoudness() {
+  comfortLoudness = !comfortLoudness;
+  syncComfortEngineState();
+}
+
+function toggleComfortLimiter() {
+  comfortLimiter = !comfortLimiter;
+  syncComfortEngineState();
+}
+
+function setComfortBalance(val) {
+  const num = Number(val);
+  if (!isFinite(num)) return;
+  comfortBalancePct = Math.max(-100, Math.min(100, Math.round(num)));
+  syncComfortEngineState();
+}
+
+// --- OPTIE 6: MIJN EIGEN PRESETS (4 SLOTS) ---
+function saveUserPresetsToStorage() {
+  try { localStorage.setItem(USER_PRESETS_STORAGE_KEY, JSON.stringify(userPresets)); } catch (e) {}
+}
+
+function loadUserPresetsFromStorage() {
+  try {
+    const raw = localStorage.getItem(USER_PRESETS_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        userPresets = [0, 1, 2, 3].map((i) => (parsed[i] && typeof parsed[i] === 'object' ? parsed[i] : null));
+      }
+    }
+  } catch (e) {}
+}
+
+function showUserPresetFeedback(msg) {
+  const fb = document.getElementById('upFeedback');
+  if (!fb) return;
+  fb.textContent = msg;
+  if (userPresetFeedbackTimer) clearTimeout(userPresetFeedbackTimer);
+  userPresetFeedbackTimer = setTimeout(() => { fb.textContent = ''; }, 3200);
+}
+
+function summarizeUserPreset(p) {
+  if (!p) return T('up_empty_sub');
+  const parts = [];
+  if (p.analog && p.analog.enabled) {
+    if (p.analog.mode === 'tube') parts.push(`🔥 ${p.analog.amt}%`);
+    else if (p.analog.mode === 'tape') parts.push(`📼 ${p.analog.amt}%`);
+    if (p.analog.rollOff) parts.push('🌙 NOS');
+    if (p.analog.crossfeed) parts.push('🎧 CF');
+  }
+  if (p.eq && p.eq.enabled) parts.push('🎚️ EQ');
+  if (p.binaural && p.binaural.beatHz > 0.005) parts.push(`🧠 ${p.binaural.beatHz}Hz`);
+  if (p.room && (p.room.mode !== 'off' || Math.abs((p.room.width || 100) - 100) >= 1)) parts.push('🏛️');
+  if (p.comfort && (p.comfort.loudness || p.comfort.limiter || Math.abs(p.comfort.balance || 0) >= 1)) parts.push('👂');
+  return parts.length ? parts.join(' • ') : T('up_pure_summary');
+}
+
+function renderUserPresetsUI() {
+  const grid = document.getElementById('userPresetsGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  for (let i = 0; i < 4; i++) {
+    const p = userPresets[i];
+    const slot = document.createElement('div');
+    slot.className = 'upreset-slot' + (p ? ' is-filled' : '') + (activeUserPresetIdx === i ? ' is-active' : '');
+
+    const mainBtn = document.createElement('button');
+    mainBtn.type = 'button';
+    mainBtn.className = 'upreset-main-btn';
+    mainBtn.onclick = () => onUserPresetClick(i);
+
+    const titleSpan = document.createElement('span');
+    titleSpan.textContent = p ? `⭐ ${p.name}` : T('up_slot_default', { n: i + 1 });
+
+    const subSpan = document.createElement('span');
+    subSpan.className = 'upreset-slot-sub';
+    subSpan.textContent = summarizeUserPreset(p);
+
+    mainBtn.appendChild(titleSpan);
+    mainBtn.appendChild(subSpan);
+    slot.appendChild(mainBtn);
+
+    const actRow = document.createElement('div');
+    actRow.className = 'upreset-actions';
+
+    const saveBtn = document.createElement('button');
+    saveBtn.type = 'button';
+    saveBtn.className = 'upreset-act-btn save-btn';
+    saveBtn.textContent = T('up_btn_save');
+    saveBtn.onclick = () => saveUserPreset(i);
+
+    const renBtn = document.createElement('button');
+    renBtn.type = 'button';
+    renBtn.className = 'upreset-act-btn';
+    renBtn.textContent = '✏️';
+    renBtn.title = T('up_btn_rename');
+    renBtn.disabled = !p;
+    renBtn.onclick = () => startRenameUserPreset(i);
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'upreset-act-btn del-btn';
+    delBtn.textContent = '🗑️';
+    delBtn.title = T('up_btn_del');
+    delBtn.disabled = !p;
+    delBtn.onclick = () => deleteUserPreset(i);
+
+    actRow.appendChild(saveBtn);
+    actRow.appendChild(renBtn);
+    actRow.appendChild(delBtn);
+    slot.appendChild(actRow);
+    grid.appendChild(slot);
+  }
+}
+
+function captureCurrentAudioSnapshot(name) {
+  return {
+    name,
+    analog: {
+      enabled: Boolean(analogEnabled),
+      mode: analogWarmthMode,
+      amt: analogWarmthAmt,
+      rollOff: Boolean(analogRollOff),
+      crossfeed: Boolean(analogCrossfeed)
+    },
+    eq: {
+      enabled: Boolean(eqEnabled),
+      scale: typeof eqScaleMode === 'string' ? eqScaleMode : 'classic',
+      preset: eqPreset,
+      gains: Array.isArray(eqGains) ? eqGains.slice() : [0,0,0,0,0,0,0,0,0,0]
+    },
+    binaural: {
+      beatHz: binauralBeatHz,
+      carrierHz: binauralCarrierHz,
+      mixPct: binauralMixPct
+    },
+    room: {
+      mode: roomMode,
+      mixPct: roomMixPct,
+      width: roomStereoWidthPct
+    },
+    comfort: {
+      loudness: Boolean(comfortLoudness),
+      limiter: Boolean(comfortLimiter),
+      balance: comfortBalancePct
+    }
+  };
+}
+
+function onUserPresetClick(idx) {
+  if (userPresets[idx]) {
+    loadUserPreset(idx);
+  } else {
+    saveUserPreset(idx);
+  }
+}
+
+function saveUserPreset(idx) {
+  const existingName = userPresets[idx] && userPresets[idx].name ? userPresets[idx].name : T('up_slot_default', { n: idx + 1 });
+  userPresets[idx] = captureCurrentAudioSnapshot(existingName);
+  activeUserPresetIdx = idx;
+  saveUserPresetsToStorage();
+  renderUserPresetsUI();
+  showUserPresetFeedback(T('up_msg_saved', { name: existingName }));
+}
+
+function loadUserPreset(idx) {
+  const p = userPresets[idx];
+  if (!p) return;
+  activeUserPresetIdx = idx;
+
+  if (p.analog) {
+    analogEnabled = Boolean(p.analog.enabled);
+    analogWarmthMode = p.analog.mode || 'off';
+    analogWarmthAmt = Number(p.analog.amt) || 55;
+    analogRollOff = Boolean(p.analog.rollOff);
+    analogCrossfeed = Boolean(p.analog.crossfeed);
+    analogBypass = false;
+  }
+
+  if (p.eq) {
+    if (p.eq.scale && typeof setEqScaleMode === 'function') setEqScaleMode(p.eq.scale, true);
+    if (Array.isArray(p.eq.gains) && p.eq.gains.length === EQ_BAND_CONFIG.length) {
+      eqGains = p.eq.gains.map((v) => Math.max(-12, Math.min(12, Number(v) || 0)));
+    }
+    eqPreset = p.eq.preset || 'custom';
+    eqEnabled = Boolean(p.eq.enabled);
     saveEqSettings();
     updateEqUI();
   }
+
+  if (p.binaural) {
+    binauralCarrierHz = Number(p.binaural.carrierHz) || 216;
+    binauralMixPct = isFinite(Number(p.binaural.mixPct)) ? Number(p.binaural.mixPct) : 12;
+    binauralBeatHz = isFinite(Number(p.binaural.beatHz)) ? Number(p.binaural.beatHz) : 0;
+    saveBinauralSettings();
+    applyBinauralAudioNow();
+    updateBinauralUI();
+  }
+
+  if (p.room) {
+    roomMode = p.room.mode || 'off';
+    roomMixPct = isFinite(Number(p.room.mixPct)) ? Number(p.room.mixPct) : 22;
+    roomStereoWidthPct = isFinite(Number(p.room.width)) ? Number(p.room.width) : 100;
+    saveRoomSettings();
+    updateRoomUI();
+  }
+
+  if (p.comfort) {
+    comfortLoudness = Boolean(p.comfort.loudness);
+    comfortLimiter = Boolean(p.comfort.limiter);
+    comfortBalancePct = isFinite(Number(p.comfort.balance)) ? Number(p.comfort.balance) : 0;
+    saveComfortSettings();
+    updateComfortUI();
+  }
+
   syncAnalogEngineState();
-  syncListeningProfileUI();
+  syncRoomEngineState();
+  syncComfortEngineState();
+  if (eqEnabled) { ensureEqReady(); applyEqFilterValues(); }
+  renderUserPresetsUI();
   updateSignalPathUI();
+  showUserPresetFeedback(T('up_msg_loaded', { name: p.name }));
 }
+
+function startRenameUserPreset(idx) {
+  if (!userPresets[idx]) return;
+  renamingUserPresetIdx = idx;
+  const row = document.getElementById('upRenameRow');
+  const inp = document.getElementById('upRenameInput');
+  if (inp) {
+    inp.value = userPresets[idx].name || '';
+    inp.placeholder = T('up_rename_ph');
+  }
+  if (row) row.classList.add('is-open');
+  if (inp) { inp.focus(); inp.select(); }
+}
+
+function confirmRenameUserPreset() {
+  const idx = renamingUserPresetIdx;
+  const row = document.getElementById('upRenameRow');
+  const inp = document.getElementById('upRenameInput');
+  if (idx >= 0 && idx < 4 && userPresets[idx] && inp) {
+    const clean = inp.value.trim();
+    if (clean) {
+      userPresets[idx].name = clean;
+      saveUserPresetsToStorage();
+      renderUserPresetsUI();
+      showUserPresetFeedback(T('up_msg_renamed', { name: clean }));
+    }
+  }
+  renamingUserPresetIdx = -1;
+  if (row) row.classList.remove('is-open');
+}
+
+function cancelRenameUserPreset() {
+  renamingUserPresetIdx = -1;
+  const row = document.getElementById('upRenameRow');
+  if (row) row.classList.remove('is-open');
+}
+
+function deleteUserPreset(idx) {
+  if (!userPresets[idx]) return;
+  userPresets[idx] = null;
+  if (activeUserPresetIdx === idx) activeUserPresetIdx = -1;
+  saveUserPresetsToStorage();
+  renderUserPresetsUI();
+  showUserPresetFeedback(T('up_msg_deleted'));
+}
+
+function resetAllAudioPure() {
+  activeUserPresetIdx = -1;
+  analogEnabled = false;
+  analogWarmthMode = 'off';
+  analogWarmthAmt = 55;
+  analogRollOff = false;
+  analogCrossfeed = false;
+  analogBypass = false;
+
+  eqEnabled = false;
+  eqPreset = 'flat';
+  if (EQ_PRESETS && EQ_PRESETS.flat) eqGains = EQ_PRESETS.flat.gains.slice();
+  saveEqSettings();
+  updateEqUI();
+
+  binauralBeatHz = 0;
+  applyBinauralAudioNow();
+  updateBinauralUI();
+
+  roomMode = 'off';
+  roomStereoWidthPct = 100;
+  saveRoomSettings();
+  updateRoomUI();
+
+  comfortLoudness = false;
+  comfortLimiter = false;
+  comfortBalancePct = 0;
+  saveComfortSettings();
+  updateComfortUI();
+
+  syncAnalogEngineState();
+  syncRoomEngineState();
+  syncComfortEngineState();
+  renderUserPresetsUI();
+  updateSignalPathUI();
+  showUserPresetFeedback(T('up_msg_pure'));
+}
+
+// Compat-wrapper zodat taalwissels & updateUI alle nieuwe kaarten automatisch verversen
+function syncListeningProfileUI() {
+  updateBinauralUI();
+  updateRoomUI();
+  updateComfortUI();
+  renderUserPresetsUI();
+}
+
+// Herstel opgeslagen instellingen voor Binaural (draaggolf/mix), Ruimte, Comfort en Mijn Presets
+(function restoreNewColumn1Tools() {
+  try {
+    const rb = localStorage.getItem(BINAURAL_STORAGE_KEY);
+    if (rb) {
+      const pb = JSON.parse(rb);
+      if (pb && isFinite(Number(pb.carrier))) binauralCarrierHz = Math.max(80, Math.min(880, Math.round(Number(pb.carrier))));
+      if (pb && isFinite(Number(pb.mix))) binauralMixPct = Math.max(0, Math.min(40, Number(pb.mix)));
+    }
+  } catch (e) {}
+  try {
+    const rr = localStorage.getItem(ROOM_STORAGE_KEY);
+    if (rr) {
+      const pr = JSON.parse(rr);
+      if (pr && ['off', 'living', 'studio', 'hall', 'cathedral'].includes(pr.mode)) roomMode = pr.mode;
+      if (pr && isFinite(Number(pr.mix))) roomMixPct = Math.max(0, Math.min(50, Number(pr.mix)));
+      if (pr && isFinite(Number(pr.width))) roomStereoWidthPct = Math.max(50, Math.min(150, Math.round(Number(pr.width))));
+    }
+  } catch (e) {}
+  try {
+    const rc = localStorage.getItem(COMFORT_STORAGE_KEY);
+    if (rc) {
+      const pc = JSON.parse(rc);
+      if (pc) {
+        comfortLoudness = Boolean(pc.loudness);
+        comfortLimiter = Boolean(pc.limiter);
+        if (isFinite(Number(pc.balance))) comfortBalancePct = Math.max(-100, Math.min(100, Math.round(Number(pc.balance))));
+      }
+    }
+  } catch (e) {}
+  loadUserPresetsFromStorage();
+})();
 
 // --- Slaaptimer met zachte 30-seconden analoge cosinus fade-out ---
 let sleepTimerMode = 'off'; // 'off' | 'track' | 'timed'
@@ -16496,6 +18068,7 @@ function finishSleepTimerPlayback() {
   sleepTimerEndMs = 0;
   sleepTimerFinishedFlag = true;
   try { if (player && !player.paused) player.pause(); } catch (e) {}
+  try { if (binauralBeatHz > 0.005) setBinauralBeatHz(0); } catch (e) {}
   try { if (typeof window.synthRunning !== 'undefined' && window.synthRunning && typeof toggleHarmonicSynth === 'function') toggleHarmonicSynth(); } catch (e) {}
   try { if (typeof intRunning !== 'undefined' && intRunning && typeof toggleIntonationChord === 'function') toggleIntonationChord(); } catch (e) {}
   setTimeout(() => {
@@ -16570,12 +18143,18 @@ function updateSignalPathUI() {
   const spTune = document.getElementById('spTune');
   const spWarmth = document.getElementById('spWarmth');
   const spNos = document.getElementById('spNos');
+  const spRoom = document.getElementById('spRoom');
+  const spComfort = document.getElementById('spComfort');
   const spEq = document.getElementById('spEq');
+  const spBinaural = document.getElementById('spBinaural');
   const spOut = document.getElementById('spOut');
   if (!spSrc || !spTune || !spWarmth || !spNos || !spEq || !spOut) return;
 
-  const isPlaying = Boolean((player && !player.paused && !player.ended) || (typeof micStream !== 'undefined' && micStream) || (typeof window.synthRunning !== 'undefined' && window.synthRunning));
+  const isPlaying = Boolean((player && !player.paused && !player.ended) || (typeof micStream !== 'undefined' && micStream) || (typeof window.synthRunning !== 'undefined' && window.synthRunning) || binauralBeatHz > 0.005);
   const anAud = isAnalogEngineAudible();
+  const roomAud = Boolean(!abRoomComfortBypassed && hasRoomEngineActive());
+  const comfAud = Boolean(!abRoomComfortBypassed && hasComfortEngineActive());
+  const binAud = Boolean(binauralBeatHz > 0.005 && binauralMixPct > 0.05);
 
   if (typeof micStream !== 'undefined' && micStream) {
     spSrc.textContent = liveInputKind === 'pc' ? `🖥️ ${T('live_pc_short')}` : (liveInputKind === 'tab' ? `🖥️ ${T('live_tab_short')}` : `🎙️ ${T('src_mic')}`);
@@ -16626,7 +18205,34 @@ function updateSignalPathUI() {
     spNos.className = 'sp-node';
   }
 
-  if (eqEnabled) {
+  if (spRoom) {
+    if (roomAud) {
+      const rMap = { living: 'room_living', studio: 'room_studio', hall: 'room_hall', cathedral: 'room_cath' };
+      spRoom.textContent = roomMode !== 'off' && roomMixPct > 0.1
+        ? `${T(rMap[roomMode] || 'room_off')} ${Math.round(roomMixPct)}%`
+        : `↔️ ${Math.round(roomStereoWidthPct)}%`;
+      spRoom.className = 'sp-node is-blue';
+    } else {
+      spRoom.textContent = T('sp_room_off');
+      spRoom.className = 'sp-node';
+    }
+  }
+
+  if (spComfort) {
+    if (comfAud) {
+      const cParts = [];
+      if (comfortLoudness) cParts.push('🌙');
+      if (comfortLimiter) cParts.push('🛡️');
+      if (Math.abs(comfortBalancePct) >= 1) cParts.push(comfortBalancePct < 0 ? `L${Math.abs(comfortBalancePct)}` : `R${comfortBalancePct}`);
+      spComfort.textContent = `👂 ${cParts.join(' ')}`;
+      spComfort.className = 'sp-node is-warm';
+    } else {
+      spComfort.textContent = T('sp_comf_off');
+      spComfort.className = 'sp-node';
+    }
+  }
+
+  if (eqEnabled && !abEqBypassed) {
     const preName = (EQ_PRESETS && EQ_PRESETS[eqPreset]) ? T(EQ_PRESETS[eqPreset].key) : '';
     spEq.textContent = preName && eqPreset !== 'flat' ? `🎚️ EQ (${preName})` : T('sp_eq_on');
     spEq.className = 'sp-node is-on';
@@ -16635,15 +18241,29 @@ function updateSignalPathUI() {
     spEq.className = 'sp-node';
   }
 
+  if (spBinaural) {
+    if (binAud) {
+      const hzTxt = Number.isInteger(binauralBeatHz) ? `${binauralBeatHz}` : `${binauralBeatHz.toFixed(2)}`;
+      spBinaural.textContent = `🧠 ${hzTxt} Hz`;
+      spBinaural.className = 'sp-node is-on';
+    } else {
+      spBinaural.textContent = T('sp_bin_off');
+      spBinaural.className = 'sp-node';
+    }
+  }
+
   spOut.textContent = T('sp_out_live');
   spOut.className = isPlaying ? 'sp-node is-on' : 'sp-node';
 
   if (modePill) {
-    if (anAud) {
-      modePill.textContent = T('sp_engine');
+    if (anAud || roomAud || comfAud) {
+      modePill.textContent = anAud ? T('sp_engine') : T('sp_dsp_active');
       modePill.classList.add('mic-live');
     } else if (eqEnabled) {
       modePill.textContent = T('sp_eq_on');
+      modePill.classList.add('mic-live');
+    } else if (binAud) {
+      modePill.textContent = `🧠 ${binauralBeatHz.toFixed(binauralBeatHz % 1 === 0 ? 0 : 2)} Hz`;
       modePill.classList.add('mic-live');
     } else {
       modePill.textContent = T('sp_hw');
@@ -16672,19 +18292,26 @@ function applyAbPureBypassForSide(side) {
       abMutedAnalogByA = true;
     }
     abEqBypassed = Boolean(eqEnabled);
+    abRoomComfortBypassed = true;
   } else {
     if (abMutedAnalogByA) {
       analogBypass = false;
       abMutedAnalogByA = false;
     }
     abEqBypassed = false;
+    abRoomComfortBypassed = false;
   }
   if (eqAnalogStage && eqAudioCtx) applyAnalogStageTo(eqAnalogStage, eqAudioCtx);
-  if (typeof tabEqNodes !== 'undefined' && tabEqNodes && tabEqNodes.analogStage && micAudioCtx) {
-    applyAnalogStageTo(tabEqNodes.analogStage, micAudioCtx);
+  if (eqRoomStage && eqAudioCtx) applyRoomStageTo(eqRoomStage, eqAudioCtx);
+  if (eqComfortStage && eqAudioCtx) applyComfortStageTo(eqComfortStage, eqLimiter, eqAudioCtx);
+  if (typeof tabEqNodes !== 'undefined' && tabEqNodes && micAudioCtx) {
+    if (tabEqNodes.analogStage) applyAnalogStageTo(tabEqNodes.analogStage, micAudioCtx);
+    if (tabEqNodes.roomStage) applyRoomStageTo(tabEqNodes.roomStage, micAudioCtx);
+    if (tabEqNodes.comfortStage) applyComfortStageTo(tabEqNodes.comfortStage, tabEqNodes.limiter, micAudioCtx);
   }
   if (typeof applyEqFilterValues === 'function') applyEqFilterValues();
   if (typeof updateAnalogEngineUI === 'function') updateAnalogEngineUI();
+  if (typeof updateSignalPathUI === 'function') updateSignalPathUI();
 }
 
 function onAbPureOptChange() {
