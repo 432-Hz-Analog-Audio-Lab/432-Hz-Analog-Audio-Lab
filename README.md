@@ -4,6 +4,7 @@
 > - **▶️ [Open App — 432 Hz Analog Audio Lab](https://432-hz-analog-audio-lab.github.io/432-Hz-Analog-Audio-Lab/app.html)**
 > - **🏠 [Website, Info & Downloads](https://432-hz-analog-audio-lab.github.io/432-Hz-Analog-Audio-Lab/)**
 > - **📖 [Full Guide & Background](https://432-hz-analog-audio-lab.github.io/432-Hz-Analog-Audio-Lab/uitleg.html)**
+> - **🎬 [Watch & Discover — Sound Videos, Shorts & Links (Kijk & Ontdek)](https://432-hz-analog-audio-lab.github.io/432-Hz-Analog-Audio-Lab/videos.html)**
 
 ---
 

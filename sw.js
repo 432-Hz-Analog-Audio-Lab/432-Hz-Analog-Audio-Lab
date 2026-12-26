@@ -1,9 +1,10 @@
-const CACHE_NAME = 'smart-dac-432hz-v11.1';
+const CACHE_NAME = 'smart-dac-432hz-v11.2';
 const ASSETS = [
   './',
   './index.html',
   './app.html',
   './uitleg.html',
+  './videos.html',
   './style.css',
   './i18n.js',
   './voorbeeld_geluid.jpg',
