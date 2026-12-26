@@ -531,7 +531,7 @@
       font-weight: 700;
     }
     .track-num { color: var(--muted); font-size: 0.78rem; min-width: 24px; }
-    .track-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .track-name { flex: 1; white-space: normal; line-height: 1.28; word-break: break-word; }
     .track-actions {
       display: inline-flex;
       align-items: center;
@@ -572,6 +572,18 @@
       color: #d1fae5;
     }
     .pl-test-banner strong { color: #6ee7b7; }
+    .pl-elemonics-banner {
+      background: rgba(124, 58, 237, 0.14);
+      border-color: rgba(192, 132, 252, 0.45);
+      color: #f3e8ff;
+    }
+    .pl-elemonics-banner strong { color: #d8b4fe; }
+    .pl-health-banner {
+      background: rgba(16, 185, 129, 0.13);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #ecfdf5;
+    }
+    .pl-health-banner strong { color: #6ee7b7; }
     .pl-toolbar {
       display: flex;
       align-items: center;
@@ -1200,32 +1212,35 @@
     }
     .cym-controls-bar {
       display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .cym-style-row {
+      display: flex;
       flex-wrap: wrap;
-      align-items: stretch;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 5px;
     }
-    .cym-controls-bar .harm-tabs {
-      align-items: stretch;
-    }
-    .cym-controls-bar .harm-tab-btn {
+    .cym-style-row .harm-tab-btn {
+      flex: 1 1 auto;
+      min-width: 96px;
+      padding: 6px 8px;
+      font-size: 0.74rem;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .cym-shape-stack {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       gap: 4px;
-      min-width: 86px;
       justify-content: center;
     }
     .cym-shape-stack .cym-shape-btn {
-      flex: 1;
-      min-width: 0;
-      padding: 5px 10px;
-      font-size: 0.74rem;
+      flex: 1 1 0;
+      min-width: 56px;
+      padding: 5px 6px;
+      font-size: 0.72rem;
       line-height: 1.2;
       white-space: nowrap;
     }
@@ -1956,6 +1971,7 @@
       font-weight: 700;
       line-height: 1.28;
       color: #f8fafc;
+      cursor: pointer;
     }
     .hub-tile-title {
       flex: 1;
@@ -3738,6 +3754,46 @@
       color: #e0e7ff;
       box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
     }
+    .sound-motto {
+      text-align: center;
+      margin: 4px 0 18px 0;
+      padding: 14px 14px 10px 14px;
+    }
+    .sound-motto-main {
+      margin: 0 0 8px 0;
+      font-family: Georgia, "Times New Roman", "DejaVu Serif", serif;
+      font-size: clamp(1.9rem, 4.4vw, 3.05rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.18;
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 48%, #fde68a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(245, 158, 11, 0.32));
+    }
+    .sound-motto-sub {
+      margin: 0;
+      font-size: clamp(0.95rem, 1.9vw, 1.22rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #c084fc;
+      text-shadow: 0 2px 14px rgba(168, 85, 247, 0.38);
+    }
+    .sound-motto-gif-wrap {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .sound-motto-gif {
+      width: min(215px, 56vw);
+      height: auto;
+      display: block;
+      border-radius: 50%;
+      background: #000000;
+      border: 1.5px solid rgba(245, 190, 75, 0.45);
+      box-shadow: 0 0 32px rgba(245, 158, 11, 0.24), 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
     .sleep-btn.is-off.active {
       background: rgba(51, 65, 85, 0.45);
       border-color: #64748b;
@@ -3855,7 +3911,7 @@
     <div class="top-nav" id="webNavLinks">
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v10.99</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v11.0</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -3871,6 +3927,14 @@
         <a id="appTrWebLink" class="action-link blue" target="_blank" rel="noopener" href="#" data-t="tr_web_btn"></a>
         <div id="appTrLocalNote" style="color:#94a3b8;font-size:0.76rem;" data-t="tr_local_note"></div>
       </div>
+    </div>
+  </div>
+
+  <div class="sound-motto">
+    <div class="sound-motto-main" data-t="motto_main">In den Beginne was er Klank</div>
+    <div class="sound-motto-sub" data-t="motto_sub">Oerenergie van Alle Manifestatie</div>
+    <div class="sound-motto-gif-wrap">
+      <img class="sound-motto-gif" src="mandala_432hz_live.gif" alt="Holografische gouden klankmandala in beweging" onerror="this.parentElement.style.display='none'" />
     </div>
   </div>
 
@@ -4380,6 +4444,20 @@
           </div>
           <button type="button" class="mini-btn primary" onclick="loadAllTestTracks()" data-t="pl_test_box_btn"></button>
         </div>
+        <div class="pl-test-banner pl-elemonics-banner">
+          <div>
+            <strong data-t="pl_elem_box_title">🌌 Klank verbinden met Kleuren, Vormen, Wiskunde, Architectuur, Chemie, Biologie, Planeten ...</strong>
+            <span style="color:#e9d5ff;margin-left:5px;" data-t="pl_elem_box_sub"></span>
+          </div>
+          <button type="button" class="mini-btn" style="background:linear-gradient(135deg,#7c3aed,#5b21b6);border-color:rgba(196,181,253,0.45);color:#fff;" onclick="loadConnectingSoundTracks()" data-t="pl_elem_box_btn"></button>
+        </div>
+        <div class="pl-test-banner pl-health-banner">
+          <div>
+            <strong data-t="pl_health_box_title">💚 Frequenties voor Gezondheid</strong>
+            <span style="color:#a7f3d0;margin-left:5px;" data-t="pl_health_box_sub"></span>
+          </div>
+          <button type="button" class="mini-btn" style="background:linear-gradient(135deg,#059669,#047857);border-color:rgba(110,231,183,0.45);color:#fff;" onclick="loadHealthFrequencyTracks()" data-t="pl_health_box_btn"></button>
+        </div>
         <div class="pl-toolbar">
           <span id="plCountLabel" class="pl-count"></span>
           <div class="pl-toolbar-btns">
@@ -4444,10 +4522,10 @@
 
         <div class="hub-grid">
           <div class="hub-tile" id="hubTile_studioPanelCym">
-            <div class="hub-tile-head">
+            <div class="hub-tile-head" onclick="openStudioOverlay('studioPanelCym')">
               <span class="hub-tile-title" data-t="hub_full_cym">1. 🌀 Chladni-Zand &amp; Water-Cymatics</span>
             </div>
-            <div class="hub-tile-preview is-square" onclick="toggleInlineScreen('studioPanelCym', 1)">
+            <div class="hub-tile-preview is-square" onclick="openStudioOverlay('studioPanelCym')">
               <canvas id="miniCymCanvas" width="140" height="140"></canvas>
             </div>
             <div class="hub-tile-actions">
@@ -4457,10 +4535,10 @@
           </div>
 
           <div class="hub-tile" id="hubTile_studioPanelSpec">
-            <div class="hub-tile-head">
+            <div class="hub-tile-head" onclick="openStudioOverlay('studioPanelSpec')">
               <span class="hub-tile-title" data-t="hub_full_spec">2. 🌈 Live Spectrogram (Watervaldiagram)</span>
             </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelSpec', 1)">
+            <div class="hub-tile-preview" onclick="openStudioOverlay('studioPanelSpec')">
               <canvas id="miniSpecCanvas" width="220" height="92"></canvas>
             </div>
             <div class="hub-tile-actions">
@@ -4470,10 +4548,10 @@
           </div>
 
           <div class="hub-tile" id="hubTile_studioPanelChroma">
-            <div class="hub-tile-head">
+            <div class="hub-tile-head" onclick="openStudioOverlay('studioPanelChroma')">
               <span class="hub-tile-title" data-t="hub_full_chroma">3. 🧭 Harmonie- &amp; Notenwiel (12-Tonen)</span>
             </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelChroma', 1)">
+            <div class="hub-tile-preview" onclick="openStudioOverlay('studioPanelChroma')">
               <canvas id="miniChromaCanvas" width="220" height="92"></canvas>
             </div>
             <div class="hub-tile-actions">
@@ -4483,10 +4561,10 @@
           </div>
 
           <div class="hub-tile" id="hubTile_studioPanelStereo">
-            <div class="hub-tile-head">
+            <div class="hub-tile-head" onclick="openStudioOverlay('studioPanelStereo')">
               <span class="hub-tile-title" data-t="hub_full_stereo">4. 📡 Stereoscoop / Fasescoop</span>
             </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelStereo', 1)">
+            <div class="hub-tile-preview" onclick="openStudioOverlay('studioPanelStereo')">
               <canvas id="miniStereoCanvas" width="200" height="92"></canvas>
             </div>
             <div class="hub-tile-actions">
@@ -4496,10 +4574,10 @@
           </div>
 
           <div class="hub-tile" id="hubTile_studioPanelPitch">
-            <div class="hub-tile-head">
+            <div class="hub-tile-head" onclick="openStudioOverlay('studioPanelPitch')">
               <span class="hub-tile-title" data-t="hub_full_pitch">5. 🎤 Zang- &amp; Toonhoogtemeter (432 / 440 Hz)</span>
             </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelPitch', 1)">
+            <div class="hub-tile-preview" onclick="openStudioOverlay('studioPanelPitch')">
               <div class="hub-mini-pitch">
                 <span id="miniPitchNote" class="hub-mini-pitch-note" style="font-size:1.65rem;">—</span>
                 <span id="miniPitchHz" class="hub-mini-pitch-hz" style="font-size:0.78rem;">432 Hz</span>
@@ -4512,10 +4590,10 @@
           </div>
 
           <div class="hub-tile" id="hubTile_studioPanelHarm">
-            <div class="hub-tile-head">
+            <div class="hub-tile-head" onclick="openStudioOverlay('studioPanelHarm')">
               <span class="hub-tile-title" data-t="hub_full_harm">6. 🎼 Boventonen-Schermpje &amp; Zuivere WAV-Recorder</span>
             </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelHarm', 1)">
+            <div class="hub-tile-preview" onclick="openStudioOverlay('studioPanelHarm')">
               <canvas id="miniHarmCanvas" width="220" height="92"></canvas>
             </div>
             <div class="hub-tile-actions">
@@ -4525,10 +4603,10 @@
           </div>
 
           <div class="hub-tile" id="hubTile_studioPanelSynth">
-            <div class="hub-tile-head">
+            <div class="hub-tile-head" onclick="openStudioOverlay('studioPanelSynth')">
               <span class="hub-tile-title" data-t="hub_full_synth">7. 🎹 Interactieve Boventoon-Synthesizer (f1–8f)</span>
             </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelSynth', 1)">
+            <div class="hub-tile-preview" onclick="openStudioOverlay('studioPanelSynth')">
               <div class="hub-mini-synth">
                 <div id="miniSynthBars" class="hub-mini-bars" style="height:48px;">
                   <span style="height:100%;"></span><span style="height:35%;"></span><span style="height:20%;"></span><span style="height:10%;"></span>
@@ -4544,10 +4622,10 @@
           </div>
 
           <div class="hub-tile" id="hubTile_studioPanelWave">
-            <div class="hub-tile-head">
+            <div class="hub-tile-head" onclick="openStudioOverlay('studioPanelWave')">
               <span class="hub-tile-title" data-t="hub_full_wave">8. 🎞 Totaal-Golfvorm van de hele track (met afspeellijn)</span>
             </div>
-            <div class="hub-tile-preview" onclick="toggleInlineScreen('studioPanelWave', 1)">
+            <div class="hub-tile-preview" onclick="openStudioOverlay('studioPanelWave')">
               <canvas id="miniWaveCanvas" width="220" height="92"></canvas>
             </div>
             <div class="hub-tile-actions">
@@ -4909,12 +4987,20 @@
           </div>
 
           <div class="cym-controls-bar">
-            <div class="harm-tabs" style="margin-bottom:0;flex:1;min-width:170px;">
-              <button type="button" id="cymStyleSand" class="harm-tab-btn active" onclick="setCymaticsStyle('sand')" data-t="cym_style_sand"></button>
-              <button type="button" id="cymStyleWater" class="harm-tab-btn" onclick="setCymaticsStyle('water')" data-t="cym_style_water"></button>
+            <div class="cym-style-row" id="cymStyleRow">
+              <button type="button" id="cymStyleSand" class="harm-tab-btn active" data-style="sand" onclick="setCymaticsStyle('sand')" data-t="cym_style_sand"></button>
+              <button type="button" id="cymStyleWater" class="harm-tab-btn" data-style="water" onclick="setCymaticsStyle('water')" data-t="cym_style_water"></button>
+              <button type="button" id="cymStyleFaraday" class="harm-tab-btn" data-style="faraday" onclick="setCymaticsStyle('faraday')" data-t="cym_style_faraday"></button>
+              <button type="button" id="cymStyleMercury3d" class="harm-tab-btn" data-style="mercury3d" onclick="setCymaticsStyle('mercury3d')" data-t="cym_style_mercury3d"></button>
+              <button type="button" id="cymStyleSphere3d" class="harm-tab-btn" data-style="sphere3d" onclick="setCymaticsStyle('sphere3d')" data-t="cym_style_sphere3d"></button>
+              <button type="button" id="cymStyleRelief3d" class="harm-tab-btn" data-style="relief3d" onclick="setCymaticsStyle('relief3d')" data-t="cym_style_relief3d"></button>
+              <button type="button" id="cymStyleSacred" class="harm-tab-btn" data-style="sacred" onclick="setCymaticsStyle('sacred')" data-t="cym_style_sacred"></button>
             </div>
             <div class="cym-shape-stack" id="cymShapeRow">
               <button type="button" class="cym-shape-btn active" data-shape="4" onclick="setCymaticsShape(4)" data-t="cym_sh_4"></button>
+              <button type="button" class="cym-shape-btn" data-shape="6" onclick="setCymaticsShape(6)" data-t="cym_sh_6"></button>
+              <button type="button" class="cym-shape-btn" data-shape="8" onclick="setCymaticsShape(8)" data-t="cym_sh_8"></button>
+              <button type="button" class="cym-shape-btn" data-shape="12" onclick="setCymaticsShape(12)" data-t="cym_sh_12"></button>
               <button type="button" class="cym-shape-btn" data-shape="0" onclick="setCymaticsShape(0)" data-t="cym_sh_0"></button>
             </div>
           </div>
@@ -4943,6 +5029,18 @@
             <button type="button" class="cym-pal-btn" data-pal="ocean" onclick="setCymaticsPalette('ocean')">
               <span class="cym-swatch" style="background:linear-gradient(135deg,#1d4ed8,#06b6d4,#e0f2fe);"></span>
               <span data-t="cym_pal_ocean"></span>
+            </button>
+            <button type="button" class="cym-pal-btn" data-pal="cathedral" onclick="setCymaticsPalette('cathedral')">
+              <span class="cym-swatch" style="background:linear-gradient(135deg,#1e3a8a,#10b981,#f59e0b,#fef3c7);"></span>
+              <span data-t="cym_pal_cathedral"></span>
+            </button>
+            <button type="button" class="cym-pal-btn" data-pal="amethyst" onclick="setCymaticsPalette('amethyst')">
+              <span class="cym-swatch" style="background:linear-gradient(135deg,#312e81,#9333ea,#ec4899,#fdf4ff);"></span>
+              <span data-t="cym_pal_amethyst"></span>
+            </button>
+            <button type="button" class="cym-pal-btn" data-pal="silver" onclick="setCymaticsPalette('silver')">
+              <span class="cym-swatch" style="background:linear-gradient(135deg,#0f172a,#64748b,#cbd5e1,#ffffff);"></span>
+              <span data-t="cym_pal_silver"></span>
             </button>
           </div>
           </div>
@@ -5449,7 +5547,14 @@ const I18N = {
     cym_readout_stable: '✨ {f} Hz • Stabiele Chladni-vorm ({m}-voudig) — 3s rust',
     cym_readout_sweep: '🌊 {f} Hz • Frequentie stijgt (zand zoekt nieuwe vorm...)',
     cym_style_water: '🫧 Water-Cymascoop',
-    cym_style_sand: '✨ Chladni-Zand (Plaat)',
+    cym_style_sand: '✨ Chladni-Zand',
+    cym_style_faraday: '💎 Faraday 3D',
+    cym_style_mercury3d: '🪞 3D Vloeibaar Metaal',
+    cym_style_sphere3d: '🌐 3D Klankbol',
+    cym_style_relief3d: '🏔️ 3D Golf-Reliëf',
+    cym_style_sacred: '🏛️ Roosvenster',
+    motto_main: 'In den Beginne was er Klank',
+    motto_sub: 'Oerenergie van Alle Manifestatie',
     cym_btn_full: '⛶ Groot scherm',
     cym_pal_natural: 'Natuurzand',
     cym_pal_prism: 'Prisma',
@@ -5462,6 +5567,9 @@ const I18N = {
     cym_pal_aurora: 'Aurora',
     cym_pal_solar: 'Zon',
     cym_pal_ocean: 'Water',
+    cym_pal_cathedral: 'Kathedraal',
+    cym_pal_amethyst: 'Amethist',
+    cym_pal_silver: 'Zilverlicht',
     cym_tracks_title: '🎵 Speciale Cymatics Testtracks (direct luisteren & kijken):',
     cym_btn_t1: '✨ 01: Chladni Zand-Sweep 20→2000 Hz',
     cym_btn_t2: '🎵 07: 440→432 Hz Harmonie',
@@ -5470,6 +5578,12 @@ const I18N = {
     pl_test_box_title: '🎵 Test Tracks',
     pl_test_box_sub: 'Incl. Chladni 20→2000 Hz zand-sweep',
     pl_test_box_btn: '↺ Laad Test Tracks',
+    pl_elem_box_title: '🌌 Klank verbinden met Kleuren, Vormen, Wiskunde, Architectuur, Chemie, Biologie, Planeten ...',
+    pl_elem_box_sub: '4 tracks: Elemonics (432 Hz), 7 Kleuren/Chakra\'s, 144 Hz Fibonacci, 8 Planeten (EN)',
+    pl_elem_box_btn: '▶ Laad Klankwetenschap',
+    pl_health_box_title: '💚 Frequenties voor Gezondheid',
+    pl_health_box_sub: '6 tracks: 963 Hz + 6 Hz Theta, 852 Hz Rust, Pijnappelklier 3×, Tibetaanse Schalen, OM, 4412 Hz (EN)',
+    pl_health_box_btn: '▶ Laad Gezondheid',
     rep_off: '🔁 Uit',
     rep_inf: '🔁 0 (∞)',
     rep_n: '🔁 {n}×',
@@ -5578,7 +5692,7 @@ const I18N = {
     an_status_tape: 'Studio-band',
     an_status_rolloff: 'Hoog-filter',
     an_status_crossfeed: 'Crossfeed',
-    hub_tip: '💡 <strong>Tip:</strong> Klik op een scherm om alle schermen samen op 1 aparte pagina op volledig scherm te openen. Daar kun je elk afzonderlijk scherm (en de synthesizer-schuiven) apart op groot scherm zetten voor uitgebreide toepassingsmogelijkheden, zoals cymatics-projectie, zang- en stemtraining, harmonische analyse en eigen klankontwerp.',
+    hub_tip: '💡 <strong>Tip:</strong> Klik op een scherm om alle schermen samen op 1 aparte pagina op volledig scherm te openen. Daar kun je elk afzonderlijk scherm (en de synthesizer-schuiven) apart op groot scherm zetten.',
     studio_title: '🖥️ Live Studio — Volledig Scherm',
     studio_close: '✕ Sluiten',
     studio_solo_exit: '✕ Terug',
@@ -6113,7 +6227,14 @@ const I18N = {
     cym_readout_stable: '✨ {f} Hz • Stable Chladni Geometry ({m}-fold) — 3s hold',
     cym_readout_sweep: '🌊 {f} Hz • Sweeping frequency (sand shifting...)',
     cym_style_water: '🫧 Water Cymascope',
-    cym_style_sand: '✨ Chladni Sand (Plate)',
+    cym_style_sand: '✨ Chladni Sand',
+    cym_style_faraday: '💎 Faraday 3D',
+    cym_style_mercury3d: '🪞 3D Liquid Metal',
+    cym_style_sphere3d: '🌐 3D Sound Sphere',
+    cym_style_relief3d: '🏔️ 3D Wave Relief',
+    cym_style_sacred: '🏛️ Sonic Rose',
+    motto_main: 'In the Beginning was Sound',
+    motto_sub: 'Foundational Energy of All Manifestation',
     cym_btn_full: '⛶ Fullscreen',
     cym_pal_natural: 'Natural Sand',
     cym_pal_prism: 'Prism',
@@ -6126,6 +6247,9 @@ const I18N = {
     cym_pal_aurora: 'Aurora',
     cym_pal_solar: 'Solar',
     cym_pal_ocean: 'Water',
+    cym_pal_cathedral: 'Cathedral',
+    cym_pal_amethyst: 'Amethyst',
+    cym_pal_silver: 'Silverlight',
     cym_tracks_title: '🎵 Dedicated Cymatics Test Tracks (play & watch instantly):',
     cym_btn_t1: '✨ 01: Chladni Sand Sweep 20→2000 Hz',
     cym_btn_t2: '🎵 07: 440→432 Hz Harmony',
@@ -6134,6 +6258,12 @@ const I18N = {
     pl_test_box_title: '🎵 Test Tracks',
     pl_test_box_sub: 'Incl. Chladni 20→2000 Hz sand sweep',
     pl_test_box_btn: '↺ Load Test Tracks',
+    pl_elem_box_title: '🌌 Connecting Sound with Colors, Shapes, Mathematics, Architecture, Chemistry, Biology, Planets ...',
+    pl_elem_box_sub: '4 tracks: Elemonics (432 Hz), 7 Colors/Chakras, 144 Hz Fibonacci, 8 Planets (EN)',
+    pl_elem_box_btn: '▶ Load Sound Science',
+    pl_health_box_title: '💚 Frequencies for Health',
+    pl_health_box_sub: '6 tracks: 963 Hz + 6 Hz Theta, 852 Hz Inner Peace, Pineal 3×, Tibetan Bowls, OM, 4412 Hz (EN)',
+    pl_health_box_btn: '▶ Load Health',
     rep_off: '🔁 Off',
     rep_inf: '🔁 0 (∞)',
     rep_n: '🔁 {n}×',
@@ -6242,7 +6372,7 @@ const I18N = {
     an_status_tape: 'Tape',
     an_status_rolloff: 'High Filter',
     an_status_crossfeed: 'Crossfeed',
-    hub_tip: '💡 <strong>Tip:</strong> Click any screen to open all screens together on one dedicated full-screen page. Inside, every individual screen (and the synthesizer sliders) has its own full-screen button (⛶) offering dedicated applications such as cymatics projection, vocal &amp; pitch training, harmonic analysis, and live sound design.',
+    hub_tip: '💡 <strong>Tip:</strong> Click any screen to open all screens together on one dedicated full-screen page. Inside, every individual screen (and the synthesizer sliders) has its own full-screen button (⛶).',
     studio_title: '🖥️ Live Studio — Full Screen',
     studio_close: '✕ Close',
     studio_solo_exit: '✕ Back',
@@ -6771,7 +6901,14 @@ const I18N = {
     cym_readout_stable: '✨ {f} Hz • Stabile Chladni-Form ({m}-fach) — 3s Halt',
     cym_readout_sweep: '🌊 {f} Hz • Frequenz steigt (Sand bewegt sich...)',
     cym_style_water: '🫧 Wasser-Cymaskop',
-    cym_style_sand: '✨ Chladni-Sand (Platte)',
+    cym_style_sand: '✨ Chladni-Sand',
+    cym_style_faraday: '💎 Faraday 3D',
+    cym_style_mercury3d: '🪞 3D Flüssigmetall',
+    cym_style_sphere3d: '🌐 3D Klangkugel',
+    cym_style_relief3d: '🏔️ 3D Wellen-Relief',
+    cym_style_sacred: '🏛️ Rosette',
+    motto_main: 'Im Anfang war der Klang',
+    motto_sub: 'Urenergie aller Manifestation',
     cym_btn_full: '⛶ Vollbild',
     cym_pal_natural: 'Natursand',
     cym_pal_prism: 'Prisma',
@@ -6784,6 +6921,9 @@ const I18N = {
     cym_pal_aurora: 'Aurora',
     cym_pal_solar: 'Sonne',
     cym_pal_ocean: 'Wasser',
+    cym_pal_cathedral: 'Kathedrale',
+    cym_pal_amethyst: 'Amethyst',
+    cym_pal_silver: 'Silberlicht',
     cym_tracks_title: '🎵 Spezielle Cymatics-Testtracks (sofort hören & sehen):',
     cym_btn_t1: '✨ 01: Chladni Sand-Sweep 20→2000 Hz',
     cym_btn_t2: '🎵 07: 440→432 Hz Harmonie',
@@ -6792,6 +6932,12 @@ const I18N = {
     pl_test_box_title: '🎵 Test Tracks',
     pl_test_box_sub: 'Inkl. Chladni 20→2000 Hz Sand-Sweep',
     pl_test_box_btn: '↺ Test Tracks laden',
+    pl_elem_box_title: '🌌 Klang verbinden mit Farben, Formen, Mathematik, Architektur, Chemie, Biologie, Planeten ...',
+    pl_elem_box_sub: '4 Titel: Elemonics (432 Hz), 7 Farben/Chakren, 144 Hz Fibonacci, 8 Planeten (EN)',
+    pl_elem_box_btn: '▶ Klangwissenschaft laden',
+    pl_health_box_title: '💚 Frequenzen für Gesundheit',
+    pl_health_box_sub: '6 Titel: 963 Hz + 6 Hz Theta, 852 Hz Ruhe, Zirbeldrüse 3×, Klangschalen, OM, 4412 Hz (EN)',
+    pl_health_box_btn: '▶ Gesundheit laden',
     rep_off: '🔁 Aus',
     rep_inf: '🔁 0 (∞)',
     rep_n: '🔁 {n}×',
@@ -6900,7 +7046,7 @@ const I18N = {
     an_status_tape: 'Band',
     an_status_rolloff: 'Höhenfilter',
     an_status_crossfeed: 'Crossfeed',
-    hub_tip: '💡 <strong>Tipp:</strong> Klicke ein Fenster an, um alle Ansichten gemeinsam auf einer eigenen Vollbild-Seite zu öffnen. Dort hat jede einzelne Ansicht (auch die Synthesizer-Regler) ein eigenes Vollbild-Symbol (⛶) mit vielseitigen Anwendungen wie Kymatik-Projektion, Stimmtraining, Oberton-Analyse und Klanggestaltung.',
+    hub_tip: '💡 <strong>Tipp:</strong> Klicke ein Fenster an, um alle Ansichten gemeinsam auf einer eigenen Vollbild-Seite zu öffnen. Dort hat jede einzelne Ansicht (auch die Synthesizer-Regler) ein eigenes Vollbild-Symbol (⛶).',
     studio_title: '🖥️ Live-Studio — Vollbild',
     studio_close: '✕ Schließen',
     studio_solo_exit: '✕ Zurück',
@@ -7429,7 +7575,14 @@ const I18N = {
     cym_readout_stable: '✨ {f} Hz • Figure Chladni stable (×{m}) — pause 3s',
     cym_readout_sweep: '🌊 {f} Hz • Montée en fréquence (le sable danse...)',
     cym_style_water: '🫧 Cymascope Eau',
-    cym_style_sand: '✨ Sable Chladni (Plaque)',
+    cym_style_sand: '✨ Sable Chladni',
+    cym_style_faraday: '💎 Faraday 3D',
+    cym_style_mercury3d: '🪞 3D Métal Liquide',
+    cym_style_sphere3d: '🌐 3D Sphère Sonore',
+    cym_style_relief3d: '🏔️ 3D Relief d’Ondes',
+    cym_style_sacred: '🏛️ Rosace',
+    motto_main: 'Au Commencement était le Son',
+    motto_sub: 'Énergie Fondamentale de Toute Manifestation',
     cym_btn_full: '⛶ Plein écran',
     cym_pal_natural: 'Sable naturel',
     cym_pal_prism: 'Prisme',
@@ -7442,6 +7595,9 @@ const I18N = {
     cym_pal_aurora: 'Aurore',
     cym_pal_solar: 'Soleil',
     cym_pal_ocean: 'Eau',
+    cym_pal_cathedral: 'Cathédrale',
+    cym_pal_amethyst: 'Améthyste',
+    cym_pal_silver: 'Argent',
     cym_tracks_title: '🎵 Pistes de test Cymatiques dédiées (écouter & voir) :',
     cym_btn_t1: '✨ 01 : Balayage Sable 20→2000 Hz',
     cym_btn_t2: '🎵 07 : Harmonie 440→432 Hz',
@@ -7450,6 +7606,12 @@ const I18N = {
     pl_test_box_title: '🎵 Pistes de test',
     pl_test_box_sub: 'Avec balayage sable Chladni 20→2000 Hz',
     pl_test_box_btn: '↺ Charger les tests',
+    pl_elem_box_title: '🌌 Relier le Son aux Couleurs, Formes, Mathématiques, Architecture, Chimie, Biologie, Planètes ...',
+    pl_elem_box_sub: '4 pistes : Elemonics (432 Hz), 7 Couleurs/Chakras, 144 Hz Fibonacci, 8 Planètes (EN)',
+    pl_elem_box_btn: '▶ Charger Science du Son',
+    pl_health_box_title: '💚 Fréquences pour la Santé',
+    pl_health_box_sub: '6 pistes : 963 Hz + 6 Hz Thêta, 852 Hz Paix, Pinéale 3×, Bols Tibétains, OM, 4412 Hz (EN)',
+    pl_health_box_btn: '▶ Charger Santé',
     rep_off: '🔁 Non',
     rep_inf: '🔁 0 (∞)',
     rep_n: '🔁 {n}×',
@@ -7558,7 +7720,7 @@ const I18N = {
     an_status_tape: 'Bande',
     an_status_rolloff: 'Filtre Aigus',
     an_status_crossfeed: 'Crossfeed',
-    hub_tip: '💡 <strong>Astuce :</strong> Cliquez sur un écran pour ouvrir tous les écrans ensemble sur une page dédiée en plein écran. Chaque écran (et les curseurs du synthétiseur) y dispose de son propre bouton plein écran (⛶) offrant de multiples applications : projection cymatique, entraînement vocal, analyse harmonique et création sonore.',
+    hub_tip: '💡 <strong>Astuce :</strong> Cliquez sur un écran pour ouvrir tous les écrans ensemble sur une page dédiée en plein écran. Chaque écran (et les curseurs du synthétiseur) y dispose de son propre bouton plein écran (⛶).',
     studio_title: '🖥️ Studio Live — Plein Écran',
     studio_close: '✕ Fermer',
     studio_solo_exit: '✕ Retour',
@@ -8087,7 +8249,14 @@ const I18N = {
     cym_readout_stable: '✨ {f} Hz • Figura Chladni estable (×{m}) — pausa 3s',
     cym_readout_sweep: '🌊 {f} Hz • Subiendo frecuencia (arena en movimiento...)',
     cym_style_water: '🫧 Cimascopio Agua',
-    cym_style_sand: '✨ Arena Chladni (Placa)',
+    cym_style_sand: '✨ Arena Chladni',
+    cym_style_faraday: '💎 Faraday 3D',
+    cym_style_mercury3d: '🪞 3D Metal Líquido',
+    cym_style_sphere3d: '🌐 3D Esfera Sonora',
+    cym_style_relief3d: '🏔️ 3D Relieve de Ondas',
+    cym_style_sacred: '🏛️ Rosetón',
+    motto_main: 'En el Principio era el Sonido',
+    motto_sub: 'Energía Fundamental de Toda Manifestación',
     cym_btn_full: '⛶ Pantalla completa',
     cym_pal_natural: 'Arena natural',
     cym_pal_prism: 'Prisma',
@@ -8100,6 +8269,9 @@ const I18N = {
     cym_pal_aurora: 'Aurora',
     cym_pal_solar: 'Sol',
     cym_pal_ocean: 'Agua',
+    cym_pal_cathedral: 'Catedral',
+    cym_pal_amethyst: 'Amatista',
+    cym_pal_silver: 'Plata',
     cym_tracks_title: '🎵 Pistas de prueba Cimáticas (escuchar y ver al instante):',
     cym_btn_t1: '✨ 01: Barrido Arena 20→2000 Hz',
     cym_btn_t2: '🎵 07: Armonía 440→432 Hz',
@@ -8108,6 +8280,12 @@ const I18N = {
     pl_test_box_title: '🎵 Pistas de prueba',
     pl_test_box_sub: 'Incl. barrido Chladni 20→2000 Hz',
     pl_test_box_btn: '↺ Cargar pruebas',
+    pl_elem_box_title: '🌌 Conectar el Sonido con Colores, Formas, Matemáticas, Arquitectura, Química, Biología, Planetas ...',
+    pl_elem_box_sub: '4 pistas: Elemonics (432 Hz), 7 Colores/Chakras, 144 Hz Fibonacci, 8 Planetas (EN)',
+    pl_elem_box_btn: '▶ Cargar Ciencia del Sonido',
+    pl_health_box_title: '💚 Frecuencias para la Salud',
+    pl_health_box_sub: '6 pistas: 963 Hz + 6 Hz Theta, 852 Hz Paz, Pineal 3×, Cuencos Tibetanos, OM, 4412 Hz (EN)',
+    pl_health_box_btn: '▶ Cargar Salud',
     rep_off: '🔁 No',
     rep_inf: '🔁 0 (∞)',
     rep_n: '🔁 {n}×',
@@ -8216,7 +8394,7 @@ const I18N = {
     an_status_tape: 'Cinta',
     an_status_rolloff: 'Filtro Agudos',
     an_status_crossfeed: 'Crossfeed',
-    hub_tip: '💡 <strong>Consejo:</strong> Haz clic en cualquier pantalla para abrir todas juntas en una página dedicada a pantalla completa. Allí cada pantalla individual (y los deslizadores del sintetizador) tiene su propio botón de pantalla completa (⛶) con múltiples aplicaciones: proyección cimática, entrenamiento vocal, análisis armónico y diseño sonoro.',
+    hub_tip: '💡 <strong>Consejo:</strong> Haz clic en cualquier pantalla para abrir todas juntas en una página dedicada a pantalla completa. Allí cada pantalla individual (y los deslizadores del sintetizador) tiene su propio botón de pantalla completa (⛶).',
     studio_title: '🖥️ Estudio en Vivo — Pantalla Completa',
     studio_close: '✕ Cerrar',
     studio_solo_exit: '✕ Volver',
@@ -11783,14 +11961,119 @@ function synthesizeDemoWavBlob(demoId) {
   return new Blob([buf], { type: 'audio/wav' });
 }
 
+const CONNECTING_SOUND_TRACKS = [
+  {
+    demoId: 'elemonicsMain',
+    demoDir: 'elemonics',
+    demoFile: 'Elemonics_01_Molecules_Minerals_and_Toxins_432Hz.mp3',
+    name: '01 — 🧪 Elemonics: Molecules, Minerals, Symphony & Toxins (432 Hz, EN)',
+    allowDirectFileUrl: true,
+    isPure432: true
+  },
+  {
+    demoId: 'colors7Chakras',
+    demoDir: 'elemonics',
+    demoFile: 'Connecting_02_7_Colors_Chakras_Energy_Tones.mp3',
+    name: '02 — 🌈 7 Colors / Chakras / Energy Tones: Red to Violet (396–963 Hz, EN)',
+    allowDirectFileUrl: true,
+    isPure432: true
+  },
+  {
+    demoId: 'fibonacci144',
+    demoDir: 'elemonics',
+    demoFile: 'Connecting_03_144Hz_Fibonacci_Harmonic_Field.mp3',
+    name: '03 — 🌀 144 Hz Fibonacci Harmonic Field (89–432 Hz, EN)',
+    allowDirectFileUrl: true,
+    isPure432: true
+  },
+  {
+    demoId: 'planets8Notes',
+    demoDir: 'elemonics',
+    demoFile: 'Connecting_04_8_Planets_8_Notes_Solar_System.mp3',
+    name: '04 — 🪐 8 Planets, 8 Notes — What Our Solar System Sounds Like (432 Hz, EN)',
+    allowDirectFileUrl: true,
+    isPure432: true
+  }
+];
+const ELEMONICS_TRACKS = CONNECTING_SOUND_TRACKS;
+
+const HEALTH_FREQUENCY_TRACKS = [
+  {
+    demoId: 'health963Theta',
+    demoDir: 'health_frequencies',
+    demoFile: 'Health_01_963Hz_with_6Hz_Theta_Manifestation.mp3',
+    name: '01 — 🌌 963 Hz with 6 Hz Theta Waves for Manifestation (EN)',
+    allowDirectFileUrl: true,
+    isPure432: true
+  },
+  {
+    demoId: 'health852Peace',
+    demoDir: 'health_frequencies',
+    demoFile: 'Health_02_Clear_Your_Mind_852Hz_1Min_Inner_Peace.mp3',
+    name: '02 — 🧘 Clear Your Mind — 1-Min Journey to Inner Peace with 852 Hz (EN)',
+    allowDirectFileUrl: true,
+    isPure432: true
+  },
+  {
+    demoId: 'healthPineal3x',
+    demoDir: 'health_frequencies',
+    demoFile: 'Health_03_Activate_Your_Pineal_Gland_3x_Loop.mp3',
+    name: '03 — 👁️ Activate Your Pineal Gland — 936 & 963 Hz (3× Loop, EN)',
+    allowDirectFileUrl: true,
+    isPure432: true
+  },
+  {
+    demoId: 'healthTibetan3x',
+    demoDir: 'health_frequencies',
+    demoFile: 'Health_04_Tibetan_Singing_Bowls_3_Frequencies_Extended.mp3',
+    name: '04 — 🔔 Tibetan Singing Bowls — 174, 432 & 528 Hz (3× Extended + Together, EN)',
+    allowDirectFileUrl: true,
+    isPure432: true
+  },
+  {
+    demoId: 'healthSacredOm',
+    demoDir: 'health_frequencies',
+    demoFile: 'Health_05_Sacred_Power_of_OM_AUM_136_1Hz.mp3',
+    name: '05 — 🕉️ The Sacred Power of OM (A-U-M) — 136.1 Hz (EN)',
+    allowDirectFileUrl: true,
+    isPure432: true
+  },
+  {
+    demoId: 'health4412Hz',
+    demoDir: 'health_frequencies',
+    demoFile: 'Health_06_4412Hz_Parasitic_Sinus_Kidney_Support.mp3',
+    name: '06 — 🛡️ 4412 Hz — Parasitic, Sinus & Kidney Support (EN)',
+    allowDirectFileUrl: true,
+    isPure432: true
+  }
+];
+
+function isDirectFileUrlTrack(tr) {
+  return Boolean(location.protocol === 'file:' && tr && tr.url && !String(tr.url).startsWith('blob:') && !String(tr.url).startsWith('data:'));
+}
+
 async function ensureDemoTrackReady(track) {
-  if (!track || !track.isDemo || track.file) return;
+  if (!track || !track.isDemo || track.file || (track.allowDirectFileUrl && track.url)) return;
   let blob = null;
-  if (!IS_STANDALONE_OFFLINE_FILE && (location.protocol === 'http:' || location.protocol === 'https:')) {
-    try {
-      const resp = await fetch('testtracks/' + track.demoFile);
-      if (resp && resp.ok) blob = await resp.blob();
-    } catch (e) {}
+  const folder = track.demoDir || 'testtracks';
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    const candidates = [folder + '/' + track.demoFile, '../' + folder + '/' + track.demoFile];
+    for (const relUrl of candidates) {
+      try {
+        const resp = await fetch(relUrl);
+        if (resp && resp.ok) {
+          blob = await resp.blob();
+          break;
+        }
+      } catch (e) {}
+    }
+  }
+  if (!blob && track.allowDirectFileUrl) {
+    // Bij direct openen vanaf schijf (file://) of in downloads/ werkt directe MP3-weergave zonder CORS-demping!
+    const inSubdir = /\/downloads\/[^/]+$/i.test(location.pathname || '');
+    track.url = (inSubdir ? '../' : '') + folder + '/' + track.demoFile;
+    track.file = null;
+    return;
   }
   if (!blob) {
     blob = synthesizeDemoWavBlob(track.demoId);
@@ -11804,6 +12087,7 @@ function initDefaultTestPlaylist() {
   playlist = DEFAULT_DEMO_TRACKS.map((d) => ({
     name: d.name,
     demoId: d.demoId,
+    demoDir: d.demoDir || 'testtracks',
     demoFile: d.demoFile,
     isDemo: true,
     url: null,
@@ -11820,6 +12104,39 @@ function loadAllTestTracks() {
   playlist.forEach(revokeTrackUrls);
   initDefaultTestPlaylist();
   loadTrack(0, true);
+}
+
+function loadPresetTrackCollection(trackDefs) {
+  playlist.forEach(revokeTrackUrls);
+  playlist = trackDefs.map((d) => ({
+    name: d.name,
+    demoId: d.demoId,
+    demoDir: d.demoDir || 'elemonics',
+    demoFile: d.demoFile,
+    allowDirectFileUrl: Boolean(d.allowDirectFileUrl),
+    isPure432: Boolean(d.isPure432),
+    isDemo: true,
+    url: null,
+    url432Wav: undefined,
+    file: null,
+    measuredResult: null
+  }));
+  currentTrackIndex = 0;
+  nowPlayingTitle.textContent = `1/${playlist.length} — ${playlist[0].name}`;
+  renderPlaylist();
+  loadTrack(0, true);
+}
+
+function loadConnectingSoundTracks() {
+  loadPresetTrackCollection(CONNECTING_SOUND_TRACKS);
+}
+
+function loadElemonicsTracks() {
+  loadConnectingSoundTracks();
+}
+
+function loadHealthFrequencyTracks() {
+  loadPresetTrackCollection(HEALTH_FREQUENCY_TRACKS);
 }
 
 async function loadTrack(index, autoPlay) {
@@ -11841,15 +12158,17 @@ async function loadTrack(index, autoPlay) {
   updateSeekBarVisual(0, 0);
   updateRawInputMeter(null, 'measuring');
 
-  if (track.isDemo && !track.file) {
+  if (track.isDemo && !track.file && !(track.allowDirectFileUrl && track.url)) {
     await ensureDemoTrackReady(track);
     if (currentTrackIndex !== index) return;
   }
 
-  if (userMode === 'direct') {
-    await applyRoute('direct', T('rs_manual_direct'), false, 1.0);
+  if (userMode === 'direct' || (track.isPure432 && userMode !== 'convert') || !track.file) {
+    const rsTxt = track.isPure432 ? T('rs_exact_already_432', { a4: '432.0' }) : T('rs_manual_direct');
+    await applyRoute('direct', rsTxt, false, 1.0);
     clearCanvas('Direct 1:1');
-    measureRawInputDisplayOnly(track);
+    if (track.file) measureRawInputDisplayOnly(track);
+    else updateRawInputMeter(null, 'idle');
   } else {
     // Meet eerst stil in ~0,15s VOORDAT het afspelen start: 0% gestotter tijdens muziek en direct exact op 432,0 Hz!
     const ok = await measureTrackInBackground(track, false, false);
@@ -11876,7 +12195,7 @@ async function togglePlayPause() {
     return;
   }
   const track = playlist[currentTrackIndex];
-  if (track && (!player.getAttribute('src') || (track.isDemo && !track.file))) {
+  if (track && (!player.getAttribute('src') || (track.isDemo && !track.file && !track.url))) {
     await loadTrack(currentTrackIndex, true);
     return;
   }
@@ -12045,6 +12364,18 @@ function bindPlayerEvents(el) {
       muteEqForPause();
     }
   });
+  el.addEventListener('error', () => {
+    if (el !== player) return;
+    const tr = (currentTrackIndex >= 0 && playlist[currentTrackIndex]) ? playlist[currentTrackIndex] : null;
+    if (tr && tr.allowDirectFileUrl && tr.demoDir && tr.demoFile && !tr._triedRemoteFallback) {
+      tr._triedRemoteFallback = true;
+      const remoteUrl = 'https://432-hz-analog-audio-lab.github.io/432-Hz-Analog-Audio-Lab/' + tr.demoDir + '/' + tr.demoFile;
+      tr.url = remoteUrl;
+      if (eqConnectedToCurrentPlayer || eqAudioCtx) disconnectEqForHardwareBypass();
+      player.src = remoteUrl;
+      player.play().catch(() => {});
+    }
+  });
   el.addEventListener('loadedmetadata', () => { if (el === player) syncDurationAndSeek(); });
   el.addEventListener('durationchange', () => { if (el === player) syncDurationAndSeek(); });
   el.addEventListener('timeupdate', () => { if (el === player && !isSeeking) updateSeekBarVisual(player.currentTime, player.duration); });
@@ -12205,6 +12536,11 @@ function unmuteEqForPlay() {
 }
 
 function ensureEqReady(startingPlay = false) {
+  const curTr = (typeof currentTrackIndex === 'number' && currentTrackIndex >= 0 && Array.isArray(playlist)) ? playlist[currentTrackIndex] : null;
+  if (typeof isDirectFileUrlTrack === 'function' && isDirectFileUrlTrack(curTr)) {
+    if (eqConnectedToCurrentPlayer || eqAudioCtx) disconnectEqForHardwareBypass();
+    return;
+  }
   if (!needsWebAudioEngine()) return;
   try {
     const isPlayingNow = Boolean(startingPlay || (player && !player.paused && !player.ended));
@@ -14392,12 +14728,15 @@ const cymState = {
 };
 
 const CYM_PALETTES = {
-  natural: [[196, 189, 170], [220, 214, 196], [236, 232, 218], [248, 245, 236], [255, 253, 247]],
-  prism:   [[14, 24, 72],    [6, 182, 212],   [16, 185, 129],  [250, 204, 21],  [236, 72, 153]],
-  gold:    [[8, 22, 34],     [5, 150, 105],   [20, 184, 166],  [245, 158, 11],  [254, 243, 199]],
-  aurora:  [[18, 12, 52],    [124, 58, 237],  [6, 182, 212],   [56, 189, 248],  [244, 114, 182]],
-  solar:   [[36, 8, 14],     [220, 38, 38],   [249, 115, 22],  [251, 191, 36],  [254, 249, 195]],
-  ocean:   [[5, 14, 38],     [29, 78, 216],   [6, 182, 212],   [103, 232, 249], [240, 249, 255]]
+  natural:   [[196, 189, 170], [220, 214, 196], [236, 232, 218], [248, 245, 236], [255, 253, 247]],
+  prism:     [[14, 24, 72],    [6, 182, 212],   [16, 185, 129],  [250, 204, 21],  [236, 72, 153]],
+  gold:      [[8, 22, 34],     [5, 150, 105],   [20, 184, 166],  [245, 158, 11],  [254, 243, 199]],
+  aurora:    [[18, 12, 52],    [124, 58, 237],  [6, 182, 212],   [56, 189, 248],  [244, 114, 182]],
+  solar:     [[36, 8, 14],     [220, 38, 38],   [249, 115, 22],  [251, 191, 36],  [254, 249, 195]],
+  ocean:     [[5, 14, 38],     [29, 78, 216],   [6, 182, 212],   [103, 232, 249], [240, 249, 255]],
+  cathedral: [[10, 16, 48],    [30, 64, 175],   [16, 185, 129],  [245, 158, 11],  [255, 248, 220]],
+  amethyst:  [[16, 10, 38],    [88, 28, 135],   [168, 85, 247],  [236, 72, 153],  [253, 244, 255]],
+  silver:    [[4, 8, 16],      [30, 48, 72],    [120, 145, 175], [210, 224, 240], [255, 255, 255]]
 };
 
 function rebuildPolygonAxes(sides) {
@@ -14594,7 +14933,7 @@ function initCymaticsGrid() {
 }
 
 function setCymaticsShape(sides) {
-  const valid = [4, 0];
+  const valid = [4, 6, 8, 12, 0];
   cymShape = valid.includes(Number(sides)) ? Number(sides) : 4;
   document.querySelectorAll('#cymShapeRow .cym-shape-btn').forEach((btn) => {
     btn.classList.toggle('active', Number(btn.getAttribute('data-shape')) === cymShape);
@@ -14621,11 +14960,13 @@ function sampleCymPalette(stops, t) {
 }
 
 function setCymaticsStyle(style) {
-  cymStyle = style === 'sand' ? 'sand' : 'water';
-  const wBtn = document.getElementById('cymStyleWater');
-  const sBtn = document.getElementById('cymStyleSand');
-  if (wBtn) wBtn.classList.toggle('active', cymStyle === 'water');
-  if (sBtn) sBtn.classList.toggle('active', cymStyle === 'sand');
+  const validStyles = ['sand', 'water', 'faraday', 'mercury3d', 'sphere3d', 'relief3d', 'sacred'];
+  cymStyle = validStyles.includes(style) ? style : 'sand';
+  document.querySelectorAll('#cymStyleRow [data-style]').forEach((btn) => {
+    btn.classList.toggle('active', btn.getAttribute('data-style') === cymStyle);
+  });
+  const wrap = document.getElementById('cymDishWrap');
+  if (wrap) wrap.classList.toggle('has-color', cymPalette !== 'natural' || cymStyle === 'faraday' || cymStyle === 'mercury3d' || cymStyle === 'sphere3d' || cymStyle === 'relief3d' || cymStyle === 'sacred');
   drawCymaticsFrame(true);
   if (typeof syncMiniHubPreviews === 'function') syncMiniHubPreviews();
 }
@@ -15184,6 +15525,326 @@ function drawCymaticsFrame(forceDraw) {
       data[pIdx + 1] = Math.min(255, (data[pIdx + 1] * (1 - norm * 0.90) + (cg * gain + sparkle) * norm * edge) | 0);
       data[pIdx + 2] = Math.min(255, (data[pIdx + 2] * (1 - norm * 0.90) + (cb * gain + sparkle) * norm * edge) | 0);
     }
+  } else if (cymStyle === 'faraday') {
+    // 3D Belichte Faraday-Vloeistof (CymaScope ringlicht-reflecties & caustics!)
+    const ph = cymState.phase;
+    const energyGain = 0.62 + cymState.energy * 0.58;
+    const sides = cymShape;
+    const effStops = isNatural ? CYM_PALETTES.silver : stops;
+    const hueShift = isNatural ? 0 : ((ph * 0.022) % 1);
+    const eps = 2.0 / S;
+    const lx = 0.42 * Math.cos(ph * 0.25);
+    const ly = 0.42 * Math.sin(ph * 0.25);
+
+    for (let y = 0; y < S; y++) {
+      const dy = (y - half + 0.5) / half;
+      for (let x = 0; x < S; x++) {
+        const dx = (x - half + 0.5) / half;
+        const i = y * S + x;
+        const pIdx = i << 2;
+        if (!cymInside[i]) {
+          data[pIdx] = 5; data[pIdx + 1] = 7; data[pIdx + 2] = 11; data[pIdx + 3] = 255;
+          continue;
+        }
+        const z0 = chladniPlateWave(dx, dy, m, n, sides);
+        const zx = chladniPlateWave(dx + eps, dy, m, n, sides);
+        const zy = chladniPlateWave(dx, dy + eps, m, n, sides);
+        const osc = Math.cos(ph * 0.85);
+        const gx = (zx - z0) * 18.0 * osc;
+        const gy = (zy - z0) * 18.0 * osc;
+        const invLen = 1.0 / Math.sqrt(gx * gx + gy * gy + 1.0);
+        const nx = -gx * invLen;
+        const ny = -gy * invLen;
+        const nz = invLen;
+        const diff = Math.max(0, nx * lx + ny * ly + nz * 0.82);
+        const spec = Math.pow(Math.max(0, nz), 14.0) * 0.92 + Math.pow(Math.max(0, diff), 9.0) * 0.78;
+        const caustic = Math.exp(-Math.abs(z0) * 6.5) * 0.55;
+        const rimGlow = Math.pow(Math.min(1, cymR[i]), 3.0) * 0.16;
+        const lum = Math.min(1.0, (0.08 + diff * 0.46 + caustic * 0.48 + rimGlow) * energyGain);
+        const colT = isNatural
+          ? Math.min(0.98, 0.18 + lum * 0.78)
+          : (cymR[i] * 0.45 + (0.5 + 0.5 * z0) * 0.35 + cymState.high * 0.22 + hueShift);
+        const edge = cymEdge[i];
+        const [cr, cg, cb] = sampleCymPalette(effStops, colT);
+        const sp = spec * 215 * energyGain;
+        data[pIdx]     = Math.min(255, ((cr * lum + sp) * edge + 4) | 0);
+        data[pIdx + 1] = Math.min(255, ((cg * lum + sp) * edge + 7) | 0);
+        data[pIdx + 2] = Math.min(255, ((cb * lum + sp * 1.05) * edge + 12) | 0);
+        data[pIdx + 3] = 255;
+      }
+    }
+  } else if (cymStyle === 'sacred') {
+    // Sonische Architectuur & Kathedraal-Roosvenster (Heilige Geometrie uit staande golven)
+    const ph = cymState.phase;
+    const energyGain = 0.65 + cymState.energy * 0.55;
+    const sides = cymShape;
+    const effStops = isNatural ? CYM_PALETTES.cathedral : stops;
+    const hueShift = isNatural ? 0.04 * Math.sin(ph * 0.2) : ((ph * 0.025) % 1);
+    const symK = sides >= 4 ? sides : Math.max(6, (m + n) % 2 === 0 ? 12 : 8);
+    const ringFreq = (2.6 + n * 0.65) * Math.PI;
+    const rot = ph * 0.09;
+
+    for (let y = 0; y < S; y++) {
+      const dy = (y - half + 0.5) / half;
+      for (let x = 0; x < S; x++) {
+        const dx = (x - half + 0.5) / half;
+        const i = y * S + x;
+        const pIdx = i << 2;
+        if (!cymInside[i]) {
+          data[pIdx] = 5; data[pIdx + 1] = 7; data[pIdx + 2] = 11; data[pIdx + 3] = 255;
+          continue;
+        }
+        const r = Math.max(0.001, cymR[i]);
+        const th = cymTheta[i] + rot;
+        const zPlate = chladniPlateWave(dx, dy, m, n, sides);
+        const petals = Math.cos(symK * th) * Math.sin(ringFreq * r);
+        const arches = Math.cos((symK * 0.5) * th - r * 5.2 * Math.PI) * 0.55 + Math.cos(symK * th + r * 3.1 * Math.PI) * 0.45;
+        const rosette = 0.52 * zPlate + 0.34 * petals + 0.26 * arches;
+        const leadLine = Math.exp(-Math.abs(rosette) * 14.0);
+        const subLine  = Math.exp(-Math.abs(zPlate) * 11.0) * 0.68;
+        const goldenRings = Math.pow(0.5 + 0.5 * Math.cos(r * (m + 4) * Math.PI * 1.618), 8.0) * 0.42;
+        const stainedFill = (0.5 + 0.5 * Math.sin(rosette * 4.0 + ph * 0.45)) * 0.42;
+        const lum = Math.min(1.0, (0.07 + stainedFill + leadLine * 0.85 + subLine * 0.45 + goldenRings) * energyGain);
+        const colT = (r * 0.52 + (0.5 + 0.5 * Math.cos(symK * 0.5 * th)) * 0.25 + leadLine * 0.22 + hueShift);
+        const edge = cymEdge[i];
+        const [cr, cg, cb] = sampleCymPalette(effStops, colT);
+        const goldSpark = leadLine * 75 * energyGain;
+        data[pIdx]     = Math.min(255, ((cr * lum + goldSpark) * edge + 5) | 0);
+        data[pIdx + 1] = Math.min(255, ((cg * lum + goldSpark * 0.86) * edge + 6) | 0);
+        data[pIdx + 2] = Math.min(255, ((cb * lum + goldSpark * 0.42) * edge + 10) | 0);
+        data[pIdx + 3] = 255;
+      }
+    }
+  } else if (cymStyle === 'mercury3d') {
+    // 3D Vloeibaar Metaal / Spiegelend Kwik-Golfoppervlak met Fresnel-randgloed & studio-koepelreflectie
+    const ph = cymState.phase;
+    const energyGain = 0.68 + cymState.energy * 0.56;
+    const sides = cymShape;
+    const effStops = isNatural ? CYM_PALETTES.silver : stops;
+    const hueShift = isNatural ? 0 : ((ph * 0.018) % 1);
+    const eps = 2.0 / S;
+    const osc1 = Math.cos(ph * 0.78);
+    const osc2 = Math.sin(ph * 0.52);
+
+    for (let y = 0; y < S; y++) {
+      const dy = (y - half + 0.5) / half;
+      for (let x = 0; x < S; x++) {
+        const dx = (x - half + 0.5) / half;
+        const i = y * S + x;
+        const pIdx = i << 2;
+        if (!cymInside[i]) {
+          data[pIdx] = 5; data[pIdx + 1] = 7; data[pIdx + 2] = 11; data[pIdx + 3] = 255;
+          continue;
+        }
+        const z0 = chladniPlateWave(dx, dy, m, n, sides) * osc1 + 0.35 * chladniPlateWave(dx * 0.85, dy * 0.85, m + 1, n, sides) * osc2;
+        const zx = chladniPlateWave(dx + eps, dy, m, n, sides) * osc1 + 0.35 * chladniPlateWave((dx + eps) * 0.85, dy * 0.85, m + 1, n, sides) * osc2;
+        const zy = chladniPlateWave(dx, dy + eps, m, n, sides) * osc1 + 0.35 * chladniPlateWave(dx * 0.85, (dy + eps) * 0.85, m + 1, n, sides) * osc2;
+        // Diepe 3D-normaalvector van het vloeibare metaal
+        const gx = (zx - z0) * 28.0 * energyGain;
+        const gy = (zy - z0) * 28.0 * energyGain;
+        const invL = 1.0 / Math.sqrt(gx * gx + gy * gy + 1.0);
+        const nx = -gx * invL, ny = -gy * invL, nz = invL;
+        // Reflectievector R voor zichtlijn (0, 0, 1) -> spiegelende studio-lichtkoepel
+        const rx = 2.0 * nz * nx;
+        const ry = 2.0 * nz * ny;
+        const envBands = Math.pow(0.5 + 0.5 * Math.cos(rx * 5.2 + ry * 3.8 + ph * 0.35), 3.0);
+        const keyLight = Math.pow(Math.max(0, nx * 0.52 - ny * 0.58 + nz * 0.63), 18.0);
+        const fillLight = Math.pow(Math.max(0, -nx * 0.62 + ny * 0.35 + nz * 0.70), 10.0) * 0.55;
+        const fresnel = Math.pow(1.0 - nz, 2.2);
+        const shade = Math.min(1.0, (0.07 + envBands * 0.52 + fresnel * 0.62 + fillLight * 0.45) * energyGain);
+        const colT = isNatural
+          ? Math.min(0.99, 0.14 + shade * 0.84)
+          : (0.20 + shade * 0.52 + cymR[i] * 0.25 + hueShift);
+        const edge = cymEdge[i];
+        const [cr, cg, cb] = sampleCymPalette(effStops, colT);
+        const spec = (keyLight * 245 + fillLight * 95) * energyGain;
+        data[pIdx]     = Math.min(255, ((cr * shade + spec) * edge + 4) | 0);
+        data[pIdx + 1] = Math.min(255, ((cg * shade + spec * 1.02) * edge + 6) | 0);
+        data[pIdx + 2] = Math.min(255, ((cb * shade + spec * 1.08) * edge + 10) | 0);
+        data[pIdx + 3] = 255;
+      }
+    }
+  } else if (cymStyle === 'sphere3d') {
+    // 3D Klankbol: echte raycast-bol met draaiende sferische harmonische 3D-vervorming, licht & schaduw!
+    const ph = cymState.phase;
+    const energyGain = 0.68 + cymState.energy * 0.55;
+    const effStops = isNatural ? CYM_PALETTES.gold : stops;
+    const hueShift = isNatural ? 0 : ((ph * 0.02) % 1);
+    const R_BALL = 0.84;
+    const rotY = ph * 0.24;
+    const rotX = 0.34 * Math.sin(ph * 0.13);
+    const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+    const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+    const symM = cymShape >= 4 ? Math.max(4, cymShape) : Math.max(4, m + 3);
+    const symN = Math.max(3, n + 1);
+    const osc = 0.65 + 0.35 * Math.cos(ph * 0.9);
+    const lx = -0.48, ly = -0.52, lz = 0.71; // Key-light linksboven-voor
+
+    for (let y = 0; y < S; y++) {
+      const dy = (y - half + 0.5) / half;
+      for (let x = 0; x < S; x++) {
+        const dx = (x - half + 0.5) / half;
+        const i = y * S + x;
+        const pIdx = i << 2;
+        const r2 = dx * dx + dy * dy;
+        const r = Math.sqrt(r2);
+
+        if (r > R_BALL) {
+          // Zachte 3D-atmosfeergloed rond de klankbol
+          const distOut = (r - R_BALL) / (1.0 - R_BALL);
+          if (distOut < 1.0) {
+            const halo = Math.pow(1.0 - distOut, 3.0) * 0.42 * energyGain;
+            const [cr, cg, cb] = sampleCymPalette(effStops, 0.65 + hueShift);
+            data[pIdx]     = Math.min(255, (5 + cr * halo) | 0);
+            data[pIdx + 1] = Math.min(255, (7 + cg * halo) | 0);
+            data[pIdx + 2] = Math.min(255, (12 + cb * halo) | 0);
+          } else {
+            data[pIdx] = 5; data[pIdx + 1] = 7; data[pIdx + 2] = 11;
+          }
+          data[pIdx + 3] = 255;
+          continue;
+        }
+
+        // Exact 3D-punt op de bol
+        const nx0 = dx / R_BALL;
+        const ny0 = dy / R_BALL;
+        const nz0 = Math.sqrt(Math.max(0.0001, 1.0 - nx0 * nx0 - ny0 * ny0));
+
+        // 3D-rotatie van de bol
+        const rx1 = nx0 * cosY + nz0 * sinY;
+        const rz1 = -nx0 * sinY + nz0 * cosY;
+        const ry2 = ny0 * cosX - rz1 * sinX;
+        const rz2 = ny0 * sinX + rz1 * cosX;
+
+        // Sferische coördinaten op het roterende boloppervlak
+        const phi = Math.atan2(rz2, rx1);
+        const theta = Math.acos(Math.max(-1, Math.min(1, ry2)));
+
+        // Sferische harmonische golf + helling voor echt 3D-reliëf op de bol
+        const h0 = Math.cos(symM * phi) * Math.sin(symN * theta) + 0.48 * Math.cos((symM * 0.5) * phi + symN * theta);
+        const dPhi = 0.04, dTh = 0.04;
+        const hP = Math.cos(symM * (phi + dPhi)) * Math.sin(symN * theta) + 0.48 * Math.cos((symM * 0.5) * (phi + dPhi) + symN * theta);
+        const hT = Math.cos(symM * phi) * Math.sin(symN * (theta + dTh)) + 0.48 * Math.cos((symM * 0.5) * phi + symN * (theta + dTh));
+        const bump = 0.24 * osc * energyGain;
+        const bx = (hP - h0) / dPhi * bump;
+        const by = (hT - h0) / dTh * bump;
+
+        // Vervormde 3D-oppervlaktenormaal
+        let nx = nx0 - bx * 0.22;
+        let ny = ny0 - by * 0.22;
+        let nz = nz0;
+        const invN = 1.0 / Math.sqrt(nx * nx + ny * ny + nz * nz);
+        nx *= invN; ny *= invN; nz *= invN;
+
+        // 3D Phong-belichting: diffuus + schaduwzijde + hoogglans + tegenlicht (rim light)
+        const diff = Math.max(0, nx * lx + ny * ly + nz * lz);
+        const hx = lx, hy = ly, hz = lz + 1.0;
+        const hLen = Math.sqrt(hx * hx + hy * hy + hz * hz);
+        const spec = Math.pow(Math.max(0, (nx * hx + ny * hy + nz * hz) / hLen), 28.0);
+        const rim = Math.pow(1.0 - nz0, 2.6) * 0.85;
+        const ridge = Math.exp(-Math.abs(h0) * 4.5) * 0.35;
+        const lum = Math.min(1.0, (0.08 + diff * 0.72 + rim * 0.55 + ridge * 0.38) * energyGain);
+        const colT = (0.16 + (0.5 + 0.5 * h0) * 0.48 + rim * 0.24 + hueShift);
+        const [cr, cg, cb] = sampleCymPalette(effStops, colT);
+        const sp = spec * 235 * energyGain;
+        const edgeAA = r > R_BALL - 0.018 ? Math.max(0, (R_BALL - r) / 0.018) : 1.0;
+        data[pIdx]     = Math.min(255, ((cr * lum + sp) * edgeAA + 5 * (1 - edgeAA)) | 0);
+        data[pIdx + 1] = Math.min(255, ((cg * lum + sp) * edgeAA + 7 * (1 - edgeAA)) | 0);
+        data[pIdx + 2] = Math.min(255, ((cb * lum + sp * 1.04) * edgeAA + 11 * (1 - edgeAA)) | 0);
+        data[pIdx + 3] = 255;
+      }
+    }
+  } else if (cymStyle === 'relief3d') {
+    // 3D Golf-Reliëf: echt 3D-perspectief klanklandschap schuin van boven gezien met oprijzende pieken & schaduw!
+    const ph = cymState.phase;
+    const energyGain = 0.62 + cymState.energy * 0.62;
+    const sides = cymShape;
+    const effStops = isNatural ? CYM_PALETTES.ocean : stops;
+    const hueShift = isNatural ? 0 : ((ph * 0.025) % 1);
+    const osc = Math.cos(ph * 0.82);
+
+    // Diepe studio-achtergrond met subtiele horizontale gloed
+    const bgGrad = cymCtx.createLinearGradient(0, 0, 0, S);
+    bgGrad.addColorStop(0, '#040710');
+    bgGrad.addColorStop(0.52, '#0a1224');
+    bgGrad.addColorStop(1, '#04060c');
+    cymCtx.fillStyle = bgGrad;
+    cymCtx.fillRect(0, 0, S, S);
+
+    const ROWS = 58;
+    const COLS = 68;
+    const ampScale = 24.0 * energyGain;
+    const camDist = 2.65;
+    const tiltSin = 0.56, tiltCos = 0.83;
+
+    for (let rIdx = 0; rIdx < ROWS; rIdx++) {
+      // Van achter (wy = -0.9) naar voor (wy = +0.9) voor correcte 3D-diepte-overlapping
+      const v = rIdx / (ROWS - 1);
+      const wy = -0.88 + v * 1.76;
+      const depthShade = 0.32 + 0.68 * v;
+
+      cymCtx.beginPath();
+      let started = false;
+      let firstSx = 0, lastSx = S, baseLineY = S;
+      let rowPeak = 0;
+
+      for (let cIdx = 0; cIdx < COLS; cIdx++) {
+        const u = cIdx / (COLS - 1);
+        const wx = -0.90 + u * 1.80;
+        const nd = plateNormDist(wx, wy, sides);
+        const insideMask = nd <= 1.0 ? Math.min(1.0, (1.0 - nd) * 6.0) : 0.0;
+        const w = insideMask > 0 ? chladniPlateWave(wx, wy, m, n, sides) * osc * insideMask : 0;
+        const h = w * ampScale;
+        if (Math.abs(w) > rowPeak) rowPeak = Math.abs(w);
+
+        // 3D-perspectiefprojectie
+        const zDepth = camDist - wy * tiltCos;
+        const persp = 1.62 / zDepth;
+        const sx = half + wx * half * 0.94 * persp;
+        const syBase = half * 1.06 + wy * half * 0.72 * tiltSin * persp;
+        const sy = syBase - h * persp;
+
+        if (!started) {
+          cymCtx.moveTo(sx, sy);
+          firstSx = sx;
+          baseLineY = syBase + 16;
+          started = true;
+        } else {
+          cymCtx.lineTo(sx, sy);
+        }
+        lastSx = sx;
+      }
+
+      // Vul onder de 3D-golfstrook met donkere schaduw (echte 3D-occlusie!)
+      cymCtx.lineTo(lastSx, Math.min(S, baseLineY + 26));
+      cymCtx.lineTo(firstSx, Math.min(S, baseLineY + 26));
+      cymCtx.closePath();
+      const [fr, fg, fb] = sampleCymPalette(effStops, 0.14 + v * 0.38 + hueShift);
+      cymCtx.fillStyle = `rgb(${(fr * 0.24 * depthShade) | 0},${(fg * 0.26 * depthShade) | 0},${(fb * 0.34 * depthShade) | 0})`;
+      cymCtx.fill();
+
+      // Teken de lichtende 3D-golfkam erbovenop
+      cymCtx.beginPath();
+      for (let cIdx = 0; cIdx < COLS; cIdx++) {
+        const u = cIdx / (COLS - 1);
+        const wx = -0.90 + u * 1.80;
+        const nd = plateNormDist(wx, wy, sides);
+        const insideMask = nd <= 1.0 ? Math.min(1.0, (1.0 - nd) * 6.0) : 0.0;
+        const w = insideMask > 0 ? chladniPlateWave(wx, wy, m, n, sides) * osc * insideMask : 0;
+        const h = w * ampScale;
+        const zDepth = camDist - wy * tiltCos;
+        const persp = 1.62 / zDepth;
+        const sx = half + wx * half * 0.94 * persp;
+        const sy = half * 1.06 + wy * half * 0.72 * tiltSin * persp - h * persp;
+        if (cIdx === 0) cymCtx.moveTo(sx, sy);
+        else cymCtx.lineTo(sx, sy);
+      }
+      const [lr, lg, lb] = sampleCymPalette(effStops, 0.35 + v * 0.45 + rowPeak * 0.22 + hueShift);
+      const bGain = Math.min(1.25, (0.55 + rowPeak * 0.75) * depthShade * energyGain);
+      cymCtx.strokeStyle = `rgb(${Math.min(255, (lr * bGain) | 0)},${Math.min(255, (lg * bGain) | 0)},${Math.min(255, (lb * bGain) | 0)})`;
+      cymCtx.lineWidth = 1.15 + v * 0.75;
+      cymCtx.stroke();
+    }
   } else {
     // Water-Cymascoop in de exacte gekozen plaatvorm (4/6/8/12-kant of rond)
     const ph = cymState.phase;
@@ -15220,7 +15881,9 @@ function drawCymaticsFrame(forceDraw) {
     }
   }
 
-  cymCtx.putImageData(cymImgData, 0, 0);
+  if (cymStyle !== 'relief3d') {
+    cymCtx.putImageData(cymImgData, 0, 0);
+  }
 
   // Update status-pill en uitleesregel onder de plaat
   const pill = document.getElementById('cymStatusPill');
@@ -22527,7 +23190,9 @@ function openStudioOverlay(focusPanelId) {
   syncStudioTopbar();
   if (typeof ensureCymaticsLoopRunning === 'function') ensureCymaticsLoopRunning();
   if (typeof drawCymaticsFrame === 'function') drawCymaticsFrame(true);
-  if (focusPanelId && ['studioPanelDigAn', 'studioPanelChroma', 'studioPanelWave', 'studioPanelHarm', 'studioPanelPitch', 'studioPanelSynth'].includes(focusPanelId)) {
+  const scrollPanels = ['studioPanelDigAn', 'studioPanelChroma', 'studioPanelWave', 'studioPanelHarm', 'studioPanelPitch', 'studioPanelSynth'];
+  if (window.innerWidth <= 900) scrollPanels.push('studioPanelSpec', 'studioPanelStereo');
+  if (focusPanelId && scrollPanels.includes(focusPanelId)) {
     const target = document.getElementById(focusPanelId);
     if (target) {
       setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
