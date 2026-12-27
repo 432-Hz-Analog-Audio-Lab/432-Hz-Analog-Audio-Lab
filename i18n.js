@@ -130,7 +130,7 @@
       card2_tag: 'Computer & Delen • Windows, Mac & Linux',
       card2_title: '2. Los Offline Bestand (.html)',
       card2_desc:
-        'De volledige speler + Analoge Klankmotor + Binaurale laag + Natuur-Mixer + 9 live schermen + WAV-Recorder in één zelfstandig bestand (~905 KB) met 100% volledige geluidskwaliteit. Ideaal voor computer of om door te sturen.',
+        'De volledige speler + Analoge Klankmotor + Binaurale laag + Natuur-Mixer + 9 live schermen + WAV-Recorder in één zelfstandig bestand (~978 KB) met 100% volledige geluidskwaliteit. Ideaal voor computer of om door te sturen.',
       card2_li1: 'Windows, Mac & Linux: gewoon dubbelklikken — opent direct in je browser',
       card2_li2: '100% zelfstandig — geen internet, geen uitpakken en geen installatie nodig',
       card2_li3: 'Volledige geluidskwaliteit, 8 testtracks (incl. 3 Cymatics), 10-bands EQ & 5 talen',
@@ -395,7 +395,7 @@
       card2_tag: 'Desktop & Sharing • Windows, Mac & Linux',
       card2_title: '2. Single Offline File (.html)',
       card2_desc:
-        'The complete player + Analog Sound Engine + Binaural Layer + Nature Mixer + 9 live screens + Pure WAV Recorder inside one self-contained file (~905 KB) with 100% full audio quality. Ideal for computers or sharing.',
+        'The complete player + Analog Sound Engine + Binaural Layer + Nature Mixer + 9 live screens + Pure WAV Recorder inside one self-contained file (~978 KB) with 100% full audio quality. Ideal for computers or sharing.',
       card2_li1: 'Windows, Mac & Linux: simply double-click — opens right in your browser',
       card2_li2: '100% standalone — no internet, no unzipping, and no installation needed',
       card2_li3: 'Full sound quality, 8 test tracks (incl. 3 Cymatics), 10-band EQ & 5 languages',
@@ -657,7 +657,7 @@
 
       card2_tag: 'Computer & Teilen • Windows, Mac & Linux',
       card2_title: '2. Einzelne Offline-Datei (.html)',
-      card2_desc: 'Der komplette Player + Analog-Engine + Binaural-Schicht + Natur-Mixer + 9 Live-Ansichten + WAV-Recorder in einer einzigen eigenständigen Datei (~905 KB) mit 100% voller Klangqualität. Ideal für Computer oder zum Weitergeben.',
+      card2_desc: 'Der komplette Player + Analog-Engine + Binaural-Schicht + Natur-Mixer + 9 Live-Ansichten + WAV-Recorder in einer einzigen eigenständigen Datei (~978 KB) mit 100% voller Klangqualität. Ideal für Computer oder zum Weitergeben.',
       card2_li1: 'Windows, Mac & Linux: einfach doppelklicken — öffnet direkt im Browser',
       card2_li2: '100% eigenständig — kein Internet, kein Entpacken und keine Installation nötig',
       card2_li3: 'Volle Klangqualität, 8 Testtracks (inkl. 3 Cymatics), 10-Band EQ & 5 Sprachen',
@@ -896,7 +896,7 @@
 
       card2_tag: 'Ordinateur & Partage • Windows, Mac & Linux',
       card2_title: '2. Fichier Unique Hors-ligne (.html)',
-      card2_desc: 'Tout le lecteur + Moteur Analogique + Couche Binaurale + Mixeur Nature + 9 écrans live + Enregistreur WAV pur dans un seul fichier autonome (~905 Ko) avec 100% de la qualité audio. Idéal sur ordinateur ou à partager.',
+      card2_desc: 'Tout le lecteur + Moteur Analogique + Couche Binaurale + Mixeur Nature + 9 écrans live + Enregistreur WAV pur dans un seul fichier autonome (~978 Ko) avec 100% de la qualité audio. Idéal sur ordinateur ou à partager.',
       card2_li1: 'Windows, Mac & Linux : double-cliquez simplement — s’ouvre dans votre navigateur',
       card2_li2: '100% autonome — sans internet, sans décompression ni installation',
       card2_li3: 'Qualité sonore intégrale, 8 pistes de test (dont 3 Cymatiques), EQ 10 bandes & 5 langues',
@@ -1135,7 +1135,7 @@
 
       card2_tag: 'Ordenador y Compartir • Windows, Mac y Linux',
       card2_title: '2. Archivo Único Sin Conexión (.html)',
-      card2_desc: 'El reproductor completo + Motor Analógico + Capa Binaural + Mezclador Naturaleza + 9 pantallas live + Grabadora WAV pura en un solo archivo independiente (~905 KB) con 100% de calidad de sonido. Ideal para ordenador o para compartir.',
+      card2_desc: 'El reproductor completo + Motor Analógico + Capa Binaural + Mezclador Naturaleza + 9 pantallas live + Grabadora WAV pura en un solo archivo independiente (~978 KB) con 100% de calidad de sonido. Ideal para ordenador o para compartir.',
       card2_li1: 'Windows, Mac y Linux: haz doble clic — se abre al instante en tu navegador',
       card2_li2: '100% independiente — sin internet, sin descomprimir ni instalar nada',
       card2_li3: 'Máxima calidad de sonido, 8 pistas de prueba (3 Cimáticas), EQ 10 bandas y 5 idiomas',

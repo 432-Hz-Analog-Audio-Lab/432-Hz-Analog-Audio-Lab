@@ -2480,8 +2480,7 @@
       display: flex;
     }
     .studio-topbar {
-      position: sticky;
-      top: 0;
+      position: relative;
       z-index: 30;
       display: flex;
       align-items: center;
@@ -3950,7 +3949,7 @@
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
       <a class="top-link" id="navVideosLink" href="videos.html" data-t="nav_videos">🎬 Video's &amp; Links</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v11.8</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v11.9</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -4012,7 +4011,7 @@
         <!-- Klein 'Echte bron-input & Output (432 / 440 Hz)' schermpje onderin Afstemmings-Modus -->
         <div class="raw-input-meter" id="rawInputMeter" aria-live="polite">
           <div class="raw-input-head">
-            <span class="raw-input-title" data-t="raw_title">🎯 Echte bron-input (onbewerkt)</span>
+            <span class="raw-input-title" data-t="raw_title">🎯 Bron-input (onbewerkt)</span>
             <span class="raw-input-readout">
               <span id="rawInputHz" class="raw-input-hz">— Hz</span>
               <span id="rawInputBadge" class="raw-input-badge" data-t="raw_wait">Wacht op meting</span>
@@ -5437,7 +5436,7 @@ const I18N = {
     status_reason_ready: 'Zuivere weergave met stille achtergrond-meting en directe 1-op-1 route.',
     canvas_ready: '432 Hz Analoog Geluidslab v10 gereed (0% achtergrond-ruis)',
     mode_section: 'Afstemmings-Modus',
-    raw_title: '🎯 Echte bron-input (onbewerkt)',
+    raw_title: '🎯 Bron-input (onbewerkt)',
     raw_wait: 'Wacht op meting',
     raw_measuring: 'Stil meten...',
     raw_measuring_det: 'Onderzoekt stil meerdere punten verspreid over het hele originele bestand...',
@@ -6118,7 +6117,7 @@ const I18N = {
     status_reason_ready: 'Pure playback with silent background detection and direct 1:1 path.',
     canvas_ready: '432 Hz Analog Audio Lab v10 ready (0% background noise)',
     mode_section: 'Tuning Mode',
-    raw_title: '🎯 True source input (unprocessed)',
+    raw_title: '🎯 Source input (unprocessed)',
     raw_wait: 'Waiting to measure',
     raw_measuring: 'Measuring silently...',
     raw_measuring_det: 'Silently scanning multiple points across the full original file...',
@@ -6799,7 +6798,7 @@ const I18N = {
     status_reason_ready: 'Reine Wiedergabe mit stiller Hintergrund-Messung und direktem 1:1 Pfad.',
     canvas_ready: '432 Hz Analoges Audiolabor v10 bereit (0% Hintergrundrauschen)',
     mode_section: 'Stimmungs-Modus',
-    raw_title: '🎯 Echter Quell-Eingang (unbearbeitet)',
+    raw_title: '🎯 Quell-Eingang (unbearbeitet)',
     raw_wait: 'Wartet auf Messung',
     raw_measuring: 'Stille Messung...',
     raw_measuring_det: 'Prüft still mehrere Stellen über die gesamte Originaldatei...',
@@ -7474,7 +7473,7 @@ const I18N = {
     status_reason_ready: 'Lecture pure avec analyse silencieuse et chemin matériel direct 1:1.',
     canvas_ready: 'Laboratoire Audio Analogique 432 Hz v10 prêt (0% bruit de fond)',
     mode_section: 'Mode d’Accordage',
-    raw_title: '🎯 Entrée source réelle (brute)',
+    raw_title: '🎯 Entrée source (brute)',
     raw_wait: 'En attente',
     raw_measuring: 'Mesure silencieuse...',
     raw_measuring_det: 'Analyse silencieusement plusieurs points sur tout le fichier original...',
@@ -8149,7 +8148,7 @@ const I18N = {
     status_reason_ready: 'Reproducción pura con análisis silencioso y ruta directa 1:1.',
     canvas_ready: 'Laboratorio de Audio Analógico 432 Hz v10 listo (0% ruido de fondo)',
     mode_section: 'Modo de Afinación',
-    raw_title: '🎯 Entrada real original (sin procesar)',
+    raw_title: '🎯 Entrada de fuente (sin procesar)',
     raw_wait: 'Esperando medición',
     raw_measuring: 'Midiendo en silencio...',
     raw_measuring_det: 'Analiza en silencio varios puntos en todo el archivo original...',
