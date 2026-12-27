@@ -3859,6 +3859,12 @@
     }
 
     /* Individueel Groot Scherm (voor elk afzonderlijk scherm én de synthesizer-schuiven!) */
+    #studioOverlay:fullscreen,
+    #studioOverlay:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      background: #060b16 !important;
+    }
     .studio-panel.is-solo-fs {
       position: fixed !important;
       inset: 0 !important;
@@ -3866,17 +3872,49 @@
       border-radius: 0 !important;
       border: none !important;
       background: #04070f !important;
-      padding: 14px 18px 18px !important;
+      padding: 12px 18px 16px !important;
       overflow-y: auto;
       width: 100vw !important;
       height: 100vh !important;
       max-width: none !important;
       max-height: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    .studio-panel.is-solo-fs .studio-panel-body {
+      flex: 1 1 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      min-height: 0 !important;
+    }
+    .studio-panel.is-solo-fs #bodyCym,
+    .studio-panel.is-solo-fs #bodySpec,
+    .studio-panel.is-solo-fs #bodyStereo,
+    .studio-panel.is-solo-fs #bodyChroma,
+    .studio-panel.is-solo-fs #bodyPitch,
+    .studio-panel.is-solo-fs #bodyHarm,
+    .studio-panel.is-solo-fs #bodySynth,
+    .studio-panel.is-solo-fs #bodyWave,
+    .studio-panel.is-solo-fs #bodyDigAn {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
     }
     .studio-panel.is-solo-fs #cymaticsCanvas {
-      width: min(86vw, 72vh) !important;
-      max-width: 760px !important;
+      width: min(92vw, 80vh) !important;
+      max-width: 960px !important;
       height: auto !important;
+      margin: 0 auto !important;
+    }
+    .studio-panel.is-solo-fs #stereoCanvas {
+      width: min(96vw, calc(78vh * 520 / 240)) !important;
+      height: auto !important;
+      max-height: 80vh !important;
+      aspect-ratio: 520 / 240;
+      margin: 0 auto !important;
     }
     .studio-panel.is-solo-fs #spectrogramCanvas,
     .studio-panel.is-solo-fs #rtaCanvas,
@@ -3888,20 +3926,20 @@
     .studio-panel.is-solo-fs #timbreCanvas,
     .studio-panel.is-solo-fs #keysCanvas,
     .studio-panel.is-solo-fs #decayCanvas,
-    .studio-panel.is-solo-fs #stereoCanvas,
     .studio-panel.is-solo-fs #formantCanvas,
     .studio-panel.is-solo-fs #harmonicsCanvas,
     .studio-panel.is-solo-fs #digAnCanvas {
       width: 100% !important;
-      max-height: 76vh !important;
-      min-height: 58vh !important;
+      height: 78vh !important;
+      max-height: 82vh !important;
+      min-height: 62vh !important;
     }
     .studio-panel.is-solo-fs .synth-harm-range {
-      height: 190px !important;
-      width: 34px !important;
+      height: 220px !important;
+      width: 36px !important;
     }
     .studio-panel.is-solo-fs #pitchNoteVal {
-      font-size: 4.2rem !important;
+      font-size: 5rem !important;
     }
   </style>
 </head>
@@ -3912,7 +3950,7 @@
       <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
       <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
       <a class="top-link" id="navVideosLink" href="videos.html" data-t="nav_videos">🎬 Video's &amp; Links</a>
-      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v11.4</span>
+      <span id="appVersionTag" style="font-size:0.72rem;color:#64748b;align-self:center;padding:0 4px;">v11.5</span>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -23391,7 +23429,32 @@ function syncStudioTopbar() {
   if (lbl && nowPlayingTitle) lbl.textContent = nowPlayingTitle.textContent || '';
 }
 
-function openStudioOverlay(focusPanelId) {
+function enterBrowserFullscreen(el) {
+  const target = el || document.documentElement;
+  if (!target) return;
+  if (document.fullscreenElement === target || document.webkitFullscreenElement === target) return;
+  try {
+    if (target.requestFullscreen) {
+      const p = target.requestFullscreen();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } else if (target.webkitRequestFullscreen) {
+      target.webkitRequestFullscreen();
+    }
+  } catch (e) {}
+}
+
+function exitBrowserFullscreen() {
+  try {
+    if (document.fullscreenElement && document.exitFullscreen) {
+      const p = document.exitFullscreen();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    }
+  } catch (e) {}
+}
+
+function openStudioOverlay(focusPanelId, useBrowserFullscreen = true) {
   const overlay = document.getElementById('studioOverlay');
   if (!overlay) return;
   returnInlineScreenToStudio();
@@ -23401,6 +23464,9 @@ function openStudioOverlay(focusPanelId) {
     studioOpen = true;
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
+  }
+  if (useBrowserFullscreen) {
+    enterBrowserFullscreen(overlay);
   }
   syncStudioTopbar();
   if (typeof ensureCymaticsLoopRunning === 'function') ensureCymaticsLoopRunning();
@@ -23418,7 +23484,7 @@ function openStudioOverlay(focusPanelId) {
 }
 
 function openSingleScreenFullscreen(panelId) {
-  openStudioOverlay(panelId);
+  openStudioOverlay(panelId, true);
   openedDirectSolo = true;
   toggleSoloPanel(panelId);
 }
@@ -23430,9 +23496,6 @@ function exitSoloPanel() {
     panel.classList.remove('is-solo-fs');
     const btn = panel.querySelector('[data-solo-for]');
     if (btn) btn.textContent = '⛶';
-  }
-  if (document.fullscreenElement) {
-    document.exitFullscreen().catch(() => {});
   }
   activeSoloPanelId = null;
   if (openedDirectSolo) {
@@ -23458,20 +23521,42 @@ function toggleSoloPanel(panelId) {
   panel.classList.add('is-solo-fs');
   const btn = panel.querySelector('[data-solo-for]');
   if (btn) btn.textContent = T('studio_solo_exit');
+  const overlay = document.getElementById('studioOverlay');
+  if (overlay) enterBrowserFullscreen(overlay);
   if (typeof drawCymaticsFrame === 'function') drawCymaticsFrame(true);
+  if (panelId === 'studioPanelWave' && typeof drawTrackOverviewCanvas === 'function') drawTrackOverviewCanvas();
+  if (panelId === 'studioPanelChroma' && typeof drawChromaCanvas === 'function') drawChromaCanvas();
 }
 
 function closeStudioOverlay() {
   openedDirectSolo = false;
-  if (activeSoloPanelId) exitSoloPanel();
+  if (activeSoloPanelId) {
+    const panel = document.getElementById(activeSoloPanelId);
+    if (panel) {
+      panel.classList.remove('is-solo-fs');
+      const btn = panel.querySelector('[data-solo-for]');
+      if (btn) btn.textContent = '⛶';
+    }
+    activeSoloPanelId = null;
+  }
   const overlay = document.getElementById('studioOverlay');
   if (studioOpen) {
     studioOpen = false;
     if (overlay) overlay.classList.remove('open');
     document.body.style.overflow = '';
   }
+  exitBrowserFullscreen();
   returnDigAnToHome();
 }
+
+function onBrowserFullscreenChange() {
+  const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+  if (!fsEl && studioOpen) {
+    closeStudioOverlay();
+  }
+}
+document.addEventListener('fullscreenchange', onBrowserFullscreenChange);
+document.addEventListener('webkitfullscreenchange', onBrowserFullscreenChange);
 
 document.addEventListener('keydown', (ev) => {
   if (ev.key === 'Escape') {
