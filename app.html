@@ -23953,9 +23953,9 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
         if (w.y > 0.005) {
           float dw = r_base - w.x;
           float g = exp(-sq(dw / max(0.025, w.z))) * w.y;
-          wave_glow += g * 1.18;
-          wave_flash += g * g * (0.45 + 0.35 * w.w);
-          radial_push += g * 0.068;
+          wave_glow += g * 0.58;
+          wave_flash += g * g * (0.20 + 0.16 * w.w);
+          radial_push += g * 0.056;
         }
       }
 
@@ -23983,16 +23983,16 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
       float r_norm = clamp((r_base - spiral_start) / max(0.05, spiral_end - spiral_start), 0.0, 1.0);
       float radial_shade = 1.10 - 0.56 * pow(max(0.0001, r_norm), 1.05);
 
-      float sparkle = 1.0 + u_high * 0.42 * light_13_ribbon + u_mid * 0.24;
+      float sparkle = 1.0 + u_high * 0.20 * light_13_ribbon + u_mid * 0.12;
       float spiral_intensity = ((0.18 + 0.82 * light_13_ribbon) * dark_8_mask) * radial_shade * spiral_zone;
-      spiral_intensity = clamp(spiral_intensity * (0.86 + 0.34 * u_energy + 1.08 * wave_glow) * sparkle, 0.0, 1.0);
+      spiral_intensity = clamp(spiral_intensity * (0.92 + 0.17 * u_energy + 0.56 * wave_glow) * sparkle, 0.0, 1.0);
 
-      float pulse_ring = (wave_glow * 0.64 + wave_flash * 0.44) * spiral_zone * (0.50 * radial_shade + 0.26);
-      float gold_val = pow(max(0.0001, clamp(spiral_intensity + pulse_ring, 0.0, 1.0)), 0.90);
+      float pulse_ring = (wave_glow * 0.32 + wave_flash * 0.20) * spiral_zone * (0.48 * radial_shade + 0.22);
+      float gold_val = pow(max(0.0001, clamp(spiral_intensity + pulse_ring, 0.0, 1.0)), 0.92);
 
       vec3 col = goldLut(gold_val);
-      // Extra wit-gouden schittering op krachtige muzikale piekgolven
-      col = min(vec3(1.0), col + vec3(1.0, 0.95, 0.78) * clamp(wave_flash * spiral_zone * 0.42, 0.0, 0.55));
+      // Subtiele wit-gouden schittering op krachtige muzikale piekgolven
+      col = min(vec3(1.0), col + vec3(1.0, 0.95, 0.78) * clamp(wave_flash * spiral_zone * 0.18, 0.0, 0.24));
 
       // Donkere groef tussen gouden spiralen en grijze buitenring
       float inner_bevel = exp(-sq((r_base - (ring_r - ring_hw)) / 0.016));
@@ -24001,16 +24001,16 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
       // Buitenste grijze 3D speaker-rolrand
       float ru = (r_base - ring_r) / max(0.01, ring_hw);
       float ring_profile = sqrt(max(0.0, 1.0 - sq(clamp(ru, -1.0, 1.0))));
-      float ridge_spec = exp(-sq(ru / 0.30)) * (0.18 + 0.28 * ring_pulse);
-      float ring_gray = clamp((0.14 + 0.38 * ring_profile + ridge_spec) * (0.72 + 0.34 * ring_pulse) * (0.91 + 0.09 * light_global), 0.0, 0.92);
+      float ridge_spec = exp(-sq(ru / 0.30)) * (0.17 + 0.14 * ring_pulse);
+      float ring_gray = clamp((0.14 + 0.37 * ring_profile + ridge_spec) * (0.72 + 0.18 * ring_pulse) * (0.91 + 0.09 * light_global), 0.0, 0.80);
       float ring_mask = smoothstep(0.0, 0.22, clamp(1.0 - abs(ru), 0.0, 1.0));
 
-      float outer_aura = exp(-sq((r_base - ring_r) / (ring_hw * 1.65))) * (0.10 + 0.24 * ring_pulse);
-      float aura_mask = clamp((0.996 - r_base) / 0.020, 0.0, 1.0) * (1.0 - ring_mask) * (r_base > ring_r ? 1.0 : 0.48);
+      float outer_aura = exp(-sq((r_base - ring_r) / (ring_hw * 1.60))) * (0.08 + 0.12 * ring_pulse);
+      float aura_mask = clamp((0.996 - r_base) / 0.020, 0.0, 1.0) * (1.0 - ring_mask) * (r_base > ring_r ? 1.0 : 0.46);
 
       vec3 gCol = vec3(ring_gray * 0.95, ring_gray * 0.97, ring_gray * 1.00);
-      // Warme gouden weerkaatsing in de buitenring wanneer een klankgolf inslaat
-      gCol = mix(gCol, vec3(1.0, 0.88, 0.55), clamp(u_rimKick * 0.22 * ring_profile, 0.0, 0.26));
+      // Subtiele warme weerkaatsing in de buitenring wanneer een klankgolf inslaat
+      gCol = mix(gCol, vec3(1.0, 0.88, 0.55), clamp(u_rimKick * 0.11 * ring_profile, 0.0, 0.13));
 
       col = min(vec3(1.0), col + vec3(0.75, 0.72, 0.68) * (aura_mask * outer_aura));
       col = mix(col, gCol, ring_mask);
@@ -24041,9 +24041,9 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
         float r_cap = clamp(rc / max(0.001, r_inner_norm), 0.0, 1.0);
         float z_cap = sqrt(max(0.0, 1.0 - 0.85 * r_cap * r_cap));
         float dome_base = (0.025 + 0.055 * z_cap + 0.045 * inner_push * z_cap) * (1.0 - 0.45 * r_cap * r_cap);
-        float dome_sheen = exp(-sq(r_cap / 0.45)) * (0.16 + 0.16 * inner_push + 0.08 * u_mid);
-        float center_reflect = exp(-sq(r_cap / (0.20 + 0.05 * u_coreKick))) * (0.50 + 0.30 * inner_push + 0.24 * u_energy + 0.16 * u_high);
-        float cap_shade = clamp(dome_base + dome_sheen + center_reflect, 0.02, 0.98);
+        float dome_sheen = exp(-sq(r_cap / 0.45)) * (0.16 + 0.10 * inner_push + 0.04 * u_mid);
+        float center_reflect = exp(-sq(r_cap / (0.20 + 0.03 * u_coreKick))) * (0.50 + 0.16 * inner_push + 0.12 * u_energy + 0.08 * u_high);
+        float cap_shade = clamp(dome_base + dome_sheen + center_reflect, 0.02, 0.94);
         val = mix(val, cap_shade, cap_zone);
 
         // 3. Grijze binnenrand om de stofkap
@@ -24053,7 +24053,7 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
         float in_u = (rc - r_inner_norm) / in_w;
         float in_ring_mask = clamp(1.0 - abs(in_u), 0.0, 1.0);
         float in_profile = sqrt(max(0.0, 1.0 - sq(clamp(in_u, -1.0, 1.0))));
-        float in_bright = 0.42 + 0.28 * inner_push + 0.18 * u_energy;
+        float in_bright = 0.40 + 0.16 * inner_push + 0.09 * u_energy;
         float in_ring_col = (0.24 + 0.76 * in_profile) * in_bright * (0.90 + 0.10 * max(-0.4, lc));
         val = mix(val, in_ring_col, smoothstep(0.0, 0.35, in_ring_mask));
 
@@ -24063,7 +24063,7 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
         float out_u = (rc - r_outer_norm) / out_w;
         float out_ring_mask = clamp(1.0 - abs(out_u), 0.0, 1.0);
         float out_profile = sqrt(max(0.0, 1.0 - sq(clamp(out_u, -1.0, 1.0))));
-        float out_bright = 0.43 + 0.30 * outer_push + 0.18 * u_energy;
+        float out_bright = 0.41 + 0.17 * outer_push + 0.09 * u_energy;
         float out_ring_col = (0.22 + 0.78 * out_profile) * out_bright * (0.90 + 0.10 * max(-0.4, lc));
         val = mix(val, out_ring_col, smoothstep(0.0, 0.30, out_ring_mask));
 
@@ -24399,7 +24399,7 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
       const w = waves[i];
       ctx2d.beginPath();
       ctx2d.arc(cx, cy, w.r * R, 0, Math.PI * 2);
-      ctx2d.strokeStyle = `rgba(255, 232, 130, ${Math.min(0.92, w.amp * 0.72)})`;
+      ctx2d.strokeStyle = `rgba(255, 232, 130, ${Math.min(0.48, w.amp * 0.36)})`;
       ctx2d.lineWidth = Math.max(2, w.width * R * 1.15);
       ctx2d.stroke();
     }
@@ -24595,9 +24595,9 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
     // Laat de warme buitengloed rond de cirkel subtiel meepulseren met de klanken
     if (stageEl && isLiveShown) {
       const glow = Math.min(1.0, smEnergy * 0.55 + coreKick * 0.45 + rimKick * 0.35);
-      const blur = Math.round(30 + glow * 26);
-      const alpha = (0.24 + glow * 0.42).toFixed(2);
-      const bAlpha = (0.46 + glow * 0.44).toFixed(2);
+      const blur = Math.round(30 + glow * 13);
+      const alpha = (0.24 + glow * 0.21).toFixed(2);
+      const bAlpha = (0.45 + glow * 0.22).toFixed(2);
       stageEl.style.boxShadow = `0 0 ${blur}px rgba(245, 178, 38, ${alpha}), 0 10px 26px rgba(0, 0, 0, 0.55)`;
       stageEl.style.borderColor = `rgba(253, 214, 108, ${bAlpha})`;
     }
