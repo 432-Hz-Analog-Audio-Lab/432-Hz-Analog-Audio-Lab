@@ -3517,10 +3517,22 @@
       font-size: 0.7rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.14s ease;
     }
     .upreset-pure-btn:hover {
       background: rgba(16, 185, 129, 0.26);
       border-color: rgba(52, 211, 153, 0.85);
+    }
+    .upreset-pure-btn.is-active {
+      background: rgba(16, 185, 129, 0.34);
+      border-color: #34d399;
+      color: #ecfdf5;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+    }
+    .upreset-slot.is-flash,
+    .upreset-pure-btn.is-flash {
+      transform: scale(0.97);
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.52);
     }
     .file-pick-btn {
       position: relative;
@@ -3784,14 +3796,38 @@
       display: flex;
       justify-content: center;
     }
-    .sound-motto-gif {
+    .sound-motto-stage {
+      position: relative;
       width: min(215px, 56vw);
-      height: auto;
-      display: block;
+      aspect-ratio: 1 / 1;
       border-radius: 50%;
+      overflow: hidden;
       background: #000000;
       border: 1.5px solid rgba(245, 190, 75, 0.45);
       box-shadow: 0 0 32px rgba(245, 158, 11, 0.24), 0 10px 26px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.22s ease, box-shadow 0.14s ease;
+    }
+    .sound-motto-gif {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #000000;
+    }
+    .sound-motto-live-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .sound-motto-stage.is-live .sound-motto-live-canvas {
+      opacity: 1;
     }
     .sleep-btn.is-off.active {
       background: rgba(51, 65, 85, 0.45);
@@ -3972,7 +4008,10 @@
     <div class="sound-motto-main" data-t="motto_main">In den Beginne was er Klank</div>
     <div class="sound-motto-sub" data-t="motto_sub">Oerenergie van Alle Manifestatie</div>
     <div class="sound-motto-gif-wrap">
-      <img class="sound-motto-gif" src="mandala_432hz_live.gif?v=11.8" alt="Holografische gouden klankmandala in beweging" onerror="this.parentElement.style.display='none'" />
+      <div id="soundMottoStage" class="sound-motto-stage">
+        <img id="soundMottoGif" class="sound-motto-gif" src="mandala_432hz_live.gif?v=11.8" alt="Holografische gouden klankmandala in beweging" onerror="this.style.display='none'" />
+        <canvas id="soundMottoLiveCanvas" class="sound-motto-live-canvas" width="260" height="260" aria-hidden="true"></canvas>
+      </div>
     </div>
   </div>
 
@@ -4358,7 +4397,7 @@
       <div class="card" id="userPresetsCard">
         <div class="harm-header" style="margin-bottom:2px;">
           <div class="section-title" style="margin-bottom:0;" data-t="up_title">💾 Mijn Eigen Presets</div>
-          <button type="button" class="upreset-pure-btn" onclick="resetAllAudioPure()" data-t="up_pure_btn">💎 Alles 1:1</button>
+          <button type="button" id="upPureBtn" class="upreset-pure-btn" onclick="resetAllAudioPure()" data-t="up_pure_btn">💎 Alles 1:1</button>
         </div>
         <div class="upreset-grid" id="userPresetsGrid"></div>
         <div class="upreset-rename-row" id="upRenameRow">
@@ -9469,8 +9508,13 @@ function applyRoomStageTo(stage, ctx, instant = false) {
   const effMix = bypassed ? 0 : Math.max(0, Math.min(50, Number(roomMixPct) || 0));
   const effWidth = bypassed ? 100 : Math.max(50, Math.min(150, Number(roomStereoWidthPct) || 100));
   const setP = (param, val) => {
-    if (instant) param.value = val;
-    else param.setTargetAtTime(val, now, 0.035);
+    if (instant) {
+      try { param.cancelScheduledValues(now); } catch (e) {}
+      param.value = val;
+    } else {
+      try { param.cancelScheduledValues(now); } catch (e) {}
+      param.setTargetAtTime(val, now, 0.015);
+    }
   };
 
   if (effMode === 'off' || effMix <= 0.05) {
@@ -9540,8 +9584,13 @@ function applyComfortStageTo(stage, limiterNode, ctx, instant = false) {
   const effLim = Boolean(!bypassed && comfortLimiter);
   const effBal = bypassed ? 0 : Math.max(-100, Math.min(100, Number(comfortBalancePct) || 0));
   const setP = (param, val) => {
-    if (instant) param.value = val;
-    else param.setTargetAtTime(val, now, 0.03);
+    if (instant) {
+      try { param.cancelScheduledValues(now); } catch (e) {}
+      param.value = val;
+    } else {
+      try { param.cancelScheduledValues(now); } catch (e) {}
+      param.setTargetAtTime(val, now, 0.015);
+    }
   };
 
   if (effLoud) {
@@ -9587,8 +9636,13 @@ function applyAnalogStageTo(stage, ctx, instant = false) {
   const effRoll = Boolean(engineOn && analogRollOff);
   const effCf = Boolean(engineOn && analogCrossfeed);
   const setParam = (param, val) => {
-    if (instant) param.value = val;
-    else param.setTargetAtTime(val, now, 0.025);
+    if (instant) {
+      try { param.cancelScheduledValues(now); } catch (e) {}
+      param.value = val;
+    } else {
+      try { param.cancelScheduledValues(now); } catch (e) {}
+      param.setTargetAtTime(val, now, 0.014);
+    }
   };
 
   // 1. Warmte-curve (live 2x oversampling voor 0% aliasing én 0% haperingen op achtergrondtabs; offline WAV-export gebruikt 4x!)
@@ -12526,13 +12580,17 @@ function applyEqFilterValues() {
   for (let i = 0; i < eqFilters.length; i++) {
     const g = eqActiveNow ? Math.max(-12, Math.min(12, Number(eqGains[i]) || 0)) : 0;
     clamped.push(g);
-    eqFilters[i].gain.setTargetAtTime(g, now, 0.025);
+    try { eqFilters[i].frequency.cancelScheduledValues(now); } catch (e) {}
+    eqFilters[i].frequency.setTargetAtTime(EQ_BAND_CONFIG[i].freq, now, 0.014);
+    try { eqFilters[i].gain.cancelScheduledValues(now); } catch (e) {}
+    eqFilters[i].gain.setTargetAtTime(g, now, 0.014);
   }
   if (eqPreamp) {
     const maxCombinedDb = eqActiveNow ? computeCombinedEqMaxBoostDb(clamped, eqAudioCtx.sampleRate) : 0;
     // Behoud constant volume bij bas-/hoog-boost (tot +6 dB geen volumedaling; alleen bij extreme boost > +6 dB lichte rem max -3 dB)
     const preampDb = maxCombinedDb > 6.0 ? -Math.min(3.0, (maxCombinedDb - 6.0) * 0.25) : 0.0;
-    eqPreamp.gain.setTargetAtTime(Math.pow(10, preampDb / 20), now, 0.025);
+    try { eqPreamp.gain.cancelScheduledValues(now); } catch (e) {}
+    eqPreamp.gain.setTargetAtTime(Math.pow(10, preampDb / 20), now, 0.014);
   }
 }
 
@@ -12780,7 +12838,10 @@ function disconnectEqForHardwareBypass() {
   if (hadSrc && savedSrc) {
     player.src = savedSrc;
     applyPlayerRate(activeRoute);
+    let restored = false;
     const restorePos = () => {
+      if (restored) return;
+      restored = true;
       player.removeEventListener('loadedmetadata', restorePos);
       if (savedTime > 0 && isFinite(player.duration) && player.duration > 0) {
         player.currentTime = Math.min(Math.max(0, player.duration - 0.1), savedTime);
@@ -12790,7 +12851,11 @@ function disconnectEqForHardwareBypass() {
       updateMediaPositionState();
       if (wasPlaying && player.paused) player.play().catch(() => {});
     };
-    player.addEventListener('loadedmetadata', restorePos);
+    if (player.readyState >= 1) {
+      restorePos();
+    } else {
+      player.addEventListener('loadedmetadata', restorePos);
+    }
     if (wasPlaying) player.play().catch(() => {});
   }
 }
@@ -13876,19 +13941,25 @@ function toggleLiveMic() {
 function applyTabEqNow() {
   if (!tabEqNodes || !micAudioCtx) return;
   const now = micAudioCtx.currentTime;
+  const eqActiveNow = Boolean(eqEnabled && !abEqBypassed);
   const clamped = [];
   for (let i = 0; i < tabEqNodes.filters.length; i++) {
     const cfg = EQ_BAND_CONFIG[i];
     const f = tabEqNodes.filters[i];
-    if (cfg) f.frequency.setTargetAtTime(cfg.freq, now, 0.025);
-    const g = eqEnabled ? Math.max(-12, Math.min(12, Number(eqGains[i]) || 0)) : 0;
+    if (cfg) {
+      try { f.frequency.cancelScheduledValues(now); } catch (e) {}
+      f.frequency.setTargetAtTime(cfg.freq, now, 0.014);
+    }
+    const g = eqActiveNow ? Math.max(-12, Math.min(12, Number(eqGains[i]) || 0)) : 0;
     clamped.push(g);
-    f.gain.setTargetAtTime(g, now, 0.025);
+    try { f.gain.cancelScheduledValues(now); } catch (e) {}
+    f.gain.setTargetAtTime(g, now, 0.014);
   }
   if (tabEqNodes.preamp) {
-    const maxCombinedDb = eqEnabled ? computeCombinedEqMaxBoostDb(clamped, micAudioCtx.sampleRate) : 0;
+    const maxCombinedDb = eqActiveNow ? computeCombinedEqMaxBoostDb(clamped, micAudioCtx.sampleRate) : 0;
     const preampDb = maxCombinedDb > 6.0 ? -Math.min(3.0, (maxCombinedDb - 6.0) * 0.25) : 0.0;
-    tabEqNodes.preamp.gain.setTargetAtTime(Math.pow(10, preampDb / 20), now, 0.025);
+    try { tabEqNodes.preamp.gain.cancelScheduledValues(now); } catch (e) {}
+    tabEqNodes.preamp.gain.setTargetAtTime(Math.pow(10, preampDb / 20), now, 0.014);
   }
 }
 
@@ -19259,14 +19330,57 @@ function summarizeUserPreset(p) {
   return parts.length ? parts.join(' • ') : T('up_pure_summary');
 }
 
-function renderUserPresetsUI() {
+let lastUserPresetsRenderSig = '';
+
+function isAllAudioPureNow() {
+  const vb = (typeof vocalBalance !== 'undefined') ? vocalBalance : 0;
+  return Boolean(
+    !hasAnalogEngineActive() &&
+    !eqEnabled &&
+    !(binauralBeatHz > 0.005) &&
+    !hasRoomEngineActive() &&
+    !hasComfortEngineActive() &&
+    vb === 0
+  );
+}
+
+function syncUserPresetPureBtnUI() {
+  const pureBtn = document.getElementById('upPureBtn');
+  if (pureBtn) {
+    pureBtn.classList.toggle('is-active', isAllAudioPureNow() && activeUserPresetIdx === -1);
+  }
+}
+
+function flashUserPresetElement(el) {
+  if (!el) return;
+  el.classList.remove('is-flash');
+  void el.offsetWidth;
+  el.classList.add('is-flash');
+  setTimeout(() => { try { el.classList.remove('is-flash'); } catch (e) {} }, 220);
+}
+
+function renderUserPresetsUI(forceRebuild = false) {
   const grid = document.getElementById('userPresetsGrid');
+  syncUserPresetPureBtnUI();
   if (!grid) return;
+
+  const sig = JSON.stringify({
+    lang: typeof currentLang === 'string' ? currentLang : 'nl',
+    active: activeUserPresetIdx,
+    slots: userPresets.map((p, i) => p ? [p.name, summarizeUserPreset(p)] : [null, i])
+  });
+
+  if (!forceRebuild && sig === lastUserPresetsRenderSig && grid.children.length === 4) {
+    return;
+  }
+  lastUserPresetsRenderSig = sig;
+
   grid.innerHTML = '';
   for (let i = 0; i < 4; i++) {
     const p = userPresets[i];
     const slot = document.createElement('div');
     slot.className = 'upreset-slot' + (p ? ' is-filled' : '') + (activeUserPresetIdx === i ? ' is-active' : '');
+    slot.dataset.slotIdx = String(i);
 
     const mainBtn = document.createElement('button');
     mainBtn.type = 'button';
@@ -19347,8 +19461,85 @@ function captureCurrentAudioSnapshot(name) {
       loudness: Boolean(comfortLoudness),
       limiter: Boolean(comfortLimiter),
       balance: comfortBalancePct
-    }
+    },
+    vocalBalance: (typeof vocalBalance !== 'undefined') ? Number(vocalBalance) || 0 : 0
   };
+}
+
+function applyEqScaleConfigOnly(mode) {
+  if (!mode || !EQ_SCALES || !EQ_SCALES[mode]) return;
+  eqScaleMode = mode;
+  const targetScale = EQ_SCALES[mode];
+  for (let i = 0; i < EQ_BAND_CONFIG.length; i++) {
+    EQ_BAND_CONFIG[i].freq = targetScale[i].freq;
+    EQ_BAND_CONFIG[i].label = targetScale[i].label;
+    EQ_BAND_CONFIG[i].type = targetScale[i].type;
+    EQ_BAND_CONFIG[i].q = targetScale[i].q;
+    const hzEl = document.getElementById(`eqHz${i}`);
+    if (hzEl) hzEl.textContent = targetScale[i].label;
+  }
+}
+
+function applyAllAudioEnginesFromUserPreset() {
+  // Zorg dat een eventuele A/B-bypass direct wordt opgeheven zodat de gekozen preset of 1:1 meteen werkt
+  abEqBypassed = false;
+  abRoomComfortBypassed = false;
+  abMutedAnalogByA = false;
+  analogBypass = false;
+
+  const isLiveExt = Boolean(typeof micStream !== 'undefined' && micStream && typeof liveInputKind !== 'undefined' && (liveInputKind === 'pc' || liveInputKind === 'tab'));
+  const isPlayerPlaying = Boolean(player && !player.paused && !player.ended);
+
+  // 1. Gewone speler (Web Audio keten of direct 1:1 Hardware Bypass)
+  if (!isLiveExt) {
+    if (needsWebAudioEngine()) {
+      ensureEqReady(isPlayerPlaying);
+      if (eqAudioCtx && eqAudioCtx.state === 'suspended' && isPlayerPlaying) {
+        eqAudioCtx.resume().catch(() => {});
+      }
+      if (typeof applyEqFilterValues === 'function') applyEqFilterValues();
+      if (eqAnalogStage && eqAudioCtx) applyAnalogStageTo(eqAnalogStage, eqAudioCtx);
+      if (eqRoomStage && eqAudioCtx) applyRoomStageTo(eqRoomStage, eqAudioCtx);
+      if (eqComfortStage && eqAudioCtx) applyComfortStageTo(eqComfortStage, eqLimiter, eqAudioCtx);
+      if (typeof applyVocalMidSideNow === 'function') applyVocalMidSideNow();
+    } else {
+      disconnectEqForHardwareBypass();
+    }
+  }
+
+  // 2. Live Tab-Audio keten (meteen alle stages + EQ bijwerken)
+  if (typeof tabEqNodes !== 'undefined' && tabEqNodes && micAudioCtx) {
+    if (micAudioCtx.state === 'suspended') micAudioCtx.resume().catch(() => {});
+    if (typeof applyTabEqNow === 'function') applyTabEqNow();
+    if (tabEqNodes.analogStage) applyAnalogStageTo(tabEqNodes.analogStage, micAudioCtx);
+    if (tabEqNodes.roomStage) applyRoomStageTo(tabEqNodes.roomStage, micAudioCtx);
+    if (tabEqNodes.comfortStage) applyComfortStageTo(tabEqNodes.comfortStage, tabEqNodes.limiter, micAudioCtx);
+    if (typeof applyVocalMidSideNow === 'function') applyVocalMidSideNow();
+  }
+
+  // 3. Live PC-Geluid PipeWire-bridge (direct versturen, zonder vertraging!)
+  if (typeof syncPcBridgeEqIfLive === 'function') syncPcBridgeEqIfLive(true);
+
+  // 4. Binaural Beats
+  applyBinauralAudioNow();
+
+  // 5. Instellingen opslaan en alle UI-panelen direct in één slag bijwerken
+  saveAnalogSettings();
+  saveEqSettings();
+  saveBinauralSettings();
+  saveRoomSettings();
+  saveComfortSettings();
+
+  updateAnalogEngineUI();
+  updateEqUI();
+  updateBinauralUI();
+  updateRoomUI();
+  updateComfortUI();
+  if (typeof refreshExtra6UI === 'function') refreshExtra6UI();
+  if (typeof syncAbCompareUI === 'function') syncAbCompareUI();
+  if (typeof refreshDigAnAfterEngineChange === 'function') refreshDigAnAfterEngineChange();
+  renderUserPresetsUI(true);
+  updateSignalPathUI();
 }
 
 function onUserPresetClick(idx) {
@@ -19364,7 +19555,9 @@ function saveUserPreset(idx) {
   userPresets[idx] = captureCurrentAudioSnapshot(existingName);
   activeUserPresetIdx = idx;
   saveUserPresetsToStorage();
-  renderUserPresetsUI();
+  renderUserPresetsUI(true);
+  const slotEl = document.querySelector(`#userPresetsGrid .upreset-slot[data-slot-idx="${idx}"]`);
+  flashUserPresetElement(slotEl);
   showUserPresetFeedback(T('up_msg_saved', { name: existingName }));
 }
 
@@ -19374,56 +19567,70 @@ function loadUserPreset(idx) {
   activeUserPresetIdx = idx;
 
   if (p.analog) {
-    analogEnabled = Boolean(p.analog.enabled);
     analogWarmthMode = p.analog.mode || 'off';
-    analogWarmthAmt = Number(p.analog.amt) || 55;
+    analogWarmthAmt = isFinite(Number(p.analog.amt)) ? Number(p.analog.amt) : 55;
     analogRollOff = Boolean(p.analog.rollOff);
     analogCrossfeed = Boolean(p.analog.crossfeed);
-    analogBypass = false;
+    analogEnabled = Boolean(p.analog.enabled && (analogWarmthMode !== 'off' || analogRollOff || analogCrossfeed));
+  } else {
+    analogEnabled = false;
+    analogWarmthMode = 'off';
+    analogRollOff = false;
+    analogCrossfeed = false;
   }
 
   if (p.eq) {
-    if (p.eq.scale && typeof setEqScaleMode === 'function') setEqScaleMode(p.eq.scale, true);
+    if (p.eq.scale) applyEqScaleConfigOnly(p.eq.scale);
     if (Array.isArray(p.eq.gains) && p.eq.gains.length === EQ_BAND_CONFIG.length) {
       eqGains = p.eq.gains.map((v) => Math.max(-12, Math.min(12, Number(v) || 0)));
     }
     eqPreset = p.eq.preset || 'custom';
     eqEnabled = Boolean(p.eq.enabled);
-    saveEqSettings();
-    updateEqUI();
+  } else {
+    eqEnabled = false;
+    eqPreset = 'flat';
+    if (EQ_PRESETS && EQ_PRESETS.flat) eqGains = EQ_PRESETS.flat.gains.slice();
   }
 
   if (p.binaural) {
     binauralCarrierHz = Number(p.binaural.carrierHz) || 216;
     binauralMixPct = isFinite(Number(p.binaural.mixPct)) ? Number(p.binaural.mixPct) : 12;
     binauralBeatHz = isFinite(Number(p.binaural.beatHz)) ? Number(p.binaural.beatHz) : 0;
-    saveBinauralSettings();
-    applyBinauralAudioNow();
-    updateBinauralUI();
+  } else {
+    binauralBeatHz = 0;
   }
 
   if (p.room) {
     roomMode = p.room.mode || 'off';
     roomMixPct = isFinite(Number(p.room.mixPct)) ? Number(p.room.mixPct) : 22;
     roomStereoWidthPct = isFinite(Number(p.room.width)) ? Number(p.room.width) : 100;
-    saveRoomSettings();
-    updateRoomUI();
+  } else {
+    roomMode = 'off';
+    roomStereoWidthPct = 100;
   }
 
   if (p.comfort) {
     comfortLoudness = Boolean(p.comfort.loudness);
     comfortLimiter = Boolean(p.comfort.limiter);
     comfortBalancePct = isFinite(Number(p.comfort.balance)) ? Number(p.comfort.balance) : 0;
-    saveComfortSettings();
-    updateComfortUI();
+  } else {
+    comfortLoudness = false;
+    comfortLimiter = false;
+    comfortBalancePct = 0;
   }
 
-  syncAnalogEngineState();
-  syncRoomEngineState();
-  syncComfortEngineState();
-  if (eqEnabled) { ensureEqReady(); applyEqFilterValues(); }
-  renderUserPresetsUI();
-  updateSignalPathUI();
+  if (typeof vocalBalance !== 'undefined') {
+    vocalBalance = (typeof p.vocalBalance === 'number' && isFinite(p.vocalBalance))
+      ? Math.max(-100, Math.min(100, Math.round(p.vocalBalance)))
+      : 0;
+    if (typeof vocalFilterMode !== 'undefined') {
+      vocalFilterMode = vocalBalance > 15 ? 'focus' : (vocalBalance < -15 ? 'karaoke' : 'normal');
+    }
+  }
+
+  applyAllAudioEnginesFromUserPreset();
+  const slotEl = document.querySelector(`#userPresetsGrid .upreset-slot[data-slot-idx="${idx}"]`);
+  flashUserPresetElement(slotEl);
   showUserPresetFeedback(T('up_msg_loaded', { name: p.name }));
 }
 
@@ -19449,7 +19656,7 @@ function confirmRenameUserPreset() {
     if (clean) {
       userPresets[idx].name = clean;
       saveUserPresetsToStorage();
-      renderUserPresetsUI();
+      renderUserPresetsUI(true);
       showUserPresetFeedback(T('up_msg_renamed', { name: clean }));
     }
   }
@@ -19468,7 +19675,7 @@ function deleteUserPreset(idx) {
   userPresets[idx] = null;
   if (activeUserPresetIdx === idx) activeUserPresetIdx = -1;
   saveUserPresetsToStorage();
-  renderUserPresetsUI();
+  renderUserPresetsUI(true);
   showUserPresetFeedback(T('up_msg_deleted'));
 }
 
@@ -19484,29 +19691,23 @@ function resetAllAudioPure() {
   eqEnabled = false;
   eqPreset = 'flat';
   if (EQ_PRESETS && EQ_PRESETS.flat) eqGains = EQ_PRESETS.flat.gains.slice();
-  saveEqSettings();
-  updateEqUI();
 
   binauralBeatHz = 0;
-  applyBinauralAudioNow();
-  updateBinauralUI();
 
   roomMode = 'off';
   roomStereoWidthPct = 100;
-  saveRoomSettings();
-  updateRoomUI();
 
   comfortLoudness = false;
   comfortLimiter = false;
   comfortBalancePct = 0;
-  saveComfortSettings();
-  updateComfortUI();
 
-  syncAnalogEngineState();
-  syncRoomEngineState();
-  syncComfortEngineState();
-  renderUserPresetsUI();
-  updateSignalPathUI();
+  if (typeof vocalBalance !== 'undefined') {
+    vocalBalance = 0;
+    if (typeof vocalFilterMode !== 'undefined') vocalFilterMode = 'normal';
+  }
+
+  applyAllAudioEnginesFromUserPreset();
+  flashUserPresetElement(document.getElementById('upPureBtn'));
   showUserPresetFeedback(T('up_msg_pure'));
 }
 
@@ -19618,6 +19819,7 @@ function stopNatureEngine(immediate = false) {
   const nodesRef = natureStopNodes.slice();
   natureAudioCtx = null;
   natureMasterGain = null;
+  window.natureAnalyser = null;
   natureTrackGains = {};
   natureStopNodes = [];
 
@@ -19650,6 +19852,11 @@ function ensureNatureAudioEngine() {
   const master = ctx.createGain();
   master.gain.value = 0.0001;
   master.connect(ctx.destination);
+  const natAn = ctx.createAnalyser();
+  natAn.fftSize = 1024;
+  natAn.smoothingTimeConstant = 0.7;
+  master.connect(natAn);
+  window.natureAnalyser = natAn;
 
   const gains = {};
   const toStop = [];
@@ -20178,7 +20385,7 @@ function finishSleepTimerPlayback() {
       sleepFadeMult = 1.0;
       applyEffectiveVolume();
     }
-  }, 180);
+  }, 120);
   updateSleepTimerUI();
   updateSignalPathUI();
 }
@@ -20973,6 +21180,11 @@ function startDrone() {
   droneMaster.gain.setValueAtTime(0.0001, droneCtx.currentTime);
   droneMaster.gain.exponentialRampToValueAtTime(Math.max(0.002, (droneVolPct / 100) * 0.28), droneCtx.currentTime + 0.14);
   droneMaster.connect(droneCtx.destination);
+  const drAn = droneCtx.createAnalyser();
+  drAn.fftSize = 1024;
+  drAn.smoothingTimeConstant = 0.7;
+  droneMaster.connect(drAn);
+  window.droneAnalyser = drAn;
 
   const preset = DRONE_PRESETS[dronePresetKey] || DRONE_PRESETS.a432;
   droneOscs = [];
@@ -21007,6 +21219,7 @@ function stopDrone() {
   droneRunning = false;
   droneCtx = null;
   droneMaster = null;
+  window.droneAnalyser = null;
   droneOscs = [];
   if (mRef && ctxRef) {
     try { mRef.gain.setTargetAtTime(0.0001, ctxRef.currentTime, 0.03); } catch (e) {}
@@ -23626,6 +23839,819 @@ function syncMiniHubPreviews(forceAll) {
     }
   }
 }
+
+// =========================================================================
+// LIVE KLANK-REACTIEVE SPEAKER-MANDALA (GIF in stilte <-> Extra duidelijke live pulsaties bij klank)
+// =========================================================================
+const soundMottoLive = (function initSoundMottoLiveEngine() {
+  const MAX_WAVES = 6;
+  const DEFAULT_STAGE_SHADOW = '0 0 32px rgba(245, 158, 11, 0.24), 0 10px 26px rgba(0, 0, 0, 0.55)';
+  const DEFAULT_STAGE_BORDER = 'rgba(245, 190, 75, 0.45)';
+
+  let stageEl = null;
+  let canvasEl = null;
+  let gl = null;
+  let glProg = null;
+  let glUniforms = null;
+  let ctx2d = null;
+
+  let rafId = null;
+  let isLiveShown = false;
+  let lastFrameMs = 0;
+  let lastSoundMs = 0;
+  let rotPhase = 0;
+  let lastWaveSpawnMs = 0;
+  let toneWavePhase = 0;
+
+  // Vloeiende audio-volgers + adaptieve AGC voor extra duidelijke pulsaties bij zowel zachte als harde klanken
+  let smBass = 0, smMid = 0, smHigh = 0, smEnergy = 0;
+  let avgBass = 0.14, avgMid = 0.14, avgHigh = 0.10, avgEnergy = 0.14;
+  let vibVal = 0, vibVel = 0, vibOscPhase = 0, vibTargetSign = 1;
+  let coreKick = 0, rimKick = 0;
+
+  // Actieve uitdijende gouden klank-pulsgolven: { r, amp, width, speed, decay, tint }
+  const waves = [];
+
+  // Herbruikbare analyser-buffers (0 GC-allocaties per frame!)
+  let tmpFreq = null;
+  let tmpTime = null;
+
+  const VS_SRC = `
+    attribute vec2 a_pos;
+    varying vec2 v_uv;
+    void main() {
+      v_uv = a_pos;
+      gl_Position = vec4(a_pos, 0.0, 1.0);
+    }
+  `;
+
+  const FS_SRC = `
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+    #else
+      precision mediump float;
+    #endif
+    varying vec2 v_uv;
+
+    uniform float u_time;
+    uniform float u_vib;
+    uniform float u_energy;
+    uniform float u_bass;
+    uniform float u_mid;
+    uniform float u_high;
+    uniform float u_coreKick;
+    uniform float u_rimKick;
+    uniform vec4 u_waves[${MAX_WAVES}];
+
+    float sq(float x) {
+      return x * x;
+    }
+
+    vec3 goldLut(float v) {
+      float x = clamp(v, 0.0, 1.0);
+      vec3 c0 = vec3(0.0, 0.0, 0.0);
+      vec3 c1 = vec3(0.078, 0.039, 0.008);
+      vec3 c2 = vec3(0.251, 0.129, 0.024);
+      vec3 c3 = vec3(0.580, 0.337, 0.055);
+      vec3 c4 = vec3(0.878, 0.596, 0.133);
+      vec3 c5 = vec3(0.988, 0.816, 0.361);
+      vec3 c6 = vec3(1.000, 0.941, 0.710);
+      vec3 c7 = vec3(1.000, 0.992, 0.945);
+      if (x < 0.10) return mix(c0, c1, x / 0.10);
+      if (x < 0.24) return mix(c1, c2, (x - 0.10) / 0.14);
+      if (x < 0.42) return mix(c2, c3, (x - 0.24) / 0.18);
+      if (x < 0.62) return mix(c3, c4, (x - 0.42) / 0.20);
+      if (x < 0.80) return mix(c4, c5, (x - 0.62) / 0.18);
+      if (x < 0.93) return mix(c5, c6, (x - 0.80) / 0.13);
+      return mix(c6, c7, (x - 0.93) / 0.07);
+    }
+
+    void main() {
+      vec2 p = vec2(v_uv.x, -v_uv.y);
+      float r_base = length(p);
+      float theta = atan(p.y, p.x);
+      float light_global = clamp((-0.55 * p.x - 0.55 * p.y) / max(0.25, r_base), -1.0, 1.0);
+
+      float R_CENTER = 0.215;
+      float r_outer_norm = 0.975 * (1.0 + 0.195 * u_vib);
+      float r_inner_norm = 0.635 * (1.0 - 0.210 * u_vib);
+      r_inner_norm = min(r_inner_norm, r_outer_norm - 0.135);
+      r_inner_norm = max(r_inner_norm, 0.36);
+
+      float speaker_outer_global = R_CENTER * r_outer_norm;
+      float outer_push = max(0.0, u_vib);
+      float inner_push = max(0.0, -u_vib);
+
+      // Radiale speaker-uitzetting + extra duidelijke uitdijende klankgolven over de gouden spiralen
+      float distFromCore = max(0.0, r_base - speaker_outer_global);
+      float radial_push = (u_coreKick * 0.095 + outer_push * 0.036 + u_bass * 0.026) * exp(-sq(distFromCore / 0.38));
+      float wave_glow = 0.0;
+      float wave_flash = 0.0;
+
+      for (int i = 0; i < ${MAX_WAVES}; i++) {
+        vec4 w = u_waves[i];
+        if (w.y > 0.005) {
+          float dw = r_base - w.x;
+          float g = exp(-sq(dw / max(0.025, w.z))) * w.y;
+          wave_glow += g * 1.18;
+          wave_flash += g * g * (0.45 + 0.35 * w.w);
+          radial_push += g * 0.068;
+        }
+      }
+
+      // Buitenste grijze 3D speaker-rolrand: zet extra zichtbaar uit bij bas, klankpieken en aankomende golven
+      float ring_pulse = clamp(u_rimKick * 1.05 + u_coreKick * 0.58 + u_energy * 0.38, 0.0, 1.65);
+      float ring_r = 0.858 + 0.044 * u_rimKick + 0.022 * u_coreKick + 0.018 * u_vib;
+      float ring_hw = 0.044 + 0.015 * u_rimKick + 0.008 * u_coreKick + 0.006 * outer_push;
+
+      float r_eff = max(0.001, r_base - radial_push);
+      float th_rot = theta + u_time * 0.6283185;
+      float u = log(r_eff + 0.09);
+
+      // Exacte 8 donkere + 13 lichtere gouden Fibonacci-spiralen
+      float phi_8 = 8.0 * th_rot - 8.4 * u + u_time * 6.283185;
+      float dark_8_mask = 1.0 - 0.88 * pow(max(0.0001, 0.5 + 0.5 * cos(phi_8)), 1.9);
+
+      float phi_13 = 13.0 * th_rot + 12.6 * u - u_time * 6.283185;
+      float light_13_ribbon = pow(max(0.0001, 0.5 + 0.5 * cos(phi_13)), 1.32);
+
+      float spiral_start = speaker_outer_global + 0.005;
+      float spiral_end = ring_r - ring_hw - 0.005;
+      float spiral_zone = clamp((r_base - (spiral_start - 0.018)) / 0.036, 0.0, 1.0)
+                        * clamp((spiral_end - r_base) / 0.048, 0.0, 1.0);
+
+      float r_norm = clamp((r_base - spiral_start) / max(0.05, spiral_end - spiral_start), 0.0, 1.0);
+      float radial_shade = 1.10 - 0.56 * pow(max(0.0001, r_norm), 1.05);
+
+      float sparkle = 1.0 + u_high * 0.42 * light_13_ribbon + u_mid * 0.24;
+      float spiral_intensity = ((0.18 + 0.82 * light_13_ribbon) * dark_8_mask) * radial_shade * spiral_zone;
+      spiral_intensity = clamp(spiral_intensity * (0.86 + 0.34 * u_energy + 1.08 * wave_glow) * sparkle, 0.0, 1.0);
+
+      float pulse_ring = (wave_glow * 0.64 + wave_flash * 0.44) * spiral_zone * (0.50 * radial_shade + 0.26);
+      float gold_val = pow(max(0.0001, clamp(spiral_intensity + pulse_ring, 0.0, 1.0)), 0.90);
+
+      vec3 col = goldLut(gold_val);
+      // Extra wit-gouden schittering op krachtige muzikale piekgolven
+      col = min(vec3(1.0), col + vec3(1.0, 0.95, 0.78) * clamp(wave_flash * spiral_zone * 0.42, 0.0, 0.55));
+
+      // Donkere groef tussen gouden spiralen en grijze buitenring
+      float inner_bevel = exp(-sq((r_base - (ring_r - ring_hw)) / 0.016));
+      col *= (1.0 - inner_bevel * 0.78);
+
+      // Buitenste grijze 3D speaker-rolrand
+      float ru = (r_base - ring_r) / max(0.01, ring_hw);
+      float ring_profile = sqrt(max(0.0, 1.0 - sq(clamp(ru, -1.0, 1.0))));
+      float ridge_spec = exp(-sq(ru / 0.30)) * (0.18 + 0.28 * ring_pulse);
+      float ring_gray = clamp((0.14 + 0.38 * ring_profile + ridge_spec) * (0.72 + 0.34 * ring_pulse) * (0.91 + 0.09 * light_global), 0.0, 0.92);
+      float ring_mask = smoothstep(0.0, 0.22, clamp(1.0 - abs(ru), 0.0, 1.0));
+
+      float outer_aura = exp(-sq((r_base - ring_r) / (ring_hw * 1.65))) * (0.10 + 0.24 * ring_pulse);
+      float aura_mask = clamp((0.996 - r_base) / 0.020, 0.0, 1.0) * (1.0 - ring_mask) * (r_base > ring_r ? 1.0 : 0.48);
+
+      vec3 gCol = vec3(ring_gray * 0.95, ring_gray * 0.97, ring_gray * 1.00);
+      // Warme gouden weerkaatsing in de buitenring wanneer een klankgolf inslaat
+      gCol = mix(gCol, vec3(1.0, 0.88, 0.55), clamp(u_rimKick * 0.22 * ring_profile, 0.0, 0.26));
+
+      col = min(vec3(1.0), col + vec3(0.75, 0.72, 0.68) * (aura_mask * outer_aura));
+      col = mix(col, gCol, ring_mask);
+
+      // Zwarte, flink tegengesteld trillende 3D luidspreker-kern
+      vec2 pc = p / R_CENTER;
+      float rc = length(pc);
+      float out_w = 0.064 + 0.014 * outer_push;
+      float outer_edge = r_outer_norm + out_w;
+      if (rc < outer_edge + 0.03) {
+        float lc = clamp((-0.55 * pc.x - 0.55 * pc.y) / max(0.25, r_outer_norm), -1.0, 1.0);
+        float val = 0.0;
+
+        // 1. Zwarte conus
+        float cone_zone = smoothstep(r_inner_norm - 0.010, r_inner_norm + 0.015, rc)
+                        * (1.0 - smoothstep(r_outer_norm - 0.015, r_outer_norm + 0.010, rc));
+        float u_cone = clamp((rc - r_inner_norm) / max(0.001, r_outer_norm - r_inner_norm), 0.0, 1.0);
+        float cone_ribs = 0.5 + 0.5 * cos(6.283185 * 2.5 * u_cone);
+        float cone_shade = 0.045
+                         + 0.080 * pow(max(0.0001, u_cone), 0.85)
+                         + 0.036 * cone_ribs * (0.4 + 0.6 * u_cone)
+                         + 0.048 * max(0.0, lc) * (0.45 + 0.55 * u_cone)
+                         + 0.095 * outer_push * (0.35 + 0.65 * u_cone);
+        val = mix(val, cone_shade, step(0.01, cone_zone));
+
+        // 2. Zwarte stofkap met centrale glans-weerspiegeling die op elke klank meestraalt
+        float cap_zone = 1.0 - smoothstep(r_inner_norm - 0.018, r_inner_norm + 0.010, rc);
+        float r_cap = clamp(rc / max(0.001, r_inner_norm), 0.0, 1.0);
+        float z_cap = sqrt(max(0.0, 1.0 - 0.85 * r_cap * r_cap));
+        float dome_base = (0.025 + 0.055 * z_cap + 0.045 * inner_push * z_cap) * (1.0 - 0.45 * r_cap * r_cap);
+        float dome_sheen = exp(-sq(r_cap / 0.45)) * (0.16 + 0.16 * inner_push + 0.08 * u_mid);
+        float center_reflect = exp(-sq(r_cap / (0.20 + 0.05 * u_coreKick))) * (0.50 + 0.30 * inner_push + 0.24 * u_energy + 0.16 * u_high);
+        float cap_shade = clamp(dome_base + dome_sheen + center_reflect, 0.02, 0.98);
+        val = mix(val, cap_shade, cap_zone);
+
+        // 3. Grijze binnenrand om de stofkap
+        float in_w = 0.046 + 0.011 * inner_push;
+        float in_groove = exp(-sq((rc - r_inner_norm) / (in_w * 1.95)));
+        val *= (1.0 - in_groove * 0.76);
+        float in_u = (rc - r_inner_norm) / in_w;
+        float in_ring_mask = clamp(1.0 - abs(in_u), 0.0, 1.0);
+        float in_profile = sqrt(max(0.0, 1.0 - sq(clamp(in_u, -1.0, 1.0))));
+        float in_bright = 0.42 + 0.28 * inner_push + 0.18 * u_energy;
+        float in_ring_col = (0.24 + 0.76 * in_profile) * in_bright * (0.90 + 0.10 * max(-0.4, lc));
+        val = mix(val, in_ring_col, smoothstep(0.0, 0.35, in_ring_mask));
+
+        // 4. Grijze buitenrand om de conus
+        float out_groove = exp(-sq((rc - (r_outer_norm - out_w * 0.95)) / (out_w * 0.85)));
+        val *= (1.0 - out_groove * 0.70);
+        float out_u = (rc - r_outer_norm) / out_w;
+        float out_ring_mask = clamp(1.0 - abs(out_u), 0.0, 1.0);
+        float out_profile = sqrt(max(0.0, 1.0 - sq(clamp(out_u, -1.0, 1.0))));
+        float out_bright = 0.43 + 0.30 * outer_push + 0.18 * u_energy;
+        float out_ring_col = (0.22 + 0.78 * out_profile) * out_bright * (0.90 + 0.10 * max(-0.4, lc));
+        val = mix(val, out_ring_col, smoothstep(0.0, 0.30, out_ring_mask));
+
+        float cA = 1.0 - smoothstep(outer_edge - 0.025, outer_edge + 0.018, rc);
+        vec3 spkCol = clamp(vec3(val * 0.96, val * 0.975, val * 1.0), 0.0, 1.0);
+        col = mix(col, spkCol, cA);
+      }
+
+      // Strakke ronde rand
+      float edge_mask = clamp((0.996 - r_base) / 0.016, 0.0, 1.0);
+      col *= edge_mask;
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
+
+  function initRenderer() {
+    if (glProg || ctx2d) return;
+    stageEl = document.getElementById('soundMottoStage');
+    canvasEl = document.getElementById('soundMottoLiveCanvas');
+    if (!stageEl || !canvasEl) return;
+
+    try {
+      const g = canvasEl.getContext('webgl', { alpha: false, antialias: true, powerPreference: 'low-power' })
+             || canvasEl.getContext('experimental-webgl', { alpha: false, antialias: true });
+      if (g) {
+        const compile = (type, src) => {
+          const sh = g.createShader(type);
+          g.shaderSource(sh, src);
+          g.compileShader(sh);
+          if (!g.getShaderParameter(sh, g.COMPILE_STATUS)) {
+            g.deleteShader(sh);
+            return null;
+          }
+          return sh;
+        };
+        const vs = compile(g.VERTEX_SHADER, VS_SRC);
+        const fs = compile(g.FRAGMENT_SHADER, FS_SRC);
+        if (vs && fs) {
+          const prog = g.createProgram();
+          g.attachShader(prog, vs);
+          g.attachShader(prog, fs);
+          g.linkProgram(prog);
+          if (g.getProgramParameter(prog, g.LINK_STATUS)) {
+            g.useProgram(prog);
+            const buf = g.createBuffer();
+            g.bindBuffer(g.ARRAY_BUFFER, buf);
+            g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
+            const loc = g.getAttribLocation(prog, 'a_pos');
+            g.enableVertexAttribArray(loc);
+            g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
+            gl = g;
+            glProg = prog;
+            glUniforms = {
+              time: g.getUniformLocation(prog, 'u_time'),
+              vib: g.getUniformLocation(prog, 'u_vib'),
+              energy: g.getUniformLocation(prog, 'u_energy'),
+              bass: g.getUniformLocation(prog, 'u_bass'),
+              mid: g.getUniformLocation(prog, 'u_mid'),
+              high: g.getUniformLocation(prog, 'u_high'),
+              coreKick: g.getUniformLocation(prog, 'u_coreKick'),
+              rimKick: g.getUniformLocation(prog, 'u_rimKick'),
+              waves: g.getUniformLocation(prog, 'u_waves[0]')
+            };
+            g.viewport(0, 0, canvasEl.width, canvasEl.height);
+            return;
+          }
+        }
+      }
+    } catch (e) {}
+
+    // Automatische 2D Canvas fallback als WebGL niet beschikbaar is
+    try {
+      ctx2d = canvasEl.getContext('2d');
+    } catch (e) {}
+  }
+
+  function analyzeAnalyserNode(analyser, sampleRate, silenceFloorRms) {
+    if (!analyser) return null;
+    const binCount = analyser.frequencyBinCount || 512;
+    if (!tmpFreq || tmpFreq.length !== binCount) tmpFreq = new Float32Array(binCount);
+    const tdLen = Math.min(512, analyser.fftSize || 512);
+    if (!tmpTime || tmpTime.length !== tdLen) tmpTime = new Float32Array(tdLen);
+
+    analyser.getFloatFrequencyData(tmpFreq);
+    analyser.getFloatTimeDomainData(tmpTime);
+
+    let sumSq = 0;
+    let peakAbs = 0;
+    for (let i = 0; i < tdLen; i++) {
+      const s = tmpTime[i];
+      sumSq += s * s;
+      const a = Math.abs(s);
+      if (a > peakAbs) peakAbs = a;
+    }
+    const rms = Math.sqrt(sumSq / tdLen);
+
+    const sr = sampleRate || 48000;
+    const binHz = (sr * 0.5) / binCount;
+    let bSum = 0, bCnt = 0, mSum = 0, mCnt = 0, hSum = 0, hCnt = 0;
+    let peakDb = -120;
+    for (let i = 1; i < binCount; i++) {
+      const f = i * binHz;
+      if (f > 14000) break;
+      const db = isFinite(tmpFreq[i]) ? tmpFreq[i] : -120;
+      if (db > peakDb) peakDb = db;
+      const lin = Math.max(0, (db + 84) / 62);
+      if (f < 210) { bSum += lin; bCnt++; }
+      else if (f < 1800) { mSum += lin; mCnt++; }
+      else { hSum += lin; hCnt++; }
+    }
+
+    const audible = (rms >= silenceFloorRms) || (peakDb > -60);
+    const bass = Math.min(1.3, bCnt ? (bSum / bCnt) * 1.75 : 0);
+    const mid = Math.min(1.3, mCnt ? (mSum / mCnt) * 1.85 : 0);
+    const high = Math.min(1.3, hCnt ? (hSum / hCnt) * 2.25 : 0);
+    const rmsNorm = Math.min(1.35, Math.pow(Math.min(1.0, rms * 4.4), 0.72));
+    const energy = Math.min(1.35, Math.max(rmsNorm, bass * 0.55 + mid * 0.45 + high * 0.25));
+    return { audible, bass, mid, high, energy, rms, peakAbs, tonal: false };
+  }
+
+  function sampleAudioNow(nowSec) {
+    // 1. Live PC-Geluid, Live Tab-Audio of Microfoon (met slimme stilte-detectie!)
+    if (typeof micAnalyser !== 'undefined' && micAnalyser && typeof micStream !== 'undefined' && micStream) {
+      const sr = (typeof micActualSampleRate === 'number' && micActualSampleRate) ? micActualSampleRate : 48000;
+      const res = analyzeAnalyserNode(micAnalyser, sr, 0.0042);
+      if (res && res.audible) return res;
+      // Stream is open maar stil: kijk nog of er een andere interne geluidsbron (bijv. binaural/natuur) aan staat
+    }
+
+    // 2. Interactieve Boventoon-Synthesizer
+    if (window.synthRunning && window.synthAnalyser && window.synthAudioCtx) {
+      const res = analyzeAnalyserNode(window.synthAnalyser, window.synthAudioCtx.sampleRate || 48000, 0.002);
+      if (res) {
+        res.audible = true;
+        res.tonal = true;
+        return res;
+      }
+    }
+
+    // 3. Muziekspeler (Web Audio Analyser óf 1:1 Hardware Bypass Live PCM!)
+    if (typeof player !== 'undefined' && player && !player.paused && !player.ended) {
+      if (window.eqCymAnalyser && typeof eqAudioCtx !== 'undefined' && eqAudioCtx) {
+        const res = analyzeAnalyserNode(window.eqCymAnalyser, eqAudioCtx.sampleRate || 48000, 0.0028);
+        if (res && res.audible) return res;
+        // Als de track heel zachtjes in- of uitfadet tijdens het afspelen, blijf subtiel actief
+        if (res) return { audible: res.rms > 0.0012 || res.energy > 0.05, bass: res.bass, mid: res.mid, high: res.high, energy: res.energy, rms: res.rms, peakAbs: res.peakAbs, tonal: false };
+      }
+
+      // 1:1 Hardware Bypass: haal live PCM rechtstreeks uit de gedecodeerde buffer als die nog niet op dit frame is berekend
+      let pcm = null;
+      if (typeof computeLivePcmWindow === 'function') {
+        const tr = (typeof currentTrackIndex === 'number' && currentTrackIndex >= 0 && Array.isArray(playlist)) ? playlist[currentTrackIndex] : null;
+        if (tr) {
+          const curT = (isFinite(player.currentTime) ? player.currentTime : 0) * ((typeof usingPatchedWavSrc !== 'undefined' && usingPatchedWavSrc) ? (usingPatchedWavRatio || 1.0) : 1.0);
+          try { pcm = computeLivePcmWindow(tr, curT); } catch (e) {}
+        }
+      }
+      if (pcm && pcm.mono && pcm.mono.length) {
+        let sumSq = 0, peakAbs = 0;
+        const mLen = pcm.mono.length;
+        for (let i = 0; i < mLen; i++) {
+          const s = pcm.mono[i];
+          sumSq += s * s;
+          const a = Math.abs(s);
+          if (a > peakAbs) peakAbs = a;
+        }
+        const rms = Math.sqrt(sumSq / mLen);
+        const st = window.livePcmCymStats || {};
+        const bass = Math.min(1.3, (st.bass || 0) * 1.25);
+        const mid = Math.min(1.3, (st.mid || 0) * 1.25);
+        const high = Math.min(1.3, (st.high || 0) * 1.35);
+        const energy = Math.min(1.35, Math.max(Math.pow(Math.min(1.0, rms * 4.5), 0.72), st.energy || 0));
+        return { audible: rms > 0.0022 || energy > 0.08, bass, mid, high, energy, rms, peakAbs, tonal: false };
+      }
+
+      if (window.livePcmCymStats && window.livePcmCymStats.active) {
+        const st = window.livePcmCymStats;
+        return {
+          audible: (st.energy || 0) > 0.06,
+          bass: Math.min(1.3, (st.bass || 0.35) * 1.25),
+          mid: Math.min(1.3, (st.mid || 0.4) * 1.25),
+          high: Math.min(1.3, (st.high || 0.3) * 1.35),
+          energy: Math.min(1.3, (st.energy || 0.45) * 1.15),
+          rms: (st.energy || 0.4) * 0.25,
+          peakAbs: (st.energy || 0.4) * 0.45,
+          tonal: false
+        };
+      }
+
+      // Fallback voor niet-gedecodeerde / heel grote audiobestanden via extractCymaticsInput
+      if (typeof extractCymaticsInput === 'function') {
+        const inp = extractCymaticsInput();
+        if (inp && inp.active) {
+          const mod = 0.78 + 0.22 * Math.sin(nowSec * 5.2);
+          return {
+            audible: true,
+            bass: Math.min(1.2, (inp.bass || 0.45) * 1.25 * mod),
+            mid: Math.min(1.2, (inp.mid || 0.5) * 1.2),
+            high: Math.min(1.2, (inp.high || 0.35) * 1.2),
+            energy: Math.min(1.2, (inp.energy || 0.55) * 1.15),
+            rms: 0.18,
+            peakAbs: 0.35,
+            tonal: Boolean(inp.isSweepTrack)
+          };
+        }
+      }
+    }
+
+    // 4. Natuur- & Sfeer-Mixer
+    if (window.natureAnalyser && typeof hasNatureActive === 'function' && hasNatureActive()) {
+      const sr = (typeof natureAudioCtx !== 'undefined' && natureAudioCtx) ? natureAudioCtx.sampleRate : 48000;
+      const res = analyzeAnalyserNode(window.natureAnalyser, sr, 0.0015);
+      if (res) {
+        const boost = Math.max(0.4, (typeof natureMasterPct === 'number' ? natureMasterPct : 45) / 55);
+        res.audible = true;
+        res.bass = Math.min(1.2, res.bass * 1.35 * boost);
+        res.mid = Math.min(1.2, res.mid * 1.25 * boost);
+        res.high = Math.min(1.2, res.high * 1.35 * boost);
+        res.energy = Math.min(1.2, Math.max(0.28, res.energy * 1.35 * boost));
+        return res;
+      }
+    }
+
+    // 5. Drone / Stemvork
+    if (window.droneAnalyser && typeof droneRunning !== 'undefined' && droneRunning) {
+      const sr = (typeof droneCtx !== 'undefined' && droneCtx) ? droneCtx.sampleRate : 48000;
+      const res = analyzeAnalyserNode(window.droneAnalyser, sr, 0.001);
+      if (res) {
+        res.audible = true;
+        res.tonal = true;
+        res.energy = Math.max(0.45, res.energy * 1.3);
+        return res;
+      }
+    }
+
+    // 6. 432/440 Hz Test-Generator
+    if (typeof testOsc !== 'undefined' && testOsc && testOsc._baseFreq) {
+      const f = testOsc._baseFreq;
+      const p = 0.5 + 0.5 * Math.sin(nowSec * 6.5);
+      return { audible: true, bass: f < 260 ? 0.95 : 0.45 + 0.35 * p, mid: 0.85, high: 0.42 + 0.25 * p, energy: 0.86, rms: 0.28, peakAbs: 0.55, tonal: true };
+    }
+
+    // 7. Binaural Beats (pulseert exact mee met het binaurale zwevingsritme!)
+    if (typeof binauralBeatHz === 'number' && binauralBeatHz > 0.005 && typeof binauralMixPct === 'number' && binauralMixPct > 0.05 && typeof binauralAudioCtx !== 'undefined' && binauralAudioCtx) {
+      const beatRate = Math.max(0.6, Math.min(8.0, binauralBeatHz));
+      const pulse = 0.5 + 0.5 * Math.sin(nowSec * Math.PI * 2 * beatRate);
+      const lvl = Math.max(0.35, Math.min(1.0, binauralMixPct / 28));
+      return { audible: true, bass: (0.45 + 0.55 * pulse) * lvl, mid: (0.40 + 0.45 * pulse) * lvl, high: 0.25 * lvl, energy: (0.42 + 0.52 * pulse) * lvl, rms: 0.22 * lvl, peakAbs: 0.42 * lvl, tonal: true, beatPulse: pulse };
+    }
+
+    // 8. Overige ingebouwde geluidsbronnen (Koptelefoon-test, Akoestiek-test, Metronoom)
+    const hpOn = (typeof hpTestMode !== 'undefined' && hpTestMode && hpTestMode !== 'off');
+    const acouOn = (typeof acouMode !== 'undefined' && acouMode && acouMode !== 'off');
+    const metroOn = (typeof metroRunning !== 'undefined' && metroRunning);
+    if (hpOn || acouOn || metroOn) {
+      const p = 0.5 + 0.5 * Math.sin(nowSec * (metroOn ? 8.0 : 5.5));
+      return { audible: true, bass: 0.55 + 0.45 * p, mid: 0.65, high: 0.45, energy: 0.65 + 0.3 * p, rms: 0.24, peakAbs: 0.48, tonal: true };
+    }
+
+    return null;
+  }
+
+  function spawnWave(amp, width, speed, decay, tint) {
+    const clampedAmp = Math.max(0.28, Math.min(1.45, amp));
+    if (waves.length < MAX_WAVES) {
+      waves.push({ r: 0.22, amp: clampedAmp, width, speed, decay, tint: tint || 0 });
+    } else {
+      // Vervang de zwakste/oudste golf
+      let weakestIdx = 0;
+      for (let i = 1; i < waves.length; i++) {
+        if (waves[i].amp < waves[weakestIdx].amp) weakestIdx = i;
+      }
+      waves[weakestIdx] = { r: 0.22, amp: clampedAmp, width, speed, decay, tint: tint || 0 };
+    }
+  }
+
+  function renderWebGL() {
+    if (!gl || !glProg || !glUniforms) return;
+    const waveData = new Float32Array(MAX_WAVES * 4);
+    for (let i = 0; i < MAX_WAVES; i++) {
+      const w = waves[i];
+      if (w) {
+        waveData[i * 4 + 0] = w.r;
+        waveData[i * 4 + 1] = w.amp;
+        waveData[i * 4 + 2] = w.width;
+        waveData[i * 4 + 3] = w.tint;
+      }
+    }
+    gl.useProgram(glProg);
+    gl.uniform1f(glUniforms.time, rotPhase);
+    gl.uniform1f(glUniforms.vib, vibVal);
+    gl.uniform1f(glUniforms.energy, smEnergy);
+    gl.uniform1f(glUniforms.bass, smBass);
+    gl.uniform1f(glUniforms.mid, smMid);
+    gl.uniform1f(glUniforms.high, smHigh);
+    gl.uniform1f(glUniforms.coreKick, coreKick);
+    gl.uniform1f(glUniforms.rimKick, rimKick);
+    gl.uniform4fv(glUniforms.waves, waveData);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  function render2DFallback() {
+    if (!ctx2d || !canvasEl) return;
+    const W = canvasEl.width, H = canvasEl.height;
+    const cx = W * 0.5, cy = H * 0.5, R = W * 0.5;
+    ctx2d.fillStyle = '#000';
+    ctx2d.fillRect(0, 0, W, H);
+
+    // Gouden spiralen (13 lichtende armen)
+    ctx2d.save();
+    ctx2d.translate(cx, cy);
+    ctx2d.rotate(rotPhase * 0.6);
+    const spOuter = R * 0.215 * 0.975 * (1 + 0.19 * vibVal);
+    const ringR = R * (0.858 + 0.044 * rimKick + 0.02 * coreKick);
+    for (let arm = 0; arm < 13; arm++) {
+      const baseA = (arm / 13) * Math.PI * 2;
+      ctx2d.beginPath();
+      for (let s = 0; s <= 26; s++) {
+        const u = s / 26;
+        const rr = spOuter + u * (ringR - spOuter - 6);
+        const aa = baseA + u * 2.15 + Math.sin(u * 4 - rotPhase * 3) * 0.06 * coreKick;
+        const x = Math.cos(aa) * rr, y = Math.sin(aa) * rr;
+        if (s === 0) ctx2d.moveTo(x, y); else ctx2d.lineTo(x, y);
+      }
+      ctx2d.strokeStyle = `rgba(255, ${Math.round(190 + 55 * smHigh)}, ${Math.round(60 + 110 * smEnergy)}, ${0.42 + 0.45 * smEnergy})`;
+      ctx2d.lineWidth = 3.2 + 2.4 * coreKick;
+      ctx2d.stroke();
+    }
+    ctx2d.restore();
+
+    // Uitdijende gouden pulsgolven
+    for (let i = 0; i < waves.length; i++) {
+      const w = waves[i];
+      ctx2d.beginPath();
+      ctx2d.arc(cx, cy, w.r * R, 0, Math.PI * 2);
+      ctx2d.strokeStyle = `rgba(255, 232, 130, ${Math.min(0.92, w.amp * 0.72)})`;
+      ctx2d.lineWidth = Math.max(2, w.width * R * 1.15);
+      ctx2d.stroke();
+    }
+
+    // Buitenste grijze speaker-rolrand
+    const ringRad = R * (0.858 + 0.044 * rimKick + 0.022 * coreKick + 0.018 * vibVal);
+    const ringW = R * (0.088 + 0.025 * rimKick);
+    ctx2d.beginPath();
+    ctx2d.arc(cx, cy, ringRad, 0, Math.PI * 2);
+    const gLum = Math.round(125 + 90 * Math.min(1, rimKick + smEnergy * 0.5));
+    ctx2d.strokeStyle = `rgb(${gLum},${gLum + 2},${gLum + 6})`;
+    ctx2d.lineWidth = ringW;
+    ctx2d.stroke();
+
+    // Zwarte 3D tegengesteld trillende luidspreker-kern
+    const rOut = R * 0.215 * 0.975 * (1 + 0.195 * vibVal);
+    const rIn = Math.max(R * 0.08, Math.min(rOut - 6, R * 0.215 * 0.635 * (1 - 0.21 * vibVal)));
+    ctx2d.beginPath();
+    ctx2d.arc(cx, cy, rOut, 0, Math.PI * 2);
+    ctx2d.fillStyle = '#0d0f13';
+    ctx2d.fill();
+    ctx2d.lineWidth = 3.2;
+    ctx2d.strokeStyle = `rgba(195,202,214,${0.55 + 0.35 * Math.max(0, vibVal)})`;
+    ctx2d.stroke();
+
+    ctx2d.beginPath();
+    ctx2d.arc(cx, cy, rIn, 0, Math.PI * 2);
+    const grad = ctx2d.createRadialGradient(cx, cy, 1, cx, cy, rIn);
+    grad.addColorStop(0, `rgba(245,248,255,${0.58 + 0.35 * smEnergy})`);
+    grad.addColorStop(0.45, '#1b1f27');
+    grad.addColorStop(1, '#07080b');
+    ctx2d.fillStyle = grad;
+    ctx2d.fill();
+    ctx2d.lineWidth = 2.4;
+    ctx2d.strokeStyle = `rgba(180,188,200,${0.55 + 0.35 * Math.max(0, -vibVal)})`;
+    ctx2d.stroke();
+  }
+
+  function setLiveVisible(visible) {
+    if (!stageEl) stageEl = document.getElementById('soundMottoStage');
+    if (!stageEl) return;
+    if (visible !== isLiveShown) {
+      isLiveShown = visible;
+      stageEl.classList.toggle('is-live', visible);
+      if (!visible) {
+        stageEl.style.boxShadow = DEFAULT_STAGE_SHADOW;
+        stageEl.style.borderColor = DEFAULT_STAGE_BORDER;
+      }
+    }
+  }
+
+  function tick(ts) {
+    if (document.hidden) {
+      rafId = null;
+      return;
+    }
+    const dt = lastFrameMs ? Math.min(0.05, Math.max(0.004, (ts - lastFrameMs) / 1000)) : 0.016;
+    lastFrameMs = ts;
+    const nowSec = ts / 1000;
+
+    const sample = sampleAudioNow(nowSec);
+    const isLiveMicStream = Boolean(typeof micStream !== 'undefined' && micStream);
+
+    if (sample && sample.audible) {
+      const justWoke = !isLiveShown;
+      lastSoundMs = ts;
+      setLiveVisible(true);
+      if (justWoke) {
+        avgBass = Math.max(0.06, sample.bass * 0.55);
+        avgMid = Math.max(0.06, sample.mid * 0.55);
+        avgHigh = Math.max(0.05, sample.high * 0.55);
+        avgEnergy = Math.max(0.08, sample.energy * 0.55);
+        coreKick = Math.max(coreKick, 0.85);
+        spawnWave(0.95, 0.085, 1.65, 2.0, Math.min(1, sample.high));
+        vibVel = 12.0;
+        lastWaveSpawnMs = ts;
+      }
+
+      // Adaptieve baseline (volgt het gemiddelde volume zodat elke piek/beat krachtig afsteekt!)
+      avgBass = avgBass * (1 - dt * 1.4) + sample.bass * (dt * 1.4);
+      avgMid = avgMid * (1 - dt * 1.4) + sample.mid * (dt * 1.4);
+      avgHigh = avgHigh * (1 - dt * 1.6) + sample.high * (dt * 1.6);
+      avgEnergy = avgEnergy * (1 - dt * 1.2) + sample.energy * (dt * 1.2);
+
+      // Contrastrijke aanzet-detectie (flux)
+      const bassFlux = Math.max(0, sample.bass - avgBass * 0.92);
+      const midFlux = Math.max(0, sample.mid - avgMid * 0.94);
+      const highFlux = Math.max(0, sample.high - avgHigh * 0.95);
+      const totalFlux = bassFlux * 1.45 + midFlux * 0.95 + highFlux * 0.55;
+
+      // Relatieve opkrikking (AGC) zodat ook zachte klankschalen en akoestische muziek flink pulseren
+      const agcGain = Math.min(2.25, 0.58 / Math.max(0.18, avgEnergy));
+      const targetBass = Math.min(1.45, sample.bass * agcGain);
+      const targetMid = Math.min(1.45, sample.mid * agcGain);
+      const targetHigh = Math.min(1.45, sample.high * agcGain);
+      const targetEnergy = Math.min(1.45, sample.energy * agcGain);
+
+      // Snelle attack, vloeiende muzikale decay
+      smBass += (targetBass - smBass) * Math.min(1, dt * (targetBass > smBass ? 24 : 9));
+      smMid += (targetMid - smMid) * Math.min(1, dt * (targetMid > smMid ? 22 : 9));
+      smHigh += (targetHigh - smHigh) * Math.min(1, dt * (targetHigh > smHigh ? 24 : 11));
+      smEnergy += (targetEnergy - smEnergy) * Math.min(1, dt * (targetEnergy > smEnergy ? 20 : 8));
+
+      // Trigger extra duidelijke uitdijende gouden pulsgolven bij beats, aanzetten en klankpieken
+      const kickDrive = Math.min(1.48, totalFlux * 2.85 * agcGain + Math.max(0, targetBass - 0.52) * 0.72);
+      if (kickDrive > coreKick) {
+        coreKick = Math.min(1.5, kickDrive);
+      } else {
+        coreKick *= Math.exp(-dt * 7.2);
+      }
+
+      if ((totalFlux * agcGain > 0.145 || bassFlux * agcGain > 0.105) && (ts - lastWaveSpawnMs > 125)) {
+        lastWaveSpawnMs = ts;
+        const wAmp = Math.min(1.42, 0.55 + totalFlux * 2.5 * agcGain);
+        const isBassHit = bassFlux >= midFlux;
+        spawnWave(
+          wAmp,
+          isBassHit ? 0.088 : 0.068,
+          isBassHit ? 1.55 : 1.95,
+          isBassHit ? 1.95 : 2.45,
+          Math.min(1, targetHigh)
+        );
+        // Krachtige tegengestelde speaker-klap op elke beat/slag!
+        vibTargetSign = -vibTargetSign;
+        vibVel += (isBassHit ? 14.5 : 10.5) * Math.min(1.35, 0.6 + totalFlux * 2.4 * agcGain) * (vibVal <= 0.15 ? 1 : -1);
+      } else if (sample.tonal) {
+        // Continue helende tonen / klankschalen / synthesizer / binaural: vloeiende harmonische pulsgolven
+        const pulseHz = sample.beatPulse !== undefined ? 1.8 : (1.35 + smEnergy * 0.9);
+        toneWavePhase += dt * pulseHz;
+        if (toneWavePhase >= 1.0) {
+          toneWavePhase -= 1.0;
+          spawnWave(0.55 + smEnergy * 0.55, 0.095, 1.25, 1.85, Math.min(1, smHigh));
+          coreKick = Math.max(coreKick, 0.55 + smEnergy * 0.45);
+          vibVel += 9.5 * (0.5 + smEnergy * 0.5) * (vibVal <= 0 ? 1 : -1);
+        }
+      }
+
+      // Gedempte veer-oscillator voor de tegengesteld trillende zwarte speaker-kern
+      vibOscPhase += dt * (22.0 + smBass * 18.0 + smMid * 10.0);
+      const waveDrive = Math.sin(vibOscPhase) * (0.48 * smBass + 0.30 * smMid + 0.38 * coreKick);
+      const accel = (waveDrive * 1.45 - vibVal) * 85.0 - vibVel * 7.8;
+      vibVel += accel * dt;
+      vibVal = Math.max(-1.42, Math.min(1.42, vibVal + vibVel * dt));
+
+      // Rotatie draait vloeiend en leeft subtiel mee met de klankenergie
+      rotPhase += dt * (0.95 + smEnergy * 0.48 + coreKick * 0.25);
+    } else {
+      // Geen geluid: laat lopende golven/trilling zacht uitdoven en schakel weer terug naar de echte GIF
+      smBass *= Math.exp(-dt * 6.0);
+      smMid *= Math.exp(-dt * 6.0);
+      smHigh *= Math.exp(-dt * 6.0);
+      smEnergy *= Math.exp(-dt * 6.0);
+      coreKick *= Math.exp(-dt * 7.5);
+      vibVal *= Math.exp(-dt * 8.0);
+      vibVel *= Math.exp(-dt * 8.0);
+      rotPhase += dt * 0.85;
+
+      const silenceGraceMs = isLiveMicStream ? 850 : 320;
+      if (ts - lastSoundMs > silenceGraceMs) {
+        setLiveVisible(false);
+        // Stop de render-loop volledig zodra de fade naar de GIF klaar is (0% CPU in stilte!)
+        if (ts - lastSoundMs > silenceGraceMs + 340) {
+          waves.length = 0;
+          rafId = null;
+          lastFrameMs = 0;
+          return;
+        }
+      }
+    }
+
+    // Update alle uitdijende gouden pulsgolven en bereken de inslag op de grijze buitenring
+    let rimHit = 0;
+    for (let i = waves.length - 1; i >= 0; i--) {
+      const w = waves[i];
+      w.r += w.speed * dt;
+      w.amp *= Math.exp(-w.decay * dt);
+      const rimDist = Math.abs(w.r - 0.865);
+      if (rimDist < w.width * 2.4) {
+        const hit = w.amp * Math.exp(-Math.pow(rimDist / (w.width * 1.25), 2));
+        if (hit > rimHit) rimHit = hit;
+      }
+      if (w.r > 1.08 || w.amp < 0.015) {
+        waves.splice(i, 1);
+      }
+    }
+    const targetRim = Math.min(1.45, Math.max(rimHit * 1.15, smBass * 0.42 + coreKick * 0.35));
+    rimKick += (targetRim - rimKick) * Math.min(1, dt * (targetRim > rimKick ? 24 : 9));
+
+    // Render live speaker-mandala
+    if (glProg) renderWebGL();
+    else render2DFallback();
+
+    // Laat de warme buitengloed rond de cirkel subtiel meepulseren met de klanken
+    if (stageEl && isLiveShown) {
+      const glow = Math.min(1.0, smEnergy * 0.55 + coreKick * 0.45 + rimKick * 0.35);
+      const blur = Math.round(30 + glow * 26);
+      const alpha = (0.24 + glow * 0.42).toFixed(2);
+      const bAlpha = (0.46 + glow * 0.44).toFixed(2);
+      stageEl.style.boxShadow = `0 0 ${blur}px rgba(245, 178, 38, ${alpha}), 0 10px 26px rgba(0, 0, 0, 0.55)`;
+      stageEl.style.borderColor = `rgba(253, 214, 108, ${bAlpha})`;
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function wake() {
+    if (document.hidden) return;
+    initRenderer();
+    if (!rafId) {
+      lastFrameMs = 0;
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function hasAnyPotentialSound() {
+    if (typeof player !== 'undefined' && player && !player.paused && !player.ended) return true;
+    if (typeof micStream !== 'undefined' && micStream) return true;
+    if (window.synthRunning) return true;
+    if (typeof testOsc !== 'undefined' && testOsc) return true;
+    if (typeof hasNatureActive === 'function' && hasNatureActive()) return true;
+    if (typeof binauralBeatHz === 'number' && binauralBeatHz > 0.005 && typeof binauralMixPct === 'number' && binauralMixPct > 0.05 && typeof binauralAudioCtx !== 'undefined' && binauralAudioCtx) return true;
+    if (typeof droneRunning !== 'undefined' && droneRunning) return true;
+    if (typeof hpTestMode !== 'undefined' && hpTestMode && hpTestMode !== 'off') return true;
+    if (typeof acouMode !== 'undefined' && acouMode && acouMode !== 'off') return true;
+    if (typeof metroRunning !== 'undefined' && metroRunning) return true;
+    return false;
+  }
+
+  // Lichte watcher (0% renderwerk als het stil is; wekt de live mandala direct zodra een klank start)
+  setInterval(() => {
+    if (document.hidden || rafId) return;
+    if (hasAnyPotentialSound()) {
+      const probe = sampleAudioNow(performance.now() / 1000);
+      if (probe && probe.audible) {
+        lastSoundMs = performance.now();
+        wake();
+      }
+    }
+  }, 120);
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && hasAnyPotentialSound()) {
+      const probe = sampleAudioNow(performance.now() / 1000);
+      if (probe && probe.audible) {
+        lastSoundMs = performance.now();
+        wake();
+      }
+    }
+  });
+
+  return { wake };
+})();
 
 // Initialisatie
 initCymaticsGrid();
