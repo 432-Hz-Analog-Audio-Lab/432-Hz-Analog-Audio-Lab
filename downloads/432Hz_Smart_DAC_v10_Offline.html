@@ -23957,9 +23957,9 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
         if (w.y > 0.005) {
           float dw = r_base - w.x;
           float g = exp(-sq(dw / max(0.025, w.z))) * w.y;
-          wave_glow += g * 0.58;
-          wave_flash += g * g * (0.20 + 0.16 * w.w);
-          radial_push += g * 0.056;
+          wave_glow += g * 0.88;
+          wave_flash += g * g * (0.32 + 0.25 * w.w);
+          radial_push += g * 0.062;
         }
       }
 
@@ -23987,16 +23987,16 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
       float r_norm = clamp((r_base - spiral_start) / max(0.05, spiral_end - spiral_start), 0.0, 1.0);
       float radial_shade = 1.10 - 0.56 * pow(max(0.0001, r_norm), 1.05);
 
-      float sparkle = 1.0 + u_high * 0.20 * light_13_ribbon + u_mid * 0.12;
+      float sparkle = 1.0 + u_high * 0.31 * light_13_ribbon + u_mid * 0.18;
       float spiral_intensity = ((0.18 + 0.82 * light_13_ribbon) * dark_8_mask) * radial_shade * spiral_zone;
-      spiral_intensity = clamp(spiral_intensity * (0.92 + 0.17 * u_energy + 0.56 * wave_glow) * sparkle, 0.0, 1.0);
+      spiral_intensity = clamp(spiral_intensity * (0.89 + 0.26 * u_energy + 0.82 * wave_glow) * sparkle, 0.0, 1.0);
 
-      float pulse_ring = (wave_glow * 0.32 + wave_flash * 0.20) * spiral_zone * (0.48 * radial_shade + 0.22);
-      float gold_val = pow(max(0.0001, clamp(spiral_intensity + pulse_ring, 0.0, 1.0)), 0.92);
+      float pulse_ring = (wave_glow * 0.48 + wave_flash * 0.32) * spiral_zone * (0.49 * radial_shade + 0.24);
+      float gold_val = pow(max(0.0001, clamp(spiral_intensity + pulse_ring, 0.0, 1.0)), 0.91);
 
       vec3 col = goldLut(gold_val);
-      // Subtiele wit-gouden schittering op krachtige muzikale piekgolven
-      col = min(vec3(1.0), col + vec3(1.0, 0.95, 0.78) * clamp(wave_flash * spiral_zone * 0.18, 0.0, 0.24));
+      // Gebalanceerde wit-gouden schittering op krachtige muzikale piekgolven
+      col = min(vec3(1.0), col + vec3(1.0, 0.95, 0.78) * clamp(wave_flash * spiral_zone * 0.30, 0.0, 0.39));
 
       // Donkere groef tussen gouden spiralen en grijze buitenring
       float inner_bevel = exp(-sq((r_base - (ring_r - ring_hw)) / 0.016));
@@ -24005,16 +24005,16 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
       // Buitenste grijze 3D speaker-rolrand
       float ru = (r_base - ring_r) / max(0.01, ring_hw);
       float ring_profile = sqrt(max(0.0, 1.0 - sq(clamp(ru, -1.0, 1.0))));
-      float ridge_spec = exp(-sq(ru / 0.30)) * (0.17 + 0.14 * ring_pulse);
-      float ring_gray = clamp((0.14 + 0.37 * ring_profile + ridge_spec) * (0.72 + 0.18 * ring_pulse) * (0.91 + 0.09 * light_global), 0.0, 0.80);
+      float ridge_spec = exp(-sq(ru / 0.30)) * (0.18 + 0.21 * ring_pulse);
+      float ring_gray = clamp((0.14 + 0.38 * ring_profile + ridge_spec) * (0.72 + 0.26 * ring_pulse) * (0.91 + 0.09 * light_global), 0.0, 0.86);
       float ring_mask = smoothstep(0.0, 0.22, clamp(1.0 - abs(ru), 0.0, 1.0));
 
-      float outer_aura = exp(-sq((r_base - ring_r) / (ring_hw * 1.60))) * (0.08 + 0.12 * ring_pulse);
-      float aura_mask = clamp((0.996 - r_base) / 0.020, 0.0, 1.0) * (1.0 - ring_mask) * (r_base > ring_r ? 1.0 : 0.46);
+      float outer_aura = exp(-sq((r_base - ring_r) / (ring_hw * 1.62))) * (0.09 + 0.18 * ring_pulse);
+      float aura_mask = clamp((0.996 - r_base) / 0.020, 0.0, 1.0) * (1.0 - ring_mask) * (r_base > ring_r ? 1.0 : 0.47);
 
       vec3 gCol = vec3(ring_gray * 0.95, ring_gray * 0.97, ring_gray * 1.00);
-      // Subtiele warme weerkaatsing in de buitenring wanneer een klankgolf inslaat
-      gCol = mix(gCol, vec3(1.0, 0.88, 0.55), clamp(u_rimKick * 0.11 * ring_profile, 0.0, 0.13));
+      // Warme gouden weerkaatsing in de buitenring wanneer een klankgolf inslaat
+      gCol = mix(gCol, vec3(1.0, 0.88, 0.55), clamp(u_rimKick * 0.16 * ring_profile, 0.0, 0.19));
 
       col = min(vec3(1.0), col + vec3(0.75, 0.72, 0.68) * (aura_mask * outer_aura));
       col = mix(col, gCol, ring_mask);
@@ -24045,9 +24045,9 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
         float r_cap = clamp(rc / max(0.001, r_inner_norm), 0.0, 1.0);
         float z_cap = sqrt(max(0.0, 1.0 - 0.85 * r_cap * r_cap));
         float dome_base = (0.025 + 0.055 * z_cap + 0.045 * inner_push * z_cap) * (1.0 - 0.45 * r_cap * r_cap);
-        float dome_sheen = exp(-sq(r_cap / 0.45)) * (0.16 + 0.10 * inner_push + 0.04 * u_mid);
-        float center_reflect = exp(-sq(r_cap / (0.20 + 0.03 * u_coreKick))) * (0.50 + 0.16 * inner_push + 0.12 * u_energy + 0.08 * u_high);
-        float cap_shade = clamp(dome_base + dome_sheen + center_reflect, 0.02, 0.94);
+        float dome_sheen = exp(-sq(r_cap / 0.45)) * (0.16 + 0.13 * inner_push + 0.06 * u_mid);
+        float center_reflect = exp(-sq(r_cap / (0.20 + 0.04 * u_coreKick))) * (0.50 + 0.23 * inner_push + 0.18 * u_energy + 0.12 * u_high);
+        float cap_shade = clamp(dome_base + dome_sheen + center_reflect, 0.02, 0.96);
         val = mix(val, cap_shade, cap_zone);
 
         // 3. Grijze binnenrand om de stofkap
@@ -24057,7 +24057,7 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
         float in_u = (rc - r_inner_norm) / in_w;
         float in_ring_mask = clamp(1.0 - abs(in_u), 0.0, 1.0);
         float in_profile = sqrt(max(0.0, 1.0 - sq(clamp(in_u, -1.0, 1.0))));
-        float in_bright = 0.40 + 0.16 * inner_push + 0.09 * u_energy;
+        float in_bright = 0.41 + 0.22 * inner_push + 0.13 * u_energy;
         float in_ring_col = (0.24 + 0.76 * in_profile) * in_bright * (0.90 + 0.10 * max(-0.4, lc));
         val = mix(val, in_ring_col, smoothstep(0.0, 0.35, in_ring_mask));
 
@@ -24067,7 +24067,7 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
         float out_u = (rc - r_outer_norm) / out_w;
         float out_ring_mask = clamp(1.0 - abs(out_u), 0.0, 1.0);
         float out_profile = sqrt(max(0.0, 1.0 - sq(clamp(out_u, -1.0, 1.0))));
-        float out_bright = 0.41 + 0.17 * outer_push + 0.09 * u_energy;
+        float out_bright = 0.42 + 0.23 * outer_push + 0.13 * u_energy;
         float out_ring_col = (0.22 + 0.78 * out_profile) * out_bright * (0.90 + 0.10 * max(-0.4, lc));
         val = mix(val, out_ring_col, smoothstep(0.0, 0.30, out_ring_mask));
 
@@ -24144,6 +24144,27 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
     } catch (e) {}
   }
 
+  // 0ms-vertraging tijd-domein analyse: scheidt onmiddellijk echte bas-slagen, midden en hoge aanzetten zonder FFT-vertraging!
+  function measureInstantTimeBands(samples, len) {
+    let sumSq = 0, lpSq = 0, hpSq = 0, peakAbs = 0;
+    let lp = 0, prev = 0;
+    for (let i = 0; i < len; i++) {
+      const s = samples[i];
+      sumSq += s * s;
+      const a = Math.abs(s);
+      if (a > peakAbs) peakAbs = a;
+      lp = lp * 0.94 + s * 0.06;
+      lpSq += lp * lp;
+      const d = s - prev;
+      hpSq += d * d;
+      prev = s;
+    }
+    const rms = Math.sqrt(sumSq / Math.max(1, len));
+    const bassRms = Math.sqrt(lpSq / Math.max(1, len));
+    const highRms = Math.sqrt(hpSq / Math.max(1, len));
+    return { rms, bassRms, highRms, peakAbs };
+  }
+
   function analyzeAnalyserNode(analyser, sampleRate, silenceFloorRms) {
     if (!analyser) return null;
     const binCount = analyser.frequencyBinCount || 512;
@@ -24154,15 +24175,9 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
     analyser.getFloatFrequencyData(tmpFreq);
     analyser.getFloatTimeDomainData(tmpTime);
 
-    let sumSq = 0;
-    let peakAbs = 0;
-    for (let i = 0; i < tdLen; i++) {
-      const s = tmpTime[i];
-      sumSq += s * s;
-      const a = Math.abs(s);
-      if (a > peakAbs) peakAbs = a;
-    }
-    const rms = Math.sqrt(sumSq / tdLen);
+    const td = measureInstantTimeBands(tmpTime, tdLen);
+    const rms = td.rms;
+    const peakAbs = td.peakAbs;
 
     const sr = sampleRate || 48000;
     const binHz = (sr * 0.5) / binCount;
@@ -24180,11 +24195,19 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
     }
 
     const audible = (rms >= silenceFloorRms) || (peakDb > -60);
-    const bass = Math.min(1.3, bCnt ? (bSum / bCnt) * 1.75 : 0);
-    const mid = Math.min(1.3, mCnt ? (mSum / mCnt) * 1.85 : 0);
-    const high = Math.min(1.3, hCnt ? (hSum / hCnt) * 2.25 : 0);
-    const rmsNorm = Math.min(1.35, Math.pow(Math.min(1.0, rms * 4.4), 0.72));
-    const energy = Math.min(1.35, Math.max(rmsNorm, bass * 0.55 + mid * 0.45 + high * 0.25));
+    const fftBass = bCnt ? (bSum / bCnt) * 1.55 : 0;
+    const fftMid = mCnt ? (mSum / mCnt) * 1.65 : 0;
+    const fftHigh = hCnt ? (hSum / hCnt) * 2.05 : 0;
+
+    // Combineer 0ms tijd-domein (voor exacte beat-timing) met FFT (voor toonkleur)
+    const instBass = Math.min(1.4, Math.pow(Math.min(1.0, td.bassRms * 5.6), 0.72));
+    const instTotal = Math.min(1.4, Math.pow(Math.min(1.0, rms * 4.6), 0.72));
+    const instHigh = Math.min(1.4, Math.pow(Math.min(1.0, td.highRms * 6.0), 0.75));
+
+    const bass = Math.min(1.35, instBass * 0.68 + fftBass * 0.32);
+    const mid = Math.min(1.35, instTotal * 0.58 + fftMid * 0.42);
+    const high = Math.min(1.35, instHigh * 0.50 + fftHigh * 0.50);
+    const energy = Math.min(1.35, Math.max(instTotal, bass * 0.58 + mid * 0.42 + high * 0.22));
     return { audible, bass, mid, high, energy, rms, peakAbs, tonal: false };
   }
 
@@ -24226,21 +24249,16 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
         }
       }
       if (pcm && pcm.mono && pcm.mono.length) {
-        let sumSq = 0, peakAbs = 0;
-        const mLen = pcm.mono.length;
-        for (let i = 0; i < mLen; i++) {
-          const s = pcm.mono[i];
-          sumSq += s * s;
-          const a = Math.abs(s);
-          if (a > peakAbs) peakAbs = a;
-        }
-        const rms = Math.sqrt(sumSq / mLen);
+        const td = measureInstantTimeBands(pcm.mono, pcm.mono.length);
         const st = window.livePcmCymStats || {};
-        const bass = Math.min(1.3, (st.bass || 0) * 1.25);
-        const mid = Math.min(1.3, (st.mid || 0) * 1.25);
-        const high = Math.min(1.3, (st.high || 0) * 1.35);
-        const energy = Math.min(1.35, Math.max(Math.pow(Math.min(1.0, rms * 4.5), 0.72), st.energy || 0));
-        return { audible: rms > 0.0022 || energy > 0.08, bass, mid, high, energy, rms, peakAbs, tonal: false };
+        const instBass = Math.min(1.4, Math.pow(Math.min(1.0, td.bassRms * 5.6), 0.72));
+        const instTotal = Math.min(1.4, Math.pow(Math.min(1.0, td.rms * 4.6), 0.72));
+        const instHigh = Math.min(1.4, Math.pow(Math.min(1.0, td.highRms * 6.0), 0.75));
+        const bass = Math.min(1.35, instBass * 0.68 + (st.bass || 0) * 0.42);
+        const mid = Math.min(1.35, instTotal * 0.58 + (st.mid || 0) * 0.52);
+        const high = Math.min(1.35, instHigh * 0.50 + (st.high || 0) * 0.68);
+        const energy = Math.min(1.35, Math.max(instTotal, bass * 0.58 + mid * 0.42));
+        return { audible: td.rms > 0.0022 || energy > 0.08, bass, mid, high, energy, rms: td.rms, peakAbs: td.peakAbs, tonal: false };
       }
 
       if (window.livePcmCymStats && window.livePcmCymStats.active) {
@@ -24403,7 +24421,7 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
       const w = waves[i];
       ctx2d.beginPath();
       ctx2d.arc(cx, cy, w.r * R, 0, Math.PI * 2);
-      ctx2d.strokeStyle = `rgba(255, 232, 130, ${Math.min(0.48, w.amp * 0.36)})`;
+      ctx2d.strokeStyle = `rgba(255, 232, 130, ${Math.min(0.70, w.amp * 0.54)})`;
       ctx2d.lineWidth = Math.max(2, w.width * R * 1.15);
       ctx2d.stroke();
     }
@@ -24501,52 +24519,51 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
       const targetHigh = Math.min(1.45, sample.high * agcGain);
       const targetEnergy = Math.min(1.45, sample.energy * agcGain);
 
-      // Snelle attack, vloeiende muzikale decay
-      smBass += (targetBass - smBass) * Math.min(1, dt * (targetBass > smBass ? 24 : 9));
-      smMid += (targetMid - smMid) * Math.min(1, dt * (targetMid > smMid ? 22 : 9));
-      smHigh += (targetHigh - smHigh) * Math.min(1, dt * (targetHigh > smHigh ? 24 : 11));
-      smEnergy += (targetEnergy - smEnergy) * Math.min(1, dt * (targetEnergy > smEnergy ? 20 : 8));
+      // Snelle attack (direct synchroon!), vloeiende muzikale decay
+      smBass += (targetBass - smBass) * Math.min(1, dt * (targetBass > smBass ? 42 : 12));
+      smMid += (targetMid - smMid) * Math.min(1, dt * (targetMid > smMid ? 38 : 12));
+      smHigh += (targetHigh - smHigh) * Math.min(1, dt * (targetHigh > smHigh ? 40 : 14));
+      smEnergy += (targetEnergy - smEnergy) * Math.min(1, dt * (targetEnergy > smEnergy ? 36 : 11));
 
-      // Trigger extra duidelijke uitdijende gouden pulsgolven bij beats, aanzetten en klankpieken
-      const kickDrive = Math.min(1.48, totalFlux * 2.85 * agcGain + Math.max(0, targetBass - 0.52) * 0.72);
+      // Trigger direct gesynchroniseerde gouden pulsgolven op exact elke beat, slag en zang-aanzet
+      const kickDrive = Math.min(1.48, totalFlux * 3.1 * agcGain + Math.max(0, targetBass - 0.50) * 0.72);
       if (kickDrive > coreKick) {
         coreKick = Math.min(1.5, kickDrive);
       } else {
-        coreKick *= Math.exp(-dt * 7.2);
+        coreKick *= Math.exp(-dt * 9.0);
       }
 
-      if ((totalFlux * agcGain > 0.145 || bassFlux * agcGain > 0.105) && (ts - lastWaveSpawnMs > 125)) {
+      if ((totalFlux * agcGain > 0.13 || bassFlux * agcGain > 0.095) && (ts - lastWaveSpawnMs > 95)) {
         lastWaveSpawnMs = ts;
-        const wAmp = Math.min(1.42, 0.55 + totalFlux * 2.5 * agcGain);
+        const wAmp = Math.min(1.42, 0.52 + totalFlux * 2.55 * agcGain);
         const isBassHit = bassFlux >= midFlux;
         spawnWave(
           wAmp,
-          isBassHit ? 0.088 : 0.068,
-          isBassHit ? 1.55 : 1.95,
-          isBassHit ? 1.95 : 2.45,
+          isBassHit ? 0.086 : 0.066,
+          isBassHit ? 1.75 : 2.15,
+          isBassHit ? 2.10 : 2.65,
           Math.min(1, targetHigh)
         );
-        // Krachtige tegengestelde speaker-klap op elke beat/slag!
-        vibTargetSign = -vibTargetSign;
-        vibVel += (isBassHit ? 14.5 : 10.5) * Math.min(1.35, 0.6 + totalFlux * 2.4 * agcGain) * (vibVal <= 0.15 ? 1 : -1);
+        // Directe luidspreker-uitslag naar voren op exact de klank-aanzet (geen vertraagde nep-trilling!)
+        const hitForce = (isBassHit ? 19.0 : 13.5) * Math.min(1.35, 0.55 + totalFlux * 2.4 * agcGain);
+        vibVel = Math.max(vibVel, hitForce);
       } else if (sample.tonal) {
         // Continue helende tonen / klankschalen / synthesizer / binaural: vloeiende harmonische pulsgolven
         const pulseHz = sample.beatPulse !== undefined ? 1.8 : (1.35 + smEnergy * 0.9);
         toneWavePhase += dt * pulseHz;
         if (toneWavePhase >= 1.0) {
           toneWavePhase -= 1.0;
-          spawnWave(0.55 + smEnergy * 0.55, 0.095, 1.25, 1.85, Math.min(1, smHigh));
+          spawnWave(0.55 + smEnergy * 0.55, 0.095, 1.35, 1.95, Math.min(1, smHigh));
           coreKick = Math.max(coreKick, 0.55 + smEnergy * 0.45);
-          vibVel += 9.5 * (0.5 + smEnergy * 0.5) * (vibVal <= 0 ? 1 : -1);
+          vibVel += 11.0 * (0.5 + smEnergy * 0.5);
         }
       }
 
-      // Gedempte veer-oscillator voor de tegengesteld trillende zwarte speaker-kern
-      vibOscPhase += dt * (22.0 + smBass * 18.0 + smMid * 10.0);
-      const waveDrive = Math.sin(vibOscPhase) * (0.48 * smBass + 0.30 * smMid + 0.38 * coreKick);
-      const accel = (waveDrive * 1.45 - vibVal) * 85.0 - vibVel * 7.8;
+      // Directe, strak gedempte luidspreker-fysica: duwt uit op echte bas/klanksterkte en veert kort tegengesteld terug
+      const targetDisp = Math.min(1.15, Math.max(-0.55, (targetBass - avgBass * 0.72) * 1.35 + coreKick * 0.55));
+      const accel = (targetDisp - vibVal) * 150.0 - vibVel * 12.5;
       vibVel += accel * dt;
-      vibVal = Math.max(-1.42, Math.min(1.42, vibVal + vibVel * dt));
+      vibVal = Math.max(-1.35, Math.min(1.38, vibVal + vibVel * dt));
 
       // Rotatie draait vloeiend en leeft subtiel mee met de klankenergie
       rotPhase += dt * (0.95 + smEnergy * 0.48 + coreKick * 0.25);
@@ -24599,9 +24616,9 @@ const soundMottoLive = (function initSoundMottoLiveEngine() {
     // Laat de warme buitengloed rond de cirkel subtiel meepulseren met de klanken
     if (stageEl && isLiveShown) {
       const glow = Math.min(1.0, smEnergy * 0.55 + coreKick * 0.45 + rimKick * 0.35);
-      const blur = Math.round(30 + glow * 13);
-      const alpha = (0.24 + glow * 0.21).toFixed(2);
-      const bAlpha = (0.45 + glow * 0.22).toFixed(2);
+      const blur = Math.round(30 + glow * 19);
+      const alpha = (0.24 + glow * 0.31).toFixed(2);
+      const bAlpha = (0.45 + glow * 0.33).toFixed(2);
       stageEl.style.boxShadow = `0 0 ${blur}px rgba(245, 178, 38, ${alpha}), 0 10px 26px rgba(0, 0, 0, 0.55)`;
       stageEl.style.borderColor = `rgba(253, 214, 108, ${bAlpha})`;
     }
